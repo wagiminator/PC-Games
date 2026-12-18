@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.SunsetHighway</id>
+  <name>Sunset Highway</name>
+  <summary>Pseudo-3D arcade road racer in the spirit of Out Run</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Pick a radio station and drive a red convertible along the coast: fifteen stages in ten landscapes at day, sunset
+      or night, a fork at the end of every stage, checkpoints against the clock, traffic, two gears and five different
+      goals with their own little ending. Pixel art in a low-resolution frame buffer, three sampled radio stations, a
+      sampled engine, and two passengers who comment on every bend. A homage to the 1986 arcade classic Out Run.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.SunsetHighway.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-18"/></releases>
+</component>

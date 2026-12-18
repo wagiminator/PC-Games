@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Sunset Highway
+GenericName=Arcade racer
+Comment=Pseudo-3D arcade road racer in the spirit of Out Run
+Comment[de]=Pseudo-3D-Arcade-Rennspiel im Stil von Out Run
+Exec=sunsethighway
+Icon=io.github.wagiminator.SunsetHighway
+Terminal=false
+Categories=Game;RacingGame;ArcadeGame;
+Keywords=racing;arcade;outrun;driving;convertible;retro;
+StartupWMClass=sunsethighway

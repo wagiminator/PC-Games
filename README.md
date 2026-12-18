@@ -1,6 +1,15 @@
 # PC-Games
 Games for Linux, Windows and Mac desktop PCs. They are native versions of the browser games on [wagiminator.github.io](https://wagiminator.github.io/), rewritten from scratch in C++ with a lot of help from Claude Opus 5.5. Every game comes with its complete source code, uses the graphics, music and sounds of the original and is available as Windows installer, portable Windows version, Linux archive, Flatpak and macOS app. The native versions are lean: they draw on the CPU with [Blend2D](https://blend2d.com) into a picture that the graphics card only scales to the screen, need no browser engine and start straight into the main menu.
 
+# [SUNSET HIGHWAY](PC_SunsetHighway/)
+A pseudo-3D arcade road racer. Pick a radio station and drive a red convertible from Palm Beach along the coast, across deserts, canyons and mountain passes into the night. At the end of every stage the road forks, and your choice decides the next landscape: 15 stages in ten landscapes at day, sunset or night, five different goals with their own little ending, traffic, checkpoints against the clock and two gears. Pixel art in a low-resolution frame buffer, three sampled radio stations, a sampled engine, and two passengers who comment on every bend. A homage to Out Run.
+
+[![sunsethighway_preview.png](PC_SunsetHighway/documentation/sunsethighway_preview.png)](https://wagiminator.github.io/games/sunset-highway/)
+
+[▶ Play SUNSET HIGHWAY in the browser](https://wagiminator.github.io/games/sunset-highway/)
+
+Downloads: [Windows installer](PC_SunsetHighway/binaries/SunsetHighway-1.0.0-x64-setup.exe) · [Windows portable](PC_SunsetHighway/binaries/SunsetHighway-1.0.0-x64-portable.zip) · [Linux](PC_SunsetHighway/binaries/SunsetHighway-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_SunsetHighway/binaries/)
+
 # [X-FATHOM](PC_XFathom/)
 A horizontally scrolling deep-sea shoot'em-up. An alien war machine at the bottom of the deepest trench has woken up, and its core, the Omega Heart, rebuilds everything its pulse touches into armoured machines. Dive as the last pilot of TIDEWATCH from the coral shelf through wreck graveyards, magma vents and an alien hive into the deep zone, where enemies come from every side and girders, crystals and ice block the way. Eight huge end bosses, Ozzo's trading post with four ship classes, weapons and freely placeable satellites, Amiga-style pixel art and a sampled soundtrack. A tribute to X-Out.
 
@@ -56,4 +65,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron and Rajdhani (SIL Open Font License 1.1) and DejaVu Sans (Bitstream Vera license).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani and Press Start 2P (SIL Open Font License 1.1) and DejaVu Sans (Bitstream Vera license).

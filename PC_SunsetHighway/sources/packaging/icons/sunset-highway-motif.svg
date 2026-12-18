@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="6" x2="0" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3a1670"/><stop offset="0.55" stop-color="#c8287a"/><stop offset="1" stop-color="#ff8a3a"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="22" x2="0" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff27a"/><stop offset="0.5" stop-color="#ffb030"/><stop offset="1" stop-color="#ff4a6a"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="57" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a0e3a"/><stop offset="1" stop-color="#14061e"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="57" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5a3a6a"/><stop offset="1" stop-color="#3a2840"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="66" x2="0" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6a5a"/><stop offset="0.45" stop-color="#e01e2a"/><stop offset="1" stop-color="#7a0a12"/>
+    </linearGradient>
+    <clipPath id="sunclip"><rect x="0" y="0" width="96" height="57.5"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="96" height="58" fill="url(#sky)"/>
+  <!-- striped sun on the horizon -->
+  <g clip-path="url(#sunclip)">
+    <circle cx="48" cy="44" r="21" fill="url(#sun)"/>
+    <g fill="#c8287a" opacity="0.95">
+      <rect x="20" y="43" width="56" height="1.4"/><rect x="20" y="47" width="56" height="2"/><rect x="20" y="51.5" width="56" height="2.6"/><rect x="20" y="56" width="56" height="3"/>
+    </g>
+  </g>
+  <!-- ground and the road into the distance -->
+  <rect x="0" y="57" width="96" height="40" fill="url(#ground)"/>
+  <path d="M45.5 57 L50.5 57 L92 96 L4 96 Z" fill="#f4f0ff"/>
+  <path d="M46 57 L50 57 L86 96 L10 96 Z" fill="url(#road)"/>
+  <path d="M47.6 59 h0.8 l0.5 5 h-1.8 Z M47.2 67 h1.6 l0.8 8 h-3.2 Z" fill="#ffe070"/>
+  <!-- palms -->
+  <g fill="#14061e">
+    <path d="M14 58 C15 48 17 40 19 34 L20.5 34.5 C18.6 41 17 49 16.5 58 Z"/>
+    <path d="M19.5 34 C14 30 8 31 4 35 C9 32 14 32.5 19 35.5 Z M19.5 34 C17 28 12 25 7 26 C12 27 16 30 19 35 Z M19.5 34 C23 28 28 27 32 29 C27 29 23 31 20 35.5 Z M19.5 34 C24 33 29 35 31 39 C27 36 23 35.5 20 35.5 Z M19.5 34 C19 29 21 25 25 23 C22 26 21 30 20.5 35 Z"/>
+    <path d="M82 58 C81 50 79.5 44 77.5 39 L76 39.5 C77.8 45 79 51 79.5 58 Z"/>
+    <path d="M77 39 C81 35.5 86 35.5 90 38.5 C86 37 81.5 37.5 77.6 40.5 Z M77 39 C79 34 83 31.5 87.5 32 C83 33 80 36 77.8 40 Z M77 39 C73.5 35 69 34.5 65.5 36.5 C70 36 73.5 37.5 76.6 40.5 Z M77 39 C73 38.5 69 40.5 67.5 44 C70.5 41.5 73.5 40.5 76.8 40.5 Z"/>
+  </g>
+  <!-- the red convertible from behind -->
+  <ellipse cx="48" cy="86" rx="21" ry="2.6" fill="#000" opacity="0.45"/>
+  <rect x="29" y="78" width="7" height="8" rx="1.5" fill="#111"/>
+  <rect x="60" y="78" width="7" height="8" rx="1.5" fill="#111"/>
+  <!-- the two of them -->
+  <circle cx="41" cy="66.5" r="3.4" fill="#2a1408"/>
+  <circle cx="56" cy="66" r="4.2" fill="#e83aa8"/>
+  <circle cx="58.3" cy="64.4" r="2.2" fill="#e83aa8"/>
+  <path d="M27.5 82 L28.5 72 Q29 69.5 32 69.5 L64 69.5 Q67 69.5 67.5 72 L68.5 82 Z" fill="url(#body)" stroke="#3a0408" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M33 69.6 Q48 67.4 63 69.6 L62 71.6 Q48 70 34 71.6 Z" fill="#3a0a10"/>
+  <rect x="30" y="74" width="8.5" height="3.2" rx="1" fill="#ffd2c0"/>
+  <rect x="57.5" y="74" width="8.5" height="3.2" rx="1" fill="#ffd2c0"/>
+  <rect x="31" y="74.6" width="6.5" height="2" rx="0.6" fill="#ff2a2a"/>
+  <rect x="58.5" y="74.6" width="6.5" height="2" rx="0.6" fill="#ff2a2a"/>
+  <rect x="43" y="75" width="10" height="3.4" rx="0.5" fill="#f4f0d8"/>
+  <rect x="28.5" y="80.2" width="39" height="2.4" rx="1" fill="#d8dce4"/>
+</svg>
