@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Primordia 2
+GenericName=Shoot 'em up
+Comment=Vertical shoot 'em up through eight ages of evolution
+Comment[de]=Vertikaler Shoot 'em up durch acht Zeitalter der Evolution
+Exec=primordia2
+Icon=io.github.wagiminator.Primordia2
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=shmup;shooter;arcade;amiga;xenon;
+StartupWMClass=primordia2

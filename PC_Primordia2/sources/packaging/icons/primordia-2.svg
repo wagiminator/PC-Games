@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="90" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#160a32"/><stop offset="1" stop-color="#4a2c86"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="95" x2="0" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="0.59"/>
+    </linearGradient>
+    <linearGradient id="rimTop" x1="0" y1="6" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rimBot" cx="48" cy="90" r="48" gradientTransform="matrix(1.157 0 0 0.996 -7.55 0.2)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect x="6" y="6" width="84" height="84" rx="6"/></clipPath>
+    <filter id="motifShadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g fill="url(#sh)">
+    <rect x="1.97" y="3.97" width="92.06" height="91.06" rx="10.03" opacity="0.08"/>
+    <rect x="2.97" y="4.97" width="90.06" height="89.06" rx="9.03" opacity="0.10"/>
+    <rect x="4" y="6" width="88" height="87" rx="8" opacity="0.20"/>
+    <rect x="5" y="7" width="86" height="85" rx="7" opacity="0.30"/>
+    <rect x="6" y="7" width="84" height="84" rx="6" opacity="0.45"/>
+  </g>
+  <rect x="6" y="6" width="84" height="84" rx="6" fill="url(#bg)"/>
+  <g clip-path="url(#tile)"><g filter="url(#motifShadow)">
+<defs>
+ <radialGradient id="shell" cx="47" cy="45" r="38" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#ffe7b0"/><stop offset="0.45" stop-color="#e09040"/><stop offset="0.85" stop-color="#8a3c14"/><stop offset="1" stop-color="#4a1a08"/>
+ </radialGradient>
+ <linearGradient id="hull" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#5a6678"/><stop offset="0.45" stop-color="#f4f8fc"/><stop offset="0.7" stop-color="#b8c4d2"/><stop offset="1" stop-color="#3a4454"/>
+ </linearGradient>
+ <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#e6ecf4"/><stop offset="1" stop-color="#6a7686"/>
+ </linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#e8fdff"/><stop offset="0.5" stop-color="#40c8ff"/><stop offset="1" stop-color="#06385a"/>
+ </linearGradient>
+ <radialGradient id="flame" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox">
+  <stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#7ad8ff"/><stop offset="1" stop-color="#2a60ff" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="glow" cx="55" cy="55" r="40" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#ff9a40" stop-opacity="0.35"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<circle cx="55" cy="55" r="40" fill="url(#glow)"/>
+<!-- ammonite shell -->
+<circle cx="55" cy="55" r="30" fill="url(#shell)" stroke="#2a1006" stroke-width="1.6"/>
+<path d="M73.51 56.86 Q78.28 60.20 83.77 59.35 M71.39 63.80 Q74.51 68.72 79.92 70.03 M66.77 69.40 Q67.78 75.14 72.27 78.42 M60.37 72.81 Q59.10 78.50 61.99 83.25 M53.14 73.51 Q49.80 78.28 50.65 83.77 M46.20 71.39 Q41.28 74.51 39.97 79.92 M40.60 66.77 Q34.86 67.78 31.58 72.27 M37.19 60.37 Q31.50 59.10 26.75 61.99 M36.49 53.14 Q31.72 49.80 26.23 50.65 M38.61 46.20 Q35.49 41.28 30.08 39.97 M43.23 40.60 Q42.22 34.86 37.73 31.58 M49.63 37.19 Q50.90 31.50 48.01 26.75 M56.86 36.49 Q60.20 31.72 59.35 26.23 M63.80 38.61 Q68.72 35.49 70.03 30.08 M69.40 43.23 Q75.14 42.22 78.42 37.73 M72.81 49.63 Q78.50 50.90 83.25 48.01 " fill="none" stroke="#5a2408" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M79.59 67.53 L77.29 70.60 L74.61 73.29 L71.63 75.54 L68.42 77.33 L65.04 78.64 L61.55 79.45 L58.04 79.77 L54.57 79.59 L51.21 78.95 L48.01 77.85 L45.04 76.35 L42.35 74.47 L39.98 72.27 L37.97 69.80 L36.35 67.11 L35.13 64.26 L34.34 61.32 L33.96 58.33 L34.01 55.37 L34.46 52.48 L35.30 49.72 L36.49 47.14 L38.01 44.79 L39.82 42.71 L41.87 40.92 L44.11 39.45 L46.51 38.33 L49.00 37.56 L51.53 37.16 L54.06 37.11 L56.54 37.41 L58.92 38.04 L61.15 38.98 L63.20 40.21 L65.03 41.68 L66.62 43.38 L67.94 45.25 L68.97 47.26 L69.69 49.36 L70.12 51.51 L70.24 53.67 L70.05 55.79 L69.59 57.84 L68.85 59.77 L67.86 61.55 L66.66 63.16 L65.26 64.57 L63.70 65.75 L62.02 66.68 L60.25 67.37 L58.43 67.79 L56.59 67.96 L54.78 67.86 L53.02 67.53 L51.35 66.95 L49.79 66.17 L48.38 65.19 L47.15 64.04 L46.09 62.74 L45.24 61.34 L44.61 59.85 L44.19 58.30 L44.00 56.74 L44.02 55.19 L44.26 53.68 L44.69 52.24 L45.32 50.89 L46.11 49.66 L47.06 48.57 L48.13 47.63 L49.31 46.87 L50.56 46.28 L51.86 45.88 L53.19 45.67 L54.51 45.64 L55.81 45.80 L57.05 46.13 L58.22 46.62 L59.29 47.26 L60.25 48.03 L61.08 48.92 L61.77 49.90 L62.31 50.95 L62.69 52.05 L62.91 53.17 L62.97 54.30 L62.87 55.41 L62.63 56.48 L62.24 57.49 L61.73 58.43 L61.10 59.27 L60.37 60.00 L59.55 60.62 L58.67 61.11 L57.75 61.47 L56.79 61.69 L55.83 61.78 L54.88 61.73 L53.96 61.55 L53.09 61.25 L52.28 60.84 L51.54 60.33 L50.89 59.73 L50.34 59.05 L49.90 58.31 L49.56 57.53 L49.35 56.73 L49.24 55.91 L49.26 55.10 L49.38 54.31 L49.61 53.56 L49.94 52.85 L50.35 52.21 L50.85 51.64 L51.41 51.15 L52.02 50.75 L52.68 50.44 L53.36 50.23 L54.05 50.12 L54.74 50.10 L55.42 50.19 L56.07 50.36 L56.68 50.62 L57.24 50.95 L57.75 51.36 L58.18 51.82 L58.54 52.33 L58.82 52.88 L59.02 53.46 L59.14 54.05 L59.17 54.64 L59.12 55.22 L58.99 55.78 L58.79 56.30 L58.52 56.79" fill="none" stroke="#2a1006" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79.59 67.53 L77.29 70.60 L74.61 73.29 L71.63 75.54 L68.42 77.33 L65.04 78.64 L61.55 79.45 L58.04 79.77 L54.57 79.59 L51.21 78.95 L48.01 77.85 L45.04 76.35 L42.35 74.47 L39.98 72.27 L37.97 69.80 L36.35 67.11 L35.13 64.26 L34.34 61.32 L33.96 58.33 L34.01 55.37 L34.46 52.48 L35.30 49.72 L36.49 47.14 L38.01 44.79 L39.82 42.71 L41.87 40.92 L44.11 39.45 L46.51 38.33 L49.00 37.56 L51.53 37.16 L54.06 37.11 L56.54 37.41 L58.92 38.04 L61.15 38.98 L63.20 40.21 L65.03 41.68 L66.62 43.38 L67.94 45.25 L68.97 47.26 L69.69 49.36 L70.12 51.51 L70.24 53.67 L70.05 55.79 L69.59 57.84 L68.85 59.77 L67.86 61.55 L66.66 63.16 L65.26 64.57 L63.70 65.75 L62.02 66.68 L60.25 67.37 L58.43 67.79 L56.59 67.96 L54.78 67.86 L53.02 67.53 L51.35 66.95 L49.79 66.17 L48.38 65.19 L47.15 64.04 L46.09 62.74 L45.24 61.34 L44.61 59.85 L44.19 58.30 L44.00 56.74 L44.02 55.19 L44.26 53.68 L44.69 52.24 L45.32 50.89 L46.11 49.66 L47.06 48.57 L48.13 47.63 L49.31 46.87 L50.56 46.28 L51.86 45.88 L53.19 45.67 L54.51 45.64 L55.81 45.80 L57.05 46.13 L58.22 46.62 L59.29 47.26 L60.25 48.03 L61.08 48.92 L61.77 49.90 L62.31 50.95 L62.69 52.05 L62.91 53.17 L62.97 54.30 L62.87 55.41 L62.63 56.48 L62.24 57.49 L61.73 58.43 L61.10 59.27 L60.37 60.00 L59.55 60.62 L58.67 61.11 L57.75 61.47 L56.79 61.69 L55.83 61.78 L54.88 61.73 L53.96 61.55 L53.09 61.25 L52.28 60.84 L51.54 60.33 L50.89 59.73 L50.34 59.05 L49.90 58.31 L49.56 57.53 L49.35 56.73 L49.24 55.91 L49.26 55.10 L49.38 54.31 L49.61 53.56 L49.94 52.85 L50.35 52.21 L50.85 51.64 L51.41 51.15 L52.02 50.75 L52.68 50.44 L53.36 50.23 L54.05 50.12 L54.74 50.10 L55.42 50.19 L56.07 50.36 L56.68 50.62 L57.24 50.95 L57.75 51.36 L58.18 51.82 L58.54 52.33 L58.82 52.88 L59.02 53.46 L59.14 54.05 L59.17 54.64 L59.12 55.22 L58.99 55.78 L58.79 56.30 L58.52 56.79" fill="none" stroke="#ffd9a0" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round" transform="translate(-0.6 -0.6)"/>
+<!-- the time fighter, climbing to the upper left -->
+<g transform="translate(34 41) rotate(-28) scale(0.78)">
+ <ellipse cx="-6.5" cy="27" rx="3.6" ry="8" fill="url(#flame)"/>
+ <ellipse cx="6.5" cy="27" rx="3.6" ry="8" fill="url(#flame)"/>
+ <path d="M0 -6 L21 15 L20 20 L4 18 L-4 18 L-20 20 L-21 15 Z" fill="url(#wing)" stroke="#141a24" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M-15 16 L-9 11 L-8 14.5 L-13.5 18 Z M15 16 L9 11 L8 14.5 L13.5 18 Z" fill="#e8402a"/>
+ <rect x="-9.5" y="12" width="6" height="11" rx="2" fill="#7a8696" stroke="#141a24" stroke-width="1"/>
+ <rect x="3.5" y="12" width="6" height="11" rx="2" fill="#7a8696" stroke="#141a24" stroke-width="1"/>
+ <path d="M0 -26 C6 -17 7 0 5.5 21 L-5.5 21 C-7 0 -6 -17 0 -26 Z" fill="url(#hull)" stroke="#141a24" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M0 -24 L0 -19" stroke="#e8402a" stroke-width="2.2" stroke-linecap="round"/>
+ <ellipse cx="0" cy="-9" rx="3" ry="6.5" fill="url(#glass)" stroke="#0c1420" stroke-width="0.9"/>
+ <ellipse cx="-0.9" cy="-11.5" rx="0.9" ry="2.2" fill="#fff" fill-opacity="0.75"/>
+</g>
+</g></g>
+  <path fill="url(#rimTop)" opacity="0.4" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 8a5 5 0 0 0-5 5v72a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V13a5 5 0 0 0-5-5z"/>
+  <path fill="url(#rimBot)" opacity="0.2" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 7a5 5 0 0 0-5 5v71a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V12a5 5 0 0 0-5-5z"/>
+</svg>

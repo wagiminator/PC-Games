@@ -1,2 +1,41 @@
 # PC-Games
-Games for Linux, Windows, and Mac Desktop PCs
+Games for Linux, Windows and Mac desktop PCs. They are native versions of the browser games on [wagiminator.github.io](https://wagiminator.github.io/), rewritten from scratch in C++ with a lot of help from Claude Opus 5.5. Every game comes with its complete source code, uses the graphics, music and sounds of the original and is available as Windows installer, portable Windows version, Linux archive, Flatpak and macOS app. The native versions are lean: they draw on the CPU with [Blend2D](https://blend2d.com) into a picture that the graphics card only scales to the screen, need no browser engine and start straight into the main menu.
+
+# [PRIMORDIA 2](PC_Primordia2/)
+A vertically scrolling shoot'em-up through eight ages of evolution, from the primeval ocean and the fossil depths to the ice age, the machine age and the stars. Collect credits, buy side shots, cannons, lasers, homing missiles, electro balls, drones, mines and zappers from Krix, the trader of all ages, and watch them all fire at the same time. Eight stages with huge end bosses, fixed obstacles and enemies from every side in the later ages, a sampled breakbeat soundtrack and a spoken announcer. A tribute to Xenon 2 Megablast.
+
+[![primordia2_preview.png](PC_Primordia2/documentation/primordia2_preview.png)](https://wagiminator.github.io/games/primordia-2/)
+
+[▶ Play PRIMORDIA 2 in the browser](https://wagiminator.github.io/games/primordia-2/)
+
+Downloads: [Windows installer](PC_Primordia2/binaries/Primordia2-1.0.0-x64-setup.exe) · [Windows portable](PC_Primordia2/binaries/Primordia2-1.0.0-x64-portable.zip) · [Linux](PC_Primordia2/binaries/Primordia2-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Primordia2/binaries/)
+
+# Packages
+Each game folder holds its packages in `binaries`:
+
+| File | System | Description |
+|:-|:-|:-|
+| `*-x64-setup.exe` | Windows 10/11 | installer for the current user (no admin rights), start menu entry in the folder "Games" ("Spiele" on German Windows), can be removed in the Windows settings |
+| `*-x64-portable.zip` | Windows 10/11 | unpack anywhere and start the program; settings and highscores stay in a folder next to it |
+| `*-linux-x86_64.tar.gz` | Linux | unpack and start the program; needs glibc 2.38 or newer (e.g. Ubuntu 24.04, Debian 13, Fedora 39) |
+| `*-x86_64.flatpak` | Linux | `flatpak install --user <file>`, then start it from the menu; runs on every distribution with Flatpak |
+| `*-macos-arm64.zip` | macOS 11+ (Apple silicon) | unpack and move the app into Applications; it is not notarized, so open it the first time with right click → Open |
+
+The files are not signed: Windows SmartScreen shows a warning about an unknown publisher ("More info" → "Run anyway"). The games run in fullscreen; `F` switches between fullscreen and window. Keyboard, mouse and gamepads are supported.
+
+# Building from Source
+Every game is built with CMake from its `sources` folder. You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git; the libraries [SDL3](https://libsdl.org/), [Blend2D](https://blend2d.com/) and [miniaudio](https://miniaud.io/) are downloaded and built along. On Linux the development headers of SDL3's back-ends are needed, see the README of the game.
+```
+cd PC_Primordia2/sources
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.ps1`, `macos.sh`). The GitHub Actions workflow [build](.github/workflows/build.yml) runs them for all three systems and puts the packages into the `binaries` folder of the game: Actions → build → Run workflow → enter the game folder.
+
+# License
+![license.png](https://i.creativecommons.org/l/by-sa/3.0/88x31.png)
+
+This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
+(http://creativecommons.org/licenses/by-sa/3.0/)
+
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron and Rajdhani (SIL Open Font License 1.1) and DejaVu Sans (Bitstream Vera license).
