@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Kumite Crown
+GenericName=Fighting game
+Comment=2D arcade fighting game in the style of the early 1990s
+Comment[de]=2D-Arcade-Prügelspiel im Stil der frühen 1990er
+Exec=kumitecrown
+Icon=io.github.wagiminator.KumiteCrown
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=fighting;arcade;karate;versus;retro;pixel;
+StartupWMClass=kumitecrown

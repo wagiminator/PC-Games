@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.KumiteCrown</id>
+  <name>Kumite Crown</name>
+  <summary>2D arcade fighting game in the style of the early 1990s</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Eight fighters from all over the world, and one from beyond it, meet for the Kumite Crown: one-on-one bouts over the
+      best of three rounds with special moves, combos, throws, dizzy and a 99-second timer. Arcade mode against the other
+      seven and your own shadow, or versus mode for two players on one keyboard or two gamepads. Large pixel-art sprites,
+      eight parallax stages with raster floors, a soundtrack for every stage, an announcer and voices for every fighter.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.KumiteCrown.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">moderate</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-18"/></releases>
+</component>

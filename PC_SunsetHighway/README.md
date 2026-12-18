@@ -139,6 +139,8 @@ This picture is then blown up to 1280×720 without smoothing, and the text of th
 
 The main loop runs the game in fixed steps of one display frame and waits for vsync. The step rate is 60, 120 or 144 Hz, measured at runtime as in the browser. If vsync is not available, a frame limiter takes over.
 
+On a steep downhill the road can end below the horizon behind a crest; the rows between the panorama and the crest are filled with the ground colour.
+
 The evening and night versions of the panoramas (the browser makes them with canvas filters) are computed once at start.
 
 Measured on one core of a small cloud machine, a frame takes about 3 ms; on a desktop PC it takes less.
@@ -170,7 +172,7 @@ Fonts: Press Start 2P and Rajdhani as in the browser version, plus DejaVu Sans a
 | `src/canvas.h` `.cpp` | 734 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations (including `multiply`), images, text with fallback fonts |
 | `src/core.h` | 73 | helpers: random numbers (the seeded generator of the browser version), interpolation, colour type |
 | `src/gfx.h` `.cpp` | 321 | bitmaps, roadside sprites, the ten themes, panoramas for day, sunset and night, sky, sun, moon and clouds, fork signs, glows |
-| `src/race.h` `.cpp` | 869 | route and track building, driving physics, gears, traffic, collisions, forks and checkpoints, the pseudo-3D renderer, the convertible and its two passengers, autopilot for tests |
+| `src/race.h` `.cpp` | 876 | route and track building, driving physics, gears, traffic, collisions, forks and checkpoints, the pseudo-3D renderer, the convertible and its two passengers, autopilot for tests |
 | `src/ui.cpp` | 786 | title, options, controls, highscores, radio, race with HUD and pause menu, route maps, game over, the five goal scenes, name entry |
 | `src/audio.h` `.cpp` | 426 | radio with cross-fading loops, jingles, engine and tyre loops, rumble and wind, effects, voices, compressor |
 | `src/input.h` `.cpp` | 215 | keyboard, mouse and gamepad (analog triggers) with the browser's key names and the standard button layout |

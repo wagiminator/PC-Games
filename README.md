@@ -1,6 +1,15 @@
 # PC-Games
 Games for Linux, Windows and Mac desktop PCs. They are native versions of the browser games on [wagiminator.github.io](https://wagiminator.github.io/), rewritten from scratch in C++ with a lot of help from Claude Opus 5.5. Every game comes with its complete source code, uses the graphics, music and sounds of the original and is available as Windows installer, portable Windows version, Linux archive, Flatpak and macOS app. The native versions are lean: they draw on the CPU with [Blend2D](https://blend2d.com) into a picture that the graphics card only scales to the screen, need no browser engine and start straight into the main menu.
 
+# [KUMITE CROWN](PC_KumiteCrown/)
+A 2D arcade fighting game in the style of the early 1990s. Eight fighters from eight countries meet in a world tournament: a karate master, a shield-maiden, a capoeira queen, a steppe wrestler, a pop idol, an ice princess, a carnival queen and a visitor from a dying star. Every fighter has two special moves, throws, sweeps and combos. Beat the other seven on their home stages and then your own shadow in arcade mode, or fight a friend in versus mode on one keyboard or with two gamepads. Eight parallax stages, pixel art with scanlines, a sampled soundtrack, voices and an announcer. A homage to Street Fighter II.
+
+[![kumitecrown_preview.png](PC_KumiteCrown/documentation/kumitecrown_preview.png)](https://wagiminator.github.io/games/kumite-crown/)
+
+[▶ Play KUMITE CROWN in the browser](https://wagiminator.github.io/games/kumite-crown/)
+
+Downloads: [Windows installer](PC_KumiteCrown/binaries/KumiteCrown-1.0.0-x64-setup.exe) · [Windows portable](PC_KumiteCrown/binaries/KumiteCrown-1.0.0-x64-portable.zip) · [Linux](PC_KumiteCrown/binaries/KumiteCrown-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_KumiteCrown/binaries/)
+
 # [SUNSET HIGHWAY](PC_SunsetHighway/)
 A pseudo-3D arcade road racer. Pick a radio station and drive a red convertible from Palm Beach along the coast, across deserts, canyons and mountain passes into the night. At the end of every stage the road forks, and your choice decides the next landscape: 15 stages in ten landscapes at day, sunset or night, five different goals with their own little ending, traffic, checkpoints against the clock and two gears. Pixel art in a low-resolution frame buffer, three sampled radio stations, a sampled engine, and two passengers who comment on every bend. A homage to Out Run.
 

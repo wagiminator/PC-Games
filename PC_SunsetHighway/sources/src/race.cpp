@@ -115,7 +115,7 @@ static void buildStage(int r, int c, int sd) {
   auto signs = [&](float cv) {
     if (std::fabs(cv) < 3.2f) return;
     int i = (int)segs.size();
-    for (int k = 0; k < 4; k++) sprite(i - 30 + k * 8, cv < 0 ? "curveR" : "curveL", cv < 0 ? 1.15f : -1.15f);
+    for (int k = 0; k < 4; k++) sprite(i - 30 + k * 8, cv < 0 ? "curveL" : "curveR", cv < 0 ? 1.15f : -1.15f);  // the arrow points into the bend (swapped in the browser version)
   };
   while ((int)segs.size() - bodyStart < target) {
     float k = rng();
@@ -568,6 +568,13 @@ void render(Canvas& g) {
     if (s.p1.camz <= DEPTH || s.p2.sy > s.p1.sy || s.p2.sy >= maxy) continue;
     painted.push_back(&s);
     maxy = s.p2.sy;
+  }
+  // behind a crest on a steep downhill the road ends below the horizon; nothing else paints the rows between
+  // the panorama and the crest, so fill them with the ground colour (the browser version leaves old frames there)
+  if (maxy > horizon + 2) {
+    const Gfx::Theme* th = painted.empty() ? &Gfx::THEMES.at(node->theme) : painted.back()->theme;
+    g.fillStyle(th->ground[0]);
+    g.fillRect(0, horizon + 2, LW, maxy - horizon - 1);
   }
   for (int i = (int)painted.size() - 1; i >= 0; i--) drawGround(g, *painted[i]);
   for (int layer = 0; layer < 3; layer++)
