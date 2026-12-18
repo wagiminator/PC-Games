@@ -1,0 +1,88 @@
+# Builds the packages of one game for Linux, Windows and macOS and puts them into <game>/binaries.
+# Actions -> build -> Run workflow -> enter the game folder (e.g. PC_Primordia2).
+# Every game brings its own build scripts in <game>/sources/packaging/ci/ (linux.sh, windows.ps1, macos.sh),
+# which write their packages into <game>/sources/dist/.
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: "Game folder"
+        required: true
+        default: "PC_Primordia2"
+      commit:
+        description: "Commit the packages into <game>/binaries"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: build tools and SDL3 headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build git pkg-config flatpak flatpak-builder \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxkbcommon-dev libxtst-dev libxfixes-dev \
+            libwayland-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev \
+            libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev
+      - name: tar.gz and Flatpak
+        run: sh "${{ inputs.game }}/sources/packaging/ci/linux.sh"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            ${{ inputs.game }}/sources/dist/*.tar.gz
+            ${{ inputs.game }}/sources/dist/*.flatpak
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: NSIS
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+      - name: setup.exe and portable zip
+        run: '& "${{ inputs.game }}\sources\packaging\ci\windows.ps1"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            ${{ inputs.game }}/sources/dist/*.exe
+            ${{ inputs.game }}/sources/dist/*.zip
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: app bundle
+        run: sh "${{ inputs.game }}/sources/packaging/ci/macos.sh"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: ${{ inputs.game }}/sources/dist/*.zip
+
+  # puts whatever was built into <game>/binaries, even if one of the systems failed
+  publish:
+    needs: [linux, windows, macos]
+    if: ${{ always() && inputs.commit }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ inputs.game }}/binaries
+          merge-multiple: true
+      - name: commit
+        run: |
+          cd "${{ inputs.game }}/binaries"
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "${{ inputs.game }}: binaries built by GitHub Actions"
+          git push
