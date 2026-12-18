@@ -1,6 +1,15 @@
 # PC-Games
 Games for Linux, Windows and Mac desktop PCs. They are native versions of the browser games on [wagiminator.github.io](https://wagiminator.github.io/), rewritten from scratch in C++ with a lot of help from Claude Opus 5.5. Every game comes with its complete source code, uses the graphics, music and sounds of the original and is available as Windows installer, portable Windows version, Linux archive, Flatpak and macOS app. The native versions are lean: they draw on the CPU with [Blend2D](https://blend2d.com) into a picture that the graphics card only scales to the screen, need no browser engine and start straight into the main menu.
 
+# [HELIX DIVER](PC_HelixDiver/)
+A horizontally scrolling shoot'em-up inside the human body. Patch Zero, a rogue code, has turned the HELIX nanites of Dr. Ada Lindqvist against her; you pilot MERIDIAN, a submarine shrunk to the size of a cell, through her bloodstream, heart, lungs, liver, gut, lymph node, bone marrow and brain. The body is alive: the heart beats and widens the vessels, valves slam shut, the lungs breathe and the gut squeezes. Eight end bosses, a supply capsule with four sub classes, four main weapons and a nanobot bay, Amiga-style pixel art and a SID-style chiptune soundtrack from a C64-like synthesizer. A new take on D.N.A. Warrior.
+
+[![helixdiver_preview.png](PC_HelixDiver/documentation/helixdiver_preview.png)](https://wagiminator.github.io/games/helix-diver/)
+
+[▶ Play HELIX DIVER in the browser](https://wagiminator.github.io/games/helix-diver/)
+
+Downloads: [Windows installer](PC_HelixDiver/binaries/HelixDiver-1.0.0-x64-setup.exe) · [Windows portable](PC_HelixDiver/binaries/HelixDiver-1.0.0-x64-portable.zip) · [Linux](PC_HelixDiver/binaries/HelixDiver-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_HelixDiver/binaries/)
+
 # [PRIMORDIA 2](PC_Primordia2/)
 A vertically scrolling shoot'em-up through eight ages of evolution, from the primeval ocean and the fossil depths to the ice age, the machine age and the stars. Collect credits, buy side shots, cannons, lasers, homing missiles, electro balls, drones, mines and zappers from Krix, the trader of all ages, and watch them all fire at the same time. Eight stages with huge end bosses, fixed obstacles and enemies from every side in the later ages, a sampled breakbeat soundtrack and a spoken announcer. A tribute to Xenon 2 Megablast.
 

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Helix Diver
+GenericName=Shoot 'em up
+Comment=Horizontal shoot 'em up through the human body
+Comment[de]=Horizontaler Shoot 'em up durch den menschlichen Körper
+Exec=helixdiver
+Icon=io.github.wagiminator.HelixDiver
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=shmup;shooter;arcade;nanosub;body;biology;
+StartupWMClass=helixdiver

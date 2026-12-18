@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.HelixDiver</id>
+  <name>Helix Diver</name>
+  <summary>Horizontal shoot 'em up through the human body</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>2094: a rogue code called Patch Zero has hijacked the HELIX nanites inside Dr. Ada Lindqvist. Pilot the
+      nano-sub MERIDIAN through eight stages of her body – bloodstream, heart, lungs, liver, gut, lymph node, bone marrow
+      and brain – and defeat eight bosses. Between the stages you upgrade sub, weapons and nanobot escort in the supply
+      capsule. With a SID-style chiptune soundtrack and a spoken announcer.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.HelixDiver.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-18"/></releases>
+</component>
