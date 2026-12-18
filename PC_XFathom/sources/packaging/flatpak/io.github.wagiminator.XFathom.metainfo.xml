@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.XFathom</id>
+  <name>X-Fathom</name>
+  <summary>Horizontal deep-sea shoot 'em up in the spirit of X-Out</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>2149: an alien war machine at the bottom of the deepest trench has woken up, and its core – the Omega Heart –
+      rebuilds whatever its pulse touches into armoured machines. Dive with the last pilot of TIDEWATCH from the coral
+      shelf through wreck graveyards, magma vents, an alien hive and the deep zone down to the abyss core: eight stages,
+      eight bosses, a trading post with four ship classes, weapons and freely placeable satellites, a sampled
+      soundtrack and a spoken announcer. A homage to the Amiga classic X-Out.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.XFathom.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-18"/></releases>
+</component>

@@ -1,6 +1,15 @@
 # PC-Games
 Games for Linux, Windows and Mac desktop PCs. They are native versions of the browser games on [wagiminator.github.io](https://wagiminator.github.io/), rewritten from scratch in C++ with a lot of help from Claude Opus 5.5. Every game comes with its complete source code, uses the graphics, music and sounds of the original and is available as Windows installer, portable Windows version, Linux archive, Flatpak and macOS app. The native versions are lean: they draw on the CPU with [Blend2D](https://blend2d.com) into a picture that the graphics card only scales to the screen, need no browser engine and start straight into the main menu.
 
+# [X-FATHOM](PC_XFathom/)
+A horizontally scrolling deep-sea shoot'em-up. An alien war machine at the bottom of the deepest trench has woken up, and its core, the Omega Heart, rebuilds everything its pulse touches into armoured machines. Dive as the last pilot of TIDEWATCH from the coral shelf through wreck graveyards, magma vents and an alien hive into the deep zone, where enemies come from every side and girders, crystals and ice block the way. Eight huge end bosses, Ozzo's trading post with four ship classes, weapons and freely placeable satellites, Amiga-style pixel art and a sampled soundtrack. A tribute to X-Out.
+
+[![xfathom_preview.png](PC_XFathom/documentation/xfathom_preview.png)](https://wagiminator.github.io/games/x-fathom/)
+
+[▶ Play X-FATHOM in the browser](https://wagiminator.github.io/games/x-fathom/)
+
+Downloads: [Windows installer](PC_XFathom/binaries/XFathom-1.0.0-x64-setup.exe) · [Windows portable](PC_XFathom/binaries/XFathom-1.0.0-x64-portable.zip) · [Linux](PC_XFathom/binaries/XFathom-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_XFathom/binaries/)
+
 # [HELIX DIVER](PC_HelixDiver/)
 A horizontally scrolling shoot'em-up inside the human body. Patch Zero, a rogue code, has turned the HELIX nanites of Dr. Ada Lindqvist against her; you pilot MERIDIAN, a submarine shrunk to the size of a cell, through her bloodstream, heart, lungs, liver, gut, lymph node, bone marrow and brain. The body is alive: the heart beats and widens the vessels, valves slam shut, the lungs breathe and the gut squeezes. Eight end bosses, a supply capsule with four sub classes, four main weapons and a nanobot bay, Amiga-style pixel art and a SID-style chiptune soundtrack from a C64-like synthesizer. A new take on D.N.A. Warrior.
 

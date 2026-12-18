@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=X-Fathom
+GenericName=Shoot 'em up
+Comment=Horizontal deep-sea shoot 'em up in the spirit of X-Out
+Comment[de]=Horizontaler Tiefsee-Shoot-'em-up im Stil von X-Out
+Exec=xfathom
+Icon=io.github.wagiminator.XFathom
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=shmup;shooter;arcade;amiga;xout;underwater;
+StartupWMClass=xfathom
