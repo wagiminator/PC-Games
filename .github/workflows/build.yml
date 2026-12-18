@@ -30,11 +30,23 @@ jobs:
             libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxkbcommon-dev libxtst-dev libxfixes-dev \
             libwayland-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev \
             libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev
-      - name: tar.gz and Flatpak
-        run: sh "${{ inputs.game }}/sources/packaging/ci/linux.sh"
+      - name: tar.gz
+        run: NO_FLATPAK=1 sh "${{ inputs.game }}/sources/packaging/ci/linux.sh"
+      # a failing Flatpak build must not cost the tar.gz: the job goes on and uploads what was built
+      # flatpak-builder fetches its sources from the net; a dropped connection is retried (downloads are kept)
+      - name: Flatpak
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            sh "${{ inputs.game }}/sources/packaging/flatpak/build-flatpak.sh" && exit 0
+            echo "attempt $i failed, trying again in 30 s"; sleep 30
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: linux
+          if-no-files-found: warn
           path: |
             ${{ inputs.game }}/sources/dist/*.tar.gz
             ${{ inputs.game }}/sources/dist/*.flatpak
@@ -55,7 +67,8 @@ jobs:
             ${{ inputs.game }}/sources/dist/*.zip
 
   macos:
-    runs-on: macos-14
+    # Apple silicon; GitHub no longer offers the macos-14 runner
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: app bundle

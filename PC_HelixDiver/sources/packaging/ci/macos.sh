@@ -5,7 +5,8 @@
 set -e
 cd "$(dirname "$0")/../.."
 VER=$(sed -n 's/^project(helixdiver VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+# SDL3 and Blend2D are always built from source (a Homebrew copy on the runner would make the app depend on it)
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DCMAKE_DISABLE_FIND_PACKAGE_SDL3=ON -DCMAKE_DISABLE_FIND_PACKAGE_blend2d=ON
 cmake --build build
 APP="dist/Helix Diver.app"
 rm -rf "$APP"
