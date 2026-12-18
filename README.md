@@ -46,6 +46,15 @@ A vertically scrolling shoot'em-up through eight ages of evolution, from the pri
 
 Downloads: [Windows installer](PC_Primordia2/binaries/Primordia2-1.0.0-x64-setup.exe) · [Windows portable](PC_Primordia2/binaries/Primordia2-1.0.0-x64-portable.zip) · [Linux](PC_Primordia2/binaries/Primordia2-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Primordia2/binaries/)
 
+# [DEEP DINER](PC_DeepDiner/)
+A comic underwater eat-and-grow game. You are a small blue fish with a big appetite: eat the fish that are smaller than you, keep away from the bigger ones and grow until you wear the crown. Five worlds with two levels each, from the coral reef through the kelp forest, a sunken ship and the frozen sea down into the dark abyss. Feeding frenzies, sharks and orcas, stinging jellyfish, sea mines, pearls and a clawed frog. Painted comic sprites, a synthesized song for every world from the ported synthesizer of the original, and a spoken announcer. Inspired by Feeding Frenzy.
+
+[![deepdiner_preview.png](PC_DeepDiner/documentation/deepdiner_preview.png)](https://wagiminator.github.io/games/deep-diner/)
+
+[▶ Play DEEP DINER in the browser](https://wagiminator.github.io/games/deep-diner/)
+
+Downloads: [Windows installer](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-setup.exe) · [Windows portable](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-portable.zip) · [Linux](PC_DeepDiner/binaries/DeepDiner-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DeepDiner/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -74,4 +83,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani and Press Start 2P (SIL Open Font License 1.1) and DejaVu Sans (Bitstream Vera license).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P and Nunito (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, recorded with the Kokoro speech model (Apache License 2.0).

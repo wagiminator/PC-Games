@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Deep Diner
+GenericName=Arcade game
+Comment=Comic underwater eat-and-grow game
+Comment[de]=Comic-Unterwasserspiel: fressen und wachsen
+Exec=deepdiner
+Icon=io.github.wagiminator.DeepDiner
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=fish;underwater;eat;grow;frenzy;arcade;
+StartupWMClass=deepdiner

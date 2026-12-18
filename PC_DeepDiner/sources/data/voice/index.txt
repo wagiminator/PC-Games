@@ -1,0 +1,79 @@
+v000.mp3|0.80|1.00|Shark! Swim for your life!
+v001.mp3|0.80|1.00|Uh oh. Big teeth incoming!
+v002.mp3|0.80|1.00|Something big is coming!
+v003.mp3|1.00|1.00|Extra life!
+v004.mp3|0.55|0.95|Feeding frenzy!
+v005.mp3|0.50|0.90|Double frenzy!
+v006.mp3|1.10|1.00|Frog legs! Fancy!
+v007.mp3|1.10|1.00|Ribbit... gulp!
+v008.mp3|1.10|1.00|What a catch!
+v009.mp3|1.30|1.00|Giddy up!
+v010.mp3|1.30|1.00|Yee-haw!
+v011.mp3|1.30|1.00|Bonus snack!
+v012.mp3|1.10|1.00|Delicious!
+v013.mp3|1.10|1.00|Burp!
+v014.mp3|1.10|1.00|Tasty!
+v015.mp3|1.10|1.00|Now that's a meal!
+v016.mp3|1.10|1.00|Om nom nom!
+v017.mp3|1.10|1.00|Excuse me.
+v018.mp3|1.10|1.00|Growth spurt!
+v019.mp3|1.10|1.00|Bigger is better!
+v020.mp3|1.10|1.00|Look at you, all grown up!
+v021.mp3|1.10|1.00|Size upgrade!
+v022.mp3|1.00|1.00|Kaboom! That was a mine.
+v023.mp3|1.00|1.00|Oops. Explosive snack.
+v024.mp3|1.00|1.00|You got eaten. Rude!
+v025.mp3|1.00|1.00|Ouch! That's gotta hurt.
+v026.mp3|1.00|1.00|Hey! I was swimming here!
+v027.mp3|1.00|1.00|Somebody had you for lunch.
+v028.mp3|1.00|1.00|Skipping ahead!
+v029.mp3|1.00|1.00|Next course, please!
+v030.mp3|1.00|1.00|Delicious! Level complete.
+v031.mp3|1.00|1.00|Burp! Level complete.
+v032.mp3|1.00|1.00|All you can eat! Level complete.
+v033.mp3|1.20|1.00|Too spiky!
+v034.mp3|1.20|1.00|Ouch, prickly!
+v035.mp3|1.20|1.00|Ouch, jelly!
+v036.mp3|1.20|1.00|Zzzap! Shocking!
+v037.mp3|1.20|1.00|That stings!
+v038.mp3|1.30|1.00|Shiny!
+v039.mp3|1.30|1.00|Ooh, a pearl!
+v040.mp3|1.30|1.00|Treasure!
+v041.mp3|1.00|1.00|Game over. You're fish food.
+v042.mp3|1.00|1.00|Game over. Sleep with the fishes.
+v043.mp3|0.90|1.00|Eat, or be eaten!
+v044.mp3|0.90|1.00|Level 2. Dinner time!
+v045.mp3|0.90|1.00|Level 2. All you can eat!
+v046.mp3|0.90|1.00|Level 2. Bon appetit!
+v047.mp3|0.90|1.00|Level 3. Dinner time!
+v048.mp3|0.90|1.00|Level 3. All you can eat!
+v049.mp3|0.90|1.00|Level 3. Bon appetit!
+v050.mp3|0.90|1.00|Level 4. Dinner time!
+v051.mp3|0.90|1.00|Level 4. All you can eat!
+v052.mp3|0.90|1.00|Level 4. Bon appetit!
+v053.mp3|0.90|1.00|Level 5. Dinner time!
+v054.mp3|0.90|1.00|Level 5. All you can eat!
+v055.mp3|0.90|1.00|Level 5. Bon appetit!
+v056.mp3|0.90|1.00|Level 6. Dinner time!
+v057.mp3|0.90|1.00|Level 6. All you can eat!
+v058.mp3|0.90|1.00|Level 6. Bon appetit!
+v059.mp3|0.90|1.00|Level 7. Dinner time!
+v060.mp3|0.90|1.00|Level 7. All you can eat!
+v061.mp3|0.90|1.00|Level 7. Bon appetit!
+v062.mp3|0.90|1.00|Level 8. Dinner time!
+v063.mp3|0.90|1.00|Level 8. All you can eat!
+v064.mp3|0.90|1.00|Level 8. Bon appetit!
+v065.mp3|0.90|1.00|Level 9. Dinner time!
+v066.mp3|0.90|1.00|Level 9. All you can eat!
+v067.mp3|0.90|1.00|Level 9. Bon appetit!
+v068.mp3|0.90|1.00|Level 10. Dinner time!
+v069.mp3|0.90|1.00|Level 10. All you can eat!
+v070.mp3|0.90|1.00|Level 10. Bon appetit!
+v071.mp3|0.90|1.00|Welcome to the Coral Reef!
+v072.mp3|0.90|1.00|Welcome to the Kelp Forest!
+v073.mp3|0.90|1.00|Welcome to the Sunken Ship!
+v074.mp3|0.90|1.00|Welcome to the Frozen Sea!
+v075.mp3|0.90|1.00|Welcome to the The Abyss!
+v076.mp3|0.90|1.00|Congratulations! You are the king of the deep. Burp!
+v077.mp3|1.00|1.00|Feeding frenzy!
+v078.mp3|1.00|1.00|New high score! Tasty!
