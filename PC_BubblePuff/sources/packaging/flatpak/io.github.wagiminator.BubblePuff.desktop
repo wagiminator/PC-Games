@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Bubble Puff
+GenericName=Platform game
+Comment=Cute bubble-blowing platform game for one or two players
+Comment[de]=Niedliches Blasen-Plattformspiel für einen oder zwei Spieler
+Exec=bubblepuff
+Icon=io.github.wagiminator.BubblePuff
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=bubble;dragon;platform;arcade;co-op;
+StartupWMClass=bubblepuff

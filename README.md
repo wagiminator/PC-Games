@@ -73,6 +73,15 @@ A comic airport time-management game: you are the controller in the tower. Land 
 
 Downloads: [Windows installer](PC_RunwayRush/binaries/RunwayRush-1.0.0-x64-setup.exe) · [Windows portable](PC_RunwayRush/binaries/RunwayRush-1.0.0-x64-portable.zip) · [Linux](PC_RunwayRush/binaries/RunwayRush-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_RunwayRush/binaries/)
 
+# [BUBBLE PUFF](PC_BubblePuff/)
+A cute bubble-blowing platform game for one or two players: a little green dragon traps the monsters in bubbles and pops them. Sixteen rounds through the Candy Cave, the Jungle Ruins, the Ice Palace, the Volcano and the Ghost Castle, up to the battle against King Grumble. Chains of popped bubbles for doubling points, fruit and power-ups, the E-X-T-E-N-D letters for an extra life, and Skully when a round takes too long. Two-player co-op on one keyboard or with two gamepads. Painted comic sprites, music of a C64-style sound chip ported from the original, and a spoken announcer. Inspired by Bubble Bobble.
+
+[![bubblepuff_preview.jpg](PC_BubblePuff/documentation/bubblepuff_preview.jpg)](https://wagiminator.github.io/games/bubble-puff/)
+
+[▶ Play BUBBLE PUFF in the browser](https://wagiminator.github.io/games/bubble-puff/)
+
+Downloads: [Windows installer](PC_BubblePuff/binaries/BubblePuff-1.0.0-x64-setup.exe) · [Windows portable](PC_BubblePuff/binaries/BubblePuff-1.0.0-x64-portable.zip) · [Linux](PC_BubblePuff/binaries/BubblePuff-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BubblePuff/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -101,4 +110,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P and Nunito (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE and RUNWAY RUSH, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito and Fredoka (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH and BUBBLE PUFF, recorded with the Kokoro speech model (Apache License 2.0).

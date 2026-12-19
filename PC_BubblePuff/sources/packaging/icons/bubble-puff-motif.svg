@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="6" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a3ab0"/><stop offset="1" stop-color="#2a0a50"/>
+    </linearGradient>
+    <radialGradient id="bub" cx="40" cy="38" r="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.72" stop-color="#78dcff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ff8ad0" stop-opacity="0.8"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="18" y1="18" x2="78" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9af0ff"/><stop offset="0.5" stop-color="#ffd0f4"/><stop offset="1" stop-color="#ff7ac8"/>
+    </linearGradient>
+    <linearGradient id="mon" x1="0" y1="34" x2="0" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b49aff"/><stop offset="1" stop-color="#6a42e0"/>
+    </linearGradient>
+    <radialGradient id="small" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="1" stop-color="#9af0ff" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="96" height="96" fill="url(#bg)"/>
+  <!-- sprinkles -->
+  <g stroke-linecap="round" stroke-width="2.4">
+    <path d="M14 16 l5 -2" stroke="#ffe060"/><path d="M80 14 l3 4" stroke="#6ad0ff"/><path d="M12 76 l4 3" stroke="#80ff90"/>
+    <path d="M84 70 l-4 3" stroke="#ff6ab0"/><path d="M22 52 l-3 4" stroke="#ffffff"/>
+  </g>
+  <!-- the little wind-up monster inside -->
+  <g stroke="#2a1440" stroke-width="2" stroke-linejoin="round">
+    <rect x="35" y="40" width="26" height="23" rx="7" fill="url(#mon)"/>
+    <path d="M48 40 v-6" stroke-width="2.4"/><circle cx="48" cy="32.5" r="3" fill="#ffd040"/>
+    <g fill="#ffffff"><ellipse cx="43.5" cy="50" rx="4" ry="4.6"/><ellipse cx="52.5" cy="50" rx="4" ry="4.6"/></g>
+    <g fill="#2a1440" stroke="none"><circle cx="44.6" cy="51" r="2"/><circle cx="53.6" cy="51" r="2"/></g>
+    <path d="M44 58 q4 3 8 0" fill="none" stroke-width="1.8"/>
+  </g>
+  <!-- the big bubble -->
+  <circle cx="48" cy="49" r="31" fill="url(#bub)" stroke="url(#rim)" stroke-width="3.4"/>
+  <ellipse cx="36" cy="34" rx="9.5" ry="5" transform="rotate(-40 36 34)" fill="#ffffff" opacity="0.9"/>
+  <circle cx="64" cy="64" r="2.6" fill="#ffffff" opacity="0.85"/>
+  <!-- small bubbles -->
+  <circle cx="80" cy="26" r="8" fill="url(#small)" stroke="#bff4ff" stroke-width="2"/>
+  <ellipse cx="77.5" cy="23.5" rx="2.6" ry="1.5" transform="rotate(-40 77.5 23.5)" fill="#ffffff"/>
+  <circle cx="17" cy="66" r="5.5" fill="url(#small)" stroke="#ffd0f4" stroke-width="1.8"/>
+  <ellipse cx="15.5" cy="64.2" rx="1.8" ry="1.1" transform="rotate(-40 15.5 64.2)" fill="#ffffff"/>
+</svg>
