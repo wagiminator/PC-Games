@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.NestDuel</id>
+  <name>Nest Duel</name>
+  <summary>A friendly falling-block duel of two storks building their nests</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Two white storks build their nests on two village chimneys. Bundles of reed, moss, straw, twigs, bark, feathers
+      and wool fall into each basket; full rows are woven into the nest. Weave several rows at once and a rain shower
+      drifts over to the other nest, where soggy mud rises from below – unless the other stork blows it back first.</p>
+    <p>Play the duel with two players on one keyboard or with two gamepads, against the Magpie, or build the quiet nest
+      alone. Three paces from calm to swift, knockout or a race to a number of rows, a tailwind for whoever falls behind,
+      painted storks and villages and cheerful folk music.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.NestDuel.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>

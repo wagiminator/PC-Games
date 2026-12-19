@@ -170,6 +170,13 @@ A calm rhythm game for two, and the first game in this collection made for the P
 
 Downloads: [Windows installer](PC_CraneDance/binaries/CraneDance-1.0.0-x64-setup.exe) · [Windows portable](PC_CraneDance/binaries/CraneDance-1.0.0-x64-portable.zip) · [Linux](PC_CraneDance/binaries/CraneDance-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_CraneDance/binaries/)
 
+# [NEST DUEL](PC_NestDuel/)
+A friendly falling-block duel for two, made for the PC like CRANE DANCE. Two white storks build their nests on two village chimneys: bundles of reed, moss, straw, twigs, bark, feathers and wool fall into each basket, and every full row is woven into the nest. Weave several rows at once and a rain shower drifts over to the other nest, where soggy mud rises from below – unless the other stork blows it back first. Duel on one keyboard or with two gamepads, play against the Magpie, or build the quiet nest alone; three paces from calm to swift, a tailwind for whoever falls behind. Painted storks and villages made with Higgsfield, cheerful folk music.
+
+[![nestduel_preview.jpg](PC_NestDuel/documentation/nestduel_preview.jpg)](PC_NestDuel/)
+
+Downloads: [Windows installer](PC_NestDuel/binaries/NestDuel-1.0.0-x64-setup.exe) · [Windows portable](PC_NestDuel/binaries/NestDuel-1.0.0-x64-portable.zip) · [Linux](PC_NestDuel/binaries/NestDuel-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_NestDuel/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -198,4 +205,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE were made with Higgsfield, its music and crane calls with ElevenLabs Music.
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE and NEST DUEL were made with Higgsfield, their music (and the crane calls) with ElevenLabs Music.

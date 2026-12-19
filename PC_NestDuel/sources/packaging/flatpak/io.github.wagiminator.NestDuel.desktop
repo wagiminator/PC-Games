@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Nest Duel
+GenericName=Falling-block puzzle duel
+Comment=Two storks build their nests from falling bundles and send each other rain
+Comment[de]=Zwei Störche bauen ihre Nester aus fallenden Bündeln und schicken sich Regen
+Exec=nestduel
+Icon=io.github.wagiminator.NestDuel
+Terminal=false
+Categories=Game;LogicGame;
+Keywords=puzzle;blocks;stork;nest;duel;two players;couple;
+StartupWMClass=nestduel
