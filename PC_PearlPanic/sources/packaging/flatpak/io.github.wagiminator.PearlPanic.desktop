@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Pearl Panic
+GenericName=Marble shooter
+Comment=Shoot pearls, match three, save the reef
+Comment[de]=Perlen schießen, drei gleiche verbinden, das Riff retten
+Exec=pearlpanic
+Icon=io.github.wagiminator.PearlPanic
+Terminal=false
+Categories=Game;ArcadeGame;LogicGame;
+Keywords=zuma;marble;match3;puzzle;pearls;
+StartupWMClass=pearlpanic

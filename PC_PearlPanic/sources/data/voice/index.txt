@@ -1,0 +1,31 @@
+v000.mp3|1.30|1.00|Shallow Spiral
+v001.mp3|1.30|1.00|Sea Snake
+v002.mp3|1.30|1.00|Lagoon Ring
+v003.mp3|1.30|1.00|Starfish Swirl
+v004.mp3|1.30|1.00|Coral Corners
+v005.mp3|1.30|1.00|Kelp Curls
+v006.mp3|1.30|1.00|Swaying Weeds
+v007.mp3|1.30|1.00|Twin Currents
+v008.mp3|1.30|1.00|Sea Anemone
+v009.mp3|1.30|1.00|The Thicket
+v010.mp3|1.30|1.00|Temple Steps
+v011.mp3|1.30|1.00|Broken Columns
+v012.mp3|1.30|1.00|Mosaic Spiral
+v013.mp3|1.30|1.00|Old Aqueduct
+v014.mp3|1.30|1.00|Throne Room
+v015.mp3|1.30|1.00|Deep Whirl
+v016.mp3|1.30|1.00|Lantern Trail
+v017.mp3|1.30|1.00|Two Tides
+v018.mp3|1.30|1.00|Black Star
+v019.mp3|1.30|1.00|The Last Pearl
+v020.mp3|1.30|1.00|Combo!
+v021.mp3|1.30|1.00|Fantastic!
+v022.mp3|1.30|1.00|Incredible!
+v023.mp3|1.30|1.00|Great!
+v024.mp3|1.30|1.00|Slow down
+v025.mp3|1.30|1.00|Reverse
+v026.mp3|1.30|1.00|Sharp eye
+v027.mp3|1.30|1.00|Blast
+v028.mp3|1.30|1.00|Extra life!
+v029.mp3|1.30|1.00|Ace time!
+v030.mp3|1.30|1.00|Level clear!

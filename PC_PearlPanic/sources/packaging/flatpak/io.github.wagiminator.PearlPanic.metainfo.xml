@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.PearlPanic</id>
+  <name>Pearl Panic</name>
+  <summary>Shoot pearls, match three, save the reef</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A marble-shooting puzzle game in the spirit of the classic Zuma: chains of pearls roll along winding grooves
+      towards a giant clam, and Puff the pufferfish spits pearls into them – three or more of the same colour pop.
+      Twenty levels in four underwater worlds, chain reactions and combos, power pearls, coins, stars and bonuses.
+      Every colour carries its own symbol. Everything drawn with code, a synthesized soundtrack and spoken calls.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.PearlPanic.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>

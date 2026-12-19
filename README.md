@@ -109,6 +109,15 @@ A turn-based artillery game in the spirit of Worms: two to four teams of moles f
 
 Downloads: [Windows installer](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-x64-setup.exe) · [Windows portable](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-x64-portable.zip) · [Linux](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MoleMayhem/binaries/)
 
+# [PEARL PANIC](PC_PearlPanic/)
+A marble shooter in the spirit of Zuma: chains of coloured pearls roll along grooves on the sea floor towards a hungry clam, and Puff the pufferfish spits pearls into them – three of a colour pop, gaps pull together for chain reactions. Twenty levels in four worlds, four power pearls, gold coins and three stars per level. Everything drawn with code, a synthesized soundtrack and spoken calls; sharp up to 2560×1440.
+
+[![pearlpanic_preview.jpg](PC_PearlPanic/documentation/pearlpanic_preview.jpg)](https://wagiminator.github.io/games/pearl-panic/)
+
+[▶ Play PEARL PANIC in the browser](https://wagiminator.github.io/games/pearl-panic/)
+
+Downloads: [Windows installer](PC_PearlPanic/binaries/PearlPanic-1.0.0-x64-setup.exe) · [Windows portable](PC_PearlPanic/binaries/PearlPanic-1.0.0-x64-portable.zip) · [Linux](PC_PearlPanic/binaries/PearlPanic-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_PearlPanic/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -137,4 +146,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka and Lilita One (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH and MOLE MAYHEM, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One and Baloo 2 (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM and PEARL PANIC, recorded with the Kokoro speech model (Apache License 2.0).
