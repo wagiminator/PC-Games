@@ -302,6 +302,10 @@ static void sched(double now) {
 }
 
 bool init() {
+  {
+  // the graph is built under the lock; the device is started after it is released: PulseAudio (also PipeWire) and
+  // WASAPI fill the first buffers from miniaudio's audio thread while ma_device_start() waits for it, and that thread
+  // must be able to take the lock in render()
   std::lock_guard<std::recursive_mutex> lk(lock());
   sfxVol = Store::getNum("sfxVol", 0.7); musicVol = Store::getNum("musicVol", 0.35); muted = Store::getBool("muted", false);
   sampleRate = 48000;
@@ -331,6 +335,7 @@ bool init() {
   nextT = currentTime() + 0.2; step = 0;
   setHook(sched);
   ok = true;
+  }
   if (const char* w = SDL_getenv("AG_AUDIO_WAV")) { wavPath = w; return true; }
   ma_device_config cfg = ma_device_config_init(ma_device_type_playback);
   cfg.playback.format = ma_format_f32;
