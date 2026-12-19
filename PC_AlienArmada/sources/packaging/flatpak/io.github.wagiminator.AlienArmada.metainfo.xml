@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.AlienArmada</id>
+  <name>Alien Armada</name>
+  <summary>Retro alien-invasion shooter with five worlds and motherships</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Alien formations march down from the sky. Steer the cannon along the ground, hide behind the bunkers and shoot
+      them down before they land. Five worlds – Earth Orbit, Moon Base, Neon City, Asteroid Belt and Alien Hive – with
+      animated backdrops, three waves each and a mothership at the end. Pixel-art aliens, a mystery UFO, power-ups
+      (double shot, rapid fire, shield, laser, bomb), synthesized techno music and a spoken announcer.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.AlienArmada.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>

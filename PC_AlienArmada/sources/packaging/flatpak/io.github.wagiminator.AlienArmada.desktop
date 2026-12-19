@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Alien Armada
+GenericName=Space shooter
+Comment=Retro alien-invasion shooter with five worlds and motherships
+Comment[de]=Retro-Weltraum-Shooter gegen eine Alien-Invasion
+Exec=alienarmada
+Icon=io.github.wagiminator.AlienArmada
+Terminal=false
+Categories=Game;ArcadeGame;ActionGame;
+Keywords=space;alien;invaders;shooter;arcade;retro;
+StartupWMClass=alienarmada

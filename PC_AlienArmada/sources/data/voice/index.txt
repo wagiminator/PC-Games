@@ -1,0 +1,22 @@
+v000.mp3|0.60|1.00|Sector 1. earth orbit.
+v001.mp3|0.60|1.00|Sector 2. moon base.
+v002.mp3|0.60|1.00|Sector 3. neon city.
+v003.mp3|0.60|1.00|Sector 4. asteroid belt.
+v004.mp3|0.60|1.00|Sector 5. alien hive.
+v005.mp3|0.60|1.00|Wave 2.
+v006.mp3|0.60|1.00|Wave 3.
+v007.mp3|0.55|1.00|Warning! Mothership approaching!
+v008.mp3|0.55|1.00|Game over. The armada has won.
+v009.mp3|0.60|1.00|Extra life.
+v010.mp3|0.60|1.00|double shot
+v011.mp3|0.60|1.00|rapid fire
+v012.mp3|0.60|1.00|shield
+v013.mp3|0.60|1.00|laser
+v014.mp3|0.60|1.00|bomb
+v015.mp3|0.60|1.00|Ship destroyed.
+v016.mp3|0.60|1.00|Cannon down. Deploying reserve.
+v017.mp3|0.60|1.00|Invasion! The aliens have landed!
+v018.mp3|0.60|1.00|Mothership destroyed!
+v019.mp3|0.60|1.00|Congratulations, commander. The galaxy is safe.
+v020.mp3|1.00|1.00|Warning. Alien armada detected.
+v021.mp3|1.00|1.00|New high score registered.

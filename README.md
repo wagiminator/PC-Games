@@ -118,6 +118,15 @@ A marble shooter in the spirit of Zuma: chains of coloured pearls roll along gro
 
 Downloads: [Windows installer](PC_PearlPanic/binaries/PearlPanic-1.0.0-x64-setup.exe) · [Windows portable](PC_PearlPanic/binaries/PearlPanic-1.0.0-x64-portable.zip) · [Linux](PC_PearlPanic/binaries/PearlPanic-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_PearlPanic/binaries/)
 
+# [ALIEN ARMADA](PC_AlienArmada/)
+A retro alien-invasion shooter in the spirit of Space Invaders: pixel-art aliens grown from seeds march down in formation, faster with every one you shoot. Hide behind crumbling bunkers, hunt the mystery UFO for power-ups – double shot, rapid fire, shield, laser and bomb – and face a mothership at the end of each of the five worlds with animated backdrops. Synthesized techno music and spoken announcements; sharp up to 2560×1440.
+
+[![alienarmada_preview.jpg](PC_AlienArmada/documentation/alienarmada_preview.jpg)](https://wagiminator.github.io/games/alien-armada/)
+
+[▶ Play ALIEN ARMADA in the browser](https://wagiminator.github.io/games/alien-armada/)
+
+Downloads: [Windows installer](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-setup.exe) · [Windows portable](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-portable.zip) · [Linux](PC_AlienArmada/binaries/AlienArmada-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AlienArmada/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -146,4 +155,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One and Baloo 2 (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM and PEARL PANIC, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One and Baloo 2 (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC and ALIEN ARMADA, recorded with the Kokoro speech model (Apache License 2.0).
