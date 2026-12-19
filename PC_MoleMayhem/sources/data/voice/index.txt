@@ -1,0 +1,46 @@
+v000.mp3|1.30|1.00|Digby, your turn
+v001.mp3|1.30|1.00|Mo, your turn
+v002.mp3|1.30|1.00|Clod, your turn
+v003.mp3|1.30|1.00|Burrows, your turn
+v004.mp3|1.30|1.00|Nibs, your turn
+v005.mp3|1.30|1.00|Tunnel, your turn
+v006.mp3|1.30|1.00|Molly, your turn
+v007.mp3|1.30|1.00|Pip, your turn
+v008.mp3|1.30|1.00|Rufus, your turn
+v009.mp3|1.30|1.00|Soot, your turn
+v010.mp3|1.30|1.00|Velvet, your turn
+v011.mp3|1.30|1.00|Grub, your turn
+v012.mp3|1.30|1.00|Bramble, your turn
+v013.mp3|1.30|1.00|Truffle, your turn
+v014.mp3|1.30|1.00|Loam, your turn
+v015.mp3|1.30|1.00|Clay, your turn
+v016.mp3|1.30|1.00|Pebble, your turn
+v017.mp3|1.30|1.00|Dusty, your turn
+v018.mp3|1.30|1.00|Spade, your turn
+v019.mp3|1.30|1.00|Root, your turn
+v020.mp3|1.30|1.00|Mossy, your turn
+v021.mp3|1.30|1.00|Basil, your turn
+v022.mp3|1.30|1.00|Hazel, your turn
+v023.mp3|1.30|1.00|Flint, your turn
+v024.mp3|1.30|1.00|Gravel, your turn
+v025.mp3|1.30|1.00|Cocoa, your turn
+v026.mp3|1.30|1.00|Patch, your turn
+v027.mp3|1.30|1.00|Wiggles, your turn
+v028.mp3|1.30|1.00|Snout, your turn
+v029.mp3|1.30|1.00|Biscuit, your turn
+v030.mp3|1.30|1.00|Mudge, your turn
+v031.mp3|1.30|1.00|Tater, your turn
+v032.mp3|1.30|1.00|Red Diggers win!
+v033.mp3|1.30|1.00|Blue Burrowers win!
+v034.mp3|1.30|1.00|Green Gophers win!
+v035.mp3|1.30|1.00|Yellow Tunnelers win!
+v036.mp3|1.30|1.00|Air strike!
+v037.mp3|1.30|1.00|Sudden death!
+v038.mp3|1.30|1.00|We give up!
+v039.mp3|1.60|1.00|Ouch!
+v040.mp3|1.60|1.00|Oof!
+v041.mp3|1.60|1.00|Hey!
+v042.mp3|1.60|1.00|Ow!
+v043.mp3|1.60|1.00|Help!
+v044.mp3|1.60|1.00|Glub!
+v045.mp3|1.60|1.00|Can't swim!

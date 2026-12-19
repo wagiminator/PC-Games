@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.MoleMayhem</id>
+  <name>Mole Mayhem</name>
+  <summary>Turn-based mole warfare on a crumbling island</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A turn-based artillery game in the spirit of the classic worm wars: two to four teams of moles fight on a
+      destructible island, one turn at a time, with bazookas, grenades, air strikes, dynamite, grappling hooks,
+      jetpacks and more. Play against friends on one computer or against computer players at three levels. Four
+      landscapes, crates from the sky, mines, barrels and a rising sea in sudden death. Everything drawn with code,
+      a synthesized soundtrack and spoken lines.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.MoleMayhem.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>

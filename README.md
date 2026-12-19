@@ -100,6 +100,15 @@ A puzzle game in the spirit of Lemmings: little round moss sprites drop out of a
 
 Downloads: [Windows installer](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-x64-setup.exe) · [Windows portable](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-x64-portable.zip) · [Linux](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MosslingMarch/binaries/)
 
+# [MOLE MAYHEM](PC_MoleMayhem/)
+A turn-based artillery game in the spirit of Worms: two to four teams of moles fight on a crumbling island, one turn at a time, with bazookas, grenades, air strikes, dynamite, grappling hooks, jetpacks and more – against friends on one computer or against computer players at three levels. Destructible islands in four landscapes, crates from the sky, mines, barrels and a rising sea in sudden death. Everything drawn with code, a synthesized soundtrack and spoken calls; sharp up to 2560×1440.
+
+[![molemayhem_preview.jpg](PC_MoleMayhem/documentation/molemayhem_preview.jpg)](https://wagiminator.github.io/games/mole-mayhem/)
+
+[▶ Play MOLE MAYHEM in the browser](https://wagiminator.github.io/games/mole-mayhem/)
+
+Downloads: [Windows installer](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-x64-setup.exe) · [Windows portable](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-x64-portable.zip) · [Linux](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MoleMayhem/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -128,4 +137,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka and Lilita One (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY and MOSSLING MARCH, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka and Lilita One (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH and MOLE MAYHEM, recorded with the Kokoro speech model (Apache License 2.0).

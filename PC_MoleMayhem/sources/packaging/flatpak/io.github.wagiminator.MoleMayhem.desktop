@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mole Mayhem
+GenericName=Artillery game
+Comment=Turn-based mole warfare on a crumbling island
+Comment[de]=Rundenbasierte Maulwurf-Schlacht auf einer bröckelnden Insel
+Exec=molemayhem
+Icon=io.github.wagiminator.MoleMayhem
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=worms;artillery;turn-based;moles;bazooka;
+StartupWMClass=molemayhem
