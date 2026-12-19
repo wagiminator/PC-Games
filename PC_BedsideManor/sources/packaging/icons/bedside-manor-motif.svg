@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- lawn -->
+  <path d="M6 74 Q 48 66 90 74 V90 H6 Z" fill="#5fae4a"/>
+  <path d="M6 80 Q 48 74 90 80 V90 H6 Z" fill="#4a9a3c"/>
+  <g stroke="#2a2440" stroke-width="1.6" stroke-linejoin="round">
+    <!-- tower on the right with a pointed roof -->
+    <rect x="66" y="34" width="16" height="42" fill="#f3e3c4"/>
+    <path d="M63 36 L 74 12 L 85 36 Z" fill="#8a6cc6"/>
+    <rect x="71" y="44" width="6" height="9" rx="3" fill="#8fd3f0"/>
+    <!-- the house -->
+    <rect x="14" y="42" width="54" height="34" fill="#fbefd6"/>
+    <path d="M9 44 L 26 24 L 58 24 L 73 44 Z" fill="#a07fd6"/>
+    <path d="M14 44 H 68" stroke="#6a52a0" stroke-width="2"/>
+    <!-- windows -->
+    <rect x="19" y="50" width="9" height="10" rx="1.5" fill="#8fd3f0"/>
+    <rect x="54" y="50" width="9" height="10" rx="1.5" fill="#8fd3f0"/>
+    <!-- door -->
+    <path d="M34 76 V 62 Q 41 55 48 62 V 76 Z" fill="#3f9a7a"/>
+    <!-- the sign with the red cross -->
+    <rect x="31" y="27" width="20" height="16" rx="3" fill="#ffffff"/>
+  </g>
+  <path d="M38.5 30 H 43.5 V 33 H 46.5 V 37.5 H 43.5 V 40.5 H 38.5 V 37.5 H 35.5 V 33 H 38.5 Z" fill="#e8453c"/>
+  <!-- steps -->
+  <rect x="31" y="76" width="20" height="3" rx="1" fill="#d8c8a8" stroke="#2a2440" stroke-width="1"/>
+</svg>

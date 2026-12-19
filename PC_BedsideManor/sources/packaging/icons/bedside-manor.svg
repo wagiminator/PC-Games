@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="90" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f7fb8"/><stop offset="1" stop-color="#8fd3f0"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="95" x2="0" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="0.59"/>
+    </linearGradient>
+    <linearGradient id="rimTop" x1="0" y1="6" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rimBot" cx="48" cy="90" r="48" gradientTransform="matrix(1.157 0 0 0.996 -7.55 0.2)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect x="6" y="6" width="84" height="84" rx="6"/></clipPath>
+    <filter id="motifShadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g fill="url(#sh)">
+    <rect x="1.97" y="3.97" width="92.06" height="91.06" rx="10.03" opacity="0.08"/>
+    <rect x="2.97" y="4.97" width="90.06" height="89.06" rx="9.03" opacity="0.10"/>
+    <rect x="4" y="6" width="88" height="87" rx="8" opacity="0.20"/>
+    <rect x="5" y="7" width="86" height="85" rx="7" opacity="0.30"/>
+    <rect x="6" y="7" width="84" height="84" rx="6" opacity="0.45"/>
+  </g>
+  <rect x="6" y="6" width="84" height="84" rx="6" fill="url(#bg)"/>
+  <g clip-path="url(#tile)"><g filter="url(#motifShadow)">
+  <!-- lawn -->
+  <path d="M6 74 Q 48 66 90 74 V90 H6 Z" fill="#5fae4a"/>
+  <path d="M6 80 Q 48 74 90 80 V90 H6 Z" fill="#4a9a3c"/>
+  <g stroke="#2a2440" stroke-width="1.6" stroke-linejoin="round">
+    <!-- tower on the right with a pointed roof -->
+    <rect x="66" y="34" width="16" height="42" fill="#f3e3c4"/>
+    <path d="M63 36 L 74 12 L 85 36 Z" fill="#8a6cc6"/>
+    <rect x="71" y="44" width="6" height="9" rx="3" fill="#8fd3f0"/>
+    <!-- the house -->
+    <rect x="14" y="42" width="54" height="34" fill="#fbefd6"/>
+    <path d="M9 44 L 26 24 L 58 24 L 73 44 Z" fill="#a07fd6"/>
+    <path d="M14 44 H 68" stroke="#6a52a0" stroke-width="2"/>
+    <!-- windows -->
+    <rect x="19" y="50" width="9" height="10" rx="1.5" fill="#8fd3f0"/>
+    <rect x="54" y="50" width="9" height="10" rx="1.5" fill="#8fd3f0"/>
+    <!-- door -->
+    <path d="M34 76 V 62 Q 41 55 48 62 V 76 Z" fill="#3f9a7a"/>
+    <!-- the sign with the red cross -->
+    <rect x="31" y="27" width="20" height="16" rx="3" fill="#ffffff"/>
+  </g>
+  <path d="M38.5 30 H 43.5 V 33 H 46.5 V 37.5 H 43.5 V 40.5 H 38.5 V 37.5 H 35.5 V 33 H 38.5 Z" fill="#e8453c"/>
+  <!-- steps -->
+  <rect x="31" y="76" width="20" height="3" rx="1" fill="#d8c8a8" stroke="#2a2440" stroke-width="1"/>
+</g></g>
+  <path fill="url(#rimTop)" opacity="0.4" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 8a5 5 0 0 0-5 5v72a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V13a5 5 0 0 0-5-5z"/>
+  <path fill="url(#rimBot)" opacity="0.2" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 7a5 5 0 0 0-5 5v71a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V12a5 5 0 0 0-5-5z"/>
+</svg>
