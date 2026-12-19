@@ -1,0 +1,22 @@
+v000.mp3|0.60|1.00|Operation First Light. Commence.
+v001.mp3|0.60|1.00|Operation Supply Lines. Commence.
+v002.mp3|0.60|1.00|Operation Contact. Commence.
+v003.mp3|0.60|1.00|Operation Bottleneck. Commence.
+v004.mp3|0.60|1.00|Operation Scorched Earth. Commence.
+v005.mp3|0.60|1.00|Operation Two Fronts. Commence.
+v006.mp3|0.60|1.00|Operation The Gauntlet. Commence.
+v007.mp3|0.60|1.00|Operation Crown of Stars. Commence.
+v008.mp3|0.60|1.00|Operation Skirmish. Commence.
+v009.mp3|0.60|1.00|Red Hegemony eliminated
+v010.mp3|0.60|1.00|Amber Syndicate eliminated
+v011.mp3|0.60|1.00|Violet Covenant eliminated
+v012.mp3|0.60|1.00|Blue Command eliminated
+v013.mp3|0.60|1.00|System captured
+v014.mp3|0.60|1.00|System lost
+v015.mp3|0.60|1.00|Target destroyed
+v016.mp3|0.60|1.00|We lost a world
+v017.mp3|0.60|1.00|Under attack
+v018.mp3|0.60|1.00|Ship away
+v019.mp3|0.60|1.00|Fleet underway
+v020.mp3|0.60|1.00|Operation complete
+v021.mp3|0.60|1.00|Operation failed

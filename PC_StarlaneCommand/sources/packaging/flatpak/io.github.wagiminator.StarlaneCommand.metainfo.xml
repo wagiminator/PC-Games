@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.StarlaneCommand</id>
+  <name>Starlane Command</name>
+  <summary>Real-time fleet command across the starlanes</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A real-time fleet command game in the spirit of SPACECOM: star systems joined by starlanes, three kinds
+      of fleets – battle, siege and invasion – supply convoys from mining colonies to your shipyards, shields and battle
+      stations. Orders are final, so you win by moving fleets with a plan, not by clicking fast. A campaign of eight
+      operations and skirmishes against one to three computer commanders on generated maps. Everything drawn with code,
+      a synthesized soundtrack and spoken reports.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.StarlaneCommand.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>

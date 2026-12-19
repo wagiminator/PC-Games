@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Starlane Command
+GenericName=Real-time strategy game
+Comment=Real-time fleet command across the starlanes
+Comment[de]=Flottenkommando in Echtzeit entlang der Sternenrouten
+Exec=starlanecommand
+Icon=io.github.wagiminator.StarlaneCommand
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=space;strategy;real-time;fleet;starlanes;rts;
+StartupWMClass=starlanecommand

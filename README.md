@@ -154,6 +154,15 @@ A turn-based hex strategy game in the spirit of Panzer General, set in 2031: com
 
 Downloads: [Windows installer](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-setup.exe) · [Windows portable](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-portable.zip) · [Linux](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AviationGeneral/binaries/)
 
+# [STARLANE COMMAND](PC_StarlaneCommand/)
+A real-time fleet command game in the spirit of SPACECOM: star systems joined by starlanes, battle, siege and invasion fleets, supply convoys from mining colonies to your shipyards, shields and battle stations. Orders are final, so you win by moving fleets with a plan, not by clicking fast. A campaign of eight operations and skirmishes against one to three computer commanders on generated maps, a live battle behind the menus, a tracker-style soundtrack and spoken reports; everything drawn with code, sharp up to 2560×1440.
+
+[![starlanecommand_preview.jpg](PC_StarlaneCommand/documentation/starlanecommand_preview.jpg)](https://wagiminator.github.io/games/starlane-command/)
+
+[▶ Play STARLANE COMMAND in the browser](https://wagiminator.github.io/games/starlane-command/)
+
+Downloads: [Windows installer](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-x64-setup.exe) · [Windows portable](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-x64-portable.zip) · [Linux](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_StarlaneCommand/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -182,4 +191,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2 and Oswald (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN and BEDSIDE MANOR, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2 and Oswald (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0).
