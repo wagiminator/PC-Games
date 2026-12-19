@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Moor Meadow
+GenericName=Cooperative moor restoration
+Comment=Dam the ditches of a drained moor together and watch it come back to life
+Comment[de]=Gemeinsam die Gräben eines entwässerten Moores stauen und zusehen, wie es wieder lebendig wird
+Exec=moormeadow
+Icon=io.github.wagiminator.MoorMeadow
+Terminal=false
+Categories=Game;Simulation;
+Keywords=moor;bog;nature;cooperative;cranes;two players;couple;
+StartupWMClass=moormeadow

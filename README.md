@@ -177,6 +177,13 @@ A friendly falling-block duel for two, made for the PC like CRANE DANCE. Two whi
 
 Downloads: [Windows installer](PC_NestDuel/binaries/NestDuel-1.0.0-x64-setup.exe) · [Windows portable](PC_NestDuel/binaries/NestDuel-1.0.0-x64-portable.zip) · [Linux](PC_NestDuel/binaries/NestDuel-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_NestDuel/binaries/)
 
+# [MOOR MEADOW](PC_MoorMeadow/)
+A calm cooperative game for one or two about bringing a drained moor back to life, made for the PC like CRANE DANCE and NEST DUEL. The ditches dug long ago carry the water away; the peat dries out, breathes out CO2, and birches move in. Two rangers build dams of peat and boards across the ditches, fell the thirsty birches for their wood, and gather and plant peat moss where the peat is wet again. Season by season the water rises, sedge, cotton grass, reed and moss return, and with them moor frogs, sundew, dragonflies, curlews – and at last a pair of cranes. Four moors with three goals each, a small water model, no hurry and no way to lose. Painted moors and plants made with Higgsfield, music and nature sounds generated with ElevenLabs Music.
+
+[![moormeadow_preview.jpg](PC_MoorMeadow/documentation/moormeadow_preview.jpg)](PC_MoorMeadow/)
+
+Downloads: [Windows installer](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-x64-setup.exe) · [Windows portable](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-x64-portable.zip) · [Linux](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MoorMeadow/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -205,4 +212,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE and NEST DUEL were made with Higgsfield, their music (and the crane calls) with ElevenLabs Music.
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE, NEST DUEL and MOOR MEADOW were made with Higgsfield, their music (and the crane calls and nature sounds) with ElevenLabs Music.

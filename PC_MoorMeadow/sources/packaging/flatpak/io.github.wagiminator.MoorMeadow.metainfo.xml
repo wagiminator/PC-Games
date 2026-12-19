@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.MoorMeadow</id>
+  <name>Moor Meadow</name>
+  <summary>A calm cooperative game about bringing a drained moor back to life</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Long ago the moor was drained: ditches carry its water away, the peat dries out, breathes out CO2 and birches
+      move in. Two rangers bring the water home. Build dams of peat and boards across the ditches, fell the thirsty
+      birches for their wood, gather peat moss where it grows thick and plant it where the peat is wet again.</p>
+    <p>Water, peat moss, sedge, cotton grass and reed follow the seasons, and the animals come back by themselves when
+      the moor suits them: moor frogs, sundew, dragonflies, curlews – and at last a pair of cranes. Four painted moors,
+      each with three goals, for one ranger or two together on one keyboard or with gamepads. Nobody hurries you,
+      there is no way to lose.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.MoorMeadow.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>
