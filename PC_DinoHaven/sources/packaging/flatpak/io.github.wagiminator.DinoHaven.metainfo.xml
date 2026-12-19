@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.DinoHaven</id>
+  <name>Dino Haven</name>
+  <summary>Isometric dinosaur park builder</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Build a dinosaur park on tropical islands: lay paths from the ferry pier, close rings of fences, give the
+      enclosures water, cover and a feeder and hatch twelve prehistoric species in the hatchery once fossil expeditions
+      have found enough of their DNA. Shops, restaurants, viewing platforms and attractions keep the guests happy;
+      rangers refill the feeders and mend the fences, cleaners pick up the litter, vets cure sick animals and security
+      darts escaped dinosaurs. Storms, a travel writer and donations come and go. An eight-island campaign and a
+      sandbox with your own rules, painted isometric graphics, a synthesized soundtrack and spoken announcements.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.DinoHaven.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>

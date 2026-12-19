@@ -127,6 +127,24 @@ A retro alien-invasion shooter in the spirit of Space Invaders: pixel-art aliens
 
 Downloads: [Windows installer](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-setup.exe) · [Windows portable](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-portable.zip) · [Linux](PC_AlienArmada/binaries/AlienArmada-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AlienArmada/binaries/)
 
+# [DINO HAVEN](PC_DinoHaven/)
+An isometric dinosaur park builder: lay paths from the ferry gate, close rings of fences, dig water, set up feeders and hatch dinosaurs, then keep the guests fed, entertained and safe. Twelve species from Gallimimus to Tyrannosaurus, research expeditions for their DNA, rangers, cleaners, vets and security, storms that weaken the fences and dinosaurs that break out. A campaign of eight islands with their own goals and a sandbox with your own rules. Painted isometric graphics with live water drawn by the graphics card, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer; sharp up to 2560×1440.
+
+[![dinohaven_preview.jpg](PC_DinoHaven/documentation/dinohaven_preview.jpg)](https://wagiminator.github.io/games/dino-haven/)
+
+[▶ Play DINO HAVEN in the browser](https://wagiminator.github.io/games/dino-haven/)
+
+Downloads: [Windows installer](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-setup.exe) · [Windows portable](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-portable.zip) · [Linux](PC_DinoHaven/binaries/DinoHaven-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DinoHaven/binaries/)
+
+# [BEDSIDE MANOR](PC_BedsideManor/)
+An isometric hospital management game in the spirit of Theme Hospital: turn empty old buildings into hospitals and cure three towns of their very strange ailments – Personal Raincloud, Bulb Nose, Disco Fever, Teaspoon Syndrome and more. Draw rooms and furnish them, hire doctors, nurses, receptionists and handymen, keep the waiting patients happy and answer the faxes: emergencies, very important visitors, epidemics, pay demands and earthquakes. Three hospitals and a sandbox with your own settings, painted isometric graphics, synthesized ward music from the ported synthesizer of the original and loudspeaker announcements; sharp up to 2560×1440.
+
+[![bedsidemanor_preview.jpg](PC_BedsideManor/documentation/bedsidemanor_preview.jpg)](https://wagiminator.github.io/games/bedside-manor/)
+
+[▶ Play BEDSIDE MANOR in the browser](https://wagiminator.github.io/games/bedside-manor/)
+
+Downloads: [Windows installer](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-setup.exe) · [Windows portable](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-portable.zip) · [Linux](PC_BedsideManor/binaries/BedsideManor-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BedsideManor/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -155,4 +173,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One and Baloo 2 (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC and ALIEN ARMADA, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2 and Oswald (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN and BEDSIDE MANOR, recorded with the Kokoro speech model (Apache License 2.0).

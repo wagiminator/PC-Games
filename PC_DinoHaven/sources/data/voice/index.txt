@@ -1,0 +1,49 @@
+v000.mp3|1.00|1.00|Island 1: Isla Primera. A small island to start your dream: build paths, an enclosure and hatch your first herbivores.
+v001.mp3|1.00|1.00|Island 2: Fern Cove. Parasaurolophus and Ankylosaurus join the park – keep them healthy with a vet.
+v002.mp3|1.00|1.00|Island 3: Raptor Ridge. The first carnivores. Steel fences and security keep the guests safe.
+v003.mp3|1.00|1.00|Island 4: Permian Point. Creatures older than the dinosaurs: Moschops and Dimetrodon.
+v004.mp3|1.00|1.00|Island 5: Long Neck Lagoon. Bring the giant Brachiosaurus and open a restaurant for the crowds.
+v005.mp3|1.00|1.00|Island 6: Sail Fin Delta. A delta full of water – perfect for the mighty Spinosaurus.
+v006.mp3|1.00|1.00|Island 7: Tyrant Peak. The king arrives. Can your fences hold a Tyrannosaurus?
+v007.mp3|1.00|1.00|Island 8: Dino Haven. Everything you have learned, on one big island: build the perfect park.
+v008.mp3|1.00|1.00|Welcome to your sandbox island!
+v009.mp3|1.00|1.00|Welcome back to your sandbox!
+v010.mp3|1.00|1.00|Welcome back to Isla Primera!
+v011.mp3|1.00|1.00|Welcome back to Fern Cove!
+v012.mp3|1.00|1.00|Welcome back to Raptor Ridge!
+v013.mp3|1.00|1.00|Welcome back to Permian Point!
+v014.mp3|1.00|1.00|Welcome back to Long Neck Lagoon!
+v015.mp3|1.00|1.00|Welcome back to Sail Fin Delta!
+v016.mp3|1.00|1.00|Welcome back to Tyrant Peak!
+v017.mp3|1.00|1.00|Welcome back to Dino Haven!
+v018.mp3|1.00|1.00|Warning! A dinosaur has escaped!
+v019.mp3|1.00|1.00|A storm is coming!
+v020.mp3|1.00|1.00|Great start! Now keep your guests and dinosaurs happy.
+v021.mp3|1.00|1.00|Your first Gallimimus has hatched!
+v022.mp3|1.00|1.00|Your first Triceratops has hatched!
+v023.mp3|1.00|1.00|Your first Stegosaurus has hatched!
+v024.mp3|1.00|1.00|Your first Parasaurolophus has hatched!
+v025.mp3|1.00|1.00|Your first Ankylosaurus has hatched!
+v026.mp3|1.00|1.00|Your first Dilophosaurus has hatched!
+v027.mp3|1.00|1.00|Your first Velociraptor has hatched!
+v028.mp3|1.00|1.00|Your first Moschops has hatched!
+v029.mp3|1.00|1.00|Your first Dimetrodon has hatched!
+v030.mp3|1.00|1.00|Your first Brachiosaurus has hatched!
+v031.mp3|1.00|1.00|Your first Spinosaurus has hatched!
+v032.mp3|1.00|1.00|Your first Tyrannosaurus has hatched!
+v033.mp3|1.00|1.00|Your park now has 1 star!
+v034.mp3|1.00|1.00|Your park now has 2 stars!
+v035.mp3|1.00|1.00|Your park now has 3 stars!
+v036.mp3|1.00|1.00|Your park now has 4 stars!
+v037.mp3|1.00|1.00|Your park now has 5 stars!
+v038.mp3|1.00|1.00|Island complete! Fern Cove is now open.
+v039.mp3|1.00|1.00|Island complete! Raptor Ridge is now open.
+v040.mp3|1.00|1.00|Island complete! Permian Point is now open.
+v041.mp3|1.00|1.00|Island complete! Long Neck Lagoon is now open.
+v042.mp3|1.00|1.00|Island complete! Sail Fin Delta is now open.
+v043.mp3|1.00|1.00|Island complete! Tyrant Peak is now open.
+v044.mp3|1.00|1.00|Island complete! Dino Haven is now open.
+v045.mp3|1.00|1.00|Incredible! You built the greatest dinosaur park in the world!
+v046.mp3|1.00|1.00|The island had to close. Try again!
+v047.mp3|1.00|1.00|Welcome to Dino Haven!
+v048.mp3|1.00|1.00|New high score! Your park is legendary!

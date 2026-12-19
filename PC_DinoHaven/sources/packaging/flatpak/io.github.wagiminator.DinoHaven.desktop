@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Dino Haven
+GenericName=Park building game
+Comment=Isometric dinosaur park builder
+Comment[de]=Isometrisches Aufbauspiel mit Dinosaurierpark
+Exec=dinohaven
+Icon=io.github.wagiminator.DinoHaven
+Terminal=false
+Categories=Game;Simulation;StrategyGame;
+Keywords=dinosaur;park;builder;management;simulation;isometric;
+StartupWMClass=dinohaven
