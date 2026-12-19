@@ -99,9 +99,18 @@ void coin(Canvas& c, float x, float y, const Str& kind, float t) {
   c.save(); c.translate(x, y); c.scale(std::max(0.12f, std::fabs(std::cos(t * 3))), 1); Gfx::spr(c, kind == "gold" ? "coin_gold" : "coin_silver"); c.restore();
 }
 void shovel(Canvas& c, float x, float y, float s) { Gfx::sprAt(c, "shovel", x, y, s); }
-void hand(Canvas& c, float x, float y) {
-  poly(c, {x, y, x + 6, y + 22, x + 11, y + 16, x + 18, y + 28, x + 23, y + 25, x + 16, y + 13, x + 24, y + 11}, "#fff", "#000", 2);
+// the pointer of the native version: cream with a leaf-green stripe, a brown outline and a soft shadow; also drawn for
+// keyboard and gamepad in place of the browser's small arrow
+void pointer(Canvas& c, double x, double y) {
+  c.save(); c.translate(x, y);
+  auto shape = [&] { c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 27); c.lineTo(7, 21); c.lineTo(12.5, 32); c.lineTo(18.5, 29.5); c.lineTo(13, 18.5); c.lineTo(22, 18.5); c.closePath(); };
+  c.save(); c.translate(2.5, 3); shape(); c.fillStyle("rgba(0,0,0,0.35)"); c.fill(); c.restore();
+  shape(); c.fillStyle("#fffbe6"); c.fill();
+  c.beginPath(); c.moveTo(4.6, 9); c.lineTo(4.6, 19.5); c.lineCap(BL_STROKE_CAP_ROUND); c.lineWidth(3); c.strokeStyle("#5fb336"); c.stroke();
+  shape(); c.lineJoin(BL_STROKE_JOIN_ROUND); c.lineWidth(3.2); c.strokeStyle("#3a2a10"); c.stroke();
+  c.restore();
 }
+void hand(Canvas& c, float x, float y) { pointer(c, x, y); }
 void grave(Canvas& c, float x, float y) { Gfx::sprAt(c, "grave", x, y + 2); }
 void crater(Canvas& c, float x, float y, float a) { c.save(); c.globalAlpha(c.globalAlpha() * a); Gfx::sprAt(c, "crater", x, y); c.restore(); }
 void mower(Canvas& c, float x, float y, const Str& kind) { Gfx::sprAt(c, kind == "pool" ? "mower_pool" : kind == "roof" ? "mower_roof" : "mower", x, y); }
@@ -177,16 +186,19 @@ static void buildBg(Canvas& c, const Str& area, int rows) {
     c.strokeStyle(night ? "#9aa6b8" : "#eef2f4"); c.lineWidth(10); c.strokeRect(x - 6, y - 6, w + 12, h + 12);
   }
 }
+// the lawn and the house, drawn once at the resolution of the screen
 void background(Canvas& c, const Str& area, int rows) {
-  Str key = area + std::to_string(rows);
+  double k = c.scale();
+  Str key = area + std::to_string(rows) + "|" + std::to_string((int)std::lround(k * 1000));
   auto it = bgCache.find(key);
   if (it == bgCache.end()) {
-    for (auto i = bgCache.begin(); i != bgCache.end();) { if (i->first != "day5") i = bgCache.erase(i); else ++i; }
+    Str keep = "day5|" + std::to_string((int)std::lround(k * 1000));  // the title's lawn stays
+    for (auto i = bgCache.begin(); i != bgCache.end();) { if (i->first != keep) i = bgCache.erase(i); else ++i; }
     auto im = std::make_unique<Img>();
-    im->img.create((int)W, (int)H, BL_FORMAT_PRGB32);
+    im->img.create((int)std::lround(W * k), (int)std::lround(H * k), BL_FORMAT_PRGB32);
     im->w = W; im->h = H;
     Canvas g;
-    g.begin(im->img, 1.0, 0);
+    g.begin(im->img, k, 0);
     g.c.fill_all(BLRgba32(0xFF000000));
     buildBg(g, area, rows);
     g.end();
@@ -204,11 +216,12 @@ void fog(Canvas& c, float t) {
   const Geo& geo = *G::geo;
   float x0 = geo.x0 + (9 - G::spec.fogCols) * geo.cw, y0 = geo.y0 - 6, h = H - y0;
   float lx = x0 - 90, lw = W - lx;
-  int iw = (int)std::ceil(lw), ih = (int)std::ceil(h);
+  double k = c.scale();  // the layer at the resolution of the screen
+  int iw = (int)std::ceil(lw * k), ih = (int)std::ceil(h * k);
   if (fogLayer.width() != iw || fogLayer.height() != ih) fogLayer.create(iw, ih, BL_FORMAT_PRGB32);
   {
     Canvas g;
-    g.begin(fogLayer, 1.0, 0);
+    g.begin(fogLayer, k, 0);
     g.c.clear_all();
     g.translate(-lx, -y0);
     g.fillStyle(linear(x0 - 90, 0, x0 + 30, 0).stop(0, rgba(190, 200, 220, 0)).stop(1, rgba(190, 200, 220, 0.66f)));
@@ -222,7 +235,7 @@ void fog(Canvas& c, float t) {
     for (auto& [px, py] : G::lanterns) { g.beginPath(); g.arc(px, py - 40, 160, 0, U::TAU); g.fill(); }
     g.end();
   }
-  c.c.blit_image(BLPoint(lx, y0), fogLayer);
+  c.c.blit_image(BLRect(lx, y0, iw / k, ih / k), fogLayer);
 }
 }  // namespace D
 }  // namespace GS

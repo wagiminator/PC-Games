@@ -14,7 +14,8 @@ MOSSLING MARCH is a puzzle game for Linux, Windows and macOS. Little round moss 
   - many sound effects;
   - spoken lines ("Off we go!", "Everyone made it!").
 - Mouse, keyboard and gamepad; the best result of every level is kept.
-- Lean native program: about 35 MB of memory, 2 to 4 ms of CPU time per frame, no browser engine.
+- Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440.
+- Lean native program: about 30 MB of memory at 1280×720 (60 MB at 2560×1440), 2 to 4 ms of CPU time per frame, no browser engine.
 
 ![mosslingmarch_title.jpg](documentation/mosslingmarch_title.jpg)
 
@@ -99,7 +100,7 @@ The options menu covers:
 - music volume
 - effect volume
 - voices on or off
-- keep the screen awake while playing
+- keep the screen awake (everywhere except in the pause)
 - fullscreen
 - reset progress
 
@@ -112,6 +113,8 @@ Settings, the progress and the best results are stored in `settings.txt`:
 | macOS | `~/Library/Application Support/wagiminator/mosslingmarch/` |
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
+
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
 
 ![mosslingmarch_options.jpg](documentation/mosslingmarch_options.jpg)
 
@@ -135,7 +138,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 A level is a grid of cells, 180 high and 520 to 900 wide, built from rectangles, ellipses and rolling hills. The simulation runs in ticks of 1/16 second (three times as many with fast forward): mosslings walk one cell per tick, fall three, and every job changes the grid cell by cell. The native simulation is the same, step for step: the twenty levels, played with the solutions stored in `levels.js`, end with the same number of mosslings home after the same number of ticks as in the browser.
 
 ## Rendering
-The game has no pictures: the mosslings, the hatch, the door and the scenery are drawn with paths, as in the browser. It is drawn on the CPU into a 1280×720 picture, which SDL uploads as a texture and the graphics card scales to the window or screen.
+The game has no pictures: the mosslings, the hatch, the door and the scenery are drawn with paths, as in the browser. It is drawn on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); SDL uploads the picture as a texture and the graphics card scales it to the window or screen. If drawing a frame takes most of the frame's time, the resolution goes down in steps. The skies and the wooden boards and texts that stay the same are made once at that resolution and copied from there.
 
 - The ground is painted once per level into a picture with three pixels per cell: every pixel samples the four nearest cells bilinearly, mixes in a softened copy of the ground, and gets a fine grain, so that the edges run smoothly and the earth blends. Only the cells around a change are painted again. Its textures come from the same value noise as in the browser; the browser's hash rounds a large product in double precision, and the native one does the same, so that the ground looks the same to the pixel.
 - The mosslings are drawn once per pose, frame and direction at six pixels per cell and then reused.
@@ -174,27 +177,29 @@ The `data` folder holds:
 - The meadow behind the menus has a simulation of its own. In the browser version it runs through the same simulation object as the game, so that opening the options from the pause menu replaces the level being played with the meadow.
 - The meadow behind the menus moves with the simulation in steps of 1/60 second; the browser version moves it once per drawn frame, so that it runs faster on screens with more than 60 Hz.
 - There is no touch control; the help leaves out the touch sentence.
+- The mouse pointer is larger than the system's and drawn in the game's style (cream with a moss-green stripe); the same pointer replaces the small arrow that keyboard and gamepad move.
+- "Keep the screen awake" holds off the screen saver everywhere except in the pause, not only while playing.
 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 376 | window, main loop with fixed steps, scaling, fullscreen, frame limiter, timers, test mode |
-| `src/canvas.h` `.cpp` | 727 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text |
+| `src/main.cpp` | 485 | window, main loop with fixed steps, adaptive resolution, scaling, fullscreen, the mouse pointer, frame limiter, timers, test mode |
+| `src/canvas.h` `.cpp` | 729 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text |
 | `src/core.h` | 42 | helpers: random numbers, interpolation |
-| `src/game.h` | 199 | interfaces of the modules: drawing helpers, terrain, levels, simulation, sprites, screens |
-| `src/draw.cpp` | 175 | drawing helpers, wooden boards, leafy buttons, sliders, pointer, selection frame, convex clipping |
+| `src/game.h` | 204 | interfaces of the modules: drawing helpers, terrain, levels, simulation, sprites, screens |
+| `src/draw.cpp` | 184 | drawing helpers, wooden boards, leafy buttons, sliders, pointer, selection frame, convex clipping |
 | `src/terrain.cpp` | 253 | themes, value noise, building a level's ground, colours, the smooth painting, digging, bricks |
 | `src/levels.cpp` | 220 | the twenty levels with their solutions |
 | `src/sim.cpp` | 275 | the simulation: release, walking, falling, the eight jobs, blasts, hazards, the exit, the clock |
 | `src/sprites.cpp` | 269 | the mosslings in thirteen poses, the hatch and the door |
-| `src/play.cpp` | 569 | the play field (sky, hills, scenery, hazards, ground, mosslings), the panel with the job icons, the minimap, input, pause menu |
-| `src/ui.cpp` | 441 | title, level choice, level intro, results, options, help, menu backdrop |
+| `src/play.cpp` | 576 | the play field (sky, hills, scenery, hazards, ground, mosslings), the panel with the job icons, the minimap, input, pause menu |
+| `src/ui.cpp` | 443 | title, level choice, level intro, results, options, help, menu backdrop |
 | `src/test.cpp` | 95 | autopilot with the stored solutions, still scene |
 | `src/synth.h` `.cpp` | 775 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
 | `src/audio.h` `.cpp` | 207 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 262 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 72 | settings and progress |
-| `src/states.h`, `src/prof.h` | 50 | state machine interface, section timer for the test mode |
+| `src/states.h`, `src/prof.h` | 51 | state machine interface, section timer for the test mode |
 | `tools/make_voice.py` | 57 | records the spoken lines with the Kokoro speech model |
 
 Folders in `sources`:

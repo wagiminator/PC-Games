@@ -152,11 +152,11 @@ void UI::decoUpdate(float dt) {
 }
 static void backdrop(Canvas& c, float dark = 0.3f) {
   const Level& lv = LEVELS[0];
-  const G::Pics& pics = G::layers(0);
+  const G::Pics& pics = G::layers(0, c.scale());
   float cam = RANGE / 2 + std::sin(deco.t * 0.05f) * 900;
   lv.sky(c, deco.t, cam);
   for (int l = 0; l < 3; l++) {
-    c.drawImage(*pics.l[l], std::round(cam * PAR[l]), 0, W, H, 0, 0, W, H);
+    G::drawLayer(c, pics, l, std::round(cam * PAR[l]));
     drawProps(c, lv, l, cam, deco.t);
     for (auto& b : deco.birds) {
       if (b.l != l) continue;
@@ -203,7 +203,9 @@ struct Title : State {
 
 /* ================= LEVEL CHOICE ================= */
 static std::vector<std::unique_ptr<Img>> thumbs;
-static const Img& thumb(int i) {
+static double thumbK = 1;
+static const Img& thumb(int i, double k) {
+  if (k != thumbK) { thumbs.clear(); thumbK = k; }
   if (thumbs.size() < LEVELS.size()) thumbs.resize(LEVELS.size());
   if (thumbs[i]) return *thumbs[i];
   const Level& lv = LEVELS[i];
@@ -215,17 +217,17 @@ static const Img& thumb(int i) {
     float cam = RANGE * 0.45f;
     lv.sky(c, 0, cam);
     const G::Pics& pics = G::layers(i);
-    for (int l = 0; l < 3; l++) { c.drawImage(*pics.l[l], std::round(cam * PAR[l]), 0, W, H, 0, 0, W, H); drawProps(c, lv, l, cam, 0); }
+    for (int l = 0; l < 3; l++) { G::drawLayer(c, pics, l, std::round(cam * PAR[l])); drawProps(c, lv, l, cam, 0); }
     if (lv.night) { c.fillStyle("rgba(4,6,20,0.25)"); c.fillRect(0, 0, W, H); }
     c.end();
   }
   G::dropLayers(-1);
   auto t = std::make_unique<Img>();
-  t->img.create(320, 180, BL_FORMAT_PRGB32);
+  t->img.create((int)std::lround(320 * k), (int)std::lround(180 * k), BL_FORMAT_PRGB32);
   t->w = 320; t->h = 180;
   {
     Canvas c;
-    c.begin(t->img, 1.0, 0);
+    c.begin(t->img, k, 0);
     Img b; b.img = big; b.w = W; b.h = H;
     c.drawImage(b, 0, 0, 320, 180);
     c.end();
@@ -267,7 +269,7 @@ struct Levels : State {
       D::rr(c, b.x + 4, b.y + 6, b.w, b.h, 14, "rgba(0,0,0,0.35)", nullptr, 0);
       D::rr(c, b.x, b.y, b.w, b.h, 14, "#f6ecd2", D::OUT, 3);
       c.save(); c.clipRect(b.x + 10, b.y + 10, b.w - 20, 140);
-      c.drawImage(thumb(b.i), b.x + 10, b.y + 10, b.w - 20, 140);
+      c.drawImage(thumb(b.i, c.scale()), b.x + 10, b.y + 10, b.w - 20, 140);
       if (b.disabled) { c.fillStyle("rgba(20,14,6,0.65)"); c.fillRect(b.x + 10, b.y + 10, b.w - 20, 140); }
       c.restore();
       D::rr(c, b.x + 10, b.y + 10, b.w - 20, 140, 6, nullptr, D::OUT, 2);
@@ -345,7 +347,7 @@ struct Play : State {
 };
 static Play* playState = nullptr;
 void UI::pausePlay() { if (playState && ::Main::state == "play") playState->pause(); }
-bool UI::paused() { return playState && playState->paused; }
+bool UI::paused() { return ::Main::state == "play" && playState && playState->paused; }
 
 /* ================= RESULTS ================= */
 struct Results : State {

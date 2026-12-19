@@ -68,6 +68,7 @@ struct Menu { std::vector<Item> items; int sel = 0; float y, w = 460, h = 52, ga
 void menuInput(Menu& m);
 void menuDraw(Canvas& ctx, Menu& m, float t);
 void finishRun();
+bool fromPlay();  // options or help were opened from the pause menu
 void init();
 }  // namespace UI
 
@@ -83,5 +84,6 @@ void logo(Canvas& ctx, float t, float y);
 void drawFish(Canvas& ctx, const Fish& f, float t, const char* glow = nullptr);
 std::string stageLabel();
 void onCheat(bool on);
+bool paused();  // the pause menu, or options or help opened from it (the screen saver may run)
 void pausePlay();  // the window lost the focus
 }  // namespace DD

@@ -87,17 +87,19 @@ void button(Canvas& c, const Btn& b, bool hover, Col color, bool disabled, float
 }
 // The tartan border is clipped to a rounded rectangle in the browser. Blend2D clips to rectangles only, so the stripes
 // are painted into a picture of the panel's size once, cut to the rounded shape and then drawn at 35 % opacity.
-static std::map<std::pair<int, int>, std::unique_ptr<Img>> tartans;
-static const Img& tartan(float w, float h) {
-  auto key = std::make_pair((int)std::lround(w), (int)std::lround(h));
+// (at the resolution of the screen, k pixels per logical pixel)
+static std::map<std::tuple<int, int, int>, std::unique_ptr<Img>> tartans;
+static const Img& tartan(float w, float h, double k) {
+  auto key = std::make_tuple((int)std::lround(w), (int)std::lround(h), (int)std::lround(k * 1000));
   auto it = tartans.find(key);
   if (it != tartans.end()) return *it->second;
+  if (tartans.size() > 40) tartans.clear();
   auto im = std::make_unique<Img>();
-  int iw = key.first, ih = key.second;
-  im->img.create(iw, ih, BL_FORMAT_PRGB32);
-  im->w = (float)iw; im->h = (float)ih;
+  int lw = std::get<0>(key), lh = std::get<1>(key);
+  im->img.create((int)std::lround(lw * k), (int)std::lround(lh * k), BL_FORMAT_PRGB32);
+  im->w = (float)lw; im->h = (float)lh;
   Canvas g;
-  g.begin(im->img, 1.0, 0);
+  g.begin(im->img, k, 0);
   g.c.clear_all();
   g.fillStyle("#2c4a2a");
   for (float i = -h; i < w; i += 22) g.fillRect(i, 0, 6, h);
@@ -113,7 +115,7 @@ void panel(Canvas& c, float x, float y, float w, float h, const char* col) {
   rr(c, x, y, w, h, 18, "#7b2b25", OUT, 4);
   c.save();
   c.globalAlpha(c.globalAlpha() * 0.35);
-  c.drawImage(tartan(w, h), x, y, w, h);
+  c.drawImage(tartan(w, h, c.scale()), x, y, w, h);
   c.restore();
   rr(c, x + 12, y + 12, w - 24, h - 24, 12, col, "#5d2a17", 2.5f);
 }

@@ -111,11 +111,13 @@ static void tile(Canvas& g, float x, float y, const World& wd, int v, bool top, 
   (void)col;
   g.strokeStyle("rgba(20,0,30,0.55)"); g.lineWidth(2); g.strokeRect(x + 1, y + 1, TS - 2, TS - 2);
 }
+// the blocks of the round, drawn once at the resolution of the screen (mapK: pixels per logical pixel)
+static double mapK = 1;
 static void renderMap() {
-  mapImg.img.create((int)FW, (int)FH, BL_FORMAT_PRGB32);
+  mapImg.img.create((int)std::lround(FW * mapK), (int)std::lround(FH * mapK), BL_FORMAT_PRGB32);
   mapImg.w = FW; mapImg.h = FH; mapImg.dropScaled();
   Canvas g;
-  g.begin(mapImg.img, 1.0);
+  g.begin(mapImg.img, mapK);
   g.c.clear_all();
   g.smoothing(true);
   const World& wd = WORLDS[worldIdx];
@@ -805,6 +807,7 @@ static void drawGame(Canvas& ctx, float t) {
   drawBackground(ctx, worldIdx, t);
   ctx.save(); ctx.clipRect(FX, FY, FW, FH);
   ctx.fillStyle("rgba(0,0,0,0.25)"); ctx.fillRect(FX, FY, FW, FH);
+  if (ctx.scale() != mapK) { mapK = ctx.scale(); renderMap(); }
   ctx.drawImage(mapImg, FX, FY);
   for (auto& it : items) { if (it.t > 9 && (int)std::floor(t * 8) % 2) continue; fruitDraw(ctx, it.kind, it.x, it.y, t); }
   for (auto& e : enemies) if (!e->caught) enemyDraw(ctx, e->draw(), t, 0, e->dead ? e->spin : 0);
@@ -983,6 +986,10 @@ struct Ending : State {
 std::string stageLabel() { return run->won ? "ALL" : std::to_string(run->round + 1); }
 void onCheat(bool on) { if (on && run) run->cheated = true; }
 void pausePlay() { if (play && Main::state == "play") play->pause(); }
+bool paused() {
+  if (Main::state == "play") return play && play->paused;
+  return (Main::state == "options" || Main::state == "controls") && UI::fromPlay();
+}
 bool playing() { return play && Main::state == "play" && !play->paused; }
 
 void initGame() {

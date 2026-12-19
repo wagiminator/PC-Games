@@ -13,7 +13,8 @@ FEATHER FRENZY is a grouse-shooting arcade game for Linux, Windows and macOS. Yo
   - about 40 sound effects;
   - a spoken announcer ("Go!", "Golden!", "Reload!").
 - Mouse, keyboard and gamepad.
-- Lean native program: about 70 MB of memory, 3 to 8 ms of CPU time per frame, no browser engine.
+- Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440.
+- Lean native program: about 45 MB of memory at 1280×720 (150 MB at 2560×1440), 3 to 8 ms of CPU time per frame, no browser engine.
 
 ![featherfrenzy_title.jpg](documentation/featherfrenzy_title.jpg)
 
@@ -110,7 +111,7 @@ The options menu covers:
 - effect volume
 - voice on or off
 - edge scrolling speed (slow, normal, fast)
-- keep the screen awake while hunting
+- keep the screen awake (everywhere except in the pause)
 - fullscreen
 - reset scores and progress
 
@@ -123,6 +124,8 @@ Settings, the progress, the top 10 lists of all hunting grounds and the last nam
 | macOS | `~/Library/Application Support/wagiminator/featherfrenzy/` |
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
+
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
 
 ![featherfrenzy_options.jpg](documentation/featherfrenzy_options.jpg)
 
@@ -145,7 +148,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 | Settings, highscores | localStorage | `settings.txt` in the user's data folder |
 
 ## Rendering
-The game has no pictures: every grouse, animal, tree and house is drawn with paths, as in the browser. It is drawn on the CPU into a 1280×720 picture, which SDL uploads as a texture and the graphics card scales to the window or screen.
+The game has no pictures: every grouse, animal, tree and house is drawn with paths, as in the browser. It is drawn on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); SDL uploads the picture as a texture and the graphics card scales it to the window or screen. If drawing a frame takes most of the frame's time, the resolution goes down in steps. The painted layers of a level, the tartan borders, the level pictures and the darkness of the night and texts that stay the same are made once at that resolution and copied from there.
 
 - Each hunting ground is a panorama of three layers – far, middle and near – that scroll at 30, 60 and 100 % of the camera's speed. The painted landscape of each layer (ridges, houses, trees, fences, heather) is drawn once when the round starts, into pictures 2,048, 2,816 and 3,840 pixels wide, as in the browser. Only the hunting ground being played and the moor of the menus are kept.
 - The sky, the props (hiding places, bonus targets, animals), the grouse, the movers, feathers, dust, leaves and snow, the points and the HUD are drawn every frame.
@@ -186,19 +189,20 @@ The `data` folder holds:
 - A grouse that is startled from the ground or flushed out of a tree climbs for the time the game gives it (one second, or 0.8 seconds from a tree). In the browser version it climbs on until it has left the screen, because the timer stays "true" once it is below zero, so that these grouse soon fly out of reach above the top of the screen.
 - The backdrop of the menus moves with the simulation in steps of 1/60 second; the browser version moves it once per drawn frame, so that it runs faster on screens with more than 60 Hz.
 - There is no touch control; the help leaves out the touch paragraph.
+- "Keep the screen awake" holds off the screen saver everywhere except in the pause, not only while hunting.
 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 369 | window, main loop with fixed steps, scaling, fullscreen, frame limiter, timers, test mode |
-| `src/canvas.h` `.cpp` | 729 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
+| `src/main.cpp` | 418 | window, main loop with fixed steps, adaptive resolution, scaling, fullscreen, frame limiter, timers, test mode |
+| `src/canvas.h` `.cpp` | 731 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 42 | helpers: random numbers, interpolation |
-| `src/game.h` | 196 | interfaces of the modules: drawing helpers, sprites, levels, the round, screens |
-| `src/draw.cpp` | 232 | drawing helpers, wooden buttons, tartan panels, landscape tools (ridges, pines, trees, clouds, tufts, houses, fences), crosshair, shells |
+| `src/game.h` | 199 | interfaces of the modules: drawing helpers, sprites, levels, the round, screens |
+| `src/draw.cpp` | 234 | drawing helpers, wooden buttons, tartan panels, landscape tools (ridges, pines, trees, clouds, tufts, houses, fences), crosshair, shells |
 | `src/birds.cpp` | 253 | the grouse in all its poses and skins, parachute, the animals, plane, balloon, boat, gondola, shooting star, feathers |
 | `src/scenes.cpp` | 755 | the eight hunting grounds: skies, painted layers, hiding places, bonus targets, trees, animals, movers |
-| `src/game.cpp` | 924 | one round: camera, spawning, grouse, props, movers, shooting and hit tests, particles, the night, HUD, test scenes and autopilot |
-| `src/ui.cpp` | 617 | title, level choice with thumbnails, pause, results, high scores, name entry, options, help, menu backdrop |
+| `src/game.cpp` | 931 | one round: camera, spawning, grouse, props, movers, shooting and hit tests, particles, the night, HUD, test scenes and autopilot |
+| `src/ui.cpp` | 619 | title, level choice with thumbnails, pause, results, high scores, name entry, options, help, menu backdrop |
 | `src/synth.h` `.cpp` | 821 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
 | `src/audio.h` `.cpp` | 207 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 242 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |

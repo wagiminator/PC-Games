@@ -104,8 +104,9 @@ void Canvas::begin(BLImage& img, double scale, int threads) {
   c.begin(img, ci);
   target_ = &img;
   scale_ = scale;
+  // the resolution as part of the user transform (not Blend2D's meta transform), so that a reset of the transform gives
+  // device pixels for copying cached pictures 1:1; setTransform and resetTransform put the scale back in front
   c.scale(scale, scale);
-  c.user_to_meta();
   st_ = State();
   stack_.clear();
   alpha_ = 1;
@@ -200,7 +201,6 @@ void Canvas::clipRect(double x, double y, double w, double h) { c.clip_to_rect(B
 // Large pictures drawn axis-aligned at a fixed size (backgrounds, panels, bosses) are scaled once and then
 // copied 1:1, which costs a fraction of scaling them every frame.
 bool Canvas::blitScaled(const Img& im, double dx, double dy, double dw, double dh) {
-  if (scale_ != 1) return false;
   const BLMatrix2D& m = c.final_transform();
   if (m.m01 != 0 || m.m10 != 0 || m.m00 <= 0 || m.m11 <= 0) return false;
   double sw = dw * m.m00, sh = dh * m.m11;
@@ -339,18 +339,20 @@ void Canvas::drawText(const std::string& s, double x, double y, bool stroke) {
   bool solid = fs.to_rgba32(&col) == BL_SUCCESS;
   double lw = stroke ? c.stroke_width() : 0;
   int mode = stroke ? 2 : 1;
-  if (scale_ != 1 || !solid || m.m01 != 0 || m.m10 != 0 || m.m00 != 1 || m.m11 != 1) { textRuns(s, x, y, mode, nullptr); return; }
-  char kb[120];
-  std::snprintf(kb, sizeof kb, "|%d|%d|%.2f|%d|%08x|%d|%.2f", (int)st_.fam, st_.weight, st_.size, (int)st_.base, col.value, mode, lw);
+  // cached when the text is drawn without rotation or scaling of its own (the picture may have any resolution)
+  double k = scale_;
+  if (!solid || m.m01 != 0 || m.m10 != 0 || std::fabs(m.m00 - k) > 1e-9 || std::fabs(m.m11 - k) > 1e-9) { textRuns(s, x, y, mode, nullptr); return; }
+  char kb[140];
+  std::snprintf(kb, sizeof kb, "|%d|%d|%.2f|%d|%08x|%d|%.2f|%.4f", (int)st_.fam, st_.weight, st_.size, (int)st_.base, col.value, mode, lw, k);
   std::string key = s + kb;
   auto it = textCache.find(key);
   if (it == textCache.end()) {
     double w = measureText(s);
-    int pad = 3 + (int)std::ceil(lw / 2), iw = (int)std::ceil(w) + pad * 2, ih = (int)std::ceil(st_.size * 1.7) + pad * 2;
-    if (iw <= 0 || iw > 4096 || ih > 1024) { textRuns(s, x, y, mode, nullptr); return; }
+    int pad = 3 + (int)std::ceil(lw * k / 2), iw = (int)std::ceil(w * k) + pad * 2, ih = (int)std::ceil(st_.size * 1.7 * k) + pad * 2;
+    if (iw <= 0 || iw > 8192 || ih > 2048) { textRuns(s, x, y, mode, nullptr); return; }
     BLImage img(iw, ih, BL_FORMAT_PRGB32);
     Canvas tmp;
-    tmp.c.begin(img);
+    tmp.begin(img, k, 0);
     tmp.c.clear_all();
     tmp.st_ = st_;
     tmp.st_.shadowBlur = 0;
@@ -362,8 +364,8 @@ void Canvas::drawText(const std::string& s, double x, double y, bool stroke) {
       tmp.c.set_stroke_caps(BL_STROKE_CAP_ROUND);
     } else tmp.c.set_fill_style(col);
     double oy = st_.base == Baseline::Middle ? ih / 2.0 : st_.base == Baseline::Top ? (double)pad : ih * 0.72;
-    tmp.textRuns(s, pad, oy, mode, nullptr);
-    tmp.c.end();
+    tmp.textRuns(s, pad / k, oy / k, mode, nullptr);
+    tmp.end();
     if (textCache.size() > 600) {
       std::vector<std::pair<uint64_t, std::string>> v;
       for (auto& e : textCache) v.push_back({e.second.used, e.first});
@@ -375,7 +377,7 @@ void Canvas::drawText(const std::string& s, double x, double y, bool stroke) {
   TextEntry& e = it->second;
   e.used = ++textClock;
   double bx = st_.align == Align::Center ? x - e.w / 2 : st_.align == Align::Right ? x - e.w : x;
-  double px = bx - e.ox + m.m20, py = y - e.oy + m.m21;
+  double px = m.m00 * bx + m.m20 - e.ox, py = m.m11 * y + m.m21 - e.oy;
   c.save(); c.reset_transform();
   c.blit_image(BLPointI((int)std::floor(px + 0.5), (int)std::floor(py + 0.5)), e.img);
   c.restore();

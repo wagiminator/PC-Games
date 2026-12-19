@@ -113,15 +113,19 @@ static void icon(Canvas& c, const std::string& key, float x, float y, float size
 static const float* F(const std::string& key) { static const float zero[4] = {0, 0, 1, 1}; const float* r = Gfx::rect(key); return r ? r : zero; }
 
 /* ---------- scenery (static layer per day) ---------- */
+// one picture per day at the resolution of the screen (sceneK: pixels per logical pixel); only the two used last are kept
 static Img scenes[12];
+static double sceneK[12];
+static int sceneUse[12], sceneClock = 0;
 static void rr(Canvas& g, float x, float y, float w, float h, float r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
-static void buildScene(int day) {
+static void buildScene(int day, double k) {
   Layout L = layoutOf(day);
   Img& im = scenes[day];
-  im.img.create((int)W, (int)H, BL_FORMAT_PRGB32);
-  im.w = W; im.h = H;
+  im.img.create((int)std::lround(W * k), (int)std::lround(H * k), BL_FORMAT_PRGB32);
+  im.w = W; im.h = H; im.dropScaled();
+  sceneK[day] = k;
   Canvas g;
-  g.begin(im.img, 1.0);
+  g.begin(im.img, k);
   g.smoothing(true);
   const Img& bg = Gfx::bg(L.AP->bg);
   if (bg.ok()) g.drawImage(bg, 0, 0, W, H); else { static const char* C[3] = {"#7cc850", "#e0a060", "#e8f0f8"}; g.fillStyle(C[L.AP->bg]); g.fillRect(0, 0, W, H); }
@@ -159,7 +163,17 @@ static void buildScene(int day) {
   for (auto& s : L.stations) spr(g, s.kind == "gate" ? "gate" : s.kind == "fuel" ? "fuel" : "hangar", s.x, BUILD_Y, s.kind == "gate" ? 0.95f : 0.88f);
   g.end();
 }
-static const Img& scene() { int d = run ? run->day : 0; if (!scenes[d].ok()) buildScene(d); return scenes[d]; }
+static const Img& scene(double k) {
+  int d = run ? run->day : 0;
+  if (!scenes[d].ok() || sceneK[d] != k) {
+    buildScene(d, k);
+    int other = -1;
+    for (int i = 0; i < 12; i++) if (i != d && scenes[i].ok() && (other < 0 || sceneUse[i] > sceneUse[other])) other = i;
+    for (int i = 0; i < 12; i++) if (i != d && i != other) scenes[i] = Img();
+  }
+  sceneUse[d] = ++sceneClock;
+  return scenes[d];
+}
 // menus and title: an airport with a few planes flying by
 struct Flyer { std::string type; int col; float x, y, sp, dir; };
 static std::vector<Flyer> flyers;
@@ -575,7 +589,7 @@ static void drawTargets(Canvas& ctx, float t) {
 }
 static void drawHUD(Canvas& ctx, float t);
 static void drawGame(Canvas& ctx, float t) {
-  ctx.drawImage(scene(), 0, 0);
+  ctx.drawImage(scene(ctx.scale()), 0, 0);
   drawTargets(ctx, t);
   std::vector<PlaneP> ground, air;
   for (auto& p : planes) (p->alt <= 1 ? ground : air).push_back(p);
@@ -596,10 +610,7 @@ static void drawGame(Canvas& ctx, float t) {
   }
   drawHUD(ctx, t);
   if (I::lastDevice != "mouse") {
-    ctx.save(); ctx.translate(cursorX, cursorY);
-    ctx.fillStyle("#ffffff"); ctx.strokeStyle(OUT); ctx.lineWidth(3);
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 26); ctx.lineTo(7, 20); ctx.lineTo(12, 31); ctx.lineTo(17, 29); ctx.lineTo(12, 18); ctx.lineTo(21, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.restore();
+    Ptr::pointer(ctx, cursorX, cursorY);
   }
 }
 static void drawHUD(Canvas& ctx, float t) {
@@ -646,7 +657,7 @@ struct Intro : State {
   void input(float) override { if (t > 0.6f && tapped()) t = 99; }
   void update(float dt) override { t += dt; if (t > 3.2f) Main::setState("play"); }
   void draw(Canvas& ctx) override {
-    ctx.drawImage(scene(), 0, 0);
+    ctx.drawImage(scene(ctx.scale()), 0, 0);
     float k = std::min(1.f, t * 3);
     const Day& d = DAYS[run->day];
     ctx.save(); ctx.translate(W / 2, H / 2 - 40); ctx.scale(k, k);
@@ -731,7 +742,7 @@ struct DayOver : State {
   }
   void update(float dt) override { t += dt; }
   void draw(Canvas& ctx) override {
-    ctx.drawImage(scene(), 0, 0); ctx.fillStyle("rgba(10,25,60,0.45)"); ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(scene(ctx.scale()), 0, 0); ctx.fillStyle("rgba(10,25,60,0.45)"); ctx.fillRect(0, 0, W, H);
     UI::txt(ctx, pass ? "DAY COMPLETE!" : "GOAL MISSED!", W / 2, 96, 76, pass ? "#ffd23a" : "#ff7a6a");
     for (int i = 0; i < 2; i++) {
       bool on = i < st; float k = U::clamp((t - 0.4f - i * 0.35f) * 4, 0, 1);
@@ -791,7 +802,7 @@ struct GameOver : State {
   void input(float) override { if (t > 1.5f && tapped()) UI::finishRun(); }
   void update(float dt) override { t += dt; if (t > 9) UI::finishRun(); }
   void draw(Canvas& ctx) override {
-    ctx.drawImage(scene(), 0, 0); ctx.fillStyle("rgba(10,20,50,0.55)"); ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(scene(ctx.scale()), 0, 0); ctx.fillStyle("rgba(10,20,50,0.55)"); ctx.fillRect(0, 0, W, H);
     UI::txt(ctx, "AIRPORT CLOSED", W / 2, 220, 90, "#ff7a6a");
     UI::txt(ctx, "SCORE " + U::fmt((double)run->score), W / 2, 330, 48, "#ffffff");
     UI::bodyText(ctx, std::to_string(run->served) + " planes served · " + std::to_string(run->matches) + " colour matches · reached day " + std::to_string(run->day + 1), W / 2, 392, 26, "#e4f2ff");
@@ -822,13 +833,16 @@ struct Ending : State {
 std::string stageLabel() { return run->won ? "ALL" : std::to_string(run->day + 1); }
 void onCheat(bool on) { if (on && run) run->cheated = true; }
 void pausePlay() { if (play && Main::state == "play") play->pause(); }
+bool paused() {
+  if (Main::state == "play") return play && play->paused;
+  return (Main::state == "options" || Main::state == "controls") && UI::fromPlay();
+}
 bool playing() { return play && Main::state == "play" && !play->paused; }
 
 void initGame() {
   for (auto& d : DAYS) { static int i = 0; static const long long G[12] = {3000, 3500, 4000, 4500, 5000, 5500, 6000, 7000, 7500, 8000, 8500, 9000}; d.goal = G[i++]; d.expert = jround(d.goal * 1.4 / 100) * 100; }
   static const char* FT[5] = {"prop", "jet", "jumbo", "cargo", "jet"};
   for (int i = 0; i < 5; i++) flyers.push_back({FT[i], i % 4, U::random() * W, 90.f + i * 70, 60.f + i * 18, i % 2 ? -1.f : 1.f});
-  for (int d = 0; d < 12; d++) buildScene(d);
   play = new PlayState();
   registerState("intro", new Intro());
   registerState("play", play);
@@ -930,4 +944,16 @@ void autopilot(float dt) {
   }
 }
 }  // namespace Test
+/* ---------- the pointer: white with the airport's signal-yellow stripe and a soft shadow ---------- */
+namespace Ptr {
+void pointer(Canvas& c, double x, double y) {
+  c.save(); c.translate(x, y);
+  auto shape = [&] { c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 27); c.lineTo(7, 21); c.lineTo(12.5, 32); c.lineTo(18.5, 29.5); c.lineTo(13, 18.5); c.lineTo(22, 18.5); c.closePath(); };
+  c.save(); c.translate(2.5, 3); shape(); c.fillStyle("rgba(0,0,0,0.35)"); c.fill(); c.restore();
+  shape(); c.fillStyle("#ffffff"); c.fill();
+  c.beginPath(); c.moveTo(4.6, 9); c.lineTo(4.6, 19.5); c.lineCap(BL_STROKE_CAP_ROUND); c.lineWidth(3); c.strokeStyle("#ffd23a"); c.stroke();
+  shape(); c.lineJoin(BL_STROKE_JOIN_ROUND); c.lineWidth(3.2); c.strokeStyle(OUT); c.stroke();
+  c.restore();
+}
+}  // namespace Ptr
 }  // namespace RR

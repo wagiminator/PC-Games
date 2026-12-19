@@ -68,6 +68,8 @@ bool loadFonts(const std::string& dir) {
       ok &= faces.face[f][i].create_from_file((dir + "/" + names[f][i]).c_str()) == BL_SUCCESS;
       faces.face[f][i].get_character_coverage(&faces.cover[f][i]);
     }
+  // symbols the fonts do not have (∞): the browser falls back to a system font, here DejaVu Sans Bold
+  faces.fallback.create_from_file((dir + "/DejaVuSans-Bold-symbols.ttf").c_str());
   faces.ok = ok;
   return ok;
 }

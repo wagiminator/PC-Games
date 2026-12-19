@@ -63,7 +63,16 @@ void toggleFullscreen() {
   Store::setBool("fullscreen", fs);
 }
 void quit() { running = false; }
-void setCursor(bool visible) { if (!window) return; if (visible) SDL_ShowCursor(); else SDL_HideCursor(); }
+// the state says whether the pointer belongs on the screen; it shows when the mouse was used last (keyboard and gamepad
+// move a pointer that the game draws itself)
+static bool wantCursor = true, cursorShown = true;
+void setCursor(bool visible) { wantCursor = visible; }
+void applyCursor() {
+  bool show = wantCursor && I::lastDevice == "mouse";
+  if (!window || show == cursorShown) return;
+  cursorShown = show;
+  if (show) SDL_ShowCursor(); else SDL_HideCursor();
+}
 double clock() { return SDL_GetTicksNS() / 1e9 - clockStart; }
 struct Timer { float t; std::function<void()> fn; };
 static std::vector<Timer> timers;
@@ -77,6 +86,55 @@ void runTimers(float dt) {
   for (auto& f : due) f();
 }
 }  // namespace Main
+
+/* ---------- the game's own, larger mouse pointer as a hardware cursor (no lag behind the mouse) ---------- */
+static SDL_Cursor* gameCursor = nullptr;
+static int cursorKey = 0;
+// a picture of the pointer at k pixels per logical pixel, as an SDL surface with straight alpha
+static SDL_Surface* cursorSurface(double k) {
+  const double pad = 2;
+  int w = (int)std::ceil((GS::D::POINTER_W + pad * 2) * k), h = (int)std::ceil((GS::D::POINTER_H + pad * 2) * k);
+  BLImage img(w, h, BL_FORMAT_PRGB32);
+  Canvas c;
+  c.begin(img, k, 0);
+  c.c.clear_all();
+  GS::D::pointer(c, pad, pad);
+  c.end();
+  BLImageData d;
+  img.get_data(&d);
+  SDL_Surface* s = SDL_CreateSurface(w, h, SDL_PIXELFORMAT_ARGB8888);
+  if (!s) return nullptr;
+  for (int y = 0; y < h; y++) {
+    const uint32_t* src = (const uint32_t*)((const uint8_t*)d.pixel_data + (size_t)y * d.stride);
+    uint32_t* dst = (uint32_t*)((uint8_t*)s->pixels + (size_t)y * s->pitch);
+    for (int x = 0; x < w; x++) {
+      uint32_t p = src[x], a = p >> 24;
+      dst[x] = a == 0 ? 0 : a == 255 ? p : (a << 24) | (std::min(255u, ((p >> 16) & 255) * 255 / a) << 16) | (std::min(255u, ((p >> 8) & 255) * 255 / a) << 8) | std::min(255u, (p & 255) * 255 / a);
+    }
+  }
+  return s;
+}
+// the pointer grows with the game on the screen: built again when the scale changes
+static void updateCursor() {
+  if (!window || dst.w <= 0) return;
+  int ww, wh, pw, ph;
+  SDL_GetWindowSize(window, &ww, &wh);
+  SDL_GetWindowSizeInPixels(window, &pw, &ph);
+  double density = ww > 0 ? (double)pw / ww : 1;
+  double kPix = std::max(0.75, (double)dst.w / W), kPt = kPix / density;
+  int key = (int)std::lround(kPix * 100) * 1000 + (int)std::lround(density * 100);
+  if (key == cursorKey) return;
+  cursorKey = key;
+  SDL_Surface* base = cursorSurface(kPt);
+  if (!base) return;
+  if (density > 1.01) { SDL_Surface* hi = cursorSurface(kPix); if (hi) { SDL_AddSurfaceAlternateImage(base, hi); SDL_DestroySurface(hi); } }
+  SDL_Cursor* cur = SDL_CreateColorCursor(base, (int)std::lround(2 * kPt), (int)std::lround(2 * kPt));
+  SDL_DestroySurface(base);
+  if (!cur) return;
+  SDL_SetCursor(cur);
+  if (gameCursor) SDL_DestroyCursor(gameCursor);
+  gameCursor = cur;
+}
 
 // window pixels -> game pixels
 static void toLogical(float x, float y, float& lx, float& ly) {
@@ -94,8 +152,33 @@ static void toLogical(float x, float y, float& lx, float& ly) {
 /* ---------- drawing a frame ---------- */
 static BLImage frame;
 static Canvas canvas;
+/* the game is drawn in logical pixels (1280x720, as in the browser) into a picture at the resolution of the screen or
+   window, at most 2560x1440 (the browser version's limit); if frames take too long, the resolution goes down in steps.
+   settings.txt: renderScale=0 (automatic) or a fixed 1 to 2 */
+static double renderScale = 1, autoCap = 2;
+static int frameW = 0, frameH = 0;
+static void setRenderScale(double k) {
+  int pw = (int)std::lround(W * k), ph = (int)std::lround(H * k);
+  if (pw == frameW && ph == frameH) return;
+  frameW = pw; frameH = ph;
+  renderScale = (double)pw / W;
+  frame.create(pw, ph, BL_FORMAT_PRGB32);
+  if (renderer) {
+    if (frameTex) SDL_DestroyTexture(frameTex);
+    frameTex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, pw, ph);
+    SDL_SetTextureBlendMode(frameTex, SDL_BLENDMODE_NONE);
+    SDL_SetTextureScaleMode(frameTex, SDL_SCALEMODE_LINEAR);
+  }
+}
+// the resolution for an output of ow x oh pixels
+static double wantedScale(int ow, int oh) {
+  double fixed = Store::getNum("renderScale", 0);
+  if (fixed >= 1) return std::min(2.0, fixed);
+  double fit = std::min(ow / (double)W, oh / (double)H);
+  return std::max(1.0, std::min(autoCap, fit));
+}
 static void renderFrame() {
-  canvas.begin(frame, 1.0, 2);
+  canvas.begin(frame, renderScale, 2);
   canvas.smoothing(true);
   canvas.c.fill_all(BLRgba32(0xFF000000));
   if (cur) {
@@ -119,6 +202,9 @@ static void present() {
   SDL_RenderClear(renderer);
   SDL_RenderTexture(renderer, frameTex, nullptr, &dst);
   SDL_RenderPresent(renderer);
+  updateCursor();
+  // the next frame at the resolution of the output (changes take effect from the next frame)
+  setRenderScale(wantedScale(ow, oh));
 }
 
 static void globalKeys() {
@@ -175,6 +261,7 @@ void stage(int L);
 // --mini ID, --puzzle ID, --surv ID (start that level), --unlock, --auto (an autopilot plays), --god, --press KEY@seconds,
 // --click X,Y@seconds, --move X,Y@seconds, --seconds N, --every N, --shot file.png, --prof, --seed N, --kind K (argument of --state)
 static int testMode(int argc, char** argv) {
+  setRenderScale(1);
   std::string out = "shot.png", start = "title", kind, mini, puzzle, surv, scene, song;
   std::vector<std::pair<std::string, float>> sfxAt;
   double seconds = 2;
@@ -210,6 +297,7 @@ static int testMode(int argc, char** argv) {
       std::string v = next(); size_t cm = v.find(','), at = v.find('@');
       clicks.push_back({std::stof(v.substr(0, cm)), std::stof(v.substr(cm + 1)), at == std::string::npos ? 0.f : std::stof(v.substr(at + 1)), a == "--move"});
     }
+    else if (a == "--scale") setRenderScale(std::stod(next()));
     else if (a == "--every") every = std::max(1, std::stoi(next()));
     else if (a == "--prof") Prof::on = true;
     else if (a == "--seed") U::rngEngine.seed((unsigned)std::stoul(next()));
@@ -266,7 +354,6 @@ int main(int argc, char** argv) {
   Store::init(prefDir());
   std::string data = dataDir();
   if (!loadFonts(data + "/fonts")) std::fprintf(stderr, "fonts missing in %s/fonts\n", data.c_str());
-  frame.create((int)W, (int)H, BL_FORMAT_PRGB32);
   GS::initPlants();
   GS::initZombies();
   GS::initLevels();
@@ -292,9 +379,12 @@ int main(int argc, char** argv) {
   renderer = SDL_CreateRenderer(window, nullptr);
   if (!renderer) { std::fprintf(stderr, "renderer: %s\n", SDL_GetError()); return 1; }
   SDL_SetRenderVSync(renderer, 1);
-  frameTex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, (int)W, (int)H);
-  SDL_SetTextureBlendMode(frameTex, SDL_BLENDMODE_NONE);
-  SDL_SetTextureScaleMode(frameTex, SDL_SCALEMODE_LINEAR);
+  {
+    int ow = 1280, oh = 720;
+    SDL_GetCurrentRenderOutputSize(renderer, &ow, &oh);
+    frameW = frameH = 0;
+    setRenderScale(wantedScale(ow, oh));
+  }
   {
     // window icon (the Faenza-style game icon); Blend2D keeps premultiplied pixels, SDL wants straight alpha
     BLImage icon;
@@ -329,7 +419,10 @@ int main(int argc, char** argv) {
     if (cap >= 30 && cap < hz) { hz = cap; limiter = true; }
     return 1.0 / std::min(hz, 240.f);
   };
-  double framePeriod = period(), loopAcc = 0;
+  bool screenAwake = false;
+  SDL_EnableScreenSaver();
+  double framePeriod = period(), loopAcc = 0, renderAcc = 0;
+  int renderN = 0;
   int loopN = 0;
   Uint64 frameStart = SDL_GetPerformanceCounter();
   while (running) {
@@ -349,15 +442,31 @@ int main(int argc, char** argv) {
     if (dt < 0) dt = 0;
     frameInput((float)dt);
     steps(dt);
-    // keep the screen awake while playing (gamepad input does not reset the screen saver), if the option is on
-    if (Main::keepAwake && Main::state == "play") SDL_DisableScreenSaver(); else SDL_EnableScreenSaver();
+    Main::applyCursor();
+    // keep the screen awake everywhere except in the pause, if the option is on (gamepad input does not reset the screen saver)
+    bool awake = Main::keepAwake && !GS::UI::paused();
+    if (awake != screenAwake) { screenAwake = awake; if (awake) SDL_DisableScreenSaver(); else SDL_EnableScreenSaver(); }
     bool minimized = SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED;
-    if (!minimized) { renderFrame(); present(); }
+    if (!minimized) {
+      Uint64 r0 = SDL_GetPerformanceCounter();
+      renderFrame();
+      renderAcc += (SDL_GetPerformanceCounter() - r0) / freq;
+      renderN++;
+      present();
+    }
     I::endFrame();
     loopAcc += dt; loopN++;
     if (loopN == 120) {
       framePeriod = period();
       if (loopAcc / loopN < framePeriod * 0.85) limiter = true;
+      // automatic resolution: when drawing takes most of the frame, go down a quarter step (not below 1280x720)
+      double avgRender = renderN ? renderAcc / renderN : 0;
+      if (Store::getNum("renderScale", 0) < 1 && avgRender > framePeriod * 0.7 && renderScale > 1.01) {
+        autoCap = std::max(1.0, std::ceil(renderScale * 4 - 1.01) / 4);
+        if (SDL_getenv("GS_FPS")) SDL_Log("drawing takes %.1f ms: resolution down to %.2f", avgRender * 1000, autoCap);
+      }
+      if (SDL_getenv("GS_FPS")) SDL_Log("render %.2f ms at %dx%d", avgRender * 1000, frameW, frameH);
+      renderAcc = 0; renderN = 0;
       if (SDL_getenv("GS_FPS")) SDL_Log("fps %.1f limiter %d renderer %s", loopN / loopAcc, (int)limiter, SDL_GetRendererName(renderer));
       loopAcc = 0; loopN = 0;
     }

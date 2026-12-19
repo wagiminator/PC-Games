@@ -294,6 +294,8 @@ int main(int argc, char** argv) {
     if (cap >= 30 && cap < hz) { hz = cap; limiter = true; }
     return 1.0 / std::min(hz, 240.f);
   };
+  bool screenAwake = false;
+  SDL_EnableScreenSaver();
   double framePeriod = period(), loopAcc = 0;
   int loopN = 0;
   Uint64 frameStart = SDL_GetPerformanceCounter();
@@ -313,8 +315,9 @@ int main(int argc, char** argv) {
     int n = 0;
     while (acc >= STEP && n < 5) { step(); acc -= STEP; n++; }
     if (n == 5) acc = 0;
-    // keep the screen awake outside the title (gamepad input does not reset the screen saver)
-    if (Main::state != "title") SDL_DisableScreenSaver(); else SDL_EnableScreenSaver();
+    // keep the screen awake everywhere except in the pause (gamepad input does not reset the screen saver)
+    bool awake = !UI::fightPaused();
+    if (awake != screenAwake) { screenAwake = awake; if (awake) SDL_DisableScreenSaver(); else SDL_EnableScreenSaver(); }
     bool minimized = SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED;
     if (!minimized) { renderFrame(); present(); }
     loopAcc += dt; loopN++;

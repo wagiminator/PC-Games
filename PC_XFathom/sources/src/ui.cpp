@@ -269,6 +269,7 @@ struct Story : State {
 
 /* ---------- options ---------- */
 static std::string bars(int n) { std::string s; for (int i = 0; i < 10; i++) s += i < n ? "\xE2\x96\xAE" : "\xE2\x96\xAF"; return s; }
+static bool optionsFromPlay = false;
 struct Options : State {
   float t = 0;
   std::string back = "title";
@@ -289,7 +290,7 @@ struct Options : State {
     menu.items = {mu, so, vo, sc, sh, fs, item("BACK", [this] { leave(); })};
     menu.x = W / 2; menu.y = 158; menu.w = 560; menu.h = 46; menu.gap = 8;
   }
-  void enter(const StateArg& a) override { t = 0; back = a.back.empty() ? "title" : a.back; menu.sel = 0; }
+  void enter(const StateArg& a) override { t = 0; back = a.back.empty() ? "title" : a.back; menu.sel = 0; optionsFromPlay = back == "play"; }
   void leave() { StateArg a; if (back == "play") { a.resume = true; Main::setState("play", a); } else Main::setState(back); }
   void input(float) override { if (I::hit("back")) { A::sfx("menuBack"); leave(); return; } menuInput(menu); }
   void update(float dt) override { t += dt; if (back != "play") backdrop.update(dt); }
@@ -927,7 +928,11 @@ struct Play : State {
   }
 };
 void pausePlay() { auto* p = dynamic_cast<Play*>(stateMap()["play"].get()); if (p && Main::state == "play") p->pause(); }
-bool playPaused() { auto* p = dynamic_cast<Play*>(stateMap()["play"].get()); return p && p->paused; }
+bool playPaused() {
+  if (Main::state == "options") return optionsFromPlay;  // options opened from the pause menu
+  if (Main::state != "play") return false;
+  auto* p = dynamic_cast<Play*>(stateMap()["play"].get()); return p && p->paused;
+}
 
 /* ---------- game over, victory, name entry ---------- */
 static void afterGame() {

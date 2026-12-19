@@ -71,11 +71,7 @@ bool load(const std::string& dir) {
       if (fl.img.read_from_file((dir + "/img/" + file).c_str()) != BL_SUCCESS) continue;
       fl.img.convert(BL_FORMAT_PRGB32);
       fl.w = (float)fl.img.width(); fl.h = (float)fl.img.height(); fl.top = top;
-      // drawn across the width of the screen: scaled once
-      float k = W / fl.w;
-      fl.scaled.img = scaledCopy(fl.img, (int)W, (int)std::lround(fl.h * k));
-      fl.scaled.w = W; fl.scaled.h = (float)fl.scaled.img.height();
-      fl.img.reset();  // only the scaled copy is drawn
+      // drawn across the width of the screen: scaled at the resolution of the screen when first drawn
     } else if (kind == "frame") {
       Frame fr;
       in >> name >> fr.atlas >> fr.sx >> fr.sy >> fr.sw >> fr.sh >> fr.dx >> fr.dy >> fr.dw >> fr.dh;
@@ -190,8 +186,13 @@ void oyster(Canvas& c, float x, float y, float open, bool pearl, float t) {
 // painted seabed strip: its solid ground line sits just above the old sand line
 void floor(Canvas& c, int wi) {
   Floor& fl = floors[wi];
-  if (fl.scaled.img.is_empty()) return;
+  if (fl.img.is_empty()) return;
   float k = W / fl.w, top = FLOOR - 18 - fl.top * k;
+  double K = c.scale();
+  if (fl.scaled.img.is_empty() || fl.scaled.w != W || std::fabs(fl.scaled.img.width() - W * K) > 0.5) {
+    fl.scaled.img = scaledCopy(fl.img, (int)std::lround(W * K), (int)std::lround(fl.h * k * K));
+    fl.scaled.w = W; fl.scaled.h = (float)(fl.scaled.img.height() / K); fl.scaled.dropScaled();
+  }
   c.drawImage(fl.scaled, 0, top, W, std::max(fl.h * k, H - top + 2));
 }
 // the clawed frog: one sprite per pose, anchored at its centre of mass
@@ -211,7 +212,7 @@ void backdrop(Canvas& g, int wi) {
   if (wi == 2 && !wreck.is_empty()) {
     float w = 860, h = w * wreck.height() / wreck.width();
     Img cv;
-    cv.img = scaledCopy(wreck, (int)std::lround(w), (int)std::lround(h));
+    cv.img = scaledCopy(wreck, (int)std::lround(w * g.scale()), (int)std::lround(h * g.scale()));
     cv.w = w; cv.h = h;
     {
       BLContext t(cv.img);
@@ -223,7 +224,7 @@ void backdrop(Canvas& g, int wi) {
   } else if (wi == 3 && !ice.is_empty()) {
     float h = (W * ice.height() / ice.width()) * 0.8f;
     Img im;
-    im.img = scaledCopy(ice, (int)W, (int)std::lround(h));
+    im.img = scaledCopy(ice, (int)std::lround(W * g.scale()), (int)std::lround(h * g.scale()));
     im.w = W; im.h = h;
     g.save(); g.globalAlpha(0.92); g.drawImage(im, 0, 22, W, h); g.restore();
   }
@@ -232,10 +233,12 @@ static const char* PLANT[5] = {"plant_grass", "plant_kelp", "plant_brown", nullp
 // each plant is pre-rendered once at its screen size (the back row of the kelp forest also darkened),
 // then drawn in sheared bands so the stem bends smoothly without steps
 static std::unordered_map<std::string, BLImage> plantCache;
-static const BLImage& plantImage(const Frame& f, const std::string& key, float w, float h, bool far) {
-  std::string k = key + "|" + std::to_string((int)std::lround(h)) + "|" + (far ? "1" : "0");
+static const BLImage& plantImage(const Frame& f, const std::string& key, float w, float h, bool far, double K) {
+  std::string k = key + "|" + std::to_string((int)std::lround(h)) + "|" + (far ? "1" : "0") + "|" + std::to_string((int)std::lround(K * 100));
   auto it = plantCache.find(k);
   if (it != plantCache.end()) return it->second;
+  if (plantCache.size() > 64) plantCache.clear();
+  w *= (float)K; h *= (float)K;  // at the resolution of the screen
   BLImage cv((int)std::ceil(w) + 2, (int)std::ceil(h) + 2, BL_FORMAT_PRGB32);
   BLContext g(cv);
   g.clear_all();
@@ -255,8 +258,9 @@ void kelp(Canvas& c, float x, float y, float h, float t, int i, int wi) {
   bool far = wi == 1 && i % 2;  // the kelp forest gets a smaller, darker back row
   if (far) h *= 0.62f;
   float w = h * (f.sw / f.sh);
-  const BLImage& im = plantImage(f, key, w, h, far);
-  float iw = (float)im.width(), ih = (float)im.height();
+  const float K = (float)c.scale();
+  const BLImage& im = plantImage(f, key, w, h, far, K);
+  float iw = (float)im.width(), ih = (float)im.height();  // pixels: K per logical pixel
   float amp = std::min(26.f, h * 0.12f), bh = (h + 2) / 8;
   const int N = 8;
   auto off = [&](float u) { return std::sin(t * 1.1f + i * 1.7f + u * 2.4f) * amp * u * u; };  // u: 0 at the root, 1 at the tip
@@ -266,10 +270,10 @@ void kelp(Canvas& c, float x, float y, float h, float t, int i, int wi) {
     float y0 = -(h + 1) + k * bh, u1 = 1 - (float)k / N, u0 = 1 - (float)(k + 1) / N;  // band from the tip downwards
     float o1 = off(u1), o0 = off(u0), sh = (o0 - o1) / bh;
     // rows k*bh .. k*bh + bh (+1 overlap) of the picture, drawn 1:1 at y0 in the sheared frame
-    int s0 = (int)std::floor(k * bh), s1 = std::min((int)ih, (int)std::ceil(k * bh + bh + (k < N - 1 ? 1 : 0)));
+    int s0 = (int)std::floor(k * bh * K), s1 = std::min((int)ih, (int)std::ceil((k * bh + bh + (k < N - 1 ? 1 : 0)) * K));
     if (s1 <= s0) continue;
     c.save(); c.transform(1, 0, sh, 1, o1 - sh * y0, 0);
-    c.c.blit_image(BLRect(-iw / 2, -(h + 1) + s0, iw, s1 - s0), im, BLRectI(0, s0, (int)iw, s1 - s0));
+    c.c.blit_image(BLRect(-iw / K / 2, -(h + 1) + s0 / K, iw / K, (s1 - s0) / K), im, BLRectI(0, s0, (int)iw, s1 - s0));
     c.restore();
   }
   c.restore();

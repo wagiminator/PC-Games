@@ -290,6 +290,7 @@ static std::string bars(int n) { std::string s; for (int i = 0; i < 10; i++) s +
 struct Play;
 static Play* playState = nullptr;
 static void drawPlayWorld(Canvas& ctx);
+static bool optionsFromPlay = false;
 struct Options : State {
   float t = 0;
   std::string back = "title";
@@ -310,7 +311,7 @@ struct Options : State {
     menu.items = {m, s, v, sh, sc, fs, item("BACK", [this] { leave(); })};
     menu.x = W / 2; menu.y = 210; menu.w = 560; menu.h = 46; menu.gap = 8;
   }
-  void enter(const StateArg& a) override { t = 0; back = a.back.empty() ? "title" : a.back; menu.sel = 0; }
+  void enter(const StateArg& a) override { t = 0; back = a.back.empty() ? "title" : a.back; menu.sel = 0; optionsFromPlay = back == "play"; }
   void leave() { if (back == "play") { StateArg a; a.resume = true; Main::setState("play", a); } else Main::setState(back); }
   void input(float) override { if (I::hit("back")) { A::sfx("menuBack"); leave(); return; } menuInput(menu); }
   void update(float dt) override { t += dt; if (back != "play") backdrop.update(dt); }
@@ -589,10 +590,11 @@ struct Shop : State {
       float qx = px + 16, qy = 96, qw = pw - 32, qh = 196, bob = talk > 0 ? std::fabs(std::sin(t * 14)) * 3 : 0;
       // drawn into a small picture whose corners are cut round (the browser clips to a rounded rectangle)
       static Img q;
-      if (!q.ok()) { q.w = qw; q.h = qh; q.img.create((int)qw, (int)qh, BL_FORMAT_PRGB32); }
+      double k = ctx.scale();  // at the resolution of the screen
+      if (!q.ok() || q.pw() != (int)std::lround(qw * k)) { q.w = qw; q.h = qh; q.img.create((int)std::lround(qw * k), (int)std::lround(qh * k), BL_FORMAT_PRGB32); q.dropScaled(); }
       {
         Canvas qc;
-        qc.begin(q.img, 1.0);
+        qc.begin(q.img, k);
         qc.c.clear_all();
         float sw = 480 * 0.5f, sh = sw * (qh / qw);
         qc.drawImage(*shopPic, 400, 150 - bob * 0.5f, sw, sh, 0, 0, qw, qh);
@@ -657,14 +659,18 @@ static void drawSidePanels(Canvas& ctx) {
   auto& PR = Gfx::PANEL_R;
   float rx0 = PX + G::PW;
   // the panel pictures with their glass screens and the logo do not change: composed once
+  // (at the resolution of the screen)
   static Img panelImg[2];
-  if (!panelImg[0].ok()) {
+  static double panelK = 0;
+  if (!panelImg[0].ok() || panelK != ctx.scale()) {
+    panelK = ctx.scale();
     for (int side = 0; side < 2; side++) {
       Img& P = panelImg[side];
       P.w = PX; P.h = H;
-      P.img.create((int)PX, (int)H, BL_FORMAT_PRGB32);
+      P.img.create((int)std::lround(PX * panelK), (int)std::lround(H * panelK), BL_FORMAT_PRGB32);
+      P.dropScaled();
       Canvas pc;
-      pc.begin(P.img, 1.0);
+      pc.begin(P.img, panelK);
       pc.c.clear_all();
       auto pic = Gfx::bg.find(side ? "panelR" : "panelL");
       if (pic != Gfx::bg.end()) pc.drawImage(pic->second, 0, 0, PX, H);
@@ -1204,4 +1210,7 @@ void UI::init() {
 
 // for the main loop: pause when the window loses focus
 void pausePlay() { if (playState && Main::state == "play") playState->pause(); }
-bool playPaused() { return playState && playState->paused; }
+bool playPaused() {
+  if (Main::state == "play") return playState && playState->paused;
+  return Main::state == "options" && optionsFromPlay;  // options opened from the pause menu
+}

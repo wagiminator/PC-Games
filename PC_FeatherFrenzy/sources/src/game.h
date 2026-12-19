@@ -155,8 +155,11 @@ extern int shots, hits, ammo;
 extern bool reloading;
 extern Stats stats;
 // the painted layers of a level (cached; only the level being played and the menu backdrop stay)
-struct Pics { std::unique_ptr<Img> l[3]; };
-const Pics& layers(int level);
+struct Pics { std::unique_ptr<Img> l[3]; double k = 1; };  // k: pixels per logical pixel
+// the painted layers of a level at k pixels per logical pixel (rebuilt when k changes)
+const Pics& layers(int level, double k = 1);
+// draw the window of a layer that starts at sx (logical pixels)
+void drawLayer(Canvas& c, const Pics& p, int l, float sx);
 void dropLayers(int keep);
 void start(int idx);
 void update(float dt);

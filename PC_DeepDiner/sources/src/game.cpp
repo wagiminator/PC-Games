@@ -73,7 +73,10 @@ bool cheat = false;
 std::unique_ptr<Run> run;
 
 /* ---------- scenery: static layers rendered once per world, animated details every frame ---------- */
+// one picture per world at the resolution of the screen (sceneK: pixels per logical pixel); only the two used last are kept
 static Img scenes[5];
+static double sceneK[5];
+static int sceneUse[5], sceneClock = 0;
 static std::string shade(const char* hex, float k, float mixDark) {
   unsigned n = (unsigned)std::strtoul(hex + 1, nullptr, 16);
   auto f = [&](unsigned v) { return (int)std::lround(v * k * (1 - mixDark * 0.3f)); };
@@ -103,12 +106,13 @@ static void coral(Canvas& g, float x, float y, float h, const char* col, U::Rng&
   };
   branch(x, y, h * 0.4f, -U::PI / 2, 3);
 }
-static void buildScene(int wi) {
+static void buildScene(int wi, double k) {
   Img& im = scenes[wi];
-  im.img.create((int)W, (int)H, BL_FORMAT_PRGB32);
-  im.w = W; im.h = H;
+  im.img.create((int)std::lround(W * k), (int)std::lround(H * k), BL_FORMAT_PRGB32);
+  im.w = W; im.h = H; im.dropScaled();
+  sceneK[wi] = k;
   Canvas g;
-  g.begin(im.img, 1.0);
+  g.begin(im.img, k);
   g.smoothing(true);
   const World& Wd = WORLDS[wi];
   U::Rng r((uint32_t)(wi * 977 + 5));
@@ -166,7 +170,14 @@ void drawScene(Canvas& ctx, int wi, float t, bool menu) {
   (void)menu;
   Prof::Scope ps("scene");
   const World& Wd = WORLDS[wi];
-  if (!scenes[wi].ok()) buildScene(wi);
+  if (!scenes[wi].ok() || sceneK[wi] != ctx.scale()) {
+    buildScene(wi, ctx.scale());
+    // keep this one and the one used last before it
+    int other = -1;
+    for (int i = 0; i < 5; i++) if (i != wi && scenes[i].ok() && (other < 0 || sceneUse[i] > sceneUse[other])) other = i;
+    for (int i = 0; i < 5; i++) if (i != wi && i != other) scenes[i] = Img();
+  }
+  sceneUse[wi] = ++sceneClock;
   ctx.drawImage(scenes[wi], 0, 0, W, H);
   // background schools of tiny fish
   ctx.save(); ctx.globalAlpha(wi == 4 ? 0.25 : 0.35);
@@ -952,6 +963,10 @@ struct Ending : State {
 
 std::string stageLabel() { return run->won ? "ALL" : std::to_string(run->level + 1); }
 void onCheat(bool on) { if (on && run) run->cheated = true; }
+bool paused() {
+  if (Main::state == "play") return play && play->paused;
+  return (Main::state == "options" || Main::state == "controls") && UI::fromPlay();
+}
 void pausePlay() { if (play && Main::state == "play") play->pause(); }
 
 void initGame() {
@@ -965,8 +980,6 @@ void initGame() {
     float x = U::random() * W, y = U::random() * H, r = 2 + U::random() * 5, spd = 30 + U::random() * 60, ph = U::random() * 6;
     ambBubbles.push_back({x, y, r, spd, ph});
   }
-  for (int w = 0; w < 5; w++) buildScene(w);
-  Gfx::releaseBackdrops();
   play = new PlayState();
   registerState("intro", new Intro());
   registerState("play", play);

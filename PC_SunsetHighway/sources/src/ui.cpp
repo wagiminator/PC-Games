@@ -205,6 +205,7 @@ std::string pct(float v) {
   return s;
 }
 void drawRaceScene(Canvas& ctx);
+static bool optionsFromRace = false;
 struct Options : State {
   float t = 0;
   std::string back = "title";
@@ -224,7 +225,7 @@ struct Options : State {
     }, 0, W / 2, 196, 640, 42, 8};
     menu.items[5].label = [] { return std::string("FULLSCREEN ") + (Main::isFullscreen() ? "ON" : "OFF"); };
   }
-  void enter(const StateArg& a) override { t = 0; back = a.back.empty() ? "title" : a.back; menu.sel = 0; }
+  void enter(const StateArg& a) override { t = 0; back = a.back.empty() ? "title" : a.back; menu.sel = 0; optionsFromRace = back == "race"; }
   void leave() {
     if (back == "race") { StateArg a; a.resume = true; Main::setState("race", a); }
     else Main::setState(back);
@@ -783,4 +784,8 @@ void init() {
   m["nameentry"] = std::make_unique<NameEntry>();
 }
 void pauseRace() { if (raceState && Main::state == "race") raceState->pause(); }
+bool racePaused() {
+  if (Main::state == "options") return optionsFromRace;
+  return Main::state == "race" && raceState && raceState->paused;
+}
 }  // namespace UI

@@ -623,6 +623,7 @@ void init() {
   m["options"] = std::make_unique<Options>();
   m["help"] = std::make_unique<Help>();
 }
+bool fightPaused() { return Main::state == "fight" && KC::fightState && KC::fightState->menuOn; }
 void pauseFight() {
   using namespace KC;
   if (Main::state == "fight" && fightState && fightState->fight && !fightState->endT && !fightState->menuOn) fightState->pause(true);

@@ -55,6 +55,9 @@ struct BtnOpt { bool disabled = false, on = false; const char* color = nullptr; 
 void button(Canvas& c, const Btn& b, bool hover, BtnOpt o = {});
 void slider(Canvas& c, float x, float y, float w, float v, const Str& label, bool hover);
 void hand(Canvas& c, float x, float y);
+// the pointer: as hardware cursor for the mouse (larger than the system's), drawn by the game for keyboard and gamepad
+void pointer(Canvas& c, double x, double y);
+constexpr double POINTER_W = 28, POINTER_H = 38;
 void crosshair(Canvas& c, float x, float y, bool hot);
 // a convex polygon clipped by another convex polygon (Blend2D clips to rectangles only)
 using Poly = std::vector<BLPoint>;
@@ -182,6 +185,8 @@ namespace UI {
 void init();
 void pausePlay();
 bool playActive();  // the play state without its pause menu
+bool fromPlay();    // options or help were opened from the pause menu
+bool paused();      // the game is paused: its menu or pause, or options or help opened from the menu (the screen saver may run)
 void reopenMenu();  // back from the options to the pause menu
 std::optional<Btn> runButtons(const std::vector<Btn>& btns);
 void drawButtons(Canvas& c, const std::vector<Btn>& btns);

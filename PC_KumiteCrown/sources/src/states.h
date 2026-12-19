@@ -27,6 +27,7 @@ namespace UI {
 void init();
 // pause a running fight (the window lost the focus)
 void pauseFight();
+bool fightPaused();  // the pause menu of a fight is open (the screen saver may run)
 // test runs: the CPU plays player 1 as well
 extern bool autoPlay;
 // test runs: player 1 does this once as soon as the fight starts (s1, s2, throw, hk ...)

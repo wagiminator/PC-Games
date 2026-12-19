@@ -8,7 +8,8 @@ HELIX DIVER is a horizontally scrolling shoot'em-up for Linux, Windows and macOS
 - Amiga-style pixel art with four parallax layers
 - SID-style chiptune soundtrack played by a C64-like synthesizer in real time, sampled effects and a spoken announcer
 - Keyboard, mouse and gamepad, highscore table with name entry, hidden cheat
-- Lean native program: about 50 MB of memory, a few milliseconds of CPU time per frame, no browser engine
+- Sharp on large screens: texts, glows and effects are drawn at the resolution of the screen, up to 2560×1440, and the pixel art stays crisp.
+- Lean native program: about 40 MB of memory at 1280×720 (90 MB at 2560×1440), a few milliseconds of CPU time per frame, no browser engine
 
 ![helixdiver_title.png](documentation/helixdiver_title.png)
 
@@ -103,6 +104,10 @@ The options menu sets the music and sound effect volume, switches the voice, sca
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
+
+The screen saver is held off everywhere except in the pause (gamepad input does not reset it).
+
 ## Hidden Cheat
 Type `ANTIDOTE` (or press up, up, down, down, left, right, left, right, B, A on a gamepad). A jingle confirms it; the same input switches it off again. Your sub is invulnerable and the supply capsule is free, but the run counts as cheated: no boss and hunter bonus and no highscore. During the game `G` (or Select on a gamepad) ends the current stage.
 
@@ -123,7 +128,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 The canvas layer offers the current path, `save`/`restore`, transformations, global alpha, the composite operations the game uses (`lighter`, `source-atop`, `destination-in`), linear and radial gradients, repeating patterns for the textured vessel walls, images with source rectangles and pixel-art scaling, text with alignment and baselines and `shadowBlur` glows behind text, pictures and strokes. For the glitch effect of the last stage it can copy a strip of the picture onto itself, as the browser does with `drawImage(canvas, …)`.
 
 ## Rendering
-The game draws every frame on the CPU into a 1280×720 picture. SDL uploads it as a texture, the graphics card scales it to the window or screen and lays the optional scanlines over it. The sprites are pixel art at half resolution (one sprite pixel = two screen pixels) and are drawn without smoothing. The main loop runs the game in fixed steps of one display frame (60, 120 or 144 Hz, measured at runtime as in the browser) and waits for vsync; if vsync is not available, a frame limiter takes over.
+The game draws every frame on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); if drawing a frame takes most of the frame's time, the resolution goes down in steps. The pixel art stays crisp: it is scaled without smoothing, as in the browser. SDL uploads the picture as a texture, the graphics card scales it to the window or screen and lays the optional scanlines over it. The sprites are pixel art at half resolution (one sprite pixel = two screen pixels) and are drawn without smoothing. The main loop runs the game in fixed steps of one display frame (60, 120 or 144 Hz, measured at runtime as in the browser) and waits for vsync; if vsync is not available, a frame limiter takes over.
 
 To keep the CPU time low, everything that does not change is prepared once:
 - The far and middle parallax layers of a stage are loaded with their haze baked in; only the layers of the two stages used last are kept in memory.
@@ -147,15 +152,15 @@ The `data` folder holds the original bitmaps (`spr`, `bg`), the tunes (`music/tu
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 371 | window, main loop with fixed steps, scaling, scanlines, fullscreen, frame limiter, cheat input, test mode |
-| `src/canvas.h` `.cpp` | 726 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, images, text with fallback font, glow shadows, picture and text caches |
+| `src/main.cpp` | 419 | window, main loop with fixed steps, adaptive resolution, scaling, scanlines, fullscreen, frame limiter, cheat input, test mode |
+| `src/canvas.h` `.cpp` | 728 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, images, text with fallback font, glow shadows, picture and text caches |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash and noise functions, colour type |
 | `src/gfx.h` `.cpp` | 755 | sprites, glows, the eight body themes, heartbeat, parallax layers, textured vessel walls, drifting cells, particles and explosions |
 | `src/world.h` `.cpp` | 1214 | stages, terrain, sub classes, player, weapons, nanobots and formations, pickups, the enemy and boss framework, drawing of the playfield |
 | `src/body.cpp` | 571 | stage 1: the creatures of the bloodstream, their attack patterns and the Clotmother |
 | `src/organs.cpp` | 954 | stages 2-4: valves, heart, lungs and liver creatures, the Pacemaker, the Bellows and the Scar Weaver |
 | `src/organs2.cpp` | 1011 | stages 5-8: peristalsis, swelling walls, bone struts, nerve impulses, glitches, their creatures and the last four bosses |
-| `src/ui.cpp` | 1084 | title, story, options, controls, highscores, supply capsule, nanobot bay, HUD, pause, game over, victory, name entry |
+| `src/ui.cpp` | 1089 | title, story, options, controls, highscores, supply capsule, nanobot bay, HUD, pause, game over, victory, name entry |
 | `src/ending.cpp` | 191 | the ending: scenes, voices and credits |
 | `src/sid.h` `.cpp` | 390 | the SID-style synthesizer and tune player |
 | `src/audio.h` `.cpp` | 339 | music with fades and jingles, effects, voices, compressor, volume levels |

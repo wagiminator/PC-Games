@@ -40,6 +40,7 @@ struct Menu { std::vector<Item> items; int sel = 0; float y, w = 460, h = 52, ga
 void menuInput(Menu& m);
 void menuDraw(Canvas& ctx, Menu& m, float t);
 void finishRun();
+bool fromPlay();  // options or help were opened from the pause menu
 void init();
 }  // namespace UI
 
@@ -58,5 +59,11 @@ void logo(Canvas& ctx, float t, float y);
 std::string stageLabel();
 void onCheat(bool on);
 void pausePlay();  // the window lost the focus
+bool paused();     // the pause menu, or options or help opened from it (the screen saver may run)
 bool playing();    // a day is running and not paused (keep the screen awake)
+// the pointer: as hardware cursor for the mouse (larger than the system's), drawn by the game for keyboard and gamepad
+namespace Ptr {
+void pointer(Canvas& c, double x, double y);
+constexpr double POINTER_W = 28, POINTER_H = 38;
+}  // namespace Ptr
 }  // namespace RR

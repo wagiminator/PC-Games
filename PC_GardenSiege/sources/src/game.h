@@ -53,6 +53,9 @@ void sun(Canvas& c, float x, float y, float r, float t, bool small = false);
 void coin(Canvas& c, float x, float y, const Str& kind, float t);
 void shovel(Canvas& c, float x, float y, float s = 1);
 void hand(Canvas& c, float x, float y);
+// the pointer: as hardware cursor for the mouse (larger than the system's), drawn by the game for keyboard and gamepad
+void pointer(Canvas& c, double x, double y);
+constexpr double POINTER_W = 28, POINTER_H = 38;
 void background(Canvas& c, const Str& area, int rows);
 void fog(Canvas& c, float t);
 void grave(Canvas& c, float x, float y);
@@ -385,6 +388,7 @@ namespace UI {
 void init();
 void startSpec(const Spec& spec, const Str& from, const ListItem* item = nullptr);
 void pausePlay();
+bool paused();  // the pause menu is open (the screen saver may run)
 void autoChoose();
 }  // namespace UI
 

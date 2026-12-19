@@ -74,24 +74,29 @@ const Level& L() { return LEVELS[idx]; }
 
 /* ---------- cached layer pictures ---------- */
 static std::map<int, Pics> cache;
-const Pics& layers(int level) {
+const Pics& layers(int level, double k) {
   auto it = cache.find(level);
-  if (it != cache.end()) return it->second;
+  if (it != cache.end() && it->second.k == k) return it->second;
   Pics& P = cache[level];
+  P.k = k;
   const Level& lv = LEVELS[level];
   for (int i = 0; i < 3; i++) {
     auto im = std::make_unique<Img>();
     int w = layerWidth(i);
-    im->img.create(w, (int)H, BL_FORMAT_PRGB32);
+    im->img.create((int)std::lround(w * k), (int)std::lround(H * k), BL_FORMAT_PRGB32);
     im->w = (float)w; im->h = H;
     Canvas g;
-    g.begin(im->img, 1.0, 0);
+    g.begin(im->img, k, 0);
     g.c.clear_all();
     lv.paint[i](g, (float)w);
     g.end();
     P.l[i] = std::move(im);
   }
   return P;
+}
+void drawLayer(Canvas& c, const Pics& p, int l, float sx) {
+  double k = p.k;  // the source rectangle is given in pixels of the picture
+  c.drawImage(*p.l[l], sx * k, 0, W * k, H * k, 0, 0, W, H);
 }
 // the browser keeps every level it has painted; here only the menu backdrop (level 1) and the one being played stay
 void dropLayers(int keep) {
@@ -681,11 +686,11 @@ static void drawDark(Canvas& c);
 
 void drawWorld(Canvas& c) {
   const Level& lv = L();
-  const Pics& pics = layers(idx);
+  const Pics& pics = layers(idx, c.scale());
   lv.sky(c, t, cam);
   for (int l = 0; l < 3; l++) {
     // the painted layer
-    c.drawImage(*pics.l[l], std::round(off(l)), 0, W, H, 0, 0, W, H);
+    drawLayer(c, pics, l, std::round(off(l)));
     // movers behind this layer's birds
     if (l == 0) {
       if (star) { c.save(); c.translate(toScreen(0, star->x), star->y); S::star(c, star->t); c.restore(); }
@@ -779,10 +784,12 @@ static void drawBanner(Canvas& c, const Plane& p) {
 // night: everything dark except the lamp at the crosshair, lit lanterns and the glowing eyes
 static BLImage dark;
 static void drawDark(Canvas& c) {
-  if (dark.width() != (int)W) dark.create((int)W, (int)H, BL_FORMAT_PRGB32);
+  double k = c.scale();  // the layer at the resolution of the screen
+  int dw = (int)std::lround(W * k), dh = (int)std::lround(H * k);
+  if (dark.width() != dw || dark.height() != dh) dark.create(dw, dh, BL_FORMAT_PRGB32);
   {
     Canvas d;
-    d.begin(dark, 1.0, 0);
+    d.begin(dark, k, 0);
     d.c.clear_all();
     d.fillStyle("rgba(4,6,20,0.9)"); d.fillRect(0, 0, W, H);
     d.comp(Comp::DestinationOut);

@@ -18,7 +18,8 @@ GARDEN SIEGE is a comic tower defense game for Linux, Windows and macOS. Zombies
   - about 50 sound effects;
   - a spoken announcer ("Ready. Set. Plant!", "A huge wave of zombies is approaching!").
 - Mouse, keyboard and gamepad.
-- Lean native program: about 85 MB of memory, 1 to 4 ms of CPU time per frame, no browser engine.
+- Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440.
+- Lean native program: about 80 MB of memory at 1280×720 (110 MB at 2560×1440), 1 to 4 ms of CPU time per frame, no browser engine.
 
 ![gardensiege_title.jpg](documentation/gardensiege_title.jpg)
 
@@ -126,7 +127,7 @@ The options menu covers:
 - music volume and effect volume
 - voice on or off
 - collecting sun and coins automatically
-- keeping the screen awake while playing
+- keeping the screen awake (everywhere except in the pause)
 - fullscreen
 - unlocking everything, and resetting the progress
 
@@ -139,6 +140,8 @@ Settings, progress, coins, the top 10 of endless survival and the last name ente
 | macOS | `~/Library/Application Support/wagiminator/gardensiege/` |
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
+
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
 
 ![gardensiege_options.jpg](documentation/gardensiege_options.jpg)
 
@@ -155,7 +158,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 | Settings, progress, highscores | localStorage | `settings.txt` in the user's data folder |
 
 ## Rendering
-The game is drawn on the CPU into a 1280×720 picture, which SDL uploads as a texture and the graphics card scales to the window or screen.
+The game is drawn on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); SDL uploads the picture as a texture and the graphics card scales it to the window or screen. If drawing a frame takes most of the frame's time, the resolution goes down in steps. The lawns and the fog and texts that stay the same are made once at that resolution and copied from there.
 
 The sprites come from the painted atlas of the browser version:
 - Every frame is cut out once and halved step by step (a mipmap chain). A sprite is drawn from the level just above its size on the screen.
@@ -199,27 +202,28 @@ Fonts:
 - The game starts straight in the main menu, with the title music. The painted start screen is left out.
 - The main menu has a Quit button next to "How to play".
 - The announcer is a recording instead of the voice of the operating system.
-- "Keep the screen awake" stops the screen saver while you play.
+- "Keep the screen awake" holds off the screen saver everywhere except in the pause.
+- The mouse pointer is larger than the system's and drawn in the game's style (cream with a leaf-green stripe); the same pointer replaces the small arrow that keyboard and gamepad move.
 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 377 | window, main loop with fixed steps, scaling, fullscreen, frame limiter, timers, test mode |
-| `src/canvas.h` `.cpp` | 728 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
+| `src/main.cpp` | 486 | window, main loop with fixed steps, adaptive resolution, scaling, fullscreen, the mouse pointer, frame limiter, timers, test mode |
+| `src/canvas.h` `.cpp` | 730 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 42 | helpers: random numbers, interpolation, lists |
-| `src/game.h` | 391 | plants, zombies, the boss, levels, board, screens: types and interfaces |
-| `src/draw.cpp` | 228 | drawing helpers, buttons, panels, seed packets, the baked lawns, the fog |
+| `src/game.h` | 395 | plants, zombies, the boss, levels, board, screens: types and interfaces |
+| `src/draw.cpp` | 241 | drawing helpers, buttons, panels, seed packets, the baked lawns, the fog |
 | `src/gfx.cpp` | 563 | painted sprites with mipmaps and tints, plant animation, the zombie skeleton with inverse kinematics, items, shots, the robot of Dr. Zed |
 | `src/plants.cpp` | 429 | all 48 plants and the two bowling nuts: stats and behaviour |
 | `src/zombies.cpp` | 359 | all zombies: stats, special behaviour, Dr. Zed |
 | `src/levels.cpp` | 394 | board geometry, areas, adventure, mini-games, puzzles, survival, wave generator, save game |
 | `src/board.cpp` | 1936 | the board: planting, zombies, damage, shots, sun and coins, waves, special modes, play input, drawing, test autopilot and scenes |
-| `src/ui.cpp` | 950 | title, adventure map, lists, seed chooser, play and pause, results, game over, almanac, shop, options, help, highscores, name entry |
+| `src/ui.cpp` | 951 | title, adventure map, lists, seed chooser, play and pause, results, game over, almanac, shop, options, help, highscores, name entry |
 | `src/synth.h` `.cpp` | 1031 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs with their arrangement, effects |
 | `src/audio.h` `.cpp` | 210 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 234 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 72 | settings, progress and highscores |
-| `src/states.h`, `src/prof.h` | 50 | state machine interface, section timer for the test mode |
+| `src/states.h`, `src/prof.h` | 51 | state machine interface, section timer for the test mode |
 | `tools/export_assets.py` | 37 | converts the pictures of the browser version and writes the frame table |
 | `tools/make_voice.py` | 58 | records the spoken lines with the Kokoro speech model |
 

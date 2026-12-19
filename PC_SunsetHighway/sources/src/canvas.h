@@ -66,8 +66,8 @@ class Canvas {
   // state
   void save();
   void restore();
-  void setTransform(double a, double b, double cc, double d, double e, double f) { c.set_transform(BLMatrix2D(a, b, cc, d, e, f)); }
-  void resetTransform() { c.reset_transform(); }
+  void setTransform(double a, double b, double cc, double d, double e, double f) { c.set_transform(BLMatrix2D(a * scale_, b * scale_, cc * scale_, d * scale_, e * scale_, f * scale_)); }
+  void resetTransform() { c.set_transform(BLMatrix2D::make_scaling(scale_, scale_)); }
   void translate(double x, double y) { c.translate(x, y); }
   void rotate(double a) { c.rotate(a); }
   void scale(double x, double y) { c.scale(x, y); }

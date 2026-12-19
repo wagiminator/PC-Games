@@ -13,7 +13,8 @@ SUNSET HIGHWAY is a pseudo-3D arcade road racer for Linux, Windows and macOS. Pi
   - A sampled engine whose pitch follows the revs, tyre squeal, off-road rumble and wind.
   - Voices for the two in the car and an announcer.
 - Keyboard, mouse and gamepad (analog steering and triggers), highscore table with optional name entry, hidden cheat.
-- Lean native program: about 60 MB of memory, 3 ms of CPU time per frame, no browser engine.
+- Sharp on large screens: the menus and the HUD are drawn at the resolution of the screen, up to 2560×1440; the road keeps its 640×360 pixel look.
+- Lean native program: about 55 MB of memory at 1280×720 (100 MB at 2560×1440), 3 ms of CPU time per frame, no browser engine.
 
 ![sunsethighway_title.png](documentation/sunsethighway_title.png)
 
@@ -106,6 +107,10 @@ Settings and the top 10 highscores are stored in `settings.txt`:
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
+
+The screen saver is held off everywhere except in the pause (gamepad input does not reset it).
+
 ## Hidden Cheat
 To switch it on:
 - keyboard: type `HOTROD`
@@ -135,7 +140,7 @@ As in the original, the race is drawn into a 640×360 picture:
 - The scenery, traffic and the convertible are bitmaps scaled to their distance.
 - Sunset and night tint the picture with a `multiply` overlay; lamps, neon signs and tail lights glow on top.
 
-This picture is then blown up to 1280×720 without smoothing, and the text of the menus and the HUD is drawn on top at full resolution. SDL uploads the result as a texture; the graphics card scales it to the window or screen and lays the optional scanlines over it, one line per pixel row of the 640×360 picture.
+This picture is then blown up without smoothing, and the text of the menus and the HUD is drawn on top at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); if drawing a frame takes most of the frame's time, that resolution goes down in steps. SDL uploads the result as a texture; the graphics card scales it to the window or screen and lays the optional scanlines over it, one line per pixel row of the 640×360 picture.
 
 The main loop runs the game in fixed steps of one display frame and waits for vsync. The step rate is 60, 120 or 144 Hz, measured at runtime as in the browser. If vsync is not available, a frame limiter takes over.
 
@@ -168,16 +173,16 @@ Fonts: Press Start 2P and Rajdhani as in the browser version, plus DejaVu Sans a
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 378 | window, main loop with fixed steps, scaling, scanlines, fullscreen, frame limiter, timers, cheat input, test mode |
-| `src/canvas.h` `.cpp` | 734 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations (including `multiply`), images, text with fallback fonts |
+| `src/main.cpp` | 426 | window, main loop with fixed steps, adaptive resolution, scaling, scanlines, fullscreen, frame limiter, timers, cheat input, test mode |
+| `src/canvas.h` `.cpp` | 736 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations (including `multiply`), images, text with fallback fonts |
 | `src/core.h` | 73 | helpers: random numbers (the seeded generator of the browser version), interpolation, colour type |
 | `src/gfx.h` `.cpp` | 321 | bitmaps, roadside sprites, the ten themes, panoramas for day, sunset and night, sky, sun, moon and clouds, fork signs, glows |
 | `src/race.h` `.cpp` | 876 | route and track building, driving physics, gears, traffic, collisions, forks and checkpoints, the pseudo-3D renderer, the convertible and its two passengers, autopilot for tests |
-| `src/ui.cpp` | 786 | title, options, controls, highscores, radio, race with HUD and pause menu, route maps, game over, the five goal scenes, name entry |
+| `src/ui.cpp` | 791 | title, options, controls, highscores, radio, race with HUD and pause menu, route maps, game over, the five goal scenes, name entry |
 | `src/audio.h` `.cpp` | 426 | radio with cross-fading loops, jingles, engine and tyre loops, rumble and wind, effects, voices, compressor |
 | `src/input.h` `.cpp` | 215 | keyboard, mouse and gamepad (analog triggers) with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 72 | settings and highscores |
-| `src/states.h`, `src/prof.h` | 54 | state machine interface, section timer for the test mode |
+| `src/states.h`, `src/prof.h` | 55 | state machine interface, section timer for the test mode |
 | `tools/export_assets.py` | 95 | exports graphics, sounds and music from the browser version |
 
 Folders in `sources`:

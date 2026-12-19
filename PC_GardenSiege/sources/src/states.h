@@ -27,6 +27,7 @@ void toggleFullscreen();
 bool isFullscreen();
 void quit();
 void setCursor(bool visible);
+void applyCursor();  // once per frame: the system pointer shows when the state wants it and the mouse was used last
 // performance.now() / 1000
 double clock();
 // run fn after the given seconds (the browser version's setTimeout)

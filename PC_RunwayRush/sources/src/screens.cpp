@@ -161,6 +161,8 @@ struct Title : State {
 };
 
 /* ---------- options ---------- */
+static bool optionsFromPlay = false, controlsFromPlay = false;
+bool fromPlay() { return (Main::state == "options" && optionsFromPlay) || (Main::state == "controls" && controlsFromPlay); }
 struct Options : State {
   float t = 0;
   std::string backTo = "title";
@@ -176,7 +178,7 @@ struct Options : State {
       {fixed("BACK"), [this] { leave(); }, nullptr, nullptr}};
     menu.y = 230;
   }
-  void enter(const Arg& a) override { t = 0; backTo = a.back.empty() ? "title" : a.back; menu.sel = 0; }
+  void enter(const Arg& a) override { t = 0; backTo = a.back.empty() ? "title" : a.back; menu.sel = 0; optionsFromPlay = backTo == "play"; }
   void leave() { if (backTo == "play") { Arg a; a.resume = true; Main::setState("play", a); } else Main::setState(backTo); }
   void input(float) override { if (I::hit("back")) { A::sfx("menuBack"); leave(); return; } menuInput(menu); }
   void update(float dt) override { t += dt; }
@@ -192,7 +194,7 @@ struct Options : State {
 struct Controls : State {
   float t = 0;
   std::string backTo = "title";
-  void enter(const Arg& a) override { t = 0; backTo = a.back.empty() ? "title" : a.back; }
+  void enter(const Arg& a) override { t = 0; backTo = a.back.empty() ? "title" : a.back; controlsFromPlay = backTo == "play"; }
   void input(float) override {
     if (t > 0.2f && (I::hit("back") || I::hit("confirm") || I::mouse.clicked)) {
       A::sfx("menuBack");

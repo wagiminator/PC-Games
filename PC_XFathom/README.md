@@ -7,7 +7,8 @@ X-FATHOM is a horizontally scrolling deep-sea shoot'em-up for Linux, Windows and
 - Amiga-style pixel art with parallax layers, light rays from the surface, smoking vents and glowing particles
 - Sampled soundtrack with cross-fading loops, sampled effects, a spoken announcer, the trader's voice and the admiral's radio messages
 - Keyboard, mouse and gamepad, highscore table with name entry, hidden cheat
-- Lean native program: about 50 MB of memory, a few milliseconds of CPU time per frame, no browser engine
+- Sharp on large screens: texts, glows and effects are drawn at the resolution of the screen, up to 2560×1440, and the pixel art stays crisp.
+- Lean native program: about 35 MB of memory at 1280×720 (90 MB at 2560×1440), a few milliseconds of CPU time per frame, no browser engine
 
 ![xfathom_title.png](documentation/xfathom_title.png)
 
@@ -104,6 +105,10 @@ The options menu sets the music and sound effect volume, switches the voices, sc
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
+
+The screen saver is held off everywhere except in the pause (gamepad input does not reset it).
+
 ## Hidden Cheat
 Type `POSEIDON` (or press up, up, down, down, left, right, left, right, B, A on a gamepad). A jingle confirms it; the same input switches it off again. Your ship is invulnerable and the trading post is free, but the run counts as cheated: no boss and hunter bonus and no highscore. During the game `G` (or Select on a gamepad) ends the current stage.
 
@@ -124,7 +129,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 The canvas layer offers the current path, `save`/`restore`, transformations, global alpha, the composite operations the game uses (`lighter`, `source-atop`, `destination-in`), linear and radial gradients, repeating patterns for the rock walls, images with source rectangles and pixel-art scaling, text with alignment and baselines and `shadowBlur` glows behind text and pictures. Shapes that the browser clips to a path (the facets of the crystal pillars, the cracks in the ice) are painted into a layer and cut to the shape.
 
 ## Rendering
-The game draws every frame on the CPU into a 1280×720 picture. SDL uploads it as a texture, the graphics card scales it to the window or screen and lays the optional scanlines over it. The sprites are pixel art at half resolution (one sprite pixel = two screen pixels) and are drawn without smoothing. The main loop runs the game in fixed steps of one display frame (60, 120 or 144 Hz, measured at runtime as in the browser) and waits for vsync; if vsync is not available, a frame limiter takes over.
+The game draws every frame on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); if drawing a frame takes most of the frame's time, the resolution goes down in steps. The pixel art stays crisp: it is scaled without smoothing, as in the browser. SDL uploads the picture as a texture, the graphics card scales it to the window or screen and lays the optional scanlines over it. The sprites are pixel art at half resolution (one sprite pixel = two screen pixels) and are drawn without smoothing. The main loop runs the game in fixed steps of one display frame (60, 120 or 144 Hz, measured at runtime as in the browser) and waits for vsync; if vsync is not available, a frame limiter takes over.
 
 To keep the CPU time low, everything that does not change is prepared once:
 - The far and middle parallax layers of a stage are loaded with their haze baked in; only the layers of the two stages used last are kept in memory.
@@ -147,14 +152,14 @@ The `data` folder holds the original bitmaps (`spr`, `bg`), the music (`music`) 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 371 | window, main loop with fixed steps, scaling, scanlines, fullscreen, frame limiter, cheat input, test mode |
-| `src/canvas.h` `.cpp` | 728 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, images, text with fallback font, glow shadows, picture and text caches |
+| `src/main.cpp` | 419 | window, main loop with fixed steps, adaptive resolution, scaling, scanlines, fullscreen, frame limiter, cheat input, test mode |
+| `src/canvas.h` `.cpp` | 730 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, images, text with fallback font, glow shadows, picture and text caches |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash and noise functions, colour type |
 | `src/gfx.h` `.cpp` | 772 | sprites, glows, the eight underwater themes, parallax layers, light rays, rock walls with decorations and smoking vents, particles and explosions |
 | `src/world.h` `.cpp` | 1204 | stages, terrain, ship classes, player, weapons, satellites and formations, pickups, obstacles, warning arrows, the enemy and boss framework, drawing of the playfield |
 | `src/sea.cpp` | 662 | stages 1-4: their enemies and attack patterns, Carcinus, the Abyssal Angler, the Magma Serpent and the Hive Mother |
 | `src/deep.cpp` | 911 | stages 5-8: enemies from every side, obstacles, laser lines, the Iron Leviathan, the Prism Colossus, the Cryo Kraken and the Omega Heart |
-| `src/ui.cpp` | 1088 | title, story, options, controls, highscores, trading post, satellite bay, HUD, pause, game over, victory, name entry |
+| `src/ui.cpp` | 1093 | title, story, options, controls, highscores, trading post, satellite bay, HUD, pause, game over, victory, name entry |
 | `src/ending.cpp` | 207 | the ending: scenes, the race to the surface, voices and credits |
 | `src/audio.h` `.cpp` | 317 | music with cross-fading loops and jingles, effects, voices, compressor, volume levels |
 | `src/input.h` `.cpp` | 209 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |

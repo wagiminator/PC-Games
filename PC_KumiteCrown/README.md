@@ -162,6 +162,8 @@ Settings, the highscore and the champions are stored in `settings.txt`:
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+The screen saver is held off everywhere except in the pause (gamepad input does not reset it).
+
 ![kumitecrown_options.png](documentation/kumitecrown_options.png)
 
 # How it Works
@@ -207,7 +209,7 @@ Font: Press Start 2P, as in the browser version.
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 340 | window, main loop with fixed steps, scaling, scanlines, fullscreen, frame limiter, timers, test mode |
+| `src/main.cpp` | 343 | window, main loop with fixed steps, scaling, scanlines, fullscreen, frame limiter, timers, test mode |
 | `src/canvas.h` `.cpp` | 736 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, text |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, colour type |
 | `src/game.h` | 276 | settings, moves, fighters, stages, fight, effects and projectiles |
@@ -216,11 +218,11 @@ Font: Press Start 2P, as in the browser version.
 | `src/fighter.cpp` | 550 | fighter: states, moves, special moves, throws, blocking, dizzy, hit flash, voices |
 | `src/fight.cpp` | 522 | fight: rounds, timer, hits, projectiles, effects, camera, screen shake, health bars, banners, bonus |
 | `src/cpu.cpp` | 140 | computer opponent with three difficulty levels |
-| `src/ui.cpp` | 630 | title, character select, ladder, VS screen, fight with pause menu and move list, continue, ending, options, help |
+| `src/ui.cpp` | 631 | title, character select, ladder, VS screen, fight with pause menu and move list, continue, ending, options, help |
 | `src/audio.h` `.cpp` | 212 | music, effect pools, voices and announcer |
 | `src/input.h` `.cpp` | 235 | two players on keyboard and gamepads, mouse, menu repeat |
 | `src/store.h` `.cpp` | 72 | settings and highscore |
-| `src/states.h`, `src/prof.h` | 49 | state machine interface, section timer for the test mode |
+| `src/states.h`, `src/prof.h` | 50 | state machine interface, section timer for the test mode |
 | `tools/export_assets.py` | 36 | exports pictures, sounds and frame data from the browser version |
 
 Folders in `sources`:

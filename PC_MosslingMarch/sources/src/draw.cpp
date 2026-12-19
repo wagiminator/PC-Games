@@ -63,16 +63,19 @@ float para(Canvas& c, const Str& s, float x, float y, float size, float w, Col c
 
 // The planks of a board are clipped to its rounded shape in the browser; here they are painted into a picture of the
 // board's size, cut to the rounded shape once, and drawn on top.
-static std::map<std::pair<int, int>, std::unique_ptr<Img>> planks;
-static const Img& plankLayer(float w, float h) {
-  auto key = std::make_pair((int)std::lround(w), (int)std::lround(h));
+// (at the resolution of the screen, k pixels per logical pixel)
+static std::map<std::tuple<int, int, int>, std::unique_ptr<Img>> planks;
+static const Img& plankLayer(float w, float h, double k) {
+  auto key = std::make_tuple((int)std::lround(w), (int)std::lround(h), (int)std::lround(k * 1000));
   auto it = planks.find(key);
   if (it != planks.end()) return *it->second;
+  if (planks.size() > 40) planks.clear();
   auto im = std::make_unique<Img>();
-  im->img.create(key.first, key.second, BL_FORMAT_PRGB32);
-  im->w = (float)key.first; im->h = (float)key.second;
+  int lw = std::get<0>(key), lh = std::get<1>(key);
+  im->img.create((int)std::lround(lw * k), (int)std::lround(lh * k), BL_FORMAT_PRGB32);
+  im->w = (float)lw; im->h = (float)lh;
   Canvas g;
-  g.begin(im->img, 1.0, 0);
+  g.begin(im->img, k, 0);
   g.c.clear_all();
   for (float py = 34; py < h; py += 34) line(g, 0, py, w, py, "rgba(40,20,8,0.35)", 2);
   for (float py = 4; py < h; py += 34) { g.fillStyle("rgba(255,220,170,0.08)"); g.fillRect(0, py, w, 10); }
@@ -86,7 +89,7 @@ static const Img& plankLayer(float w, float h) {
 void board(Canvas& c, float x, float y, float w, float h, const Str& title, float tsize) {
   rr(c, x + 4, y + 6, w, h, 16, "rgba(0,0,0,0.3)", nullptr);
   rr(c, x, y, w, h, 16, C::wood, C::ink, 4);
-  c.drawImage(plankLayer(w, h), x, y, w, h);
+  c.drawImage(plankLayer(w, h, c.scale()), x, y, w, h);
   const float N[4][2] = {{x + 14, y + 14}, {x + w - 14, y + 14}, {x + 14, y + h - 14}, {x + w - 14, y + h - 14}};
   for (auto& n : N) circle(c, n[0], n[1], 3.5f, "#c9b28a", C::ink, 1.5f);
   if (!title.empty()) text(c, title, x + w / 2, y + 34, tsize, C::cream, Align::Center, D::w(700, 6));
@@ -110,12 +113,18 @@ void slider(Canvas& c, float x, float y, float w, float v, const Str& label, boo
   text(c, std::to_string((int)std::lround(v * 100)) + "%", x + w + 28, y + 8, 22, C::cream, Align::Left, D::w(700, 5));
 }
 // pointer for keyboard and gamepad
-void hand(Canvas& c, float x, float y) {
+// the pointer of the native version: cream with a moss-green stripe, an ink outline and a soft shadow; also drawn for
+// keyboard and gamepad in place of the browser's small arrow
+void pointer(Canvas& c, double x, double y) {
   c.save(); c.translate(x, y);
-  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 22); c.lineTo(6, 17); c.lineTo(10, 26); c.lineTo(14, 24); c.lineTo(10, 15); c.lineTo(17, 15); c.closePath();
-  c.fillStyle("#fff"); c.fill(); c.lineWidth(2.5); c.strokeStyle(C::ink); c.stroke();
+  auto shape = [&] { c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 27); c.lineTo(7, 21); c.lineTo(12.5, 32); c.lineTo(18.5, 29.5); c.lineTo(13, 18.5); c.lineTo(22, 18.5); c.closePath(); };
+  c.save(); c.translate(2.5, 3); shape(); c.fillStyle("rgba(0,0,0,0.35)"); c.fill(); c.restore();
+  shape(); c.fillStyle(C::cream); c.fill();
+  c.beginPath(); c.moveTo(4.6, 9); c.lineTo(4.6, 19.5); c.lineCap(BL_STROKE_CAP_ROUND); c.lineWidth(3); c.strokeStyle(C::leaf); c.stroke();
+  shape(); c.lineJoin(BL_STROKE_JOIN_ROUND); c.lineWidth(3.2); c.strokeStyle(C::ink); c.stroke();
   c.restore();
 }
+void hand(Canvas& c, float x, float y) { pointer(c, x, y); }
 // the selection frame of the play field
 void crosshair(Canvas& c, float x, float y, bool hot) {
   float k = hot ? 15 : 12, q = 6;

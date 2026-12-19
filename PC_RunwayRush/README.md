@@ -16,7 +16,8 @@ RUNWAY RUSH is a comic airport time-management game for Linux, Windows and macOS
   - many sound effects;
   - a spoken announcer ("Cleared to land.", "Colour match!", "Ten seconds left!").
 - Mouse, keyboard and gamepad, highscore list with optional name entry, hidden cheat.
-- Lean native program: about 120 MB of memory, 2 ms of CPU time per frame, no browser engine.
+- Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440.
+- Lean native program: about 45 MB of memory at 1280×720 (85 MB at 2560×1440), 2 ms of CPU time per frame, no browser engine.
 
 ![runwayrush_title.jpg](documentation/runwayrush_title.jpg)
 
@@ -147,6 +148,8 @@ Settings, the top 10 highscores and the last name entered are stored in `setting
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
+
 ![runwayrush_options.jpg](documentation/runwayrush_options.jpg)
 
 ![runwayrush_highscores.jpg](documentation/runwayrush_highscores.jpg)
@@ -175,7 +178,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 | Settings, highscores | localStorage | `settings.txt` in the user's data folder |
 
 ## Rendering
-The game is drawn on the CPU into a 1280×720 picture, which SDL uploads as a texture and the graphics card scales to the window or screen.
+The game is drawn on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); SDL uploads the picture as a texture and the graphics card scales it to the window or screen. If drawing a frame takes most of the frame's time, the resolution goes down in steps. The airport of a day and texts that stay the same are made once at that resolution and copied from there.
 
 - The sprites come from the painted atlas of the browser version. Every frame is cut out once and halved step by step (a mipmap chain); a sprite is drawn from the level just above its size on the screen, so that the planes high in the sky and the small icons stay smooth.
 - The airport of every day – the painted background, the taxiways, stands and runways with their markings, the buildings and the tower – is baked once into a picture, as in the browser.
@@ -215,24 +218,26 @@ Fonts:
 - The main menu has a QUIT entry, so it starts a little higher.
 - The announcer is a recording instead of the voice of the operating system.
 - RESUME in the pause menu keeps the mouse pointer visible (the browser version hides it there).
+- The screen saver is held off everywhere except in the pause, not only while playing.
+- The mouse pointer is larger than the system's and drawn in the game's style (white with a signal-yellow stripe); the same pointer shows when keyboard or gamepad move it.
 
 ![runwayrush_gameover.jpg](documentation/runwayrush_gameover.jpg)
 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 399 | window, main loop with fixed steps, scaling, fullscreen, the cheat, frame limiter, timers, test mode |
-| `src/canvas.h` `.cpp` | 739 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
+| `src/main.cpp` | 508 | window, main loop with fixed steps, adaptive resolution, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
+| `src/canvas.h` `.cpp` | 741 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
-| `src/game.h` | 62 | the run, interfaces of the modules |
-| `src/game.cpp` | 933 | airports and days, layout, the baked airports, planes and their states, commands, runway and station queues, hearts, points, HUD, intro, play with pause menu, day over, shop, game over, ending, test scene and autopilot |
+| `src/game.h` | 69 | the run, interfaces of the modules |
+| `src/game.cpp` | 959 | airports and days, layout, the baked airports, planes and their states, commands, runway and station queues, hearts, points, HUD, intro, play with pause menu, day over, shop, game over, ending, test scene and autopilot |
 | `src/gfx.cpp` | 82 | painted sprites with mipmaps, airport backgrounds |
-| `src/screens.cpp` | 353 | title menu, options, controls, highscores, name entry, menus and text helpers |
+| `src/screens.cpp` | 355 | title menu, options, controls, highscores, name entry, menus and text helpers |
 | `src/synth.h` `.cpp` | 752 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
 | `src/audio.h` `.cpp` | 203 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 217 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 72 | settings and highscores |
-| `src/states.h`, `src/prof.h` | 50 | state machine interface, section timer for the test mode |
+| `src/states.h`, `src/prof.h` | 51 | state machine interface, section timer for the test mode |
 | `tools/export_assets.py` | 37 | converts the pictures of the browser version and writes the frame table |
 | `tools/make_voice.py` | 73 | records the spoken lines with the Kokoro speech model |
 

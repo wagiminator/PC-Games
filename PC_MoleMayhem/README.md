@@ -176,7 +176,7 @@ The spoken calls were recorded once with the open [Kokoro](https://github.com/he
 ## Game Data
 The `data` folder holds:
 - the spoken calls (`voice`, 46 short MP3 files with `index.txt`);
-- the fonts Luckiest Guy and Nunito (700, 800 and 900), as in the browser version;
+- the fonts Luckiest Guy and Nunito (700, 800 and 900), as in the browser version, and the infinity sign from DejaVu Sans Bold, which the browser takes from a system font;
 - the window icon.
 
 ## Changes to the Browser Version

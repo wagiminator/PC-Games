@@ -314,11 +314,13 @@ struct Results : State {
 };
 
 /* ================= OPTIONS ================= */
+static bool optionsFromPlay = false, helpFromPlay = false;
+bool UI::fromPlay() { return (::Main::state == "options" && optionsFromPlay) || (::Main::state == "help" && helpFromPlay); }
 struct Options : State {
   Btns btns;
   Str back = "title", drag;
   bool confirm = false;
-  void enter(const Arg& a) override { back = a.back.empty() ? "title" : a.back; build(); focusFirst(btns); }
+  void enter(const Arg& a) override { back = a.back.empty() ? "title" : a.back; optionsFromPlay = back == "play"; build(); focusFirst(btns); }
   void build() {
     btns.clear();
     Btn m = mk(420, 160, 440, 40, "", nullptr); m.custom = true; m.id = "music"; m.focusable = true; btns.push_back(m);
@@ -400,7 +402,7 @@ struct Help : State {
   int page = 0;
   float t = 0;
   Str back = "title";
-  void enter(const Arg& a) override { back = a.back.empty() ? "title" : a.back; page = 0; build(); focusFirst(btns); }
+  void enter(const Arg& a) override { back = a.back.empty() ? "title" : a.back; helpFromPlay = back == "play"; page = 0; build(); focusFirst(btns); }
   void build() {
     btns.clear();
     Btn p = mk(W / 2 - 230, H - 92, 200, 60, "Previous", [this] { page--; build(); }); p.disabled = page == 0; btns.push_back(p);

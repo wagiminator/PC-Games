@@ -104,8 +104,9 @@ void Canvas::begin(BLImage& img, double scale, int threads) {
   ci.thread_count = (uint32_t)threads;
   c.begin(img, ci);
   scale_ = scale;
+  // the resolution as part of the user transform (not Blend2D's meta transform), so that a reset of the transform gives
+  // device pixels for copying cached pictures 1:1; setTransform and resetTransform put the scale back in front
   c.scale(scale, scale);
-  c.user_to_meta();
   st_ = State();
   stack_.clear();
   alpha_ = 1;
@@ -199,12 +200,11 @@ void Canvas::clipRect(double x, double y, double w, double h) { c.clip_to_rect(B
 // Large pictures drawn axis-aligned at a fixed size (backgrounds, panels, bosses) are scaled once and then
 // copied 1:1, which costs a fraction of scaling them every frame.
 bool Canvas::blitScaled(const Img& im, double dx, double dy, double dw, double dh) {
-  if (scale_ != 1) return false;
   const BLMatrix2D& m = c.final_transform();
   if (m.m01 != 0 || m.m10 != 0 || m.m00 <= 0 || m.m11 <= 0) return false;
   double sw = dw * m.m00, sh = dh * m.m11;
   int iw = (int)std::lround(sw), ih = (int)std::lround(sh);
-  if (std::fabs(sw - iw) > 0.01 || std::fabs(sh - ih) > 0.01 || iw * ih < 96 * 96 || iw * ih > 1000000) return false;
+  if (std::fabs(sw - iw) > 0.01 || std::fabs(sh - ih) > 0.01 || iw * ih < 96 * 96 || iw * ih > 4000000) return false;
   double x = m.m00 * dx + m.m20, y = m.m11 * dy + m.m21;
   bool pix = im.pix || !st_.smooth;
   // smooth pictures only when they sit on whole pixels, so that nothing moves in steps
@@ -330,26 +330,28 @@ void Canvas::fillText(const std::string& s, double x, double y) {
   c.get_fill_style(fs);
   BLRgba32 col;
   bool solid = fs.to_rgba32(&col) == BL_SUCCESS;
-  if (scale_ != 1 || !solid || m.m01 != 0 || m.m10 != 0 || m.m00 != 1 || m.m11 != 1) { textRuns(s, x, y, true, nullptr); return; }
-  char kb[96];
-  std::snprintf(kb, sizeof kb, "|%d|%d|%.2f|%d|%08x", (int)st_.fam, st_.weight, st_.size, (int)st_.base, col.value);
+  // cached when the text is drawn without rotation or scaling of its own (the picture may have any resolution)
+  double k = scale_;
+  if (!solid || m.m01 != 0 || m.m10 != 0 || std::fabs(m.m00 - k) > 1e-9 || std::fabs(m.m11 - k) > 1e-9) { textRuns(s, x, y, true, nullptr); return; }
+  char kb[120];
+  std::snprintf(kb, sizeof kb, "|%d|%d|%.2f|%d|%08x|%.4f", (int)st_.fam, st_.weight, st_.size, (int)st_.base, col.value, k);
   std::string key = s + kb;
   auto it = textCache.find(key);
   if (it == textCache.end()) {
     double w = measureText(s);
-    int pad = 3, iw = (int)std::ceil(w) + pad * 2, ih = (int)std::ceil(st_.size * 1.7) + pad * 2;
-    if (iw <= 0 || iw > 4096 || ih > 1024) { textRuns(s, x, y, true, nullptr); return; }
+    int pad = 3, iw = (int)std::ceil(w * k) + pad * 2, ih = (int)std::ceil(st_.size * 1.7 * k) + pad * 2;
+    if (iw <= 0 || iw > 8192 || ih > 2048) { textRuns(s, x, y, true, nullptr); return; }
     BLImage img(iw, ih, BL_FORMAT_PRGB32);
     Canvas tmp;
-    tmp.c.begin(img);
+    tmp.begin(img, k, 0);
     tmp.c.clear_all();
     tmp.st_ = st_;
     tmp.st_.shadowBlur = 0;
     tmp.st_.align = Align::Left;
     tmp.c.set_fill_style(col);
     double oy = st_.base == Baseline::Middle ? ih / 2.0 : st_.base == Baseline::Top ? (double)pad : ih * 0.72;
-    tmp.textRuns(s, pad, oy, true, nullptr);
-    tmp.c.end();
+    tmp.textRuns(s, pad / k, oy / k, true, nullptr);
+    tmp.end();
     if (textCache.size() > 400) {
       std::vector<std::pair<uint64_t, std::string>> v;
       for (auto& e : textCache) v.push_back({e.second.used, e.first});
@@ -361,7 +363,7 @@ void Canvas::fillText(const std::string& s, double x, double y) {
   TextEntry& e = it->second;
   e.used = ++textClock;
   double bx = st_.align == Align::Center ? x - e.w / 2 : st_.align == Align::Right ? x - e.w : x;
-  double px = bx - e.ox + m.m20, py = y - e.oy + m.m21;
+  double px = m.m00 * bx + m.m20 - e.ox, py = m.m11 * y + m.m21 - e.oy;
   c.save(); c.reset_transform();
   c.blit_image(BLPointI((int)std::floor(px + 0.5), (int)std::floor(py + 0.5)), e.img);
   c.restore();

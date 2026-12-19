@@ -17,7 +17,8 @@ BUBBLE PUFF is a cute bubble-blowing platform game for one or two players on Lin
   - many synthesized sound effects;
   - a spoken announcer ("Round clear!", "Triple pop!", "Hurry up!").
 - Mouse, keyboard and gamepad, highscore list with optional name entry, hidden cheat.
-- Lean native program: about 35 MB of memory, 1 to 3 ms of CPU time per frame, no browser engine.
+- Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440.
+- Lean native program: about 30 MB of memory at 1280×720 (65 MB at 2560×1440), 1 to 3 ms of CPU time per frame, no browser engine.
 
 ![bubblepuff_title.jpg](documentation/bubblepuff_title.jpg)
 
@@ -136,6 +137,8 @@ Settings, the top 10 highscores and the last name entered are stored in `setting
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
+
 ![bubblepuff_options.jpg](documentation/bubblepuff_options.jpg)
 
 ![bubblepuff_highscores.jpg](documentation/bubblepuff_highscores.jpg)
@@ -163,7 +166,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 | Settings, highscores | localStorage | `settings.txt` in the user's data folder |
 
 ## Rendering
-The game is drawn on the CPU into a 1280×720 picture, which SDL uploads as a texture and the graphics card scales to the window or screen.
+The game is drawn on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); SDL uploads the picture as a texture and the graphics card scales it to the window or screen. If drawing a frame takes most of the frame's time, the resolution goes down in steps. The blocks of a round and texts that stay the same are made once at that resolution and copied from there.
 
 - The figures come from the painted atlas of the browser version. Every frame is cut out once and halved step by step (a mipmap chain), and a sprite is drawn from the level just above its size on the screen.
 - The tinted copies are made once per sprite, pixel by pixel with the formulas the canvas uses:
@@ -198,19 +201,20 @@ Fonts:
 - The game starts straight in the main menu, with the title music. The painted start screen is left out.
 - The main menu has a QUIT entry, so it starts a little higher.
 - The announcer is a recording instead of the voice of the operating system.
+- The screen saver is held off everywhere except in the pause, not only while playing.
 
 ![bubblepuff_gameover.jpg](documentation/bubblepuff_gameover.jpg)
 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 397 | window, main loop with fixed steps, scaling, fullscreen, the cheat, frame limiter, timers, test mode |
-| `src/canvas.h` `.cpp` | 740 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
+| `src/main.cpp` | 446 | window, main loop with fixed steps, adaptive resolution, scaling, fullscreen, the cheat, frame limiter, timers, test mode |
+| `src/canvas.h` `.cpp` | 742 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
-| `src/game.h` | 63 | the run, the players' lives and power-ups, interfaces of the modules |
-| `src/game.cpp` | 1060 | worlds, maps and tiles, backgrounds, the painted figures, bubbles, platform physics, monsters, chains, fruit and power-ups, EXTEND, hurry and Skully, King Grumble, sidebars, round intro, play with pause menu, game over, ending, test scene and autopilot |
+| `src/game.h` | 65 | the run, the players' lives and power-ups, interfaces of the modules |
+| `src/game.cpp` | 1067 | worlds, maps and tiles, backgrounds, the painted figures, bubbles, platform physics, monsters, chains, fruit and power-ups, EXTEND, hurry and Skully, King Grumble, sidebars, round intro, play with pause menu, game over, ending, test scene and autopilot |
 | `src/gfx.cpp` | 164 | painted sprites with mipmaps, tinted copies (angry, golden, blue, flash), the rounds |
-| `src/screens.cpp` | 365 | title menu, options, controls, highscores, name entry, menus and text helpers |
+| `src/screens.cpp` | 367 | title menu, options, controls, highscores, name entry, menus and text helpers |
 | `src/synth.h` `.cpp` | 1030 | the Web Audio synthesizer and the C64-style chip: parameters, oscillators, filters, voices, reverb, echo, compressor, songs, effects |
 | `src/audio.h` `.cpp` | 203 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 253 | keyboard, mouse and up to two gamepads with the browser's key names and the standard button layout |

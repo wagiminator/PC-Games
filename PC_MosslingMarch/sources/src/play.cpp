@@ -24,16 +24,19 @@ std::shared_ptr<Sim> cur;
 
 /* ---------- the world: sky, hills, terrain, hazards, hatch, door, mosslings ---------- */
 namespace View {
+// the sky of a theme at the resolution of the screen
 static std::map<Str, std::unique_ptr<Img>> skyCache;
-static const Img& sky(const Str& themeName) {
+static double skyK = 1;
+static const Img& sky(const Str& themeName, double k) {
+  if (k != skyK) { skyCache.clear(); skyK = k; }
   auto it = skyCache.find(themeName);
   if (it != skyCache.end()) return *it->second;
   const T::Theme& th = T::theme(themeName);
   auto im = std::make_unique<Img>();
-  im->img.create((int)W, (int)FH, BL_FORMAT_PRGB32);
+  im->img.create((int)std::lround(W * k), (int)std::lround(FH * k), BL_FORMAT_PRGB32);
   im->w = W; im->h = FH;
   Canvas g;
-  g.begin(im->img, 1.0, 0);
+  g.begin(im->img, k, 0);
   g.fillStyle(linear(0, 0, 0, FH).stop(0, th.sky[0]).stop(1, th.sky[1]));
   g.fillRect(0, 0, W, FH);
   if (themeName == "caves" || themeName == "forest") {
@@ -181,7 +184,7 @@ static void drawProp(Canvas& c, const Str& theme, const T::Terrain::Decor& d, fl
 void drawWorld(Canvas& c, G::Sim& s, float cam, float t, Opt opt) {
   const Level& lv = *s.lv;
   float width = opt.whole ? std::max(W, lv.w * SC) : W;
-  c.drawImage(sky(lv.theme), 0, 0, width, FH);
+  c.drawImage(sky(lv.theme, c.scale()), 0, 0, width, FH);
   hills(c, lv.theme, cam, width);
   T::flush(*s.t);
   c.save();
@@ -559,6 +562,10 @@ static void skillIcon(Canvas& c, const Str& k, float x, float y) {
 
 static Play* playState = nullptr;
 void UI::pausePlay() { if (playState && ::Main::state == "play") playState->pause(); }
+bool UI::paused() {
+  if (::Main::state == "play") return playState && (playState->menu || playState->paused);
+  return (::Main::state == "options" || ::Main::state == "help") && UI::fromPlay();
+}
 bool UI::playActive() { return playState && ::Main::state == "play" && !playState->menu && !playState->paused; }
 void UI::reopenMenu() { if (playState) { playState->menu = true; playState->buildMenu(); } }
 State* makePlay() { playState = new Play(); return playState; }

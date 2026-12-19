@@ -449,6 +449,7 @@ struct Play : State {
 };
 static Play* playState = nullptr;
 void UI::pausePlay() { if (playState) playState->pause(); }
+bool UI::paused() { return ::Main::state == "play" && playState && playState->paused; }
 
 /* ================= RESULT (award) ================= */
 static const char* NOTES[] = {

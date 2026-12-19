@@ -100,8 +100,33 @@ static BLImage frame;
 static Canvas canvas;
 static int renderThreads = 0;
 
+/* the game is drawn in logical pixels (1280x720, as in the browser) into a picture at the resolution of the screen or
+   window, at most 2560x1440 (the browser version's limit); if frames take too long, the resolution goes down in steps.
+   settings.txt: renderScale=0 (automatic) or a fixed 1 to 2 */
+static double renderScale = 1, autoCap = 2;
+static int frameW = 0, frameH = 0;
+static void setRenderScale(double k) {
+  int pw = (int)std::lround(W * k), ph = (int)std::lround(H * k);
+  if (pw == frameW && ph == frameH) return;
+  frameW = pw; frameH = ph;
+  renderScale = (double)pw / W;
+  frame.create(pw, ph, BL_FORMAT_PRGB32);
+  if (renderer) {
+    if (frameTex) SDL_DestroyTexture(frameTex);
+    frameTex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, pw, ph);
+    SDL_SetTextureBlendMode(frameTex, SDL_BLENDMODE_NONE);
+    SDL_SetTextureScaleMode(frameTex, SDL_SCALEMODE_LINEAR);
+  }
+}
+// the resolution for an output of ow x oh pixels
+static double wantedScale(int ow, int oh) {
+  double fixed = Store::getNum("renderScale", 0);
+  if (fixed >= 1) return std::min(2.0, fixed);
+  double fit = std::min(ow / (double)W, oh / (double)H);
+  return std::max(1.0, std::min(autoCap, fit));
+}
 static void renderFrame() {
-  canvas.begin(frame, 1.0, renderThreads);
+  canvas.begin(frame, renderScale, renderThreads);
   canvas.c.fill_all(BLRgba32(0xFF000000));
   float sx = 0, sy = 0;
   if (Main::shakeOn && Fx::shake > 0.3f && Main::state == "play") { sx = U::rand(-Fx::shake, Fx::shake); sy = U::rand(-Fx::shake, Fx::shake); }
@@ -149,6 +174,8 @@ static void present() {
   SDL_RenderTexture(renderer, frameTex, nullptr, &dst);
   if (Main::scanlines) drawScanlines();
   SDL_RenderPresent(renderer);
+  // the next frame at the resolution of the output (changes take effect from the next frame)
+  setRenderScale(wantedScale(ow, oh));
 }
 
 /* ---------- loop: fixed steps of one display frame (1/60 s, or 1/120, 1/144 s on faster screens) ---------- */
@@ -188,6 +215,7 @@ static std::string prefDir() {
 
 /* ---------- test mode: run without a window and save a picture (used to compare with the browser version) ---------- */
 static int testMode(int argc, char** argv) {
+  setRenderScale(1);
   std::string out = "shot.png", start = "title";
   double seconds = 2;
   int level = 0, half = 0, frames = 0;
@@ -196,6 +224,7 @@ static int testMode(int argc, char** argv) {
     std::string a = argv[i];
     auto next = [&] { return i + 1 < argc ? std::string(argv[++i]) : std::string(); };
     if (a == "--shot") out = next();
+    else if (a == "--scale") setRenderScale(std::stod(next()));
     else if (a == "--seconds") seconds = std::stod(next());
     else if (a == "--state") start = next();
     else if (a == "--level") level = std::stoi(next());
@@ -247,7 +276,6 @@ int main(int argc, char** argv) {
   std::string data = dataDir();
   if (!loadFonts(data + "/fonts")) std::fprintf(stderr, "fonts missing in %s/fonts\n", data.c_str());
   if (!Gfx::init(data)) { std::fprintf(stderr, "graphics missing in %s\n", data.c_str()); }
-  frame.create(W, H, BL_FORMAT_PRGB32);
   G::initWorld();
   UI::init();
   if (test) { int r = testMode(argc, argv); SDL_Quit(); return r; }
@@ -259,9 +287,12 @@ int main(int argc, char** argv) {
   renderer = SDL_CreateRenderer(window, nullptr);
   if (!renderer) { std::fprintf(stderr, "renderer: %s\n", SDL_GetError()); return 1; }
   SDL_SetRenderVSync(renderer, 1);
-  frameTex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, W, H);
-  SDL_SetTextureBlendMode(frameTex, SDL_BLENDMODE_NONE);
-  SDL_SetTextureScaleMode(frameTex, SDL_SCALEMODE_LINEAR);
+  {
+    int ow = 1280, oh = 720;
+    SDL_GetCurrentRenderOutputSize(renderer, &ow, &oh);
+    frameW = frameH = 0;
+    setRenderScale(wantedScale(ow, oh));
+  }
   SDL_StartTextInput(window);
   {
     // window icon (the Faenza-style game icon); Blend2D keeps premultiplied pixels, SDL wants straight alpha
@@ -299,7 +330,10 @@ int main(int argc, char** argv) {
     if (cap >= 30 && cap < hz) { hz = cap; limiter = true; }
     return 1.0 / std::min(hz, 240.f);
   };
-  double framePeriod = period(), loopAcc = 0;
+  bool screenAwake = false;
+  SDL_EnableScreenSaver();
+  double framePeriod = period(), loopAcc = 0, renderAcc = 0;
+  int renderN = 0;
   int loopN = 0;
   Uint64 frameStart = SDL_GetPerformanceCounter();
   while (running) {
@@ -327,17 +361,31 @@ int main(int argc, char** argv) {
     while (acc >= STEP - 1e-9 && n < maxN) { if (cur) cur->update((float)STEP); acc -= STEP; n++; }
     if (n == maxN) acc = 0;
     A::tick((float)dt);
-    // keep the screen awake while playing (gamepad input does not reset the screen saver)
-    bool want = Main::state == "play" && !playPaused();
-    if (want) SDL_DisableScreenSaver(); else SDL_EnableScreenSaver();
+    // keep the screen awake everywhere except in the pause (gamepad input does not reset the screen saver)
+    bool awake = !playPaused();
+    if (awake != screenAwake) { screenAwake = awake; if (awake) SDL_DisableScreenSaver(); else SDL_EnableScreenSaver(); }
     bool minimized = SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED;
-    if (!minimized) { renderFrame(); present(); }
+    if (!minimized) {
+      Uint64 r0 = SDL_GetPerformanceCounter();
+      renderFrame();
+      renderAcc += (SDL_GetPerformanceCounter() - r0) / freq;
+      renderN++;
+      present();
+    }
     I::endFrame();
     // vsync check: if the frames come much faster than the display refreshes, switch the limiter on
     loopAcc += dt; loopN++;
     if (loopN == 120) {
       framePeriod = period();
       if (loopAcc / loopN < framePeriod * 0.85) limiter = true;
+      // automatic resolution: when drawing takes most of the frame, go down a quarter step (not below 1280x720)
+      double avgRender = renderN ? renderAcc / renderN : 0;
+      if (Store::getNum("renderScale", 0) < 1 && avgRender > framePeriod * 0.7 && renderScale > 1.01) {
+        autoCap = std::max(1.0, std::ceil(renderScale * 4 - 1.01) / 4);
+        if (SDL_getenv("P2_FPS")) SDL_Log("drawing takes %.1f ms: resolution down to %.2f", avgRender * 1000, autoCap);
+      }
+      if (SDL_getenv("P2_FPS")) SDL_Log("render %.2f ms at %dx%d", avgRender * 1000, frameW, frameH);
+      renderAcc = 0; renderN = 0;
       if (SDL_getenv("P2_FPS")) SDL_Log("fps %.1f limiter %d renderer %s", loopN / loopAcc, (int)limiter, SDL_GetRendererName(renderer));
       loopAcc = 0; loopN = 0;
     }

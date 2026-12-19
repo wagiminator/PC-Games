@@ -21,7 +21,8 @@ DEEP DINER is a comic underwater eat-and-grow game for Linux, Windows and macOS.
   - many sound effects;
   - a spoken announcer ("Feeding frenzy!", "Growth spurt!", "Shark! Swim for your life!").
 - Mouse, keyboard and gamepad, highscore list with optional name entry, hidden cheat.
-- Lean native program: about 80 MB of memory, 4 to 7 ms of CPU time per frame, no browser engine.
+- Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440.
+- Lean native program: about 75 MB of memory at 1280×720 (110 MB at 2560×1440), 4 to 7 ms of CPU time per frame, no browser engine.
 
 ![deepdiner_title.png](documentation/deepdiner_title.png)
 
@@ -131,6 +132,8 @@ Settings, the top 10 highscores and the last name entered are stored in `setting
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
+
 ![deepdiner_options.png](documentation/deepdiner_options.png)
 
 ![deepdiner_highscores.png](documentation/deepdiner_highscores.png)
@@ -157,7 +160,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 | Settings, highscores | localStorage | `settings.txt` in the user's data folder |
 
 ## Rendering
-The game is drawn on the CPU into a 1280×720 picture, which SDL uploads as a texture and the graphics card scales to the window or screen.
+The game is drawn on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); SDL uploads the picture as a texture and the graphics card scales it to the window or screen. If drawing a frame takes most of the frame's time, the resolution goes down in steps. The background of a world, the sea floor and the swaying plants and texts that stay the same are made once at that resolution and copied from there.
 
 The sprites come from the painted atlas of the browser version:
 - Every frame is cut out once and halved step by step (a mipmap chain). A sprite is drawn from the level just above its size on the screen, so that small fish stay smooth.
@@ -198,19 +201,20 @@ Fonts:
 - The game starts straight in the main menu, with the title music. The painted start screen is left out.
 - The main menu has a QUIT entry, so it starts a little higher.
 - The announcer is a recording instead of the voice of the operating system.
+- The screen saver is held off everywhere except in the pause, not only while playing.
 
 ![deepdiner_gameover.png](documentation/deepdiner_gameover.png)
 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 372 | window, main loop with fixed steps, scaling, fullscreen, the cheat, frame limiter, timers, test mode |
-| `src/canvas.h` `.cpp` | 741 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
+| `src/main.cpp` | 421 | window, main loop with fixed steps, adaptive resolution, scaling, fullscreen, the cheat, frame limiter, timers, test mode |
+| `src/canvas.h` `.cpp` | 743 | canvas-like 2D layer on Blend2D: paths, gradients, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers (the seeded generator of the browser version), interpolation, hash, colour type |
-| `src/game.h` | 87 | worlds, species, fish, interfaces of the modules |
-| `src/game.cpp` | 1013 | worlds and levels, the baked backgrounds and the animated scenery, logo, fish behaviour, eating, frenzies, growth, hazards, oysters, the clawed frog, HUD, intro, play with pause menu, level complete, game over, ending, test autopilot |
-| `src/gfx.cpp` | 278 | painted sprites with mipmaps, fish from tail and body, jellyfish, mines, oysters, frog, sea floors, wreck and icebergs, swaying plants |
-| `src/screens.cpp` | 353 | title menu, options, controls, highscores, name entry, menus and text helpers |
+| `src/game.h` | 89 | worlds, species, fish, interfaces of the modules |
+| `src/game.cpp` | 1026 | worlds and levels, the baked backgrounds and the animated scenery, logo, fish behaviour, eating, frenzies, growth, hazards, oysters, the clawed frog, HUD, intro, play with pause menu, level complete, game over, ending, test autopilot |
+| `src/gfx.cpp` | 282 | painted sprites with mipmaps, fish from tail and body, jellyfish, mines, oysters, frog, sea floors, wreck and icebergs, swaying plants |
+| `src/screens.cpp` | 355 | title menu, options, controls, highscores, name entry, menus and text helpers |
 | `src/synth.h` `.cpp` | 755 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
 | `src/audio.h` `.cpp` | 202 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 217 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |

@@ -8,7 +8,8 @@ PRIMORDIA 2 is a vertically scrolling shoot'em-up for Linux, Windows and macOS. 
 - Parallax backgrounds, walls with decorations and bitmap graphics in the style of the Amiga, glowing particles and explosions
 - Sampled breakbeat soundtrack, sampled effects and a spoken announcer, trader and professor
 - Keyboard, mouse and gamepad, highscore table with name entry, hidden cheat
-- Lean native program: about 40 MB of memory for the game itself, a few milliseconds of CPU time per frame, no browser engine
+- Sharp on large screens: texts, glows and effects are drawn at the resolution of the screen, up to 2560×1440, and the pixel art stays crisp.
+- Lean native program: about 40 MB of memory at 1280×720 (100 MB at 2560×1440), a few milliseconds of CPU time per frame, no browser engine
 
 ![primordia2_title.png](documentation/primordia2_title.png)
 
@@ -100,6 +101,10 @@ The options menu sets the music and sound effect volume, switches the voices, sc
 
 `maxFps=60` in this file limits the frame rate on fast displays to save CPU time.
 
+`renderScale=1` (to `2`) sets the resolution of the picture to a fixed 1280×720 times that number. The default, `0`, follows the screen.
+
+The screen saver is held off everywhere except in the pause (gamepad input does not reset it).
+
 ## Hidden Cheat
 Type `BITMAP` (or press up, up, down, down, left, right, left, right, B, A on a gamepad). A jingle confirms it; the same input switches it off again. Your ship is invulnerable and the trading post is free, but the run counts as cheated: no hunter bonus and no highscore. During the game `G` (or Select on a gamepad) ends the current stage.
 
@@ -119,7 +124,7 @@ The browser version is written for the HTML canvas: every frame is drawn with pa
 The canvas layer offers the current path, `save`/`restore`, transformations, global alpha, the composite operations the game uses (`lighter`, `source-atop`, `destination-in`), linear and radial gradients in user space, images with source rectangles and pixel-art scaling, text with alignment and baselines (symbols missing in the game fonts come from a fallback font) and `shadowBlur` glows behind text. Two details differ from the canvas and are handled inside the layer: Blend2D describes a radial gradient with the end circle as main circle and the start circle as focal circle, and it only clips to rectangles, so the one rounded picture frame of the game is cut out of a small off-screen picture.
 
 ## Rendering
-The game draws every frame on the CPU into a 1280×720 picture. SDL uploads it as a texture, the graphics card scales it to the window or screen and lays the optional scanlines over it as thin rectangles. Screen shake moves and slightly zooms the picture, a flash is a coloured overlay. The main loop runs the game in fixed steps of one display frame (60, 120 or 144 Hz, measured at runtime as in the browser) and waits for vsync; if vsync is not available, a frame limiter takes over.
+The game draws every frame on the CPU in its 1280×720 coordinates, but at the resolution of the screen or window, up to 2560×1440 (the browser version's limit); if drawing a frame takes most of the frame's time, the resolution goes down in steps. The pixel art stays crisp: it is scaled without smoothing, as in the browser. SDL uploads the picture as a texture, the graphics card scales it to the window or screen and lays the optional scanlines over it as thin rectangles. Screen shake moves and slightly zooms the picture, a flash is a coloured overlay. The main loop runs the game in fixed steps of one display frame (60, 120 or 144 Hz, measured at runtime as in the browser) and waits for vsync; if vsync is not available, a frame limiter takes over.
 
 To keep the CPU time low, everything that does not change is prepared once:
 - Large pictures drawn axis-aligned at a fixed size (parallax layers, side panels, bosses, the trading post) are scaled once and then copied 1:1.
@@ -141,13 +146,13 @@ The `data` folder holds the original bitmaps (`spr`, `bg`), the music (`music`) 
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 357 | window, main loop with fixed steps, scaling, scanlines, fullscreen, frame limiter, cheat input, test mode |
-| `src/canvas.h` `.cpp` | 594 | canvas-like 2D layer on Blend2D: paths, gradients, images, text with fallback font, glow shadows, picture and text caches |
+| `src/main.cpp` | 405 | window, main loop with fixed steps, adaptive resolution, scaling, scanlines, fullscreen, frame limiter, cheat input, test mode |
+| `src/canvas.h` `.cpp` | 596 | canvas-like 2D layer on Blend2D: paths, gradients, images, text with fallback font, glow shadows, picture and text caches |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash and noise functions, colour type |
 | `src/gfx.h` `.cpp` | 581 | sprites and their white flash versions, glows, parallax layers, walls with decorations, particles and explosions |
 | `src/world.h` `.cpp` | 1494 | stages 1-4: levels, player ship and all weapons, enemies, attack patterns, pickups, the first four bosses, drawing of the playfield |
 | `src/deep.cpp` | 736 | stages 5-8: new enemies, obstacles, warning arrows, laser lines and the last four bosses, themes of the later ages |
-| `src/ui.cpp` | 1207 | title, story, options, controls, highscores, trading post, HUD, pause, game over, ending sequence, victory, name entry |
+| `src/ui.cpp` | 1216 | title, story, options, controls, highscores, trading post, HUD, pause, game over, ending sequence, victory, name entry |
 | `src/audio.h` `.cpp` | 332 | music with cross-fades, effects, voices, compressor, volume levels |
 | `src/input.h` `.cpp` | 209 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 72 | settings and highscores |

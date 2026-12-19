@@ -36,4 +36,5 @@ namespace UI {
 void init();
 // pause the race (window lost the focus)
 void pauseRace();
+bool racePaused();  // the pause menu, or options opened from it (the screen saver may run)
 }

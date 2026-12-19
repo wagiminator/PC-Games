@@ -42,6 +42,7 @@ struct Menu { std::vector<Item> items; int sel = 0; float y, w = 460, h = 52, ga
 void menuInput(Menu& m);
 void menuDraw(Canvas& ctx, Menu& m, float t);
 void finishRun();
+bool fromPlay();  // options or help were opened from the pause menu
 long long bestScore();  // the top of the highscore list
 void init();
 }  // namespace UI
@@ -59,5 +60,6 @@ void logo(Canvas& ctx, float t, float y);
 std::string stageLabel();
 void onCheat(bool on);
 void pausePlay();  // the window lost the focus
+bool paused();     // the pause menu, or options or help opened from it (the screen saver may run)
 bool playing();    // a round is running and not paused (keep the screen awake)
 }  // namespace BP
