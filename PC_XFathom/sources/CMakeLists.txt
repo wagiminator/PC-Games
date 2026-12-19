@@ -64,7 +64,7 @@ endif()
 target_compile_definitions(xfathom PRIVATE BL_STATIC)
 if(WIN32)
   # windows.h (pulled in by miniaudio) must not define min/max macros
-  target_compile_definitions(xfathom PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
+  target_compile_definitions(xfathom PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS _USE_MATH_DEFINES)
 endif()
 if(APPLE)
   set_target_properties(xfathom PROPERTIES MACOSX_RPATH ON)

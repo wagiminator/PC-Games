@@ -4,7 +4,9 @@ $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..\..")
 $ver = (Select-String -Path CMakeLists.txt -Pattern 'project\(bubblepuff VERSION ([0-9.]+)').Matches[0].Groups[1].Value
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+if ($LASTEXITCODE -ne 0) { throw "CMake configure failed" }
 cmake --build build --config Release
+if ($LASTEXITCODE -ne 0) { throw "build failed" }
 $exe = Get-ChildItem -Recurse build -Filter bubblepuff.exe | Select-Object -First 1
 New-Item -ItemType Directory -Force dist\windows | Out-Null
 Copy-Item $exe.FullName dist\windows\

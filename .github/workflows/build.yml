@@ -1,5 +1,5 @@
 # Builds the packages of one game for Linux, Windows and macOS and puts them into <game>/binaries.
-# Actions -> build -> Run workflow -> enter the game folder (e.g. PC_Primordia2, PC_HelixDiver, PC_XFathom, PC_SunsetHighway, PC_KumiteCrown, PC_DeepDiner, PC_GardenSiege, PC_RunwayRush, PC_BubblePuff, PC_FeatherFrenzy, PC_MosslingMarch, PC_MoleMayhem, PC_PearlPanic or PC_AlienArmada).
+# Actions -> build -> Run workflow -> enter the game folder (e.g. PC_Primordia2, PC_HelixDiver, PC_XFathom, PC_SunsetHighway, PC_KumiteCrown, PC_DeepDiner, PC_GardenSiege, PC_RunwayRush, PC_BubblePuff, PC_FeatherFrenzy, PC_MosslingMarch, PC_MoleMayhem, PC_PearlPanic, PC_AlienArmada, PC_DinoHaven or PC_BedsideManor).
 # Every game brings its own build scripts in <game>/sources/packaging/ci/ (linux.sh, windows.ps1, macos.sh),
 # which write their packages into <game>/sources/dist/.
 name: build
@@ -22,7 +22,7 @@ jobs:
   linux:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: build tools and SDL3 headers
         run: |
           sudo apt-get update
@@ -42,7 +42,7 @@ jobs:
             echo "attempt $i failed, trying again in 30 s"; sleep 30
           done
           exit 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: linux
@@ -54,12 +54,12 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: NSIS
         run: if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
       - name: setup.exe and portable zip
         run: '& "${{ inputs.game }}\sources\packaging\ci\windows.ps1"'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: windows
           path: |
@@ -70,10 +70,10 @@ jobs:
     # Apple silicon; GitHub no longer offers the macos-14 runner
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: app bundle
         run: sh "${{ inputs.game }}/sources/packaging/ci/macos.sh"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: macos
           path: ${{ inputs.game }}/sources/dist/*.zip
@@ -84,8 +84,10 @@ jobs:
     if: ${{ always() && inputs.commit }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
         with:
           path: ${{ inputs.game }}/binaries
           merge-multiple: true
@@ -98,4 +100,11 @@ jobs:
           git add -A .
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -m "${{ inputs.game }}: binaries built by GitHub Actions"
-          git push
+          # several games may be built at the same time and push one after the other:
+          # fetch what the others pushed meanwhile, put this commit on top and try again
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed, trying again in $((i * 10)) s"; sleep $((i * 10))
+          done
+          exit 1
