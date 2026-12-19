@@ -19,14 +19,14 @@ A pseudo-3D arcade road racer. Pick a radio station and drive a red convertible 
 
 Downloads: [Windows installer](PC_SunsetHighway/binaries/SunsetHighway-1.0.0-x64-setup.exe) · [Windows portable](PC_SunsetHighway/binaries/SunsetHighway-1.0.0-x64-portable.zip) · [Linux](PC_SunsetHighway/binaries/SunsetHighway-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_SunsetHighway/binaries/)
 
-# [X-FATHOM](PC_XFathom/)
-A horizontally scrolling deep-sea shoot'em-up. An alien war machine at the bottom of the deepest trench has woken up, and its core, the Omega Heart, rebuilds everything its pulse touches into armoured machines. Dive as the last pilot of TIDEWATCH from the coral shelf through wreck graveyards, magma vents and an alien hive into the deep zone, where enemies come from every side and girders, crystals and ice block the way. Eight huge end bosses, Ozzo's trading post with four ship classes, weapons and freely placeable satellites, Amiga-style pixel art and a sampled soundtrack. A tribute to X-Out.
+# [PRIMORDIA 2](PC_Primordia2/)
+A vertically scrolling shoot'em-up through eight ages of evolution, from the primeval ocean and the fossil depths to the ice age, the machine age and the stars. Collect credits, buy side shots, cannons, lasers, homing missiles, electro balls, drones, mines and zappers from Krix, the trader of all ages, and watch them all fire at the same time. Eight stages with huge end bosses, fixed obstacles and enemies from every side in the later ages, a sampled breakbeat soundtrack and a spoken announcer. A tribute to Xenon 2 Megablast.
 
-[![xfathom_preview.png](PC_XFathom/documentation/xfathom_preview.png)](https://wagiminator.github.io/games/x-fathom/)
+[![primordia2_preview.png](PC_Primordia2/documentation/primordia2_preview.png)](https://wagiminator.github.io/games/primordia-2/)
 
-[▶ Play X-FATHOM in the browser](https://wagiminator.github.io/games/x-fathom/)
+[▶ Play PRIMORDIA 2 in the browser](https://wagiminator.github.io/games/primordia-2/)
 
-Downloads: [Windows installer](PC_XFathom/binaries/XFathom-1.0.0-x64-setup.exe) · [Windows portable](PC_XFathom/binaries/XFathom-1.0.0-x64-portable.zip) · [Linux](PC_XFathom/binaries/XFathom-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_XFathom/binaries/)
+Downloads: [Windows installer](PC_Primordia2/binaries/Primordia2-1.0.0-x64-setup.exe) · [Windows portable](PC_Primordia2/binaries/Primordia2-1.0.0-x64-portable.zip) · [Linux](PC_Primordia2/binaries/Primordia2-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Primordia2/binaries/)
 
 # [HELIX DIVER](PC_HelixDiver/)
 A horizontally scrolling shoot'em-up inside the human body. Patch Zero, a rogue code, has turned the HELIX nanites of Dr. Ada Lindqvist against her; you pilot MERIDIAN, a submarine shrunk to the size of a cell, through her bloodstream, heart, lungs, liver, gut, lymph node, bone marrow and brain. The body is alive: the heart beats and widens the vessels, valves slam shut, the lungs breathe and the gut squeezes. Eight end bosses, a supply capsule with four sub classes, four main weapons and a nanobot bay, Amiga-style pixel art and a SID-style chiptune soundtrack from a C64-like synthesizer. A new take on D.N.A. Warrior.
@@ -37,23 +37,41 @@ A horizontally scrolling shoot'em-up inside the human body. Patch Zero, a rogue 
 
 Downloads: [Windows installer](PC_HelixDiver/binaries/HelixDiver-1.0.0-x64-setup.exe) · [Windows portable](PC_HelixDiver/binaries/HelixDiver-1.0.0-x64-portable.zip) · [Linux](PC_HelixDiver/binaries/HelixDiver-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_HelixDiver/binaries/)
 
-# [PRIMORDIA 2](PC_Primordia2/)
-A vertically scrolling shoot'em-up through eight ages of evolution, from the primeval ocean and the fossil depths to the ice age, the machine age and the stars. Collect credits, buy side shots, cannons, lasers, homing missiles, electro balls, drones, mines and zappers from Krix, the trader of all ages, and watch them all fire at the same time. Eight stages with huge end bosses, fixed obstacles and enemies from every side in the later ages, a sampled breakbeat soundtrack and a spoken announcer. A tribute to Xenon 2 Megablast.
+# [X-FATHOM](PC_XFathom/)
+A horizontally scrolling deep-sea shoot'em-up. An alien war machine at the bottom of the deepest trench has woken up, and its core, the Omega Heart, rebuilds everything its pulse touches into armoured machines. Dive as the last pilot of TIDEWATCH from the coral shelf through wreck graveyards, magma vents and an alien hive into the deep zone, where enemies come from every side and girders, crystals and ice block the way. Eight huge end bosses, Ozzo's trading post with four ship classes, weapons and freely placeable satellites, Amiga-style pixel art and a sampled soundtrack. A tribute to X-Out.
 
-[![primordia2_preview.png](PC_Primordia2/documentation/primordia2_preview.png)](https://wagiminator.github.io/games/primordia-2/)
+[![xfathom_preview.png](PC_XFathom/documentation/xfathom_preview.png)](https://wagiminator.github.io/games/x-fathom/)
 
-[▶ Play PRIMORDIA 2 in the browser](https://wagiminator.github.io/games/primordia-2/)
+[▶ Play X-FATHOM in the browser](https://wagiminator.github.io/games/x-fathom/)
 
-Downloads: [Windows installer](PC_Primordia2/binaries/Primordia2-1.0.0-x64-setup.exe) · [Windows portable](PC_Primordia2/binaries/Primordia2-1.0.0-x64-portable.zip) · [Linux](PC_Primordia2/binaries/Primordia2-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Primordia2/binaries/)
+Downloads: [Windows installer](PC_XFathom/binaries/XFathom-1.0.0-x64-setup.exe) · [Windows portable](PC_XFathom/binaries/XFathom-1.0.0-x64-portable.zip) · [Linux](PC_XFathom/binaries/XFathom-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_XFathom/binaries/)
 
-# [DEEP DINER](PC_DeepDiner/)
-A comic underwater eat-and-grow game. You are a small blue fish with a big appetite: eat the fish that are smaller than you, keep away from the bigger ones and grow until you wear the crown. Five worlds with two levels each, from the coral reef through the kelp forest, a sunken ship and the frozen sea down into the dark abyss. Feeding frenzies, sharks and orcas, stinging jellyfish, sea mines, pearls and a clawed frog. Painted comic sprites, a synthesized song for every world from the ported synthesizer of the original, and a spoken announcer. Inspired by Feeding Frenzy.
+# [BEDSIDE MANOR](PC_BedsideManor/)
+An isometric hospital management game in the spirit of Theme Hospital: turn empty old buildings into hospitals and cure three towns of their very strange ailments – Personal Raincloud, Bulb Nose, Disco Fever, Teaspoon Syndrome and more. Draw rooms and furnish them, hire doctors, nurses, receptionists and handymen, keep the waiting patients happy and answer the faxes: emergencies, very important visitors, epidemics, pay demands and earthquakes. Three hospitals and a sandbox with your own settings, painted isometric graphics, synthesized ward music from the ported synthesizer of the original and loudspeaker announcements; sharp up to 2560×1440.
 
-[![deepdiner_preview.png](PC_DeepDiner/documentation/deepdiner_preview.png)](https://wagiminator.github.io/games/deep-diner/)
+[![bedsidemanor_preview.jpg](PC_BedsideManor/documentation/bedsidemanor_preview.jpg)](https://wagiminator.github.io/games/bedside-manor/)
 
-[▶ Play DEEP DINER in the browser](https://wagiminator.github.io/games/deep-diner/)
+[▶ Play BEDSIDE MANOR in the browser](https://wagiminator.github.io/games/bedside-manor/)
 
-Downloads: [Windows installer](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-setup.exe) · [Windows portable](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-portable.zip) · [Linux](PC_DeepDiner/binaries/DeepDiner-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DeepDiner/binaries/)
+Downloads: [Windows installer](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-setup.exe) · [Windows portable](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-portable.zip) · [Linux](PC_BedsideManor/binaries/BedsideManor-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BedsideManor/binaries/)
+
+# [DINO HAVEN](PC_DinoHaven/)
+An isometric dinosaur park builder: lay paths from the ferry gate, close rings of fences, dig water, set up feeders and hatch dinosaurs, then keep the guests fed, entertained and safe. Twelve species from Gallimimus to Tyrannosaurus, research expeditions for their DNA, rangers, cleaners, vets and security, storms that weaken the fences and dinosaurs that break out. A campaign of eight islands with their own goals and a sandbox with your own rules. Painted isometric graphics with live water drawn by the graphics card, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer; sharp up to 2560×1440.
+
+[![dinohaven_preview.jpg](PC_DinoHaven/documentation/dinohaven_preview.jpg)](https://wagiminator.github.io/games/dino-haven/)
+
+[▶ Play DINO HAVEN in the browser](https://wagiminator.github.io/games/dino-haven/)
+
+Downloads: [Windows installer](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-setup.exe) · [Windows portable](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-portable.zip) · [Linux](PC_DinoHaven/binaries/DinoHaven-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DinoHaven/binaries/)
+
+# [AVIATION GENERAL](PC_AviationGeneral/)
+A turn-based hex strategy game in the spirit of Panzer General, set in 2031: command tanks, infantry, reconnaissance, artillery, engineers, air defence and attack helicopters on aerial photo maps. Fly low behind forests and pop up to fire, refuel at a FARP, fly infantry across the river, drop paratroopers, send long range attack drones around the enemy's air defence – and see only what your units spot. A tutorial with a coach, four campaigns of ten battles for Germany, Russia, the USA and China, 78 systems in the database, a computer commander and synthesized battle sounds; sharp up to 2560×1440.
+
+[![aviationgeneral_preview.jpg](PC_AviationGeneral/documentation/aviationgeneral_preview.jpg)](https://wagiminator.github.io/games/aviation-general/)
+
+[▶ Play AVIATION GENERAL in the browser](https://wagiminator.github.io/games/aviation-general/)
+
+Downloads: [Windows installer](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-setup.exe) · [Windows portable](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-portable.zip) · [Linux](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AviationGeneral/binaries/)
 
 # [GARDEN SIEGE](PC_GardenSiege/)
 A comic tower defense game: plants against the undead. Zombies walk in from the street, and your plants are all that stands between them and your house. An adventure of 50 levels through the front yard, the night yard, the backyard pool, the foggy pool and the rooftop, up to the battle against Dr. Zed and his giant robot. 48 plants, 28 kinds of zombies, 18 mini-games, Vasebreaker and I, Zombie puzzles, survival with an endless mode, an almanac and Gus's garden shop. Painted comic sprites with zombies moved by inverse kinematics, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer. Inspired by Plants vs. Zombies.
@@ -63,6 +81,15 @@ A comic tower defense game: plants against the undead. Zombies walk in from the 
 [▶ Play GARDEN SIEGE in the browser](https://wagiminator.github.io/games/garden-siege/)
 
 Downloads: [Windows installer](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-setup.exe) · [Windows portable](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-portable.zip) · [Linux](PC_GardenSiege/binaries/GardenSiege-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_GardenSiege/binaries/)
+
+# [DEEP DINER](PC_DeepDiner/)
+A comic underwater eat-and-grow game. You are a small blue fish with a big appetite: eat the fish that are smaller than you, keep away from the bigger ones and grow until you wear the crown. Five worlds with two levels each, from the coral reef through the kelp forest, a sunken ship and the frozen sea down into the dark abyss. Feeding frenzies, sharks and orcas, stinging jellyfish, sea mines, pearls and a clawed frog. Painted comic sprites, a synthesized song for every world from the ported synthesizer of the original, and a spoken announcer. Inspired by Feeding Frenzy.
+
+[![deepdiner_preview.png](PC_DeepDiner/documentation/deepdiner_preview.png)](https://wagiminator.github.io/games/deep-diner/)
+
+[▶ Play DEEP DINER in the browser](https://wagiminator.github.io/games/deep-diner/)
+
+Downloads: [Windows installer](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-setup.exe) · [Windows portable](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-portable.zip) · [Linux](PC_DeepDiner/binaries/DeepDiner-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DeepDiner/binaries/)
 
 # [RUNWAY RUSH](PC_RunwayRush/)
 A comic airport time-management game: you are the controller in the tower. Land the planes, send them to the gates, fuel and repair them and clear them for take-off before their passengers lose their patience. Twelve days at three airports – Meadow Field, Sunny Sands and Snowpeak Airport – with more gates, a fuel station, a repair hangar and a second runway as the days go on. Combos and colour matches for bonus points, coins for upgrades in the airport shop. Painted comic planes with faces, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer. Inspired by Airport Mania.
@@ -126,33 +153,6 @@ A retro alien-invasion shooter in the spirit of Space Invaders: pixel-art aliens
 [▶ Play ALIEN ARMADA in the browser](https://wagiminator.github.io/games/alien-armada/)
 
 Downloads: [Windows installer](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-setup.exe) · [Windows portable](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-portable.zip) · [Linux](PC_AlienArmada/binaries/AlienArmada-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AlienArmada/binaries/)
-
-# [DINO HAVEN](PC_DinoHaven/)
-An isometric dinosaur park builder: lay paths from the ferry gate, close rings of fences, dig water, set up feeders and hatch dinosaurs, then keep the guests fed, entertained and safe. Twelve species from Gallimimus to Tyrannosaurus, research expeditions for their DNA, rangers, cleaners, vets and security, storms that weaken the fences and dinosaurs that break out. A campaign of eight islands with their own goals and a sandbox with your own rules. Painted isometric graphics with live water drawn by the graphics card, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer; sharp up to 2560×1440.
-
-[![dinohaven_preview.jpg](PC_DinoHaven/documentation/dinohaven_preview.jpg)](https://wagiminator.github.io/games/dino-haven/)
-
-[▶ Play DINO HAVEN in the browser](https://wagiminator.github.io/games/dino-haven/)
-
-Downloads: [Windows installer](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-setup.exe) · [Windows portable](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-portable.zip) · [Linux](PC_DinoHaven/binaries/DinoHaven-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DinoHaven/binaries/)
-
-# [BEDSIDE MANOR](PC_BedsideManor/)
-An isometric hospital management game in the spirit of Theme Hospital: turn empty old buildings into hospitals and cure three towns of their very strange ailments – Personal Raincloud, Bulb Nose, Disco Fever, Teaspoon Syndrome and more. Draw rooms and furnish them, hire doctors, nurses, receptionists and handymen, keep the waiting patients happy and answer the faxes: emergencies, very important visitors, epidemics, pay demands and earthquakes. Three hospitals and a sandbox with your own settings, painted isometric graphics, synthesized ward music from the ported synthesizer of the original and loudspeaker announcements; sharp up to 2560×1440.
-
-[![bedsidemanor_preview.jpg](PC_BedsideManor/documentation/bedsidemanor_preview.jpg)](https://wagiminator.github.io/games/bedside-manor/)
-
-[▶ Play BEDSIDE MANOR in the browser](https://wagiminator.github.io/games/bedside-manor/)
-
-Downloads: [Windows installer](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-setup.exe) · [Windows portable](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-portable.zip) · [Linux](PC_BedsideManor/binaries/BedsideManor-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BedsideManor/binaries/)
-
-# [AVIATION GENERAL](PC_AviationGeneral/)
-A turn-based hex strategy game in the spirit of Panzer General, set in 2031: command tanks, infantry, reconnaissance, artillery, engineers, air defence and attack helicopters on aerial photo maps. Fly low behind forests and pop up to fire, refuel at a FARP, fly infantry across the river, drop paratroopers, send long range attack drones around the enemy's air defence – and see only what your units spot. A tutorial with a coach, four campaigns of ten battles for Germany, Russia, the USA and China, 78 systems in the database, a computer commander and synthesized battle sounds; sharp up to 2560×1440.
-
-[![aviationgeneral_preview.jpg](PC_AviationGeneral/documentation/aviationgeneral_preview.jpg)](https://wagiminator.github.io/games/aviation-general/)
-
-[▶ Play AVIATION GENERAL in the browser](https://wagiminator.github.io/games/aviation-general/)
-
-Downloads: [Windows installer](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-setup.exe) · [Windows portable](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-portable.zip) · [Linux](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AviationGeneral/binaries/)
 
 # [STARLANE COMMAND](PC_StarlaneCommand/)
 A real-time fleet command game in the spirit of SPACECOM: star systems joined by starlanes, battle, siege and invasion fleets, supply convoys from mining colonies to your shipyards, shields and battle stations. Orders are final, so you win by moving fleets with a plan, not by clicking fast. A campaign of eight operations and skirmishes against one to three computer commanders on generated maps, a live battle behind the menus, a tracker-style soundtrack and spoken reports; everything drawn with code, sharp up to 2560×1440.
