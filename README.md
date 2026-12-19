@@ -145,6 +145,15 @@ An isometric hospital management game in the spirit of Theme Hospital: turn empt
 
 Downloads: [Windows installer](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-setup.exe) · [Windows portable](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-portable.zip) · [Linux](PC_BedsideManor/binaries/BedsideManor-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BedsideManor/binaries/)
 
+# [AVIATION GENERAL](PC_AviationGeneral/)
+A turn-based hex strategy game in the spirit of Panzer General, set in 2031: command tanks, infantry, reconnaissance, artillery, engineers, air defence and attack helicopters on aerial photo maps. Fly low behind forests and pop up to fire, refuel at a FARP, fly infantry across the river, drop paratroopers, send long range attack drones around the enemy's air defence – and see only what your units spot. A tutorial with a coach, four campaigns of ten battles for Germany, Russia, the USA and China, 78 systems in the database, a computer commander and synthesized battle sounds; sharp up to 2560×1440.
+
+[![aviationgeneral_preview.jpg](PC_AviationGeneral/documentation/aviationgeneral_preview.jpg)](https://wagiminator.github.io/games/aviation-general/)
+
+[▶ Play AVIATION GENERAL in the browser](https://wagiminator.github.io/games/aviation-general/)
+
+Downloads: [Windows installer](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-setup.exe) · [Windows portable](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-portable.zip) · [Linux](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AviationGeneral/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 

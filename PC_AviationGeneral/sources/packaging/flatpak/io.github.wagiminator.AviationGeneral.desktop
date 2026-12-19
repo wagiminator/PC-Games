@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Aviation General
+GenericName=Hex strategy game
+Comment=Turn-based hex strategy with attack helicopters
+Comment[de]=Rundenbasiertes Hex-Strategiespiel mit Kampfhubschraubern
+Exec=aviationgeneral
+Icon=io.github.wagiminator.AviationGeneral
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=strategy;wargame;hex;turn-based;helicopter;tactics;
+StartupWMClass=aviationgeneral
