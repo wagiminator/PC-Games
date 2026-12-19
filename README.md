@@ -1,5 +1,5 @@
 # PC-Games
-Games for Linux, Windows and Mac desktop PCs. They are native versions of the browser games on [wagiminator.github.io](https://wagiminator.github.io/), rewritten from scratch in C++ with a lot of help from Claude Opus 5.5. Every game comes with its complete source code, uses the graphics, music and sounds of the original and is available as Windows installer, portable Windows version, Linux archive, Flatpak and macOS app. The native versions are lean: they draw on the CPU with [Blend2D](https://blend2d.com) into a picture that the graphics card only scales to the screen, need no browser engine and start straight into the main menu.
+Games for Linux, Windows and Mac desktop PCs. Most of them are native versions of the browser games on [wagiminator.github.io](https://wagiminator.github.io/), rewritten from scratch in C++ with a lot of help from Claude Opus 5.5. Every game comes with its complete source code, uses the graphics, music and sounds of the original and is available as Windows installer, portable Windows version, Linux archive, Flatpak and macOS app. The native versions are lean: they draw on the CPU with [Blend2D](https://blend2d.com) into a picture that the graphics card only scales to the screen, need no browser engine and start straight into the main menu.
 
 # [KUMITE CROWN](PC_KumiteCrown/)
 A 2D arcade fighting game in the style of the early 1990s. Eight fighters from eight countries meet in a world tournament: a karate master, a shield-maiden, a capoeira queen, a steppe wrestler, a pop idol, an ice princess, a carnival queen and a visitor from a dying star. Every fighter has two special moves, throws, sweeps and combos. Beat the other seven on their home stages and then your own shadow in arcade mode, or fight a friend in versus mode on one keyboard or with two gamepads. Eight parallax stages, pixel art with scanlines, a sampled soundtrack, voices and an announcer. A homage to Street Fighter II.
@@ -163,6 +163,13 @@ A real-time fleet command game in the spirit of SPACECOM: star systems joined by
 
 Downloads: [Windows installer](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-x64-setup.exe) · [Windows portable](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-x64-portable.zip) · [Linux](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_StarlaneCommand/binaries/)
 
+# [CRANE DANCE](PC_CraneDance/)
+A calm rhythm game for two, and the first game in this collection made for the PC from the start rather than ported from the browser. Two painted cranes dance their courtship dance on a misty moor: leap, bow, spread the wings and call, in time with quiet, atmospheric music. Dance together and fill the harmony until the cranes call in unison, meet in a dance-off of two bars each, or play Echo, the memory duel, where every turn adds one more step to the chain. Five stages from a moor at dawn to a frosty marsh in moonlight, three levels from gentle to lively, one or two players on one keyboard or with two gamepads. Painted cranes and landscapes made with Higgsfield, generated music and crane calls.
+
+[![cranedance_preview.jpg](PC_CraneDance/documentation/cranedance_preview.jpg)](PC_CraneDance/)
+
+Downloads: [Windows installer](PC_CraneDance/binaries/CraneDance-1.0.0-x64-setup.exe) · [Windows portable](PC_CraneDance/binaries/CraneDance-1.0.0-x64-portable.zip) · [Linux](PC_CraneDance/binaries/CraneDance-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_CraneDance/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -191,4 +198,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2 and Oswald (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE were made with Higgsfield, its music and crane calls with ElevenLabs Music.

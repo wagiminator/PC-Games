@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Crane Dance
+GenericName=Rhythm game
+Comment=A calm rhythm game for two dancing cranes
+Comment[de]=Ein ruhiges Rhythmusspiel für zwei tanzende Kraniche
+Exec=cranedance
+Icon=io.github.wagiminator.CraneDance
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=rhythm;dance;crane;music;two players;couple;
+StartupWMClass=cranedance

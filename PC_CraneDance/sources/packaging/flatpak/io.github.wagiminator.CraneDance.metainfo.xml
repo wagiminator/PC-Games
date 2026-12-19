@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.CraneDance</id>
+  <name>Crane Dance</name>
+  <summary>A calm rhythm game for two: two cranes dance together in time with the music</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Two painted cranes dance their courtship dance on a misty moor. Leap, bow, spread the wings and call – in time
+      with calm, atmospheric music. Dance together and fill the harmony until the cranes call in unison, meet in a
+      dance-off of two bars each, or play Echo: repeat the whole chain of steps from memory and add one more.</p>
+    <p>Five stages from a moor at dawn to a frosty marsh in moonlight, three levels from gentle to lively, one or two
+      players on one keyboard or with two gamepads.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.CraneDance.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>
