@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Feather Frenzy
+GenericName=Shooting game
+Comment=Grouse hunt across eight painted landscapes
+Comment[de]=Moorhuhn-Jagd durch acht gemalte Landschaften
+Exec=featherfrenzy
+Icon=io.github.wagiminator.FeatherFrenzy
+Terminal=false
+Categories=Game;Shooter;ArcadeGame;
+Keywords=grouse;hunt;shooting gallery;moorhen;arcade;
+StartupWMClass=featherfrenzy

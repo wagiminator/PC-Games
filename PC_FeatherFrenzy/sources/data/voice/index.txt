@@ -1,0 +1,7 @@
+v000.mp3|0.75|1.00|Go!
+v001.mp3|0.75|1.00|Time's up!
+v002.mp3|0.75|1.00|Reload!
+v003.mp3|0.75|1.00|Golden!
+v004.mp3|0.75|1.00|Bonus!
+v005.mp3|0.75|1.00|New hunting ground unlocked!
+v006.mp3|0.75|1.00|New record!

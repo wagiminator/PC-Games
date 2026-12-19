@@ -82,6 +82,15 @@ A cute bubble-blowing platform game for one or two players: a little green drago
 
 Downloads: [Windows installer](PC_BubblePuff/binaries/BubblePuff-1.0.0-x64-setup.exe) · [Windows portable](PC_BubblePuff/binaries/BubblePuff-1.0.0-x64-portable.zip) · [Linux](PC_BubblePuff/binaries/BubblePuff-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BubblePuff/binaries/)
 
+# [FEATHER FRENZY](PC_FeatherFrenzy/)
+A grouse-shooting arcade game: 90 seconds per hunting ground to shoot the grouse that fly across a wide parallax panorama, peek out of haystacks, chimneys and barn windows or sit in balloons, boats and gondolas. Eight landscapes from the highland moor through the farmyard, the pine forest, the lake, the castle ruins, the snowy valley and the autumn village to a moonlit night with only your lamp. Bonus targets in every landscape, golden grouse, a plane with a banner, animals you must not shoot, eight shells per load and a top 10 for every hunting ground. Everything drawn with code, a synthesized folk soundtrack and a spoken announcer. Inspired by Moorhuhn.
+
+[![featherfrenzy_preview.jpg](PC_FeatherFrenzy/documentation/featherfrenzy_preview.jpg)](https://wagiminator.github.io/games/feather-frenzy/)
+
+[▶ Play FEATHER FRENZY in the browser](https://wagiminator.github.io/games/feather-frenzy/)
+
+Downloads: [Windows installer](PC_FeatherFrenzy/binaries/FeatherFrenzy-1.0.0-x64-setup.exe) · [Windows portable](PC_FeatherFrenzy/binaries/FeatherFrenzy-1.0.0-x64-portable.zip) · [Linux](PC_FeatherFrenzy/binaries/FeatherFrenzy-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_FeatherFrenzy/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -110,4 +119,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito and Fredoka (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH and BUBBLE PUFF, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka and Lilita One (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF and FEATHER FRENZY, recorded with the Kokoro speech model (Apache License 2.0).

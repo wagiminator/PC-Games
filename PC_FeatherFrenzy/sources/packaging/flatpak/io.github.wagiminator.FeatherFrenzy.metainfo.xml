@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.FeatherFrenzy</id>
+  <name>Feather Frenzy</name>
+  <summary>Grouse hunt across eight painted landscapes</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A light-hearted shooting gallery in the spirit of the classic moorhen hunt: 90 seconds per round to shoot
+      the grouse that fly across a wide parallax panorama. Far birds give more points, grouse peek out of hiding places,
+      and every landscape hides bonus targets: a windmill, a scarecrow, a lighthouse, a plane with a banner, a balloon,
+      golden grouse and more. Leave the sheep, cows and swans alone! Eight hunting grounds from the highland moor to a
+      moonlit night with only your lamp, eight shells per load, high scores per level, a synthesized folk soundtrack and
+      a spoken announcer.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.FeatherFrenzy.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>
