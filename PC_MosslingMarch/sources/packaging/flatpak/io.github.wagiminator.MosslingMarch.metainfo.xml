@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.MosslingMarch</id>
+  <name>Mossling March</name>
+  <summary>Guide the little mosslings home</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A puzzle game in the spirit of the classic lemming rescue: little round moss sprites drop out of a hollow log
+      and march straight on, over cliffs and into water. Give them jobs – climber, floater, bomber, blocker, builder,
+      basher, miner and digger – so that enough of them reach the round door. Twenty levels in four ratings through a
+      meadow, a forest, crystal caves and frost peaks, with destructible ground, steel, one-way stone, water and lava.
+      Everything drawn with code, a synthesized soundtrack and spoken lines.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.MosslingMarch.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>

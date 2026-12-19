@@ -91,6 +91,15 @@ A grouse-shooting arcade game: 90 seconds per hunting ground to shoot the grouse
 
 Downloads: [Windows installer](PC_FeatherFrenzy/binaries/FeatherFrenzy-1.0.0-x64-setup.exe) · [Windows portable](PC_FeatherFrenzy/binaries/FeatherFrenzy-1.0.0-x64-portable.zip) · [Linux](PC_FeatherFrenzy/binaries/FeatherFrenzy-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_FeatherFrenzy/binaries/)
 
+# [MOSSLING MARCH](PC_MosslingMarch/)
+A puzzle game in the spirit of Lemmings: little round moss sprites drop out of a hollow log and march straight on, over cliffs and into water. Give them jobs – climber, floater, bomber, blocker, builder, basher, miner and digger – so that enough of them reach the round door. Twenty levels in four ratings through a meadow, a forest, crystal caves and frost peaks, with destructible ground, steel, one-way stone, water and lava. Everything drawn with code, a synthesized soundtrack and spoken lines.
+
+[![mosslingmarch_preview.jpg](PC_MosslingMarch/documentation/mosslingmarch_preview.jpg)](https://wagiminator.github.io/games/mossling-march/)
+
+[▶ Play MOSSLING MARCH in the browser](https://wagiminator.github.io/games/mossling-march/)
+
+Downloads: [Windows installer](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-x64-setup.exe) · [Windows portable](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-x64-portable.zip) · [Linux](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MosslingMarch/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -119,4 +128,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka and Lilita One (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF and FEATHER FRENZY, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka and Lilita One (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY and MOSSLING MARCH, recorded with the Kokoro speech model (Apache License 2.0).

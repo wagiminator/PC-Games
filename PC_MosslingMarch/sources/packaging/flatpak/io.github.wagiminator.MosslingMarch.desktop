@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Mossling March
+GenericName=Puzzle game
+Comment=Guide the little mosslings home
+Comment[de]=Führe die kleinen Mooslinge nach Hause
+Exec=mosslingmarch
+Icon=io.github.wagiminator.MosslingMarch
+Terminal=false
+Categories=Game;LogicGame;StrategyGame;
+Keywords=lemmings;puzzle;rescue;dig;build;
+StartupWMClass=mosslingmarch

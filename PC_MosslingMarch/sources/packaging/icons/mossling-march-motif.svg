@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="6" x2="0" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7ec8f0"/><stop offset="1" stop-color="#d8f0ff"/>
+    </linearGradient>
+    <linearGradient id="earth" x1="0" y1="66" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#92603a"/><stop offset="1" stop-color="#5e3a20"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="70" cy="58" r="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd678"/><stop offset="1" stop-color="#ffaa46"/>
+    </radialGradient>
+    <clipPath id="bodyClip"><ellipse cx="34" cy="50" rx="17" ry="17.5"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="96" height="96" fill="url(#sky)"/>
+  <path d="M0 50 Q24 40 48 48 T96 44 V96 H0z" fill="#9fd3a0"/>
+  <!-- the ground with grass on top -->
+  <path d="M0 68 Q48 64 96 68 V96 H0z" fill="url(#earth)" stroke="#2b1a0e" stroke-width="1.4"/>
+  <path d="M0 68 Q48 64 96 68 V72 Q48 68 0 72z" fill="#6fbf45"/>
+  <!-- the round home door in a mossy mound -->
+  <path d="M54 67 A16 21 0 0 1 86 67z" fill="#7a5634" stroke="#3a2210" stroke-width="1.2"/>
+  <path d="M60 50 Q70 41 80 50 Q74 46 70 46.5 Q66 46 60 50z" fill="#5aa03a"/>
+  <path d="M62 67 A8 14 0 0 1 78 67z" fill="#2a1608"/>
+  <path d="M64 67 A6 12 0 0 1 76 67z" fill="url(#glow)"/>
+  <!-- the mossling: round orange body, sprout with two leaves, an eye, little feet -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="28" cy="68" rx="5" ry="2.8" fill="#6a3a1a" stroke="#3a2210" stroke-width="1.2"/>
+    <ellipse cx="40" cy="68" rx="5" ry="2.8" fill="#6a3a1a" stroke="#3a2210" stroke-width="1.2"/>
+    <path d="M33 33 Q31 26 35 21" fill="none" stroke="#3c8a2a" stroke-width="2.4"/>
+    <path d="M35 21 Q27 14 20 20 Q28 24 35 21z" fill="#78cf48" stroke="#4c9c32" stroke-width="1.2"/>
+    <path d="M35 21 Q41 11 49 15 Q44 22 35 21z" fill="#78cf48" stroke="#4c9c32" stroke-width="1.2"/>
+    <ellipse cx="34" cy="50" rx="17" ry="17.5" fill="#f39237"/>
+    <g clip-path="url(#bodyClip)">
+      <ellipse cx="19" cy="56" rx="12" ry="17" fill="#cf6a22"/>
+      <ellipse cx="40" cy="61" rx="10.5" ry="7.5" fill="#ffcb86"/>
+      <ellipse cx="30.5" cy="39" rx="6" ry="3.2" transform="rotate(-17 30.5 39)" fill="#ffd9a8"/>
+    </g>
+    <ellipse cx="34" cy="50" rx="17" ry="17.5" fill="none" stroke="#3a2210" stroke-width="2.2"/>
+    <ellipse cx="41.5" cy="46.5" rx="4.6" ry="5.8" fill="#ffffff" stroke="#3a2210" stroke-width="1.2"/>
+    <circle cx="43.2" cy="47.4" r="2.5" fill="#1a1208"/>
+    <circle cx="44" cy="46.4" r="0.8" fill="#ffffff"/>
+  </g>
+</svg>
