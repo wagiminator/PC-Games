@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Garden Siege
+GenericName=Strategy game
+Comment=Comic tower defense: plants against the undead
+Comment[de]=Comic-Tower-Defense: Pflanzen gegen Untote
+Exec=gardensiege
+Icon=io.github.wagiminator.GardenSiege
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=plants;zombies;garden;tower defense;strategy;
+StartupWMClass=gardensiege

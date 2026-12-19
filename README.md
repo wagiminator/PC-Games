@@ -55,6 +55,15 @@ A comic underwater eat-and-grow game. You are a small blue fish with a big appet
 
 Downloads: [Windows installer](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-setup.exe) · [Windows portable](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-portable.zip) · [Linux](PC_DeepDiner/binaries/DeepDiner-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DeepDiner/binaries/)
 
+# [GARDEN SIEGE](PC_GardenSiege/)
+A comic tower defense game: plants against the undead. Zombies walk in from the street, and your plants are all that stands between them and your house. An adventure of 50 levels through the front yard, the night yard, the backyard pool, the foggy pool and the rooftop, up to the battle against Dr. Zed and his giant robot. 48 plants, 28 kinds of zombies, 18 mini-games, Vasebreaker and I, Zombie puzzles, survival with an endless mode, an almanac and Gus's garden shop. Painted comic sprites with zombies moved by inverse kinematics, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer. Inspired by Plants vs. Zombies.
+
+[![gardensiege_preview.jpg](PC_GardenSiege/documentation/gardensiege_preview.jpg)](https://wagiminator.github.io/games/garden-siege/)
+
+[▶ Play GARDEN SIEGE in the browser](https://wagiminator.github.io/games/garden-siege/)
+
+Downloads: [Windows installer](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-setup.exe) · [Windows portable](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-portable.zip) · [Linux](PC_GardenSiege/binaries/GardenSiege-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_GardenSiege/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -83,4 +92,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P and Nunito (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P and Nunito (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER and GARDEN SIEGE, recorded with the Kokoro speech model (Apache License 2.0).

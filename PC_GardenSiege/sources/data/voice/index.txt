@@ -1,0 +1,15 @@
+v000.mp3|0.75|1.10|Ready. Set. Plant!
+v001.mp3|0.75|1.00|Kaboom!
+v002.mp3|0.75|1.00|Hmm!
+v003.mp3|0.75|1.00|Final wave!
+v004.mp3|0.75|1.00|A huge wave of zombies is approaching!
+v005.mp3|0.75|1.00|Prepare to meet your doom!
+v006.mp3|0.75|1.00|Fireball!
+v007.mp3|0.75|1.00|Iceball!
+v008.mp3|0.75|1.00|Nooo! My robot!
+v009.mp3|0.75|1.00|You got a new plant!
+v010.mp3|0.75|1.00|You won! The garden is safe.
+v011.mp3|0.75|1.00|Level complete!
+v012.mp3|0.75|1.00|The zombies ate your brains!
+v013.mp3|0.75|1.00|Game over
+v014.mp3|1.10|1.00|Thank you!

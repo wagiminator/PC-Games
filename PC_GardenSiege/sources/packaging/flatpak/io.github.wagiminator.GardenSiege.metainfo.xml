@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.GardenSiege</id>
+  <name>Garden Siege</name>
+  <summary>Comic tower defense: plants against the undead</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Defend your house against waves of zombies with 50 plants that shoot, lob, freeze, burn and explode. An adventure
+      of 50 levels through the front yard, the night yard, the backyard pool, the foggy pool and the rooftop, up to the
+      final battle against Dr. Zed and his giant robot. 18 mini-games, vase and I, Zombie puzzles, survival levels with an
+      endless mode and a high score table, an almanac and Gus's garden shop. Painted comic sprites, a synthesized
+      soundtrack and a spoken announcer.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.GardenSiege.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute><content_attribute id="violence-fantasy">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>
