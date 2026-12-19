@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Runway Rush
+GenericName=Time management game
+Comment=Comic airport time-management game
+Comment[de]=Comic-Flughafenspiel mit Zeitmanagement
+Exec=runwayrush
+Icon=io.github.wagiminator.RunwayRush
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=airport;plane;runway;tower;time management;
+StartupWMClass=runwayrush

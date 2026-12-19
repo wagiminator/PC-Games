@@ -1,0 +1,53 @@
+v000.mp3|1.05|1.00|Super combo!
+v001.mp3|1.05|1.00|Cleared to land.
+v002.mp3|1.05|1.00|Runway is yours.
+v003.mp3|1.05|1.00|Welcome in!
+v004.mp3|1.05|1.00|Colour match!
+v005.mp3|1.05|1.00|We're flying somewhere else!
+v006.mp3|1.05|1.00|That plane gave up waiting!
+v007.mp3|1.05|1.00|Oh no, a plane diverted!
+v008.mp3|1.05|1.00|Have a nice flight!
+v009.mp3|1.05|1.00|Bye bye!
+v010.mp3|1.05|1.00|Up, up and away!
+v011.mp3|1.05|1.00|Ten seconds left!
+v012.mp3|1.05|1.00|Welcome to the tower! Let's land some planes.
+v013.mp3|1.05|1.00|Day 2. The skies are busy!
+v014.mp3|1.05|1.00|Day 2. Ready for take off?
+v015.mp3|1.05|1.00|Day 2. Let's go!
+v016.mp3|1.05|1.00|Day 3. The skies are busy!
+v017.mp3|1.05|1.00|Day 3. Ready for take off?
+v018.mp3|1.05|1.00|Day 3. Let's go!
+v019.mp3|1.05|1.00|Day 4. The skies are busy!
+v020.mp3|1.05|1.00|Day 4. Ready for take off?
+v021.mp3|1.05|1.00|Day 4. Let's go!
+v022.mp3|1.05|1.00|Day 5. Welcome to Sunny Sands!
+v023.mp3|1.05|1.00|Day 6. The skies are busy!
+v024.mp3|1.05|1.00|Day 6. Ready for take off?
+v025.mp3|1.05|1.00|Day 6. Let's go!
+v026.mp3|1.05|1.00|Day 7. The skies are busy!
+v027.mp3|1.05|1.00|Day 7. Ready for take off?
+v028.mp3|1.05|1.00|Day 7. Let's go!
+v029.mp3|1.05|1.00|Day 8. The skies are busy!
+v030.mp3|1.05|1.00|Day 8. Ready for take off?
+v031.mp3|1.05|1.00|Day 8. Let's go!
+v032.mp3|1.05|1.00|Day 9. Welcome to Snowpeak Airport!
+v033.mp3|1.05|1.00|Day 10. The skies are busy!
+v034.mp3|1.05|1.00|Day 10. Ready for take off?
+v035.mp3|1.05|1.00|Day 10. Let's go!
+v036.mp3|1.05|1.00|Day 11. The skies are busy!
+v037.mp3|1.05|1.00|Day 11. Ready for take off?
+v038.mp3|1.05|1.00|Day 11. Let's go!
+v039.mp3|1.05|1.00|Day 12. The skies are busy!
+v040.mp3|1.05|1.00|Day 12. Ready for take off?
+v041.mp3|1.05|1.00|Day 12. Let's go!
+v042.mp3|1.05|1.00|Expert controller! Amazing day!
+v043.mp3|1.05|1.00|Great day at the airport!
+v044.mp3|1.05|1.00|Day complete! Well done!
+v045.mp3|1.05|1.00|We missed the goal. Let's try that day again!
+v046.mp3|1.05|1.00|Oh no. The airport is closed.
+v047.mp3|1.05|1.00|Upgrade installed!
+v048.mp3|1.05|1.00|Nice purchase!
+v049.mp3|1.05|1.00|That will help!
+v050.mp3|1.05|1.00|Congratulations! You are the best air traffic controller in the world!
+v051.mp3|1.00|1.00|Cleared for take off!
+v052.mp3|1.00|1.00|New high score! Welcome to the tower of fame!

@@ -64,6 +64,15 @@ A comic tower defense game: plants against the undead. Zombies walk in from the 
 
 Downloads: [Windows installer](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-setup.exe) · [Windows portable](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-portable.zip) · [Linux](PC_GardenSiege/binaries/GardenSiege-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_GardenSiege/binaries/)
 
+# [RUNWAY RUSH](PC_RunwayRush/)
+A comic airport time-management game: you are the controller in the tower. Land the planes, send them to the gates, fuel and repair them and clear them for take-off before their passengers lose their patience. Twelve days at three airports – Meadow Field, Sunny Sands and Snowpeak Airport – with more gates, a fuel station, a repair hangar and a second runway as the days go on. Combos and colour matches for bonus points, coins for upgrades in the airport shop. Painted comic planes with faces, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer. Inspired by Airport Mania.
+
+[![runwayrush_preview.jpg](PC_RunwayRush/documentation/runwayrush_preview.jpg)](https://wagiminator.github.io/games/runway-rush/)
+
+[▶ Play RUNWAY RUSH in the browser](https://wagiminator.github.io/games/runway-rush/)
+
+Downloads: [Windows installer](PC_RunwayRush/binaries/RunwayRush-1.0.0-x64-setup.exe) · [Windows portable](PC_RunwayRush/binaries/RunwayRush-1.0.0-x64-portable.zip) · [Linux](PC_RunwayRush/binaries/RunwayRush-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_RunwayRush/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -92,4 +101,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P and Nunito (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER and GARDEN SIEGE, recorded with the Kokoro speech model (Apache License 2.0).
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P and Nunito (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE and RUNWAY RUSH, recorded with the Kokoro speech model (Apache License 2.0).

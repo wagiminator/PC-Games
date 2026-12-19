@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.RunwayRush</id>
+  <name>Runway Rush</name>
+  <summary>Comic airport time-management game</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Land the planes, send them to the gates, fuel and repair them and clear them for take-off. Twelve days at three
+      airports, from a green meadow field to the sunny sands and the snowy peaks: more gates, a fuel station, a repair
+      hangar and a second runway open up as the days go on. Colour matches and combos give bonus points, coins buy
+      upgrades in the airport shop. Painted comic planes with faces, a synthesized soundtrack for every airport and a
+      spoken announcer.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.RunwayRush.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>
