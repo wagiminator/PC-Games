@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.PaperCranes</id>
+  <name>Paper Cranes</name>
+  <summary>A thousand paper cranes, folded together: origami, a windy flight and folding puzzles</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Whoever folds a thousand paper cranes may make a wish. Three calm games for one or two players fill the
+      garland crane by crane:</p>
+    <ul>
+      <li>Fold a Crane: the traditional paper crane step by step – together (one hand each, while the other holds the
+        paper) or as a fold-off.</li>
+      <li>Cranes on the Wind: blow paper cranes across a painted valley to the shrine on the hill, in four seasons,
+        together or against each other.</li>
+      <li>Folding Puzzles: 48 puzzles – fold the sheet until it matches the shape, in as few folds as you can; alone,
+        taking turns or as a race.</li>
+    </ul>
+    <p>Every hundred cranes bring a new paper; the thousandth crane makes the wish come true.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.PaperCranes.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-20"/></releases>
+</component>

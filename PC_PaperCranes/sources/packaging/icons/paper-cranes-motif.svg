@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">
+  <!-- the moon behind the crane -->
+  <circle cx="66" cy="29" r="14" fill="#f4c662"/>
+  <circle cx="66" cy="29" r="14" fill="none" stroke="#c98f2e" stroke-width="1"/>
+  <g transform="translate(5,7) scale(0.88)">
+  <g stroke="#3a1712" stroke-width="1.4" stroke-linejoin="round">
+    <!-- far wing, in shadow -->
+    <polygon points="41,55 63,13 57,55" fill="#a8302a"/>
+    <!-- tail and neck with the head -->
+    <polygon points="33,57 9,31 44,61" fill="#c13d33"/>
+    <polygon points="53,61 79,29 65,57" fill="#d9473b"/>
+    <polygon points="77,31 79,29 89,37" fill="#b3352d"/>
+    <!-- body -->
+    <polygon points="30,57 48,51 66,57 48,66" fill="#d9473b"/>
+    <polygon points="30,57 66,57 48,66" fill="#b3352d"/>
+    <!-- near wing, lit, with its middle crease -->
+    <polygon points="37,56 25,10 59,56" fill="#ef6c58"/>
+    <polygon points="48,56 25,10 59,56" fill="#de5544"/>
+  </g>
+  <line x1="48" y1="56" x2="25" y2="10" stroke="#3a1712" stroke-width="0.8" opacity="0.6"/>
+  </g>
+  <!-- a small crane far away -->
+  <g stroke="#2b3550" stroke-width="0.8" stroke-linejoin="round" fill="#f3efe6">
+    <polygon points="15,76 22,68 21,76"/>
+    <polygon points="16,77 24,75 28,78 22,80"/>
+  </g>
+</svg>

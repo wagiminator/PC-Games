@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Paper Cranes
+GenericName=Origami games for two
+Comment=Fold a thousand paper cranes together: origami, a windy flight and folding puzzles
+Comment[de]=Gemeinsam tausend Papierkraniche falten: Origami, ein windiger Flug und Falträtsel
+Exec=papercranes
+Icon=io.github.wagiminator.PaperCranes
+Terminal=false
+Categories=Game;LogicGame;
+Keywords=origami;paper cranes;senbazuru;folding;puzzle;wind;cooperative;two players;couple;
+StartupWMClass=papercranes
