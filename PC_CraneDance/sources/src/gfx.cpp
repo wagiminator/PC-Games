@@ -371,10 +371,10 @@ static const CraneCache& craneImg(const std::string& pose, double scale, bool mi
   return craneCache.emplace(key, std::move(cc)).first->second;
 }
 void flyingCrane(Canvas& ctx, float x, float y, float h, float phase, bool left, float alpha) {
-  // two wing positions; both pictures share their anchor (the red crown), so the head stays in place and only the
-  // wings and the body move. The pictures change with a short cross-fade around the middle of each stroke.
+  // five registered pictures (the flying crane of CRANE JOURNEY): fly1 wings up, fly2 level, fly3 a little down,
+  // fly4 half down, fly5 down. phase runs 0..1: down-stroke in the first half, up-stroke in the second. All share their
+  // anchor (the red crown), so the head stays in place and only the wings move.
   double s = ctx.scale(), k = h / sprH * s;
-  float w = 0.5f + 0.5f * std::sin(phase);
   const BLMatrix2D& m = ctx.c.final_transform();
   double bx = m.m00 * x + m.m20, by = m.m11 * y + m.m21;
   auto put = [&](const char* p, double a) {
@@ -384,9 +384,17 @@ void flyingCrane(Canvas& ctx, float x, float y, float h, float phase, bool left,
     ctx.c.blit_image(BLPointI((int)std::floor(bx - ci.ax + 0.5), (int)std::floor(by - ci.ay + 0.5)), ci.img);
     ctx.c.restore();
   };
-  float f = U::clamp((w - 0.5f) / 0.16f * 0.5f + 0.5f, 0, 1);  // 0 = wings up (fly1), 1 = wings down (fly2)
-  f = f * f * (3 - 2 * f);
-  if (f < 0.5f) { put("fly1", 1); put("fly2", f * 2); } else { put("fly2", 1); put("fly1", (1 - f) * 2); }
+  static const char* N[5] = {"fly1", "fly2", "fly3", "fly4", "fly5"};
+  phase -= std::floor(phase);
+  float f = phase < 0.5f ? phase * 8 : (1 - phase) * 8;  // 0 up .. 4 down
+  int a = std::min(3, (int)f);
+  float t = f - a;
+  // one picture at a time; only a fifth of each step, around the change, blends into the next (a longer blend makes the
+  // bird seem to have two pairs of wings)
+  int show = t < 0.5f ? a : a + 1, other = show == a ? a + 1 : a;
+  float d = std::fabs(t - 0.5f);
+  put(N[show], 1);
+  if (d < 0.1f) put(N[other], 0.5f - d / 0.2f);
 }
 }  // namespace Gfx
 

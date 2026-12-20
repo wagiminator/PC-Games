@@ -105,7 +105,7 @@ std::string pairName() { return playerName(0) + " & " + playerName(1); }
 struct Meadow {
   Crane c[2];
   float t = 0, next = 2.5f;
-  struct Flyer { float x, y, sp, ph, h; bool on = false; } fl[5];
+  struct Flyer { float x, y, sp, ph, h; bool on = false; } fl[5];  // ph: wing beat 0..1
   float flockT = 8;
   void init(float x0, float x1) {
     for (int i = 0; i < 2; i++) { c[i].reset(); c[i].player = i; c[i].left = i == 1; c[i].x = i ? x1 : x0; c[i].y = 660; c[i].h = 280; }
@@ -126,11 +126,11 @@ struct Meadow {
       flockT -= dt;
       if (flockT <= 0) {
         float y = U::rand(90, 200), h = U::rand(36, 52);
-        for (int i = 0; i < 5; i++) fl[i] = {-60.f - i * 46, y + std::abs(i - 2) * 22.f + (i > 2 ? 6.f : 0.f), U::rand(52, 58), U::rand(U::TAU), h, true};
+        for (int i = 0; i < 5; i++) fl[i] = {-60.f - i * 46, y + std::abs(i - 2) * 22.f + (i > 2 ? 6.f : 0.f), U::rand(52, 58), U::random(), h, true};
         flockT = U::rand(26, 38);
         A::sfx("flock", 0.32f);
       }
-      for (auto& f : fl) if (f.on) { f.x += f.sp * dt; f.ph += dt * 4.2f; if (f.x > W + 80) f.on = false; }
+      for (auto& f : fl) if (f.on) { f.x += f.sp * dt; f.ph += dt * 1.15f; if (f.x > W + 80) f.on = false; }
     }
   }
   void draw(Canvas& ctx) {

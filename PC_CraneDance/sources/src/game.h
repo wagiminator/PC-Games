@@ -45,7 +45,7 @@ void hearts(float x, float y, int n);
 void fxUpdate(float dt);
 void fxDraw(Canvas& ctx);
 void fxClear();
-// a crane in flight (the size of a standing crane h), wings beating with phase
+// a crane in flight (the size of a standing crane h), wings beating with phase (0..1 per beat)
 void flyingCrane(Canvas& ctx, float x, float y, float h, float phase, bool left, float alpha = 1);
 }  // namespace Gfx
 

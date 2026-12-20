@@ -115,7 +115,7 @@ Other entries in `settings.txt`: `renderScale=0` (automatic, up to 2560×1440; 1
 The game uses the framework of the other native games in this collection: SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D (paths, gradients, text with fallback fonts, save/restore). The screens are states of a small state machine (`title`, `setup`, `dance`, `echo`, `results`, `options`, `howto`, `records`, `names`); the simulation runs in fixed steps of 1/60 s.
 
 ## Pictures
-The cranes and the paintings were made with [Higgsfield](https://higgsfield.ai/) (image model Nano Banana 3): first one standing crane on a transparent background, then eleven more poses with that crane as reference picture, so that all poses show the same bird in the same style – idle, listening, half and deep bow, crouch, leap, half and full wing display, the unison call, a stumble and two flying poses. `tools/prepare_art.py` crops them, finds the point between the feet as anchor and writes them at 40 % (about 760 pixels high). The two flying poses are registered by `tools/align_fly.py`: the second one is turned, scaled and moved until head, neck, body and legs cover those of the first (the masks are compared in a band from the red crown to the toes, where there is hardly any wing), so that only the wings beat; both share their anchor at the crown. The six paintings (five stages and the title) were generated at 5440×3060 and stored as 2560×1440 JPEGs.
+The cranes and the paintings were made with [Higgsfield](https://higgsfield.ai/) (image model Nano Banana 3): first one standing crane on a transparent background, then eleven more poses with that crane as reference picture, so that all poses show the same bird in the same style – idle, listening, half and deep bow, crouch, leap, half and full wing display, the unison call and a stumble. `tools/prepare_art.py` crops them, finds the point between the feet as anchor and writes them at 40 % (about 760 pixels high). The cranes flying over the title meadow come from CRANE JOURNEY: five pictures of one flying crane (wings up, level, a little down, half down, down). `tools/align_fly.py` turns, scales and moves them so that the red crown and the tip of the beak lie on those of the level picture and only the wings beat; all share their anchor at the crown. They are shown one after the other along the wing beat, down and back up again, and only around each change of picture the next one is blended in briefly (a longer blend would show two pairs of wings at once). The six paintings (five stages and the title) were generated at 5440×3060 and stored as 2560×1440 JPEGs.
 
 ## Rendering
 The game is drawn at the resolution of the screen, up to 2560×1440. Large pictures are scaled once to the size of the screen and then only copied at whole pixels: the paintings (4 % larger than the screen, drifting very slowly), two bands of mist made from value noise, and every crane pose – mirrored for the second crane and tinted with the light of the stage (rosy at dawn, golden at sunset, blue in the moonlight). A pose change fades the new pose in over the old one in 60 ms; a leap lifts the bird along an eased curve and shrinks its shadow. Snow, leaves, fireflies, pollen, sparkles, feathers and hearts are drawn as vector shapes.
@@ -136,14 +136,14 @@ The crane calls were also generated with ElevenLabs Music: field recordings of c
 | `main.cpp` | 415 | window, main loop, resolution, full screen, test mode |
 | `play.cpp` | 955 | the dance (together and dance-off), the echo, the pause, the results and the records |
 | `screens.cpp` | 522 | title, choosing a dance, options, how to play, records, names; menus and text helpers |
-| `gfx.cpp` | 481 | sprites, paintings, mist and weather, effects, step symbols, the crane and its poses |
+| `gfx.cpp` | 489 | sprites, paintings, mist and weather, effects, step symbols, the crane and its poses |
 | `chart.cpp` | 149 | beats of the songs, steps of the dances |
 | `audio.cpp/.h` | 292 | songs, effects and crane calls with miniaudio |
 | `canvas.cpp/.h` | 767 | the canvas layer over Blend2D |
 | `input.cpp/.h` | 291 | keyboard, mouse, gamepads, time-stamped dance steps |
 | `game.h`, `core.h`, `states.h`, `store.*`, `prof.h` | 323 | shared data, helpers, states, settings |
 
-Tools: `make_sfx.py` (synthesized effects), `cut_calls.py` (crane calls), `analyse_music.py` (beats), `prepare_art.py` (pictures), `align_fly.py` (the two flying poses on top of each other).
+Tools: `make_sfx.py` (synthesized effects), `cut_calls.py` (crane calls), `analyse_music.py` (beats), `prepare_art.py` (pictures), `align_fly.py` (the five flying pictures on top of each other).
 
 # Building
 ## Program
