@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""CRANE JOURNEY: put the three flying poses (wings level, up, down) on top of each other so that the head stays in
-place and only the wings beat. align_fly.py RAW_DIR DATA_DIR – writes data/spr/cglide.png, cup.png, cdown.png and
-their lines in index.txt (run after prepare_art.py).
+"""CRANE JOURNEY: put the five flying poses (wings up, level, a little down, half down, down) on top of each other so that the head stays in
+place and only the wings beat. align_fly.py RAW_DIR DATA_DIR – writes data/spr/cup.png, cglide.png, chdown.png,
+cldown.png, cdown.png and their lines in index.txt (run after prepare_art.py).
 Landmarks: the red crown and the tip of the beak. Each pose is turned, scaled and moved so that its crown and beak
 lie on those of the gliding pose (a flying crane holds its head steady while the wings beat). All get their anchor
 at the crown."""
@@ -42,12 +42,12 @@ def place(im, c, b):
     print(f"  turn {ang:.1f} deg, scale {sc:.3f}")
     return can.rotate(ang, resample=Image.BICUBIC, center=(C, C))
 frames = []
-for name in ("glide", "up", "down"):
+for name in ("glide", "up", "halfdown", "lowdown", "down"):
     im = load(name)
     c, b = landmarks(im)
     print(name, "crown", c.round(1), "beak", b)
-    frames.append(("c" + name, place(im, c, b)))
-lines = [l for l in open(f"{data}/spr/index.txt") if not l.split()[0] in ("cglide", "cup", "cdown")]
+    frames.append(({"halfdown": "chdown", "lowdown": "cldown"}.get(name, "c" + name), place(im, c, b)))
+lines = [l for l in open(f"{data}/spr/index.txt") if not l.split()[0] in ("cglide", "cup", "cdown", "chup", "chdown", "cldown")]
 out = []
 for n, im in frames:
     al = np.array(im)[:, :, 3] > 40; ys, xs = np.nonzero(al)

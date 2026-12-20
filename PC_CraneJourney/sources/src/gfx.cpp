@@ -189,7 +189,7 @@ void spriteRot(Canvas& ctx, const std::string& name, float x, float y, float h, 
   blitDevice(ctx, c->img, dx - c->ax, dy - c->ay, alpha);
 }
 
-/* ---------- a flying crane: three registered pictures (wings up, level, down), crossed over ---------- */
+/* ---------- a flying crane: five registered pictures (wings up, level, a little down, half down, down) ---------- */
 static void craneFrame(Canvas& ctx, const char* n, float x, float y, float h, float tilt, float alpha, Rgb tint) {
   if (alpha <= 0.01f) return;
   float rot = std::fmod(tilt, U::TAU); if (rot < 0) rot += U::TAU;
@@ -200,23 +200,25 @@ static void craneFrame(Canvas& ctx, const char* n, float x, float y, float h, fl
   blitDevice(ctx, c->img, dx - c->ax, dy - c->ay, alpha);
 }
 void crane(Canvas& ctx, float x, float y, float h, float phase, float glide, float alpha, float tilt, Rgb tint) {
-  // position in the beat: 0 up, 1 level, 2 down (down-stroke in the first half, up-stroke in the second)
-  float f = phase < 0.5f ? phase * 4 : (1 - phase) * 4;
+  // position in the beat: 0 up, 1 level, 2 a little down, 3 half down, 4 down (down-stroke in the first half, up-stroke
+  // in the second); gliding holds the level picture
+  float f = phase < 0.5f ? phase * 8 : (1 - phase) * 8;
   f = U::lerp(f, 1, U::clamp(glide, 0, 1));
-  static const char* N[3] = {"cup", "cglide", "cdown"};
-  int a = std::min(1, (int)f);
+  static const char* N[5] = {"cup", "cglide", "chdown", "cldown", "cdown"};
+  int a = std::min(3, (int)f);
   float k = f - a;
+  // one picture at a time; only a fifth of each step, around the change, blends into the next (a longer blend makes the
+  // bird seem to have two pairs of wings)
+  int show = k < 0.5f ? a : a + 1;
+  float d = std::fabs(k - 0.5f);  // 0 at the change
+  float over = d < 0.1f ? 0.5f - d / 0.2f : 0;  // 0.5 .. 0 within 0.1 of the change
+  int other = show == a ? a + 1 : a;
   // h is given for the level picture; the others were scaled onto it, so all share one factor
   const Sprite& g = sprite("cglide");
   float scale = g.img.h > 0 ? h / g.img.h : 1;
-  auto hOf = [&](int i) { const Sprite& s = sprite(N[i]); return s.img.h * scale; };
-  if (k < 0.02f) { craneFrame(ctx, N[a], x, y, hOf(a), tilt, alpha, tint); return; }
-  if (k > 0.98f) { craneFrame(ctx, N[a + 1], x, y, hOf(a + 1), tilt, alpha, tint); return; }
-  // the nearer picture solid, the other over it
-  int base = k < 0.5f ? a : a + 1, over = k < 0.5f ? a + 1 : a;
-  float ov = k < 0.5f ? k * 2 : (1 - k) * 2;
-  craneFrame(ctx, N[base], x, y, hOf(base), tilt, alpha, tint);
-  craneFrame(ctx, N[over], x, y, hOf(over), tilt, alpha * ov, tint);
+  auto hOf = [&](int i) { const Sprite& s = sprite(N[i]); return s.img.h > 0 ? s.img.h * scale : h; };
+  craneFrame(ctx, N[show], x, y, hOf(show), tilt, alpha, tint);
+  if (over > 0.01f) craneFrame(ctx, N[other], x, y, hOf(other), tilt, alpha * over, tint);
 }
 
 /* ---------- effects ---------- */
