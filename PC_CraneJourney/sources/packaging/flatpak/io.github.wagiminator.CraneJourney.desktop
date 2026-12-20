@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Crane Journey
+GenericName=Cooperative flight of the cranes
+Comment=Lead a flock of cranes together from the Baltic Sea to Spain
+Comment[de]=Gemeinsam einen Kranichzug von der Ostsee nach Spanien führen
+Exec=cranejourney
+Icon=io.github.wagiminator.CraneJourney
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=cranes;birds;migration;flight;nature;cooperative;two players;couple;
+StartupWMClass=cranejourney

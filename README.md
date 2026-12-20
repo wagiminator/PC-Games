@@ -184,6 +184,13 @@ A calm cooperative game for one or two about bringing a drained moor back to lif
 
 Downloads: [Windows installer](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-x64-setup.exe) · [Windows portable](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-x64-portable.zip) · [Linux](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MoorMeadow/binaries/)
 
+# [CRANE JOURNEY](PC_CraneJourney/)
+A calm cooperative flight for one or two, made for the PC like CRANE DANCE, NEST DUEL and MOOR MEADOW. Every autumn the cranes of the north fly to Spain for the winter, and two players steer the two cranes at the head of the flock: whoever leads gets tired, whoever follows rests in the slipstream, so the two take turns at the front. Rising warm air lifts them for free, rain clouds push them down, wind turbines and power lines must be passed above or below, and lonely cranes along the way join the flock when the two fly close or call them in unison. Six painted legs from the lagoons of Rügen over the heath, Lac du Der, the Pyrenees and Gallocanta to the dehesa of Extremadura; alone you fly with a partner crane. Painted panoramas and cranes made with Higgsfield, music for every leg generated with ElevenLabs Music.
+
+[![cranejourney_preview.jpg](PC_CraneJourney/documentation/cranejourney_preview.jpg)](PC_CraneJourney/)
+
+Downloads: [Windows installer](PC_CraneJourney/binaries/CraneJourney-1.0.0-x64-setup.exe) · [Windows portable](PC_CraneJourney/binaries/CraneJourney-1.0.0-x64-portable.zip) · [Linux](PC_CraneJourney/binaries/CraneJourney-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_CraneJourney/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -212,4 +219,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE, NEST DUEL and MOOR MEADOW were made with Higgsfield, their music (and the crane calls and nature sounds) with ElevenLabs Music.
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE, NEST DUEL, MOOR MEADOW and CRANE JOURNEY were made with Higgsfield, their music (and the crane calls and nature sounds) with ElevenLabs Music.

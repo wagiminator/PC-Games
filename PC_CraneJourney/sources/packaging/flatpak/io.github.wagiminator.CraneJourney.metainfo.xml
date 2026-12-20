@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.CraneJourney</id>
+  <name>Crane Journey</name>
+  <summary>A calm cooperative flight with a flock of cranes from the Baltic Sea to Spain</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Every autumn the cranes of the north fly to Spain for the winter. Two players steer the two cranes at the head
+      of the flock: whoever leads gets tired, whoever follows rests in the slipstream – so the two take turns at the
+      front. Rising warm air lifts them for free, rain clouds push them down, wind turbines and power lines must be
+      passed above or below, and lonely cranes along the way join the flock when the two fly close or call them
+      together.</p>
+    <p>Six painted legs from the lagoons of Rügen over the heath, Lac du Der, the Pyrenees and the lagoon of
+      Gallocanta to the dehesa of Extremadura. One player flies with a partner crane. Three paces, no way to fail;
+      the journey is saved at every resting place.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.CraneJourney.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-19"/></releases>
+</component>
