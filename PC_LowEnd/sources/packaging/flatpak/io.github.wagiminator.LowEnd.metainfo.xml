@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.LowEnd</id>
+  <name>Low End</name>
+  <summary>Seven games for bass players: groove, fretboard, ear and sound</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Seven mini-games for anyone who plays the electric bass in a band, in English and German. Stars unlock gigs
+      from the rehearsal room to the big festival and new looks for your own bass. Plug in a real bass with a USB guitar
+      cable or an audio interface: the games hear what you play, and there is a tuner too.</p>
+    <ul>
+      <li>Lock In: play the bass part of a song in time with the kick drum.</li>
+      <li>Root Notes: play the root of every chord as the band plays the changes.</li>
+      <li>Walk the Line: build a walking bass line and hear the band play it.</li>
+      <li>Fretboard Rush: find every place of a note on the neck against the clock.</li>
+      <li>Ear Trainer: intervals, major or minor, open strings, play phrases back.</li>
+      <li>Pedalboard: rebuild a sound with compressor, drive, fuzz, octaver, chorus and the amp.</li>
+      <li>Soundcheck: hear what is wrong in the band's mix.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.LowEnd.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-21"/></releases>
+</component>

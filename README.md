@@ -205,6 +205,13 @@ A friendly falling-block duel for two. Two white storks build their nests on two
 
 Downloads: [Windows installer](PC_NestDuel/binaries/NestDuel-1.0.0-x64-setup.exe) · [Windows portable](PC_NestDuel/binaries/NestDuel-1.0.0-x64-portable.zip) · [Linux](PC_NestDuel/binaries/NestDuel-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_NestDuel/binaries/)
 
+# [LOW END](PC_LowEnd/)
+Seven games for bass players, in English and German: lock in with the kick drum and play the bass part of a song in time; play the root of every chord as the band plays the changes; build a walking bass line and let the band play it; find every place of a note on the neck against the clock; train your ear for intervals, major and minor, open strings and phrases; rebuild a sound with compressor, overdrive, fuzz, octaver, chorus and the amp; and find what is wrong at the soundcheck. Plug in a real bass with a USB guitar cable or an audio interface: the games hear which note you play and when, there is a tuner, and you hear your bass through the pedals. Stars open gigs from the rehearsal room to the big festival and new looks for your own bass. The band is synthesized live; paintings made with Higgsfield, music generated with ElevenLabs Music.
+
+[![lowend_preview.jpg](PC_LowEnd/documentation/lowend_preview.jpg)](PC_LowEnd/)
+
+Downloads: [Windows installer](PC_LowEnd/binaries/LowEnd-1.0.0-x64-setup.exe) · [Windows portable](PC_LowEnd/binaries/LowEnd-1.0.0-x64-portable.zip) · [Linux](PC_LowEnd/binaries/LowEnd-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_LowEnd/binaries/)
+
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -233,4 +240,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE, NEST DUEL, MOOR MEADOW, CRANE JOURNEY, PAPER CRANES and GEOSCOPE were made with Higgsfield, their music (and the crane calls and nature sounds) with ElevenLabs Music.
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald and Cormorant Garamond (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE, NEST DUEL, MOOR MEADOW, CRANE JOURNEY, PAPER CRANES, GEOSCOPE and LOW END were made with Higgsfield, their music (and the crane calls and nature sounds) with ElevenLabs Music.

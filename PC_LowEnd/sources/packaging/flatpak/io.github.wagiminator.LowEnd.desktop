@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Low End
+GenericName=Bass guitar mini-games
+GenericName[de]=Minispiele für den E-Bass
+Comment=Seven games for bass players: groove, fretboard, ear and sound
+Comment[de]=Sieben Spiele für Bassistinnen und Bassisten: Groove, Griffbrett, Gehör und Sound
+Exec=lowend
+Icon=io.github.wagiminator.LowEnd
+Terminal=false
+Categories=Game;Education;Music;
+Keywords=bass;bass guitar;music;rock;band;groove;tuner;fretboard;ear training;Bass;E-Bass;Musik;Stimmgerät;Gehörbildung;
+StartupWMClass=lowend
