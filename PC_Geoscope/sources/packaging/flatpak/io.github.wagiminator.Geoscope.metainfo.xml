@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.Geoscope</id>
+  <name>Geoscope</name>
+  <summary>Seven small expeditions into rocks, volcanoes and oceans</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Seven mini-games for anyone curious about the Earth, in English and German. Every find goes into a cabinet of
+      59 specimens with a short fact each.</p>
+    <ul>
+      <li>Field Lab: identify minerals with fingernail, coin, glass, file, streak plate, magnet, acid, UV lamp and lens.</li>
+      <li>Under the Microscope: thin sections in plane and crossed polarized light – turn the stage, name the minerals and the rock.</li>
+      <li>Layer Cake: put the events of a geological cross-section in order.</li>
+      <li>Lava Barrier: steer a lava flow away from a town with earth walls and water.</li>
+      <li>Magma Kitchen: mix silica, water and heat and watch the eruption you made.</li>
+      <li>Volcano Watch: read earthquakes, tremor, uplift and gas and warn in time.</li>
+      <li>Ocean Survey: map the sea floor with a multibeam echo sounder and take samples.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.Geoscope.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-21"/></releases>
+</component>

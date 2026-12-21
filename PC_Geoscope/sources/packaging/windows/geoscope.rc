@@ -1,0 +1,24 @@
+// Windows resources: program icon and version information
+1 ICON "geoscope.ico"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "wagiminator"
+      VALUE "FileDescription", "Geoscope"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductName", "Geoscope"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "LegalCopyright", "CC-BY-SA 3.0 wagiminator.github.io"
+      VALUE "OriginalFilename", "geoscope.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

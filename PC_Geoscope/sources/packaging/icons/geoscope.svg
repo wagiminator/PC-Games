@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="90" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f4a5a"/><stop offset="1" stop-color="#4f8ea4"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="95" x2="0" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="0.59"/>
+    </linearGradient>
+    <linearGradient id="rimTop" x1="0" y1="6" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rimBot" cx="48" cy="90" r="48" gradientTransform="matrix(1.157 0 0 0.996 -7.55 0.2)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect x="6" y="6" width="84" height="84" rx="6"/></clipPath>
+    <filter id="motifShadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g fill="url(#sh)">
+    <rect x="1.97" y="3.97" width="92.06" height="91.06" rx="10.03" opacity="0.08"/>
+    <rect x="2.97" y="4.97" width="90.06" height="89.06" rx="9.03" opacity="0.10"/>
+    <rect x="4" y="6" width="88" height="87" rx="8" opacity="0.20"/>
+    <rect x="5" y="7" width="86" height="85" rx="7" opacity="0.30"/>
+    <rect x="6" y="7" width="84" height="84" rx="6" opacity="0.45"/>
+  </g>
+  <rect x="6" y="6" width="84" height="84" rx="6" fill="url(#bg)"/>
+  <g clip-path="url(#tile)"><g filter="url(#motifShadow)">
+  <!-- rock layers along the bottom of the tile -->
+  <path d="M0 62 Q24 58 48 61 T96 59 V96 H0 Z" fill="#c98b4a"/>
+  <path d="M0 70 Q24 66 48 69 T96 67 V96 H0 Z" fill="#e2c178"/>
+  <path d="M0 78 Q24 75 48 77 T96 75 V96 H0 Z" fill="#8c5a3a"/>
+  <path d="M0 85 Q24 82 48 84 T96 82 V96 H0 Z" fill="#5f6f78"/>
+  <path d="M0 62 Q24 58 48 61 T96 59" fill="none" stroke="#3a2618" stroke-width="1"/>
+  <path d="M0 70 Q24 66 48 69 T96 67" fill="none" stroke="#3a2618" stroke-width="0.8"/>
+  <path d="M0 78 Q24 75 48 77 T96 75" fill="none" stroke="#3a2618" stroke-width="0.8"/>
+  <path d="M0 85 Q24 82 48 84 T96 82" fill="none" stroke="#3a2618" stroke-width="0.8"/>
+  <!-- the handle of the lens -->
+  <path d="M58 58 L76 76" stroke="#2a1a10" stroke-width="11" stroke-linecap="round"/>
+  <path d="M58 58 L76 76" stroke="#7a4a26" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M60 58 L75 73" stroke="#a8693a" stroke-width="2" stroke-linecap="round"/>
+  <defs><clipPath id="lensClip"><circle cx="42" cy="42" r="21"/></clipPath></defs>
+  <!-- the glass: a crystal seen through it -->
+  <g clip-path="url(#lensClip)">
+  <circle cx="42" cy="42" r="22" fill="#bfe6f2"/>
+  <circle cx="42" cy="42" r="22" fill="#e9f7fb" opacity="0.35"/>
+  <!-- crystal cluster (amethyst) -->
+  <path d="M34 58 L34 38 L39 30 L44 38 L44 58 Z" fill="#8a5bc8" stroke="#2c1a48" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M39 30 L44 38 L44 58 L39 58 Z" fill="#6a3fa8"/>
+  <path d="M44 58 L44 42 L49.5 35 L55 42 L55 58 Z" fill="#a47ad8" stroke="#2c1a48" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M49.5 35 L55 42 L55 58 L49.5 58 Z" fill="#7c50b8"/>
+  <path d="M27 58 L27 46 L31 40 L35 46 L35 58 Z" fill="#9a6ad0" stroke="#2c1a48" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M31 40 L35 46 L35 58 L31 58 Z" fill="#70449e"/>
+  <path d="M36 37 L36 52" stroke="#e6d4ff" stroke-width="1.3" opacity="0.8"/>
+  <path d="M46 41 L46 54" stroke="#ecdcff" stroke-width="1.2" opacity="0.7"/>
+  <!-- rock under the crystals inside the glass -->
+  <path d="M18 58 Q42 54 66 58 L66 68 L18 68 Z" fill="#8c6a4a"/>
+  <path d="M18 63 Q42 60 66 63" fill="none" stroke="#6a4c34" stroke-width="1"/>
+  </g>
+  <!-- the rim of the lens -->
+  <circle cx="42" cy="42" r="22" fill="none" stroke="#2a1a10" stroke-width="7"/>
+  <circle cx="42" cy="42" r="22" fill="none" stroke="#e0b24a" stroke-width="4.5"/>
+  <circle cx="42" cy="42" r="23.4" fill="none" stroke="#fff0b8" stroke-width="0.9" opacity="0.7"/>
+  <!-- a glint on the glass -->
+  <path d="M28 33 A16 16 0 0 1 38 25" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+</g></g>
+  <path fill="url(#rimTop)" opacity="0.4" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 8a5 5 0 0 0-5 5v72a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V13a5 5 0 0 0-5-5z"/>
+  <path fill="url(#rimBot)" opacity="0.2" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 7a5 5 0 0 0-5 5v71a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V12a5 5 0 0 0-5-5z"/>
+</svg>

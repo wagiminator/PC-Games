@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Geoscope
+GenericName=Geoscience mini-games
+GenericName[de]=Geowissenschaftliche Minispiele
+Comment=Seven small expeditions into rocks, volcanoes and oceans
+Comment[de]=Sieben kleine Expeditionen zu Gesteinen, Vulkanen und Ozeanen
+Exec=geoscope
+Icon=io.github.wagiminator.Geoscope
+Terminal=false
+Categories=Game;Education;Science;Geology;
+Keywords=geology;minerals;rocks;volcano;lava;magma;ocean;bathymetry;thin section;microscope;Geologie;Minerale;Vulkan;
+StartupWMClass=geoscope

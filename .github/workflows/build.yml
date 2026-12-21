@@ -1,5 +1,5 @@
 # Builds the packages of one game for Linux, Windows and macOS and puts them into <game>/binaries.
-# Actions -> build -> Run workflow -> enter the game folder (e.g. PC_Primordia2, PC_HelixDiver, PC_XFathom, PC_SunsetHighway, PC_KumiteCrown, PC_DeepDiner, PC_GardenSiege, PC_RunwayRush, PC_BubblePuff, PC_FeatherFrenzy, PC_MosslingMarch, PC_MoleMayhem, PC_PearlPanic, PC_AlienArmada, PC_DinoHaven, PC_BedsideManor, PC_AviationGeneral, PC_StarlaneCommand, PC_CraneDance, PC_NestDuel, PC_MoorMeadow, PC_CraneJourney or PC_PaperCranes).
+# Actions -> build -> Run workflow -> enter the game folder (e.g. PC_Primordia2, PC_HelixDiver, PC_XFathom, PC_SunsetHighway, PC_KumiteCrown, PC_DeepDiner, PC_GardenSiege, PC_RunwayRush, PC_BubblePuff, PC_FeatherFrenzy, PC_MosslingMarch, PC_MoleMayhem, PC_PearlPanic, PC_AlienArmada, PC_DinoHaven, PC_BedsideManor, PC_AviationGeneral, PC_StarlaneCommand, PC_CraneDance, PC_NestDuel, PC_MoorMeadow, PC_CraneJourney, PC_PaperCranes or PC_Geoscope).
 # Every game brings its own build scripts in <game>/sources/packaging/ci/ (linux.sh, windows.ps1, macos.sh),
 # which write their packages into <game>/sources/dist/.
 name: build
