@@ -332,17 +332,29 @@ struct CabinetScreen : State {
   void draw(Canvas& ctx) override {
     beginFrame();
     Gfx::scenery(ctx, "cabinet", 0.15f);
-    title(ctx, L("The Cabinet", "Der Sammlungsschrank"), W / 2, 50, 50);
+    // the painting: brass label (paper 587..694 x 27..60) on the upper beam, green lining 84..1196 x 112..631, lower beam from 660
+    const float beamTop = 43.5f, beamBottom = 690, liningY = 371.5f;
+    {
+      std::string l = L("Collection", "Sammlung");
+      float sz = 22;
+      ctx.font(700, sz, Family::Display);
+      while (ctx.measureText(l) > 96 && sz > 12) { sz -= 1; ctx.font(700, sz, Family::Display); }
+      ctx.textAlign(Align::Center); ctx.textBaseline(Baseline::Middle); ctx.fillStyle("#3a2412"); ctx.fillText(l, W / 2 + 0.5f, beamTop);
+    }
     static const char* TEN[4] = {"Minerals", "Rocks", "Volcanic", "Deep sea"};
     static const char* TDE[4] = {"Minerale", "Gesteine", "Vulkanisch", "Tiefsee"};
     for (int k = 0; k < 4; k++) {
       std::string l = std::string(L(TEN[k], TDE[k])) + "  " + std::to_string(Cabinet::count(k)) + "/" + std::to_string(Cabinet::total(k));
-      button(ctx, 40 + k, 150 + k * 250.f, 88, 230, 40, l, k == tab ? TOGGLE_ON : CHOICE, true, 17);
+      // two on each side of the label
+      button(ctx, 40 + k, (k < 2 ? 64 : 734) + (k % 2) * 246.f, beamTop - 20, 236, 40, l, k == tab ? TOGGLE_ON : CHOICE, true, 17);
     }
     auto v = list();
-    int cols = tab == MINERAL ? 8 : 7;
-    float sw = 128, sh = 120, gx = 10, gy = 10;
-    float x0 = W / 2 - (cols * sw + (cols - 1) * gx) / 2, y0 = 146;
+    static const int COLS[4] = {8, 7, 4, 5};   // full rows; the fewer specimens, the bigger the tiles
+    static const float TILE[4][2] = {{126, 116}, {146, 160}, {200, 190}, {200, 190}};
+    int cols = COLS[tab];
+    int rows = ((int)v.size() + cols - 1) / cols;
+    float sw = TILE[tab][0], sh = TILE[tab][1], gx = 10, gy = 10;
+    float x0 = W / 2 - (cols * sw + (cols - 1) * gx) / 2, y0 = liningY - (rows * sh + (rows - 1) * gy) / 2;
     static const char* WHERE_EN[4] = {"Field Lab", "Microscope · Layer Cake", "Magma Kitchen · Lava Barrier", "Ocean Survey"};
     static const char* WHERE_DE[4] = {"Bestimmungslabor", "Mikroskop · Schichtkuchen", "Magmaküche · Lavadamm", "Meeresvermessung"};
     for (int i = 0; i < (int)v.size(); i++) {
@@ -354,18 +366,26 @@ struct CabinetScreen : State {
       ctx.beginPath(); ctx.roundRect(x, y, sw, sh, 10); ctx.fill();
       ctx.strokeStyle(hov && have ? "rgba(255,214,150,0.9)" : "rgba(200,180,140,0.35)"); ctx.lineWidth(1.5); ctx.stroke();
       if (have) {
-        Gfx::picture(ctx, Gfx::specimen(v[i]->id), x + sw / 2, y + 48, sw - 24, 78);
-        ctx.font(800, 13, Family::Sans);
-        std::string n = nameOf(*v[i]);
-        float sz = 13;
-        while (ctx.measureText(n) > sw - 8 && sz > 9) { sz -= 1; ctx.font(800, sz, Family::Sans); }
-        plain(ctx, n, x + sw / 2, y + sh - 14, sz, "#fff4e2", Align::Center, 800);
+        std::string n = nameOf(*v[i]), n2;
+        float full = sh > 170 ? 16 : sh > 140 ? 15 : 13, sz = full;
+        auto wide = [&](const std::string& q) { ctx.font(800, sz, Family::Sans); return ctx.measureText(q) > sw - 10; };
+        if (sh > 170 && wide(n)) {   // room for two lines: split at the space nearest to the middle
+          size_t best = std::string::npos;
+          for (size_t k = n.find(' '); k != std::string::npos; k = n.find(' ', k + 1))
+            if (best == std::string::npos || std::abs((int)k * 2 - (int)n.size()) < std::abs((int)best * 2 - (int)n.size())) best = k;
+          if (best != std::string::npos) { n2 = n.substr(best + 1); n = n.substr(0, best); }
+        }
+        while ((wide(n) || (!n2.empty() && wide(n2))) && sz > 9) sz -= 0.5f;
+        float picH = sh - (sh > 170 ? 62 : 38);
+        Gfx::picture(ctx, Gfx::specimen(v[i]->id), x + sw / 2, y + 9 + picH / 2, sw - 24, picH);
+        if (n2.empty()) plain(ctx, n, x + sw / 2, y + sh - (sh > 170 ? 26 : 14), sz, "#fff4e2", Align::Center, 800);
+        else { plain(ctx, n, x + sw / 2, y + sh - 35, sz, "#fff4e2", Align::Center, 800); plain(ctx, n2, x + sw / 2, y + sh - 16, sz, "#fff4e2", Align::Center, 800); }
       } else {
-        plain(ctx, "?", x + sw / 2, y + 50, 40, "rgba(220,200,160,0.35)", Align::Center, 800);
+        plain(ctx, "?", x + sw / 2, y + sh * 0.45f, sh * 0.34f, "rgba(220,200,160,0.35)", Align::Center, 800);
       }
     }
-    text(ctx, L("found in: ", "zu finden: ") + std::string(L(WHERE_EN[tab], WHERE_DE[tab])), W / 2, 668, 16, "#e8dcc4", Align::Center, 700);
-    button(ctx, 50, 30, 650, 150, 44, L("BACK", "ZURÜCK"), QUIET, true, 18);
+    text(ctx, L("found in: ", "zu finden: ") + std::string(L(WHERE_EN[tab], WHERE_DE[tab])), W / 2, beamBottom, 17, "#f0e4cc", Align::Center, 700);
+    button(ctx, 50, 64, beamBottom - 20, 150, 40, L("BACK", "ZURÜCK"), QUIET, true, 18);
     if (open >= 0 && open < (int)v.size()) {
       ctx.fillStyle(rgba(6, 8, 10, 0.6f)); ctx.fillRect(0, 0, W, H);
       region(60, 0, 0, W, H);

@@ -116,7 +116,7 @@ The nine paintings (title, field lab, microscope, notebook, lava, volcano, obser
 | `ocean.cpp` | 384 | Ocean Survey: sea floor, multibeam, ship, samples |
 | `specimens.cpp` | 204 | the 59 specimens with properties and facts in two languages |
 | `gamestate.cpp` | 110 | the frame of every game: level picker, pause, stars |
-| `screens.cpp` | 413 | title, cabinet, options, pause, help pages, text helpers |
+| `screens.cpp` | 433 | title, cabinet, options, pause, help pages, text helpers |
 | `gfx.cpp` | 136 | paintings, pictures, effects |
 | `common.cpp` | 199 | languages, cabinet, stars, buttons, gamepad pointer |
 | `audio.cpp/.h` | 294 | songs, effects and looping sounds with miniaudio |
