@@ -47,7 +47,7 @@ A horizontally scrolling deep-sea shoot'em-up. An alien war machine at the botto
 Downloads: [Windows installer](PC_XFathom/binaries/XFathom-1.0.0-x64-setup.exe) · [Windows portable](PC_XFathom/binaries/XFathom-1.0.0-x64-portable.zip) · [Linux](PC_XFathom/binaries/XFathom-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_XFathom/binaries/)
 
 # [BEDSIDE MANOR](PC_BedsideManor/)
-An isometric hospital management game in the spirit of Theme Hospital: turn empty old buildings into hospitals and cure three towns of their very strange ailments – Personal Raincloud, Bulb Nose, Disco Fever, Teaspoon Syndrome and more. Draw rooms and furnish them, hire doctors, nurses, receptionists and handymen, keep the waiting patients happy and answer the faxes: emergencies, very important visitors, epidemics, pay demands and earthquakes. Three hospitals and a sandbox with your own settings, painted isometric graphics, synthesized ward music from the ported synthesizer of the original and loudspeaker announcements; sharp up to 2560×1440.
+An isometric hospital management game in the spirit of Theme Hospital: turn empty old buildings into hospitals and cure three towns of their very strange ailments – Personal Raincloud, Bulb Nose, Disco Fever, Teaspoon Syndrome and more. Draw rooms and furnish them, hire doctors, nurses, receptionists and handymen, keep the waiting patients happy and answer the faxes: emergencies, very important visitors, epidemics, pay demands and earthquakes. Three hospitals and a sandbox with your own settings, painted isometric graphics, synthesized ward music and loudspeaker announcements.
 
 [![bedsidemanor_preview.jpg](PC_BedsideManor/documentation/bedsidemanor_preview.jpg)](https://wagiminator.github.io/games/bedside-manor/)
 
@@ -56,7 +56,7 @@ An isometric hospital management game in the spirit of Theme Hospital: turn empt
 Downloads: [Windows installer](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-setup.exe) · [Windows portable](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-portable.zip) · [Linux](PC_BedsideManor/binaries/BedsideManor-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BedsideManor/binaries/)
 
 # [DINO HAVEN](PC_DinoHaven/)
-An isometric dinosaur park builder: lay paths from the ferry gate, close rings of fences, dig water, set up feeders and hatch dinosaurs, then keep the guests fed, entertained and safe. Twelve species from Gallimimus to Tyrannosaurus, research expeditions for their DNA, rangers, cleaners, vets and security, storms that weaken the fences and dinosaurs that break out. A campaign of eight islands with their own goals and a sandbox with your own rules. Painted isometric graphics with live water drawn by the graphics card, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer; sharp up to 2560×1440.
+An isometric dinosaur park builder: lay paths from the ferry gate, close rings of fences, dig water, set up feeders and hatch dinosaurs, then keep the guests fed, entertained and safe. Twelve species from Gallimimus to Tyrannosaurus, research expeditions for their DNA, rangers, cleaners, vets and security, storms that weaken the fences and dinosaurs that break out. A campaign of eight islands with their own goals and a sandbox with your own rules. Painted isometric graphics with live water drawn by the graphics card, a synthesized soundtrack, and a spoken announcer.
 
 [![dinohaven_preview.jpg](PC_DinoHaven/documentation/dinohaven_preview.jpg)](https://wagiminator.github.io/games/dino-haven/)
 
@@ -65,7 +65,7 @@ An isometric dinosaur park builder: lay paths from the ferry gate, close rings o
 Downloads: [Windows installer](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-setup.exe) · [Windows portable](PC_DinoHaven/binaries/DinoHaven-1.0.0-x64-portable.zip) · [Linux](PC_DinoHaven/binaries/DinoHaven-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DinoHaven/binaries/)
 
 # [AVIATION GENERAL](PC_AviationGeneral/)
-A turn-based hex strategy game in the spirit of Panzer General, set in 2031: command tanks, infantry, reconnaissance, artillery, engineers, air defence and attack helicopters on aerial photo maps. Fly low behind forests and pop up to fire, refuel at a FARP, fly infantry across the river, drop paratroopers, send long range attack drones around the enemy's air defence – and see only what your units spot. A tutorial with a coach, four campaigns of ten battles for Germany, Russia, the USA and China, 78 systems in the database, a computer commander and synthesized battle sounds; sharp up to 2560×1440.
+A turn-based hex strategy game in the spirit of Panzer General, set in 2031: command tanks, infantry, reconnaissance, artillery, engineers, air defence and attack helicopters on aerial photo maps. Fly low behind forests and pop up to fire, refuel at a FARP, fly infantry across the river, drop paratroopers, send long range attack drones around the enemy's air defence – and see only what your units spot. A tutorial with a coach, four campaigns of ten battles for Germany, Russia, the USA and China, 78 systems in the database, a computer commander and synthesized battle sounds.
 
 [![aviationgeneral_preview.jpg](PC_AviationGeneral/documentation/aviationgeneral_preview.jpg)](https://wagiminator.github.io/games/aviation-general/)
 
@@ -74,7 +74,7 @@ A turn-based hex strategy game in the spirit of Panzer General, set in 2031: com
 Downloads: [Windows installer](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-setup.exe) · [Windows portable](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-portable.zip) · [Linux](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AviationGeneral/binaries/)
 
 # [GARDEN SIEGE](PC_GardenSiege/)
-A comic tower defense game: plants against the undead. Zombies walk in from the street, and your plants are all that stands between them and your house. An adventure of 50 levels through the front yard, the night yard, the backyard pool, the foggy pool and the rooftop, up to the battle against Dr. Zed and his giant robot. 48 plants, 28 kinds of zombies, 18 mini-games, Vasebreaker and I, Zombie puzzles, survival with an endless mode, an almanac and Gus's garden shop. Painted comic sprites with zombies moved by inverse kinematics, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer. Inspired by Plants vs. Zombies.
+A comic tower defense game: plants against the undead. Zombies walk in from the street, and your plants are all that stands between them and your house. An adventure of 50 levels through the front yard, the night yard, the backyard pool, the foggy pool and the rooftop, up to the battle against Dr. Zed and his giant robot. 48 plants, 28 kinds of zombies, 18 mini-games, Vasebreaker and I, Zombie puzzles, survival with an endless mode, an almanac and Gus's garden shop. Painted comic sprites with zombies moved by inverse kinematics, a synthesized soundtrack, and a spoken announcer. Inspired by Plants vs. Zombies.
 
 [![gardensiege_preview.jpg](PC_GardenSiege/documentation/gardensiege_preview.jpg)](https://wagiminator.github.io/games/garden-siege/)
 
@@ -83,7 +83,7 @@ A comic tower defense game: plants against the undead. Zombies walk in from the 
 Downloads: [Windows installer](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-setup.exe) · [Windows portable](PC_GardenSiege/binaries/GardenSiege-1.0.0-x64-portable.zip) · [Linux](PC_GardenSiege/binaries/GardenSiege-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_GardenSiege/binaries/)
 
 # [DEEP DINER](PC_DeepDiner/)
-A comic underwater eat-and-grow game. You are a small blue fish with a big appetite: eat the fish that are smaller than you, keep away from the bigger ones and grow until you wear the crown. Five worlds with two levels each, from the coral reef through the kelp forest, a sunken ship and the frozen sea down into the dark abyss. Feeding frenzies, sharks and orcas, stinging jellyfish, sea mines, pearls and a clawed frog. Painted comic sprites, a synthesized song for every world from the ported synthesizer of the original, and a spoken announcer. Inspired by Feeding Frenzy.
+A comic underwater eat-and-grow game. You are a small blue fish with a big appetite: eat the fish that are smaller than you, keep away from the bigger ones and grow until you wear the crown. Five worlds with two levels each, from the coral reef through the kelp forest, a sunken ship and the frozen sea down into the dark abyss. Feeding frenzies, sharks and orcas, stinging jellyfish, sea mines, pearls and a clawed frog. Painted comic sprites, a synthesized song for every world, and a spoken announcer. Inspired by Feeding Frenzy.
 
 [![deepdiner_preview.png](PC_DeepDiner/documentation/deepdiner_preview.png)](https://wagiminator.github.io/games/deep-diner/)
 
@@ -92,7 +92,7 @@ A comic underwater eat-and-grow game. You are a small blue fish with a big appet
 Downloads: [Windows installer](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-setup.exe) · [Windows portable](PC_DeepDiner/binaries/DeepDiner-1.0.0-x64-portable.zip) · [Linux](PC_DeepDiner/binaries/DeepDiner-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_DeepDiner/binaries/)
 
 # [RUNWAY RUSH](PC_RunwayRush/)
-A comic airport time-management game: you are the controller in the tower. Land the planes, send them to the gates, fuel and repair them and clear them for take-off before their passengers lose their patience. Twelve days at three airports – Meadow Field, Sunny Sands and Snowpeak Airport – with more gates, a fuel station, a repair hangar and a second runway as the days go on. Combos and colour matches for bonus points, coins for upgrades in the airport shop. Painted comic planes with faces, a synthesized soundtrack from the ported synthesizer of the original, and a spoken announcer. Inspired by Airport Mania.
+A comic airport time-management game: you are the controller in the tower. Land the planes, send them to the gates, fuel and repair them and clear them for take-off before their passengers lose their patience. Twelve days at three airports – Meadow Field, Sunny Sands and Snowpeak Airport – with more gates, a fuel station, a repair hangar and a second runway as the days go on. Combos and colour matches for bonus points, coins for upgrades in the airport shop. Painted comic planes with faces, a synthesized soundtrack, and a spoken announcer. Inspired by Airport Mania.
 
 [![runwayrush_preview.jpg](PC_RunwayRush/documentation/runwayrush_preview.jpg)](https://wagiminator.github.io/games/runway-rush/)
 
@@ -101,7 +101,7 @@ A comic airport time-management game: you are the controller in the tower. Land 
 Downloads: [Windows installer](PC_RunwayRush/binaries/RunwayRush-1.0.0-x64-setup.exe) · [Windows portable](PC_RunwayRush/binaries/RunwayRush-1.0.0-x64-portable.zip) · [Linux](PC_RunwayRush/binaries/RunwayRush-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_RunwayRush/binaries/)
 
 # [BUBBLE PUFF](PC_BubblePuff/)
-A cute bubble-blowing platform game for one or two players: a little green dragon traps the monsters in bubbles and pops them. Sixteen rounds through the Candy Cave, the Jungle Ruins, the Ice Palace, the Volcano and the Ghost Castle, up to the battle against King Grumble. Chains of popped bubbles for doubling points, fruit and power-ups, the E-X-T-E-N-D letters for an extra life, and Skully when a round takes too long. Two-player co-op on one keyboard or with two gamepads. Painted comic sprites, music of a C64-style sound chip ported from the original, and a spoken announcer. Inspired by Bubble Bobble.
+A cute bubble-blowing platform game for one or two players: a little green dragon traps the monsters in bubbles and pops them. Sixteen rounds through the Candy Cave, the Jungle Ruins, the Ice Palace, the Volcano and the Ghost Castle, up to the battle against King Grumble. Chains of popped bubbles for doubling points, fruit and power-ups, the E-X-T-E-N-D letters for an extra life, and Skully when a round takes too long. Two-player co-op on one keyboard or with two gamepads. Painted comic sprites, music of a C64-style sound chip, and a spoken announcer. Inspired by Bubble Bobble.
 
 [![bubblepuff_preview.jpg](PC_BubblePuff/documentation/bubblepuff_preview.jpg)](https://wagiminator.github.io/games/bubble-puff/)
 
@@ -128,7 +128,7 @@ A puzzle game in the spirit of Lemmings: little round moss sprites drop out of a
 Downloads: [Windows installer](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-x64-setup.exe) · [Windows portable](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-x64-portable.zip) · [Linux](PC_MosslingMarch/binaries/MosslingMarch-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MosslingMarch/binaries/)
 
 # [MOLE MAYHEM](PC_MoleMayhem/)
-A turn-based artillery game in the spirit of Worms: two to four teams of moles fight on a crumbling island, one turn at a time, with bazookas, grenades, air strikes, dynamite, grappling hooks, jetpacks and more – against friends on one computer or against computer players at three levels. Destructible islands in four landscapes, crates from the sky, mines, barrels and a rising sea in sudden death. Everything drawn with code, a synthesized soundtrack and spoken calls; sharp up to 2560×1440.
+A turn-based artillery game in the spirit of Worms: two to four teams of moles fight on a crumbling island, one turn at a time, with bazookas, grenades, air strikes, dynamite, grappling hooks, jetpacks and more – against friends on one computer or against computer players at three levels. Destructible islands in four landscapes, crates from the sky, mines, barrels and a rising sea in sudden death. Everything drawn with code, a synthesized soundtrack and spoken calls.
 
 [![molemayhem_preview.jpg](PC_MoleMayhem/documentation/molemayhem_preview.jpg)](https://wagiminator.github.io/games/mole-mayhem/)
 
@@ -137,7 +137,7 @@ A turn-based artillery game in the spirit of Worms: two to four teams of moles f
 Downloads: [Windows installer](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-x64-setup.exe) · [Windows portable](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-x64-portable.zip) · [Linux](PC_MoleMayhem/binaries/MoleMayhem-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MoleMayhem/binaries/)
 
 # [PEARL PANIC](PC_PearlPanic/)
-A marble shooter in the spirit of Zuma: chains of coloured pearls roll along grooves on the sea floor towards a hungry clam, and Puff the pufferfish spits pearls into them – three of a colour pop, gaps pull together for chain reactions. Twenty levels in four worlds, four power pearls, gold coins and three stars per level. Everything drawn with code, a synthesized soundtrack and spoken calls; sharp up to 2560×1440.
+A marble shooter in the spirit of Zuma: chains of coloured pearls roll along grooves on the sea floor towards a hungry clam, and Puff the pufferfish spits pearls into them – three of a colour pop, gaps pull together for chain reactions. Twenty levels in four worlds, four power pearls, gold coins and three stars per level. Everything drawn with code, a synthesized soundtrack and spoken calls.
 
 [![pearlpanic_preview.jpg](PC_PearlPanic/documentation/pearlpanic_preview.jpg)](https://wagiminator.github.io/games/pearl-panic/)
 
@@ -146,7 +146,7 @@ A marble shooter in the spirit of Zuma: chains of coloured pearls roll along gro
 Downloads: [Windows installer](PC_PearlPanic/binaries/PearlPanic-1.0.0-x64-setup.exe) · [Windows portable](PC_PearlPanic/binaries/PearlPanic-1.0.0-x64-portable.zip) · [Linux](PC_PearlPanic/binaries/PearlPanic-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_PearlPanic/binaries/)
 
 # [ALIEN ARMADA](PC_AlienArmada/)
-A retro alien-invasion shooter in the spirit of Space Invaders: pixel-art aliens grown from seeds march down in formation, faster with every one you shoot. Hide behind crumbling bunkers, hunt the mystery UFO for power-ups – double shot, rapid fire, shield, laser and bomb – and face a mothership at the end of each of the five worlds with animated backdrops. Synthesized techno music and spoken announcements; sharp up to 2560×1440.
+A retro alien-invasion shooter in the spirit of Space Invaders: pixel-art aliens grown from seeds march down in formation, faster with every one you shoot. Hide behind crumbling bunkers, hunt the mystery UFO for power-ups – double shot, rapid fire, shield, laser and bomb – and face a mothership at the end of each of the five worlds with animated backdrops. Synthesized techno music and spoken announcements.
 
 [![alienarmada_preview.jpg](PC_AlienArmada/documentation/alienarmada_preview.jpg)](https://wagiminator.github.io/games/alien-armada/)
 
@@ -155,7 +155,7 @@ A retro alien-invasion shooter in the spirit of Space Invaders: pixel-art aliens
 Downloads: [Windows installer](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-setup.exe) · [Windows portable](PC_AlienArmada/binaries/AlienArmada-1.0.0-x64-portable.zip) · [Linux](PC_AlienArmada/binaries/AlienArmada-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AlienArmada/binaries/)
 
 # [STARLANE COMMAND](PC_StarlaneCommand/)
-A real-time fleet command game in the spirit of SPACECOM: star systems joined by starlanes, battle, siege and invasion fleets, supply convoys from mining colonies to your shipyards, shields and battle stations. Orders are final, so you win by moving fleets with a plan, not by clicking fast. A campaign of eight operations and skirmishes against one to three computer commanders on generated maps, a live battle behind the menus, a tracker-style soundtrack and spoken reports; everything drawn with code, sharp up to 2560×1440.
+A real-time fleet command game in the spirit of SPACECOM: star systems joined by starlanes, battle, siege and invasion fleets, supply convoys from mining colonies to your shipyards, shields and battle stations. Orders are final, so you win by moving fleets with a plan, not by clicking fast. A campaign of eight operations and skirmishes against one to three computer commanders on generated maps, a live battle behind the menus, a tracker-style soundtrack and spoken reports.
 
 [![starlanecommand_preview.jpg](PC_StarlaneCommand/documentation/starlanecommand_preview.jpg)](https://wagiminator.github.io/games/starlane-command/)
 
@@ -198,19 +198,19 @@ Seven small expeditions into rocks, volcanoes and oceans, in English and German:
 
 Downloads: [Windows installer](PC_Geoscope/binaries/Geoscope-1.0.0-x64-setup.exe) · [Windows portable](PC_Geoscope/binaries/Geoscope-1.0.0-x64-portable.zip) · [Linux](PC_Geoscope/binaries/Geoscope-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Geoscope/binaries/)
 
-# [NEST DUEL](PC_NestDuel/)
-A friendly falling-block duel for two. Two white storks build their nests on two village chimneys: bundles of reed, moss, straw, twigs, bark, feathers and wool fall into each basket, and every full row is woven into the nest. Weave several rows at once and a rain shower drifts over to the other nest, where soggy mud rises from below – unless the other stork blows it back first. Duel on one keyboard or with two gamepads, play against the Magpie, or build the quiet nest alone; three paces from calm to swift, a tailwind for whoever falls behind. Painted storks and villages made with Higgsfield, cheerful folk music.
-
-[![nestduel_preview.jpg](PC_NestDuel/documentation/nestduel_preview.jpg)](PC_NestDuel/)
-
-Downloads: [Windows installer](PC_NestDuel/binaries/NestDuel-1.0.0-x64-setup.exe) · [Windows portable](PC_NestDuel/binaries/NestDuel-1.0.0-x64-portable.zip) · [Linux](PC_NestDuel/binaries/NestDuel-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_NestDuel/binaries/)
-
 # [LOW END](PC_LowEnd/)
 Seven games for bass players, in English and German: lock in with the kick drum and play the bass part of a song in time; play the root of every chord as the band plays the changes; build a walking bass line and let the band play it; find every place of a note on the neck against the clock; train your ear for intervals, major and minor, open strings and phrases; rebuild a sound with compressor, overdrive, fuzz, octaver, chorus and the amp; and find what is wrong at the soundcheck. Plug in a real bass with a USB guitar cable or an audio interface: the games hear which note you play and when, there is a tuner, and you hear your bass through the pedals. Stars open gigs from the rehearsal room to the big festival and new looks for your own bass. The band is synthesized live; paintings made with Higgsfield, music generated with ElevenLabs Music.
 
 [![lowend_preview.jpg](PC_LowEnd/documentation/lowend_preview.jpg)](PC_LowEnd/)
 
 Downloads: [Windows installer](PC_LowEnd/binaries/LowEnd-1.0.0-x64-setup.exe) · [Windows portable](PC_LowEnd/binaries/LowEnd-1.0.0-x64-portable.zip) · [Linux](PC_LowEnd/binaries/LowEnd-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_LowEnd/binaries/)
+
+# [NEST DUEL](PC_NestDuel/)
+A friendly falling-block duel for two. Two white storks build their nests on two village chimneys: bundles of reed, moss, straw, twigs, bark, feathers and wool fall into each basket, and every full row is woven into the nest. Weave several rows at once and a rain shower drifts over to the other nest, where soggy mud rises from below – unless the other stork blows it back first. Duel on one keyboard or with two gamepads, play against the Magpie, or build the quiet nest alone; three paces from calm to swift, a tailwind for whoever falls behind. Painted storks and villages made with Higgsfield, cheerful folk music.
+
+[![nestduel_preview.jpg](PC_NestDuel/documentation/nestduel_preview.jpg)](PC_NestDuel/)
+
+Downloads: [Windows installer](PC_NestDuel/binaries/NestDuel-1.0.0-x64-setup.exe) · [Windows portable](PC_NestDuel/binaries/NestDuel-1.0.0-x64-portable.zip) · [Linux](PC_NestDuel/binaries/NestDuel-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_NestDuel/binaries/)
 
 # Packages
 Each game folder holds its packages in `binaries`:
