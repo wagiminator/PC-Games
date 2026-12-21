@@ -177,13 +177,6 @@ A calm cooperative flight for one or two. Every autumn the cranes of the north f
 
 Downloads: [Windows installer](PC_CraneJourney/binaries/CraneJourney-1.0.0-x64-setup.exe) · [Windows portable](PC_CraneJourney/binaries/CraneJourney-1.0.0-x64-portable.zip) · [Linux](PC_CraneJourney/binaries/CraneJourney-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_CraneJourney/binaries/)
 
-# [GEOSCOPE](PC_Geoscope/)
-Seven small expeditions into rocks, volcanoes and oceans, in English and German: identify minerals with fingernail, coin, glass, streak plate, magnet, acid and UV lamp; turn procedural thin sections under the polarizing microscope (interference colours computed from the spectrum); put the events of a geological cross-section in order; steer a lava flow away from a town with walls and water; mix silica, water and heat in the magma kitchen and watch the eruption you made; keep watch over a restless volcano and decide when to evacuate; and map the sea floor with a multibeam echo sounder and bring up samples. Every find goes into a cabinet of 59 specimens with a short fact each. Paintings and specimens made with Higgsfield, a song for every game generated with ElevenLabs Music.
-
-[![geoscope_preview.jpg](PC_Geoscope/documentation/geoscope_preview.jpg)](PC_Geoscope/)
-
-Downloads: [Windows installer](PC_Geoscope/binaries/Geoscope-1.0.0-x64-setup.exe) · [Windows portable](PC_Geoscope/binaries/Geoscope-1.0.0-x64-portable.zip) · [Linux](PC_Geoscope/binaries/Geoscope-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Geoscope/binaries/)
-
 # [PAPER CRANES](PC_PaperCranes/)
 A calm game for one or two about the thousand paper cranes: whoever folds a thousand cranes may make a wish. Fold the traditional crane step by step on a real folding engine – together, one hand each while the other holds the paper, or as a fold-off; blow paper cranes across a painted valley to the shrine on the hill in four seasons; or solve 48 folding puzzles in as few folds as you can, alone, taking turns or as a race. Every crane goes onto the garland in the main menu, every hundred cranes bring a new washi paper, and the thousandth crane makes the wish come true. Paintings made with Higgsfield, music in a different style for every game (koto, folk, country, jazz) generated with ElevenLabs Music.
 
@@ -197,6 +190,13 @@ A calm cooperative game for one or two about bringing a drained moor back to lif
 [![moormeadow_preview.jpg](PC_MoorMeadow/documentation/moormeadow_preview.jpg)](PC_MoorMeadow/)
 
 Downloads: [Windows installer](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-x64-setup.exe) · [Windows portable](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-x64-portable.zip) · [Linux](PC_MoorMeadow/binaries/MoorMeadow-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MoorMeadow/binaries/)
+
+# [GEOSCOPE](PC_Geoscope/)
+Seven small expeditions into rocks, volcanoes and oceans, in English and German: identify minerals with fingernail, coin, glass, streak plate, magnet, acid and UV lamp; turn procedural thin sections under the polarizing microscope (interference colours computed from the spectrum); put the events of a geological cross-section in order; steer a lava flow away from a town with walls and water; mix silica, water and heat in the magma kitchen and watch the eruption you made; keep watch over a restless volcano and decide when to evacuate; and map the sea floor with a multibeam echo sounder and bring up samples. Every find goes into a cabinet of 59 specimens with a short fact each. Paintings and specimens made with Higgsfield, a song for every game generated with ElevenLabs Music.
+
+[![geoscope_preview.jpg](PC_Geoscope/documentation/geoscope_preview.jpg)](PC_Geoscope/)
+
+Downloads: [Windows installer](PC_Geoscope/binaries/Geoscope-1.0.0-x64-setup.exe) · [Windows portable](PC_Geoscope/binaries/Geoscope-1.0.0-x64-portable.zip) · [Linux](PC_Geoscope/binaries/Geoscope-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Geoscope/binaries/)
 
 # [NEST DUEL](PC_NestDuel/)
 A friendly falling-block duel for two. Two white storks build their nests on two village chimneys: bundles of reed, moss, straw, twigs, bark, feathers and wool fall into each basket, and every full row is woven into the nest. Weave several rows at once and a rain shower drifts over to the other nest, where soggy mud rises from below – unless the other stork blows it back first. Duel on one keyboard or with two gamepads, play against the Magpie, or build the quiet nest alone; three paces from calm to swift, a tailwind for whoever falls behind. Painted storks and villages made with Higgsfield, cheerful folk music.
