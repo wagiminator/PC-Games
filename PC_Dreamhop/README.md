@@ -88,7 +88,7 @@ The game starts in fullscreen and remembers whether you chose fullscreen or a wi
 ![dreamhop_nightmare.jpg](documentation/dreamhop_nightmare.jpg)
 
 ## World Map, Menus and Progress
-Every finished level opens the next one on the map, and you can go back to any level you have reached to look for its stars. CONTINUE on the title starts at the map, NEW DREAM starts the story from the beginning.
+Every finished level opens the next one on the map, and you can go back to any level you have reached to look for its stars. CONTINUE on the title starts at the map with the cape or wand you had last, NEW DREAM starts the story from the beginning.
 
 The pause menu leads back into the level, to the options, to the world map or to the title. The options set the volumes, the scanlines (off by default) and the fullscreen mode. The ten best scores are kept in the highscore list.
 
@@ -99,7 +99,7 @@ The pause menu leads back into the level, to the options, to the world map or to
 ![dreamhop_controls.jpg](documentation/dreamhop_controls.jpg)
 
 ## Files
-Settings, progress, stars and highscores are stored in `settings.txt`:
+Settings, progress, equipment, stars and highscores are stored in `settings.txt`:
 
 | System | Folder |
 |:-|:-|
@@ -169,13 +169,13 @@ The pictures and animations, the effects and the voices were made with [Higgsfie
 | File | Lines | Content |
 |:-|-:|:-|
 | `src/main.cpp` | 462 | window, main loop with fixed steps, adaptive resolution, fullscreen, the screen saver, frame limiter, test mode |
-| `src/rules.h` `.cpp` | 764 | the rules of `core.js`: tiles, slopes, Lulu, cart, flight, water, camera zones |
+| `src/rules.h` `.cpp` | 767 | the rules of `core.js`: tiles, slopes, Lulu, cart, flight, water, camera zones |
 | `src/things.cpp` | 365 | enemies, items, platforms and machines of `things.js` |
 | `src/bosses.cpp` | 288 | the five bosses of `bosses.js` |
 | `src/levels.cpp` | 460 | the building kit and the 15 levels of `levels.js` |
 | `src/game.h` `.cpp` | 925 | drawing the game: figures, cape, effects, HUD, light and dark (`game.js`) |
 | `src/gfx.h` `.cpp` | 805 | pictures, backgrounds, scenery, ground chunks, liquids (`gfx.js`) |
-| `src/ui.cpp`, `src/states.h` | 690 | title, story, map, level card, pause, options, highscores, ending (`ui.js`) |
+| `src/ui.cpp`, `src/states.h` | 694 | title, story, map, level card, pause, options, highscores, ending (`ui.js`) |
 | `src/assets.h` `.cpp` | 187 | loads and releases the pictures in the background |
 | `src/gen_atlas.h` | 662 | places of the sprites in the pictures (generated) |
 | `src/canvas.h` `.cpp` | 875 | canvas-like 2D layer on Blend2D: paths, gradients, text with Chrome's baselines, shadows |

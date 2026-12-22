@@ -277,6 +277,9 @@ static void wind(double dt) {
     bool on = !z.per || std::fmod(s->t + z.ph, z.per) < z.per * (z.duty ? z.duty : 0.5);
     if (!on) continue;
     if (z.fy) { double mx = z.max ? z.max : -520; p.vy += z.fy * dt; if (p.vy < mx) p.vy = mx; if (!p.swim) { p.ground = false; p.coy = 0; } }
+    // an updraught that is stronger than gravity carries Lulu whether the jump button is held or not: without this the
+    // stronger gravity of a short hop (see `rising` in step) outweighed it as soon as the button was let go
+    if (z.fy < -K::GRAV && !p.swim) p.up = true;
     if (z.fx) { if (p.swim) p.vx += z.fx * dt; else moveX(p, z.fx * dt); }
   }
 }

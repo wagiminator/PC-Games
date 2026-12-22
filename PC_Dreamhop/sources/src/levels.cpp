@@ -101,7 +101,7 @@ struct Builder {
   Builder& ceil(int dx, int n, int rows, int id = T::ROCK) { for (int i = 0; i < n; i++) for (int r = 0; r < rows; r++) late.push_back({sec_ + dx + i, r, id}); return *this; }
   Builder& zone(const char*, int dx, int n, int up0, int up1, const O& opt) { Zone z{(sec_ + dx) * TS, (sec_ + dx + n) * TS, (gr - up1 + 1) * TS, (gr - up0 + 1) * TS}; z.fx = opt.fx_; z.fy = opt.fy_; z.max = opt.max_; zones.push_back(z); return *this; }
   // gusts that come and go
-  void zoneGust(int dx, int n) { Zone z{(x() + dx) * TS, (x() + dx + n) * TS, (gr - 9) * TS, (gr + 1) * TS}; z.fx = -190; z.per = 3.6; z.duty = 0.45; zones.push_back(z); }
+  void zoneGust(int dx, int n) { Zone z{(x() + dx) * TS, (x() + dx + n) * TS, (gr - 9) * TS, (gr + 1) * TS}; z.fx = -110; z.per = 3.6; z.duty = 0.45; zones.push_back(z); }
   Builder& mark(const std::string& name, int dx, int up) { marks[name] = {(sec_ + dx) * TS + 32, (gr - up + 1) * TS}; return *this; }
   Builder& trig(double dx, const char* fn) { return E("trig", dx, 1, O().fn(fn)); }
   Builder& tip(double dx, const char* txt) { return E("sign", dx, 1, O().txt(txt)); }
@@ -177,9 +177,9 @@ static void L2(LevelDef& def, Level& lv) {
   o.g(12).tip(4, "Windmill sails carry you round - jump off at the right moment.").gap(9); mill(4, 1, 190, 9); o.arc(2, 6, 5, 1).g(8).E("bug", 5, 1).T(3, 4, "?P?");
   o.gap(16); mill(4, 2, 210, 8); mill(11, 4, 210, -9); o.T(7, 8, "g*g").by(3).g(8).E("hedge", 5, 1).T(2, 1, "o");
   // updraughts
-  o.tip(4, "The wind blows upwards here. Just let yourself be carried!").gap(5).zone("wind", 0, 5, -6, 7, O().fy(-5200).max(-560)).arc(1, 5, 3, 0).by(6).g(5).E("bee", 2, 4, O().span(150)).T(1, 4, "??").gap(6).zone("wind", 1, 4, -12, 3, O().fy(-4600).max(-480)).g(4).to(21).gap(3).g(9).E("frog", 5, 1).E("snail", 7, 1);
+  o.tip(4, "The wind blows upwards here. Just let yourself be carried!").gap(5).zone("wind", 0, 5, -6, 9, O().fy(-9000).max(-600)).arc(1, 5, 3, 0).by(6).g(5).E("bee", 2, 4, O().span(150)).T(1, 4, "??").gap(6).zone("wind", 0, 6, -12, 6, O().fy(-9000).max(-520)).g(4).to(21).gap(3).g(9).E("frog", 5, 1).E("snail", 7, 1);
   // gusts that come and go
-  o.gap(4).g(3).gap(4).g(3).T(1, 4, "!").gap(4); o.sec(); o.zoneGust(-18, 18); o.g(10).T(2, 1, "o").E("bee", {6, 9}, 3);
+  o.gap(3).g(4).gap(3).g(4).T(1, 4, "!").gap(3); o.sec(); o.zoneGust(-17, 17); o.g(10).T(2, 1, "o").E("bee", {6, 9}, 3);
   o.gap(12); mill(5.5, 3, 260, 10, 6); o.arc(3, 9, 6, 1).T(5, 12, "*").by(2).g(6).E("bug", {2, 4}, 1).dn(2).g(5).T(1, 4, "B?B").E("hedge", 3, 1);
   // three little mills in a row over the abyss
   o.gap(24); mill(3.5, 0, 170, 6, 3); mill(11, 2, 170, -6, 3); mill(18.5, 0, 170, 6, 3); o.arc(9, 7, 5, 0).T(11, 9, "*").g(6);

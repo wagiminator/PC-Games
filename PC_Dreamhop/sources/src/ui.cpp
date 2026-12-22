@@ -135,6 +135,9 @@ static int addScore(const std::string& name, double score, const std::string& st
 }
 static std::string label(int n) { return std::to_string(n / 3 + 1) + "-" + std::to_string(n % 3 + 1); }
 static int reached() { return (int)clamp(Store::getNum("reached", 0), 0, N - 1); }
+// the cape and the wand are kept with the progress, so that CONTINUE does not take them away (cheated runs keep nothing)
+static int gear() { return (int)clamp(Store::getNum("power", 0), 0, 2); }
+static void keepGear() { if (!G::run.cheated && G::run.power != gear()) Store::set("power", G::run.power); }
 static void reach(int n) { if (!G::run.cheated && n > reached()) Store::set("reached", std::min(n, N - 1)); }
 static std::vector<int> stars() { std::vector<int> v; std::string s = Store::getStr("stars", "") + ","; size_t p = 0, q; while ((q = s.find(',', p)) != std::string::npos && v.size() < (size_t)N) { v.push_back(std::atoi(s.substr(p, q - p).c_str()) & 7); p = q + 1; } v.resize(N, 0); return v; }
 static int starsOf(int n) { return stars()[n]; }
@@ -166,7 +169,7 @@ struct Title : Screen {
   Title() {
     menu.x = W - 262; menu.y = 318; menu.w = 380; menu.h = 52; menu.gap = 9;
     menu.items = {
-      item("CONTINUE", [] { G::newGame(reached()); change("map"); }, [] { return reached() > 0; }),
+      item("CONTINUE", [] { G::newGame(reached()); G::run.power = gear(); change("map"); }, [] { return reached() > 0; }),
       item("NEW DREAM", [] { G::newGame(0); Arg a; a.from = "in"; a.next = [] { change("map"); }; change("story", a); }),
       item("HIGHSCORES", [] { go("highscores"); }), item("OPTIONS", [] { Arg a; a.from = "title"; go("options", a); }), item("CONTROLS", [] { go("controls"); }), item("QUIT", [] { Main::quit(); }),
     };
@@ -446,6 +449,7 @@ struct Play : Screen {
       if (cntT > 0.6 && s.time > 0) { const double d = std::min(s.time, dt * 130); s.time -= d; C::score(jsRound(d * 50)); if (std::floor(cntT * 18) != std::floor((cntT - dt) * 18)) A::sfx("tick"); }
       if (s.time <= 0) { ct += dt; if (ct > 1.5 && !done) { done = true; if (!G::run.cheated) keepStars(G::run.level, s.got); if (bits(s.got) == 3) C::score(10000); G::run.hearts = 3; forward(); } }
     }
+    keepGear();
   }
   void hud(Canvas& g, DH::State& s) {
     const Run& r = G::run;
@@ -632,7 +636,7 @@ std::string UI::info() {
   if (!C::s) return "";
   auto& s = *C::s;
   char b[200];
-  std::snprintf(b, sizeof b, "level %s t %.1f x %.0f y %.0f score %.0f gems %d lives %d %s%s ents %d parts %d", label(G::run.level).c_str(), s.t, s.p.x, s.p.y, G::run.score, G::run.gems, G::run.lives, s.clear ? "clear " : "", s.boss ? s.boss->st.c_str() : "", (int)s.ents.size(), (int)parts.size());
+  std::snprintf(b, sizeof b, "level %s t %.1f x %.0f y %.0f score %.0f gems %d power %d lives %d %s%s ents %d parts %d", label(G::run.level).c_str(), s.t, s.p.x, s.p.y, G::run.score, G::run.gems, G::run.power, G::run.lives, s.clear ? "clear " : "", s.boss ? s.boss->st.c_str() : "", (int)s.ents.size(), (int)parts.size());
   return b;
 }
 void UI::init() {
