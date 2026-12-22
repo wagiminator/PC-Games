@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.Dreamhop</id>
+  <name>Dreamhop</name>
+  <summary>Jump-and-run through the land of dreams</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A grumpy Nightmare has stolen the morning clock. Lulu hops after it in her sleep: through fifteen levels in five
+      worlds, each with an idea of its own, against 24 kinds of enemies and five bosses.</p>
+    <ul>
+      <li>Ride a stampede of sheep, a mine cart, a toy train and a flying pillow.</li>
+      <li>Swim through a whale's bedroom, walk on the ceiling, draw bridges of stars.</li>
+      <li>Blanket cape and star wand, 45 sleeping stars and secret rooms to find.</li>
+      <li>Keyboard, gamepad and mouse; highscores and progress are saved.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.Dreamhop.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-22"/></releases>
+</component>

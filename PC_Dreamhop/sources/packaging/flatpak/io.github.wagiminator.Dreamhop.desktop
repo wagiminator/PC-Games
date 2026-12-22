@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Dreamhop
+GenericName=Jump-and-run
+GenericName[de]=Jump-and-run
+Comment=Jump-and-run through the land of dreams
+Comment[de]=Jump-and-run durch das Land der Träume
+Exec=dreamhop
+Icon=io.github.wagiminator.Dreamhop
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=jump;run;platformer;dream;arcade;Hüpfspiel;Traum;
+StartupWMClass=dreamhop
