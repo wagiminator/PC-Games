@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Ironfall
+GenericName=Run-and-gun
+GenericName[de]=Run-and-Gun
+Comment=Run-and-gun platformer in the spirit of the Amiga classics
+Comment[de]=Run-and-Gun im Geist der Amiga-Klassiker
+Exec=ironfall
+Icon=io.github.wagiminator.Ironfall
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=jump;run;gun;shooter;platformer;amiga;arcade;Ballerspiel;
+StartupWMClass=ironfall

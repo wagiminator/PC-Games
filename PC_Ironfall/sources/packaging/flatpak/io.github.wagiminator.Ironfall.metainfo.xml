@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.Ironfall</id>
+  <name>Ironfall</name>
+  <summary>Run-and-gun platformer in the spirit of the Amiga classics</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A machine intelligence has swallowed a whole planet. Put on the power suit and fight your way through twelve
+      huge stages in six worlds, against 46 kinds of enemies and six bosses.</p>
+    <ul>
+      <li>Five weapons in four strengths, a lightning beam that turns, power lines and the invincible gyroscope.</li>
+      <li>Mazes with switches, gates, lifts, false walls and hidden blocks; the map shows what you have seen.</li>
+      <li>A dive through a sunken city and a flight with the jetpack.</li>
+      <li>Keyboard, mouse aiming and gamepad; highscores and progress are saved.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.Ironfall.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">moderate</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-22"/></releases>
+</component>
