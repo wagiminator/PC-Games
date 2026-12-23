@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.Starhaul</id>
+  <name>Starhaul</name>
+  <summary>3D space trading and combat among 2048 star systems</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>You start with a used ship, a pulse laser and 100 credits. Buy low, sell high, hunt pirates, avoid the police and
+      make a name for yourself, in the spirit of the 8-bit classic Elite.</p>
+    <ul>
+      <li>Eight galaxies with 256 star systems each, every one with its own planet, economy, government and market.</li>
+      <li>Seven ships to buy, four kinds of lasers, missiles, E.C.M., energy bomb, docking computer and more.</li>
+      <li>Pirates, traders, police, bounty hunters and an alien race, each with its own behaviour.</li>
+      <li>Docking by hand or by computer, hyperspace, asteroid mining and scooping fuel from the stars.</li>
+      <li>Keyboard, mouse and gamepad; the career is saved whenever you dock.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.Starhaul.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">moderate</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-23"/></releases>
+</component>
