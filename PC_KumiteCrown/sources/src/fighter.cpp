@@ -311,6 +311,7 @@ void Fighter::throwTick() {
     o->set("fall", "fall"); o->vx = face * dir * 4.2f; o->vy = -5; o->y = std::min(o->y, GROUND - 30);
     fight->shake(4);
     A::sfx("hk");
+    if (o->hp <= 0) fight->onKO(this, o);
   }
   frame = "hp";
   if (t >= 34) { set("stand"); faceOpp(); }
