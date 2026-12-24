@@ -60,6 +60,7 @@ class Canvas {
   void strokeShadow(const std::string& key, BLRgba32 col, double blur);
   void end();
   double scale() const { return scale_; }
+  BLImage* target() const { return target_; }  // the picture that is being drawn
 
   // state
   void save();

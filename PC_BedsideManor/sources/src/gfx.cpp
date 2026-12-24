@@ -44,8 +44,9 @@ static const BLImage& level(const std::vector<BLImage>& mips, const BLMatrix2D& 
 bool load(const std::string& dir) {
   std::ifstream f(dir + "/gen/frames.txt");
   if (!f) return false;
-  BLImage atlas[4];
-  for (int n = 0; n < 4; n++) {
+  constexpr int PAGES = 5;
+  BLImage atlas[PAGES];
+  for (int n = 0; n < PAGES; n++) {
     if (atlas[n].read_from_file((dir + "/img/atlas" + std::to_string(n) + ".png").c_str()) != BL_SUCCESS) return false;
     atlas[n].convert(BL_FORMAT_PRGB32);
   }
@@ -63,7 +64,7 @@ bool load(const std::string& dir) {
     BLImage crop((int)fr.sw, (int)fr.sh, BL_FORMAT_PRGB32);
     BLContext g(crop);
     g.set_comp_op(BL_COMP_OP_SRC_COPY);
-    g.blit_image(BLPointI(0, 0), atlas[fr.atlas % 4], BLRectI((int)fr.sx, (int)fr.sy, (int)fr.sw, (int)fr.sh));
+    g.blit_image(BLPointI(0, 0), atlas[fr.atlas % PAGES], BLRectI((int)fr.sx, (int)fr.sy, (int)fr.sw, (int)fr.sh));
     g.end();
     fr.mips = mipChain(crop);
     F[name] = std::move(fr);
@@ -90,6 +91,32 @@ const float* rect(const std::string& key) { auto it = F.find(key); return it == 
 const float* size(const std::string& key) { auto it = F.find(key); return it == F.end() ? nullptr : &it->second.sw; }
 const BLImage& floorTex(int q) { return floors[std::max(0, std::min(5, q))]; }
 const Img& title() { return titleImg; }
+
+// people in strange colours: made once for each picture and kept
+const std::string& tinted(const std::string& key, const std::string& how) {
+  static std::unordered_map<std::string, std::string> names;
+  std::string id = key + "#" + how; auto known = names.find(id); if (known != names.end()) return known->second;
+  auto it = F.find(key); if (it == F.end()) return names[id] = key;
+  Frame fr = it->second; int w = (int)fr.sw, h = (int)fr.sh;
+  BLImage im(w, h, BL_FORMAT_PRGB32); BLImageData in, out; it->second.mips[0].get_data(&in); im.make_mutable(&out);
+  for (int y = 0; y < h; y++) {
+    const uint32_t* a = (const uint32_t*)((const uint8_t*)in.pixel_data + y * in.stride); uint32_t* b = (uint32_t*)((uint8_t*)out.pixel_data + y * out.stride);
+    for (int x = 0; x < w; x++) {
+      uint32_t v = a[x], al = v >> 24; if (!al) { b[x] = 0; continue; }
+      double q = 255.0 / al, r = ((v >> 16) & 255) * q, g = ((v >> 8) & 255) * q, bl = (v & 255) * q, l = r * 0.3 + g * 0.59 + bl * 0.11;
+      if (how == "gray") r = g = bl = l;
+      else if (how == "ice") { r = r * 0.42 + (60 + l * 0.6) * 0.58; g = g * 0.42 + (120 + l * 0.52) * 0.58; bl = bl * 0.42 + (165 + l * 0.35) * 0.58; }
+      else if (how == "rust") {
+        double k = std::sin(x * 0.21 + std::sin(y * 0.13) * 2) + std::sin(y * 0.17 + std::sin(x * 0.11) * 2.2) > 0.35 ? 0.78 : 0.26;
+        r = r * (1 - k) + (40 + l * 0.75) * k; g = g * (1 - k) + (16 + l * 0.38) * k; bl = bl * (1 - k) + (6 + l * 0.14) * k;
+      } else { double s = std::sin((y + x * 0.35 + std::sin(x * 0.12) * 5) * 0.5) > 0 ? 100 + l * 0.6 : l * 0.36; r = r * 0.3 + s * 0.7; g = g * 0.3 + s * 0.7; bl = bl * 0.3 + s * 0.7; }
+      auto c8 = [&](double c) { return (uint32_t)std::lround(std::min(255.0, std::max(0.0, c)) * al / 255); };
+      b[x] = (al << 24) | (c8(r) << 16) | (c8(g) << 8) | c8(bl);
+    }
+  }
+  fr.mips = mipChain(im); F[id] = std::move(fr);
+  return names[id] = id;
+}
 
 void spr(Canvas& c, const std::string& key) {
   auto it = F.find(key);

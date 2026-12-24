@@ -7,11 +7,11 @@
   <project_license>CC-BY-SA-3.0</project_license>
   <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
   <description>
-    <p>Turn empty old buildings into hospitals and cure three towns of their very strange ailments: Personal
+    <p>Turn empty old buildings into hospitals and cure seven towns of their very strange ailments: Personal
       Raincloud, Bulb Nose, Disco Fever, Mirror Mania and more. Put a reception desk in the hall, draw rooms with
       their doors and furnish them, hire doctors, nurses, receptionists and handymen and keep the patients happy with
       benches, drinks, plants and toilets. Faxes bring emergencies, very important visitors, epidemics and pay
-      demands; a research lab invents new rooms and better treatments. Three hospitals and a sandbox with your own
+      demands; a research lab invents new rooms and better treatments. Seven hospitals and a sandbox with your own
       settings, painted isometric graphics, a synthesized soundtrack and loudspeaker announcements.</p>
   </description>
   <launchable type="desktop-id">io.github.wagiminator.BedsideManor.desktop</launchable>

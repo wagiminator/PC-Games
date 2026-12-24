@@ -17,6 +17,7 @@ bool load(const std::string& dataDir);
 // the destination rectangle of a frame around its ground point: dx dy dw dh (null if unknown)
 const float* rect(const std::string& key);
 // draw a frame of the atlas at its rectangle (in units of the current transform)
+const std::string& tinted(const std::string& key, const std::string& how);  // the same picture in grey, ice blue, rust or stripes
 void spr(Canvas& c, const std::string& key);
 // draw a frame into the rectangle dx dy dw dh
 void drawFrame(Canvas& c, const std::string& key, double dx, double dy, double dw, double dh);

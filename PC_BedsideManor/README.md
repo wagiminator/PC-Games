@@ -1,39 +1,41 @@
 # BEDSIDE MANOR
-BEDSIDE MANOR is an isometric hospital management game for Linux, Windows and macOS, in the spirit of Theme Hospital. Turn empty old buildings into hospitals and cure three towns of their very strange ailments:
+BEDSIDE MANOR is an isometric hospital management game for Linux, Windows and macOS, in the spirit of Theme Hospital. Turn empty old buildings into hospitals and cure seven towns of their very strange ailments:
 - Personal Raincloud;
 - Bulb Nose;
 - Disco Fever;
 - Teaspoon Syndrome;
-- and more.
+- Permafrost;
+- the Swallowed Alarm Clock;
+- and 25 more.
 
-Put a reception desk in the hall, draw rooms and furnish them, hire doctors, nurses, receptionists and handymen, and keep the patients happy while they wait. This native version is a rewrite of the [browser game](https://wagiminator.github.io/games/bedside-manor/) in C++. It uses the original painted graphics and loudspeaker announcements; the synthesizer that makes its music and sounds was ported to C++ as well.
+Put a reception desk in the hall, draw rooms and furnish them, hire doctors, surgeons, nurses, cooks, receptionists and handymen, and keep the patients happy while they wait. This native version is a rewrite of the [browser game](https://wagiminator.github.io/games/bedside-manor/) in C++. It uses the original painted graphics and loudspeaker announcements; the synthesizer that makes its music and sounds was ported to C++ as well.
 
-- Three hospitals, each one bigger and harder than the last: Little Mumbling, Upper Wobbling and Muddlecombe.
-- A sandbox: no goals, no time limit, and every setting up to you.
+- Seven hospitals, each one bigger and harder than the last, from Little Mumbling (24 × 18 tiles) to Grand Mumbling (62 × 43).
+- A sandbox: no goals, no time limit, every setting up to you, and buildings up to 68 × 47 tiles.
 - Easy, normal and hard.
-- Ten rooms, drawn with the mouse, with a door on the wall you choose and furniture you place yourself (or let *Auto* place it):
-  - the GP's Office;
-  - two diagnosis rooms;
-  - four treatment rooms;
-  - toilets;
-  - a staff room;
-  - a research lab.
-- Twelve ailments, each with its own visible signs: a rain cloud over the head, a glowing nose, polka dots, a circling teaspoon …
+- 21 kinds of rooms, drawn with the mouse, with a door on the wall you choose and furniture you place yourself (or let *Auto* place it):
+  - the GP's Office and four diagnosis rooms;
+  - nine treatment rooms, from the pharmacy to a giant toaster, a washing machine and a magnet;
+  - a ward and an operating theatre;
+  - a cafeteria, a training room, toilets, a staff room and a research lab.
+- Eleven machines, each with its own animation while it works.
+- 31 ailments, each with its own visible signs: a rain cloud over the head, a glowing nose, icicles, a crown, a ringing stomach, or walking upside down …
+- Sixteen different patients, among them a pop idol, a girl in black, a champion wrestler, a knight and a sleepwalker.
 - Staff with skill, energy, morale and wages:
-  - courses make them better;
-  - doctors can train as psychiatrists;
+  - courses, or lessons in your own training room, make them better;
+  - doctors can train as psychiatrists and surgeons;
   - tired staff rest in the staff room.
-- Patients with health, mood, thirst and a bladder. They sit on benches, buy drinks, drop cans, feel sick on the floor, give up and go home – or collapse.
+- Patients with health, mood, thirst, hunger and a bladder. They sit on benches, buy drinks, eat in the cafeteria, drop cans, feel sick on the floor, give up and go home – or collapse.
 - Faxes that need an answer:
   - emergencies;
   - visits of very important people;
   - epidemics to declare or cover up;
   - pay demands;
-  - and in Muddlecombe, earthquakes.
+  - and from Muddlecombe on, earthquakes.
 - The HOSPITAL window:
   - goals and the money of the month;
   - a bank loan;
-  - the prices;
+  - the prices, and a casebook with a price for every ailment;
   - the policy for guessing a cure and for breaks;
   - the research.
 - Sound:
@@ -43,8 +45,8 @@ Put a reception desk in the hall, draw rooms and furnish them, hire doctors, nur
 - Mouse and keyboard; the menus also work with a gamepad.
 - Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440. The floor is drawn by the graphics card.
 - Lean native program:
-  - memory: about 90 MB for a busy cottage hospital and up to 140 MB for the huge sandbox hospital at 2560×1440;
-  - CPU time per frame: about 3.5 ms at 1280×720 and 9 ms at 2560×1440;
+  - memory: about 130 MB for a busy cottage hospital and up to 190 MB for the biggest hospital at 2560×1440;
+  - CPU time per frame: about 2 to 5 ms at 1280×720 and 4 to 9 ms at 2560×1440;
   - no browser engine.
 
 ![bedsidemanor_title.jpg](documentation/bedsidemanor_title.jpg)
@@ -88,7 +90,7 @@ The game starts in fullscreen and remembers whether you chose fullscreen or a wi
 ![bedsidemanor_controls.jpg](documentation/bedsidemanor_controls.jpg)
 
 ## Getting Started
-NEW GAME opens the choice of the hospital and the difficulty. Each hospital is opened by winning the one before; *Sandbox …* sets up a hospital of your own. The FIRST STEPS list on the left shows the way to a working hospital:
+NEW GAME opens the choice of the hospital and the difficulty. Each hospital is opened by winning the one before; the *Sandbox* card sets up a hospital of your own. The FIRST STEPS list on the left shows the way to a working hospital:
 
 1. Put a Reception Desk in the hall (FURNISH) and hire a receptionist (HIRE STAFF).
 2. Build a GP's Office (ROOMS) and hire a doctor.
@@ -105,27 +107,34 @@ NEW GAME opens the choice of the hospital and the difficulty. Each hospital is o
 1. The patient registers at the reception.
 2. A doctor in the GP's Office finds out what is wrong. If the diagnosis is not certain yet, the patient visits a diagnosis room first and comes back.
 3. Then the patient needs the right treatment room: no room, no cure, and the patient goes home unhappy.
-4. While waiting, patients want benches, drinks, plants, magazines, warmth and toilets. Long queues, litter and a missing room make them grumpy; very ill patients can collapse.
+4. Before an operation the patient rests in a bed on the Ward; then two surgeons at once work in the Operating Theatre. They come when a patient is waiting and go back to other rooms afterwards.
+5. While waiting, patients want benches, drinks, plants, magazines, warmth and toilets. Hungry patients walk to the Cafeteria, where a cook serves at the counter, or buy a snack from the machine. Long queues, litter and a missing room make them grumpy; very ill patients can collapse.
 
-Click a patient to see health, mood, thirst and the need for a toilet; *Treat first* moves the patient to the front of the queue.
+Click a patient to see health, mood, thirst, hunger and the need for a toilet; *Treat first* moves the patient to the front of the queue.
 
 ![bedsidemanor_preview.jpg](documentation/bedsidemanor_preview.jpg)
+
+![bedsidemanor_theatre.jpg](documentation/bedsidemanor_theatre.jpg)
 
 ![bedsidemanor_patient.jpg](documentation/bedsidemanor_patient.jpg)
 
 ## Hospitals
-| Hospital | Start | Goals | Months | New |
+| Hospital | Start | Goals | Months | Size and news |
 |:-|:-|:-|-:|:-|
-| Little Mumbling | $50,000, reputation 300 | 130 cured, reputation 600, $110,000 | 12 | emergencies, a visitor |
-| Upper Wobbling | $45,000, reputation 300 | 180 cured, reputation 650, $120,000 | 12 | Research Lab (Brain-o-Scope and Sunlamp have to be invented), epidemics, pay demands, three new ailments |
-| Muddlecombe | $40,000, reputation 250 | 260 cured, reputation 700, $150,000 | 15 | four rooms to research, earthquakes that blow up worn machines, one more ailment |
+| Little Mumbling | $50,000 · reputation 300 | 130 cured · reputation 600 · $110,000 | 12 | 24 × 18 tiles; emergencies, a visitor, the Cafeteria |
+| Upper Wobbling | $45,000 · reputation 300 | 180 cured · reputation 650 · $120,000 | 12 | 34 × 22; Research Lab, Heart-o-Meter, Thaw-o-Matic, epidemics, pay demands |
+| Muddlecombe | $40,000 · reputation 250 | 260 cured · reputation 700 · $150,000 | 15 | 40 × 28; Bone-o-Rama, Bubble Spa, Ward and Operating Theatre, earthquakes that blow up worn machines |
+| Swaying Willows | $45,000 · reputation 300 | 340 cured · reputation 700 · $160,000 | 15 | 46 × 31; Training Room, Spin Doctor |
+| Upsidedown Bay | $42,000 · reputation 250 | 370 cured · reputation 720 · $170,000 | 16 | 48 × 33; Gravity Lab |
+| Greywash-on-Sea | $40,000 · reputation 250 | 400 cured · reputation 740 · $180,000 | 17 | 50 × 35; Repaint Shop, six rooms to research |
+| Grand Mumbling | $60,000 · reputation 250 | 500 cured · reputation 750 · $220,000 | 24 | 62 × 43; every room and every ailment |
 
 The start money changes with the difficulty (×1.3 easy, ×0.8 hard), and so do the patience of the patients, the stream of patients and the praise for a cure.
 
 You lose if one of these happens:
 - the bank balance drops below –$10,000;
 - the reputation falls under 100 after the first month;
-- too many patients collapse: 30, 25 and 20 in the three hospitals;
+- too many patients collapse: 30 in the first hospital, 16 in the last;
 - the time runs out.
 
 The score is the money, 60 per point of reputation and 800 per cured patient, less 2,000 per month played.
@@ -138,22 +147,62 @@ The score is the money, 60 per point of reputation and 800 per cured patient, le
 | GP's Office | $2,500 | 4 × 4 | doctor | first visit, diagnosis |
 | Examination Room | $2,000 | 4 × 4 | doctor | better diagnosis |
 | Brain-o-Scope | $6,000 | 5 × 5 | doctor | much better diagnosis |
-| Pharmacy | $3,500 | 4 × 4 | nurse | Polka Pox, Echo Ears, Jelly Knees, Static Hair, Grumble Tummy |
-| Psychiatry | $4,000 | 5 × 4 | doctor (psychiatrist) | Disco Fever, Mirror Mania, Teaspoon Syndrome |
+| Heart-o-Meter | $3,200 | 5 × 5 | doctor | diagnosis on the treadmill, under a big beating heart |
+| Bone-o-Rama | $4,500 | 5 × 5 | doctor | diagnosis: the skeleton dances on the screen |
+| Pharmacy | $3,500 | 4 × 4 | nurse | Polka Pox, Echo Ears, Jelly Knees, Static Hair, Grumble Tummy, Sniffle Storm, Hiccups de Luxe, Yodelitis |
+| Psychiatry | $4,000 | 5 × 4 | doctor (psychiatrist) | Disco Fever, Mirror Mania, Teaspoon Syndrome, Monday-itis, Royal Delusion, Chicken-itis |
 | Sunlamp Studio | $5,000 | 5 × 5 | doctor | Personal Raincloud, Foggy Noggin |
 | Snoot Shrinker | $6,500 | 5 × 5 | doctor | Bulb Nose, Honking Hooter |
+| Thaw-o-Matic | $5,200 | 5 × 5 | nurse | Permafrost, Cold Feet – patients pop out like toast |
+| Bubble Spa | $4,200 | 5 × 5 | nurse | Cabbage Aura, Rusty Joints |
+| Spin Doctor | $5,600 | 5 × 5 | doctor | Dizzy Spells, Glitter Rash – once round the drum |
+| Gravity Lab | $7,000 | 5 × 5 | doctor | Floating Fever, Topsy-Turvy |
+| Repaint Shop | $6,200 | 5 × 5 | nurse | Monochrome, Zebra Crossing |
+| Ward | $3,800 | 6 × 5 | nurse | beds for patients before an operation |
+| Operating Theatre | $9,500 | 5 × 6 | two surgeons | Broken Heart, Swallowed Alarm Clock, Butterflies in the Stomach |
 | Toilets | $1,500 | 3 × 4 | – | for everybody |
 | Staff Room | $2,000 | 4 × 4 | – | tired staff rest here |
+| Cafeteria | $3,600 | 6 × 6 | cook | hot meals for patients, a table for staff on their break |
+| Training Room | $3,000 | 5 × 5 | consultant | doctors and nurses learn for free |
 | Research Lab | $5,000 | 4 × 4 | doctor | invents rooms, better treatments (not in the first hospital) |
 
-A bigger room costs $60 more for every extra tile. Machines wear out with every treatment and smoke when they are worn; a handyman repairs them.
+A bigger room costs $60 more for every extra tile. Machines wear out with every treatment and smoke when they are worn; a handyman repairs them. The room window can call the handyman to a machine or replace it: the more often a machine was used, the faster it wears out.
+
+![bedsidemanor_machines.jpg](documentation/bedsidemanor_machines.jpg)
+
+### Equipment
+| Item | Cost | For | Effect (counts up to twice per room) |
+|:-|-:|:-|:-|
+| Filing Cabinet | $150 | GP, examination, brain-o-scope, psychiatry | treatments a little faster |
+| Bookshelf | $120 | GP, examination, brain-o-scope, psychiatry, staff room | diagnoses a little more certain |
+| Privacy Screen | $90 | GP, examination, brain-o-scope, pharmacy, toilets | patients feel more at ease |
+| Wash Basin | $200 | treatment and diagnosis rooms | treatments succeed a little more often |
+| Medicine Cabinet | $250 | pharmacy, GP | treatments succeed a little more often |
+| Armchair | $200 | staff room, psychiatry | one more seat for tired staff |
+| Sofa | $350 | staff room | two more seats for tired staff |
+| Table & Chairs | $180 | staff room | staff recover a little faster |
+| Coffee Bar | $300 | staff room | staff recover faster |
+| Toilet Cubicle | $300 | toilets | one more cubicle, shorter queues |
+| Hand Basin | $150 | toilets | patients leave a little happier |
+| Arcade Machine | $600 | staff room | staff recover faster |
+| Television | $280 | ward, staff room | patients and staff feel more at ease |
+| Bed | $500 | ward | one more patient at a time |
+| Drip Stand | $120 | ward, theatre | patients are ready a little sooner |
+| Sleepy-Gas Machine | $900 | theatre | operations go a little quicker |
+| Surgeon's Basin, Instrument Trolley | $600, $350 | theatre | operations succeed a little more often |
+| Dining Corner | $400 | cafeteria | three more seats |
+| Cake Cabinet | $550 | cafeteria | every meal brings in a bit more |
+| School Chair | $60 | training room | one more student |
+| Party Skeleton | $250 | training, examination, bone-o-rama, staff room | better lessons and diagnoses |
+
+In the corridors: benches, drinks and snack machines, water coolers, plants, bins, magazine racks, radiators, fire extinguishers, an aquarium and a jukebox (better mood), hand gel (catching ailments spread less) and the founder's statue (reputation and visitors).
 
 ## Ailments
 | Ailment | Symptom | Cure |
 |:-|:-|:-|
 | Personal Raincloud | a small, very personal rain cloud follows the patient | Sunlamp Studio |
 | Bulb Nose | a glowing nose the size of a pear | Snoot Shrinker |
-| Polka Pox | bright green polka dots | Pharmacy |
+| Polka Pox | bright green polka dots – usually just loud | Pharmacy |
 | Echo Ears | everything is heard twice | Pharmacy |
 | Jelly Knees | knees wobble like a pudding on a train | Pharmacy |
 | Static Hair | hair on end, crackling | Pharmacy |
@@ -163,14 +212,34 @@ A bigger room costs $60 more for every extra tile. Machines wear out with every 
 | Teaspoon Syndrome | believes they are a teaspoon | Psychiatry |
 | Foggy Noggin | grey fog round the head | Sunlamp Studio |
 | Honking Hooter | a nose that honks like a goose | Snoot Shrinker |
+| Permafrost | frozen blue, with icicles | Thaw-o-Matic |
+| Cold Feet | ice under the slippers | Thaw-o-Matic |
+| Floating Fever | hovers above the floor | Gravity Lab |
+| Topsy-Turvy | walks on the head | Gravity Lab |
+| Dizzy Spells | stars round the head, sways | Spin Doctor |
+| Glitter Rash | sparkles everywhere | Spin Doctor |
+| Monochrome | all colour has drained away | Repaint Shop |
+| Zebra Crossing | black and white stripes | Repaint Shop |
+| Cabbage Aura | a warm green smell, two flies | Bubble Spa |
+| Rusty Joints | rust all over, squeaks | Bubble Spa |
+| Broken Heart | the heart is in two halves | Ward + Operating Theatre |
+| Swallowed Alarm Clock | rings at six sharp | Ward + Operating Theatre |
+| Butterflies in the Stomach | eleven, and one moth | Ward + Operating Theatre |
+| Monday-itis | it is always Monday | Psychiatry |
+| Royal Delusion | wears a crown and waves | Psychiatry |
+| Chicken-itis | comb, beak and an egg | Psychiatry |
+| Sniffle Storm | gale-force sneezing | Pharmacy |
+| Hiccups de Luxe | a foot off the ground every time | Pharmacy |
+| Yodelitis | answers from the top of a mountain | Pharmacy |
 
-Polka Pox, Echo Ears, Static Hair and Grumble Tummy are catching during an epidemic. The stranger ailments only turn up later in the year.
+Polka Pox, Echo Ears, Static Hair, Grumble Tummy, Sniffle Storm, Hiccups de Luxe, Glitter Rash and Yodelitis are catching during an epidemic. The stranger ailments only turn up later in the year.
 
 ## Running the Hospital
-The HOSPITAL window has four pages:
+The HOSPITAL window has five pages:
 - **Overview:** the goals, the patients and the money of the month.
-- **Bank & prices:** a loan of up to $30,000–$50,000 at 1.2 % a month. Prices go from 50 % to 200 %: more money, but fewer patients and less praise.
+- **Bank & prices:** a loan of up to $30,000–$100,000 at 1.2 % a month. Prices go from 50 % to 200 %: more money, but fewer patients and less praise.
 - **Policy:** how sure the doctors must be before they guess a cure, and when staff take their break.
+- **Casebook:** every ailment met so far, what it needs, how many patients were cured or lost, and its own price from 50 % to 200 %. Far above the usual price some patients refuse to pay.
 - **Research:** the Research Lab invents the locked rooms first, then makes treatments and diagnosis better, five steps each.
 
 Faxes need an answer:
@@ -185,9 +254,13 @@ A very important visitor looks round now and then. A good mark brings a donation
 - short queues;
 - happy patients.
 
+Awards are handed out once a year for many cures, few failures, clean floors, green corridors and a happy team. Mice move in where the litter stays on the floor; click one to catch it.
+
 ![bedsidemanor_hospital.jpg](documentation/bedsidemanor_hospital.jpg)
 
 ![bedsidemanor_bank.jpg](documentation/bedsidemanor_bank.jpg)
+
+![bedsidemanor_casebook.jpg](documentation/bedsidemanor_casebook.jpg)
 
 ![bedsidemanor_research.jpg](documentation/bedsidemanor_research.jpg)
 
@@ -196,12 +269,13 @@ A very important visitor looks round now and then. A good mark brings a donation
 ## Staff
 | Role | Wage a month | Work |
 |:-|-:|:-|
-| Doctor | $900–2,300 | GP's Office, diagnosis and treatment rooms, Research Lab; with training also Psychiatry |
-| Nurse | $600–1,100 | Pharmacy |
-| Handyman | $450–600 | repairs machines, waters plants, cleans up cans and puddles |
+| Doctor | $900–2,300 | GP's Office, diagnosis and treatment rooms, Research Lab; with training also Psychiatry and the Operating Theatre |
+| Nurse | $600–1,100 | Pharmacy, Thaw-o-Matic, Bubble Spa, Repaint Shop, Ward |
+| Cook | $450–700 | Cafeteria |
+| Handyman | $450–600 | repairs machines, waters plants, cleans up cans and puddles; can be told what to do first |
 | Receptionist | $400–550 | the reception desk |
 
-New applicants arrive every month; wages are paid daily. Doctors are juniors, doctors or consultants by their skill. A course costs $600 per skill star and takes 8 days; the psychiatry course costs $2,500 and takes 12 days.
+New applicants arrive every ten days; wages are paid daily. Doctors are juniors, doctors or consultants by their skill. A course costs $600 per skill star and takes 8 days; the psychiatry course costs $2,500 and the surgery course $3,000, 12 days each. In a Training Room the same lessons are free: students take a school chair, and a consultant (five stars) teaches at the blackboard.
 
 ![bedsidemanor_hire.jpg](documentation/bedsidemanor_hire.jpg)
 
@@ -209,7 +283,7 @@ New applicants arrive every month; wages are paid daily. Doctors are juniors, do
 
 ## Sandbox
 These can be set:
-- the size of the building (small to huge);
+- the size of the building (small to colossal);
 - the start money ($25,000 to $1,000,000) and the reputation;
 - how many patients come;
 - whether the ailments turn up one by one or all at once;
@@ -268,7 +342,7 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 | Settings, highscores, save | localStorage | `settings.txt` and `save.txt` in the user's data folder |
 
 ## Simulation
-`sim.cpp` is the game logic of `sim.js` and the numbers of `data.js`:
+`sim.cpp` is the game logic of `sim.js`. The numbers and texts of rooms, objects, ailments, staff and hospitals come from `data.js` of the browser version; `tools/export_data.mjs` turns them into `data.inc`. The simulation covers:
 - the building with its rooms, walls and doors, and the furniture;
 - the paths: one distance field per target tile, made again only when something is built;
 - patients, staff and visitors with their needs;
@@ -281,12 +355,12 @@ The results match the browser: a cottage hospital built by the same script and r
 
 | Version | Cured | Arrived | Gave up | Money |
 |:-|-:|-:|-:|-:|
-| browser | 22–23 | 55–58 | 14–18 | $41,544–43,864 |
-| native | 18–27 | 54–59 | 14–21 | $39,324–47,704 |
+| browser | 14–30 | 54–60 | 0–18 | $37,389–48,595 |
+| native | 14–35 | 54–63 | 0–17 | $39,694–51,194 |
 
 ## Rendering
 The browser version draws everything into a canvas. The native version draws the same pictures, split in two:
-- **The floor.** It is made once and again after building, as in the browser: the floor textures of the corridor, the rooms, the grass and the path, filled in tile space, with a soft shade along the walls. It is kept at 1.5 times the game's scale, with a half and a quarter size copy for zoomed-out views. With a graphics card it is a texture that the graphics card draws under the CPU picture.
+- **The floor.** It is made once and again after building, as in the browser: the floor textures of the corridor, the rooms, the grass and the path, filled in tile space, with a soft shade along the walls. It is kept at 1.5 times the game's scale (a little less for the biggest buildings), with a half and a quarter size copy for zoomed-out views. With a graphics card it is a texture that the graphics card draws under the CPU picture.
 - **Everything that stands up.** Blend2D draws it on the CPU with two worker threads, sorted back to front:
   - the walls, cut down in front of the rooms;
   - the doors, the windows and the main entrance;
@@ -296,11 +370,12 @@ The browser version draws everything into a canvas. The native version draws the
 
 The picture is drawn at the resolution of the screen or window, up to 2560×1440 (the browser version's limit). If drawing a frame takes most of the frame's time, the resolution goes down in steps.
 
-The sprites come from the four painted atlas pages of the browser version. Every frame is cut out once and halved step by step (a mipmap chain); a sprite is drawn from the level just above its size on the screen. People sit exactly on the painted seats and lie flat on couches, with the seat and hip points of the browser version. The three machines are drawn in layers (body, patient, front), so that the patient sits behind the glass and gears, gloves, lens and sun can move while the machine works.
+The sprites come from the five painted atlas pages of the browser version. Every frame is cut out once and halved step by step (a mipmap chain); a sprite is drawn from the level just above its size on the screen. People sit exactly on the painted seats and lie flat on couches, with the seat and hip points of the browser version. The eleven machines are drawn in layers (body, patient, front), so that the patient sits behind the glass, in the drum or in the foam, and gears, gloves, heart and skeleton can move while the machine works. Patients who have lost their colours, turned blue, rusty or striped are recoloured copies of their pictures, made when they are first needed.
 
-Measured on a small cloud machine with two cores and no graphics card, with a busy cottage hospital:
-- the CPU part of a frame takes about 3.5 ms at 1280×720 and 9 ms at 2560×1440;
-- without a usable graphics card (SDL's software renderer) the CPU draws the floor too: about 8 ms and 26 ms.
+Measured on a small cloud machine with two cores and no graphics card, the CPU part of a frame takes:
+- about 2 ms at 1280×720 and 4 ms at 2560×1440 for a busy cottage hospital;
+- about 5 ms and 9 ms for a hospital of 32 rooms and a hundred people, zoomed out;
+- more without a usable graphics card (SDL's software renderer), when the CPU draws the floor too.
 
 ## Sound
 The browser version makes its music and effects with oscillators, noise, filters and envelopes in Web Audio. `synth.cpp` reproduces this engine:
@@ -321,7 +396,7 @@ The loudspeaker announcements are the MP3 recordings of the browser version. As 
 
 ## Game Data
 The `data` folder holds:
-- the four painted sprite atlas pages, the floor textures and the title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame, hip, nose and seat tables of `js/sprites.js` to `gen/frames.txt`;
+- the five painted sprite atlas pages, the floor textures and the title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame, hip, nose and seat tables of `js/sprites.js` to `gen/frames.txt`;
 - the loudspeaker announcements (`pa`, 14 MP3 files);
 - the two spoken lines (`voice`, with `index.txt`);
 - the fonts.
@@ -344,21 +419,23 @@ Fonts:
 | File | Lines | Content |
 |:-|-:|:-|
 | `src/main.cpp` | 554 | window, main loop with fixed steps, adaptive resolution, the floor on the graphics card, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
-| `src/canvas.h` `.cpp` | 742 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, composite operations, images, filled and outlined text with fallback symbols |
+| `src/canvas.h` `.cpp` | 743 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
-| `src/sim.h` `.cpp` | 2269 | the data of objects, rooms, ailments, staff and hospitals; map, walls and rooms, paths, patients, staff, queues, money, reputation, research, events, goals, saving |
-| `src/render.h` `.cpp` | 829 | isometric drawing: the cached floor, walls and doors, furniture, people and their ailments sorted back to front, floating texts, picking, the floor texture of the graphics card |
-| `src/game.h` | 73 | the run, interfaces of the modules |
-| `src/game.cpp` | 1105 | theme, saving, top bar, tool bar, first steps, goals, info window, hire, staff and hospital windows, faxes, choice of the hospital, sandbox, building rooms, input, play state, title menu |
-| `src/gfx.cpp` | 111 | painted sprites of four atlas pages with mipmaps, floor textures, title picture, seat tables |
+| `src/data.inc` | 128 | the data of objects, rooms, ailments, staff and hospitals, generated from the browser version |
+| `src/sim.h` `.cpp` | 2422 | map, walls and rooms, paths, patients, staff, queues, money, reputation, research, events, goals, saving |
+| `src/render.h` `.cpp` | 1150 | isometric drawing: the cached floor, walls and doors, furniture, people and their ailments sorted back to front, floating texts, picking, the floor texture of the graphics card |
+| `src/game.h` | 74 | the run, interfaces of the modules |
+| `src/game.cpp` | 1195 | theme, saving, top bar, tool bar, first steps, goals, info window, hire, staff and hospital windows, casebook, faxes, choice of the hospital, sandbox, building rooms, input, play state, title menu |
+| `src/gfx.cpp` | 138 | painted sprites of five atlas pages with mipmaps, recoloured people, floor textures, title picture, seat tables |
 | `src/screens.cpp` | 359 | options, controls, highscores, name entry, menus and text helpers |
-| `src/test.cpp` | 96 | test scenes and the building script for the test mode |
+| `src/test.cpp` | 169 | test scenes and the building script for the test mode |
 | `src/synth.h` `.cpp`, `songs.inc`, `sfx.inc` | 952 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
 | `src/audio.h` `.cpp` | 240 | miniaudio setup, the synthesizer as a node, announcements, spoken lines, volumes |
 | `src/input.h` `.cpp` | 217 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 76 | settings, highscores, data folder |
 | `src/states.h`, `src/prof.h` | 53 | state machine interface, section timer for the test mode |
 | `tools/export_assets.py` | 35 | converts the pictures of the browser version and writes the frame tables |
+| `tools/export_data.mjs` | 41 | turns `js/data.js` of the browser version into `src/data.inc` |
 | `tools/make_voice.py` | 52 | records the two spoken lines with the Kokoro speech model |
 
 Folders in `sources`:
@@ -424,8 +501,8 @@ bedsidemanor --test --level 1 --click 74,657@0.5 --click 63,580@0.8 --drag 704,2
 | Option | Effect |
 |:-|:-|
 | `--state` | screen to start from (`title`, `options`, `controls`, `highscores`, `intro`, `play`) |
-| `--level N`, `--sandbox` | starts hospital N (1–3) or a sandbox (size 0–3 from `BM_SANDBOX_SIZE`) |
-| `--scene N` | the cottage hospital of `test.cpp` at Little Mumbling (2: and a room under construction) |
+| `--level N`, `--sandbox` | starts hospital N (1–7) or a sandbox (size 0–5 from `BM_SANDBOX_SIZE`) |
+| `--scene N` | 1: the cottage hospital of `test.cpp` at Little Mumbling, 2: and a room under construction, 3 and 4: the machines at work, 5 and 6: people with all ailments, 7: a big hospital with every kind of room (`BM_EVENTS=1` for emergencies and other events), 8: the same with a class in the training room |
 | `--days D` | runs the hospital for D game days first, without drawing; every fax is answered with yes (`BM_KEEPFAX=1` stops at the first fax) |
 | `--speed N` | 0 (pause), 1, 2 or 3 |
 | `--cam I,J,Z` | the view: tile and zoom |

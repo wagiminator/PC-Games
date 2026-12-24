@@ -23,24 +23,26 @@ struct Use { bool has = false; double a = 0, b = 0; std::string pose; };
 struct ObjDef {
   std::string key, name, spr; int fw = 1, fh = 1; double cost = 0;
   bool corridor = false, inRooms = false;
-  Use s, p;
-  std::vector<std::array<double, 2>> seats, seatPx;
+  Use s, p, s2;     // staff, patient, second member of staff
+  std::vector<std::array<double, 2>> seats, seatPx, platePx;
+  bool hasStandPx = false, hasRunPx = false; double standPx[2] = {0, 0}, runPx[2] = {0, 0};  // machines one stands or runs in
+  bool front = false; std::string sheet;   // a layer in front of the people sitting there; the picture of somebody lying under a sheet
   bool hasSitPx = false; double sitPx[2] = {0, 0};
   bool hasLiePx = false; double liePx[2] = {0, 0}, lieRot = 0, inScale = 1, inTop = 1e9;  // the middle of a person lying on it
   bool hasStaffDraw = false; double staffDraw[2] = {0, 0};
   std::string chair;
   std::vector<std::string> rooms;
-  bool plant = false, bin = false, fun = false, warm = false, tidy = false, smart = false, cosy = false, clean = false, perk = false, machine = false;
+  bool plant = false, bin = false, fun = false, warm = false, tidy = false, smart = false, cosy = false, clean = false, perk = false, machine = false, gel = false, sweet = false;
   double price = 0;
   std::string info;
   bool flag(const std::string& f) const;
 };
 struct RoomDef {
-  std::string key, name, shortName; double cost; int w, h; std::string staff; bool psych = false; std::string kind; double diag = 0;
-  int floor; std::string wall; double time; bool machine = false;
+  std::string key, name, shortName; double cost = 0; int w = 0, h = 0; std::string staff; bool psych = false, surgeon = false, teacher = false; int staffN = 1; std::string multi, kind; double diag = 0;
+  int floor = 0; std::string wall; double time = 0; bool machine = false;   // multi: the piece of furniture that takes one patient each
   std::vector<std::string> items; std::string main; std::vector<std::string> need; std::string info;
 };
-struct Disease { std::string key, name, cure; double fee, diff; std::string fx, text; };
+struct Disease { std::string key, name, cure; double fee, diff; std::string fx, text; bool op = false; };
 struct StaffDef { std::string key, name; std::vector<std::string> sprites; double wage[2]; double speed; };
 struct MapDef { int W, H, b[4], door; };
 struct Events { double emergency = 0, vip = 0, epidemic = 0, quake = 0; bool demands = false; };
@@ -59,7 +61,7 @@ extern std::map<std::string, ObjDef> OBJ;
 extern std::map<std::string, RoomDef> ROOMS;
 extern std::map<std::string, Disease> DIS;
 extern std::map<std::string, StaffDef> STAFF;
-extern std::vector<std::string> CORRIDOR, EQUIP, ROOM_ORDER, DIS_ORDER, CATCHING, PATIENT_SPRITES, VIPS;
+extern std::vector<std::string> CORRIDOR, EQUIP, ROOM_ORDER, DIS_ORDER, CATCHING, PATIENT_SPRITES, VIPS, SB_SIZES;
 extern std::map<std::string, double> RESEARCH;
 extern const double IMPROVE;
 extern std::vector<Level> LEVELS;
@@ -71,7 +73,6 @@ void initData();
 
 // the sandbox choices (index into each list)
 struct SandboxOpts { int size = 1, money = 1, rep = 1, patients = 1, ailments = 0, research = 0, emergency = 2, vip = 2, epidemic = 0, quake = 0, demands = 0, winter = 1, bankrupt = 1; };
-extern const char* SB_SIZES[4];
 extern const double SB_MONEY[5], SB_REP[4], SB_RATE[4];
 Level sandboxLevel(const SandboxOpts& o);
 
@@ -80,41 +81,42 @@ struct Obj {
   int id = 0; std::string type; int i = 0, j = 0; bool turn = false; int room = 0;
   double wear = 0, water = 1; bool broken = false; double busy = 0;
   int extra = -1;   // -1 not set, 0 a required piece, 1 a bought extra
-  int staff = 0;
+  int staff = 0, uses = 0; bool call = false;   // how often it was used; the handyman is called
   const ObjDef& def() const { return OBJ.at(type); }
 };
 using OP = std::shared_ptr<Obj>;
 struct Door { char side = 'n'; int i = 0, j = 0; };
 struct Room {
-  int id = 0; std::string type; int i0, j0, w, h; Door door; int staff = 0, patient = 0;
+  int id = 0; std::string type; int i0, j0, w, h; Door door; int staff = 0, staff2 = 0, patient = 0; double idle = 0;
   std::vector<int> users, queue; double timer = 0, cost = 0, made = 0; bool building = false;
   const RoomDef& def() const { return ROOMS.at(type); }
 };
 using RP = std::shared_ptr<Room>;
 struct Pt { double x = 0, y = 0; };
-struct Spot { double x = 0, y = 0; std::string pose; bool on = false; int obj = 0; };
+struct Spot { double x = 0, y = 0; std::string pose; bool on = false; int obj = 0; bool hasFace = false; Pt face; };
 struct WaitAt { double x = 0, y = 0; std::string seat; int obj = 0; bool hasFront = false; Pt front; bool turn = false, door = false; };
 struct StepOff { double x0, y0, x1, y1, k; };
 struct Task { std::string kind; int id = 0; };
-struct RestAt { double x, y; std::string k; bool sit = false, turn = false; };
+struct RestAt { double x, y; std::string k; bool sit = false, turn = false; int r = 0; };
+struct EatAt { std::string k; int obj = 0; double x = 0, y = 0; bool turn = false; };
 struct Stop { int i, j, r = 0; };
 struct Person {
   int id = 0; std::string kind, name, spr;
   double x = 0, y = 0; bool flip = false, back = false;
   bool path = false; Pt goal; std::string state; double t = 0, walk = 0, speed = 2; std::string pose; double stuck = 0, idleT = 0; bool moving = false, gone = false;
   // patients
-  std::string disease; int room = 0; double cert = 0, health = 1, happy = 1, thirst = 0, bladder = 0;
+  std::string disease; int room = 0; double cert = 0, health = 1, happy = 1, thirst = 0, bladder = 0, hunger = 0;
   std::set<std::string> seen; int gpVisits = 0; double waitDays = 0, arrived = 0, paid = 0; std::string need; int queueRoom = 0;
   bool known = false, emergency = false, urgent = false, called = false, goingIn = false, goingDesk = false, atDesk = false, inLine = false;
   double needSince = 0, patience = 0, deskSince = 0, arrivedHall = 0, sitT = 0, drinkT = 0; int regK = -1;
   std::optional<WaitAt> waitAt; bool onSeat = false, sitting = false; int useObj = 0;
-  std::string errand; int drinkObj = 0; bool atMachine = false; int queueBack = 0;
+  std::string errand; int drinkObj = 0; bool atMachine = false; int queueBack = 0, bookObj = 0, meal = 0; bool rested = false; std::optional<EatAt> eat;
   bool infected = false, cured = false, angry = false, carried = false; std::string why;
   std::optional<StepOff> stepOff;
   // staff
-  std::string role; int skill = 1; bool psych = false; double wage = 0; int job = 0; double fatigue = 0, hired = 0, morale = 0.8; bool fired = false, away = false;
+  std::string role; int skill = 1; bool psych = false, surgeon = false; double wage = 0; int job = 0; double fatigue = 0, hired = 0, morale = 0.8; bool fired = false, away = false;
   std::string course; double courseUntil = 0; std::optional<Task> task; std::optional<Pt> taskAt; bool working = false; std::optional<RestAt> restAt; int sitObj = 0;
-  double asked = -1e9;
+  double asked = -1e9, learn = 0; int classObj = 0; std::string focus;   // in class; what a handyman does first
   // the visitor
   std::vector<Stop> stops; std::optional<Stop> at; bool looking = false;
   struct { double litter = 0, broken = 0, wilted = 0, queue = 0, mood = 0, rooms = 0, looks = 0; } vseen;
@@ -124,15 +126,16 @@ struct Person {
   double ns = 1, nosePt[2] = {0, 0}, eyePt[2] = {0, 0}; bool hasNose = false; double drawX = 1e9, drawY = 1e9; std::string drawKey;
 };
 using PP = std::shared_ptr<Person>;
-struct Cand { std::string role, name; int skill; bool psych; double wage; std::string spr; };
+struct Cand { std::string role, name; int skill; bool psych; double wage; std::string spr; bool surgeon = false; };
 struct Litter { double i, j; int id; double rot; std::string kind; };
+struct Mouse { int id; double x, y, tx, ty, t = 0, dx = 1, dy = 0; bool run = false; };
 struct News { std::string s, kind; double t = 0; };
 struct MonthBook { std::map<std::string, double> in, out; int cured = 0; };
 struct History { int m; MonthBook b; double rep, money; };
 struct Fax { std::string kind; int id = 0; double ask = 0; std::string dis; int n = 0; double days = 0, bonus = 0, fine = 0; std::string title, text, yes, no; };
 struct Emerg { std::string dis; int n, cured; double until, bonus; };
 struct Epi { std::string dis; double until; int cured; double fine; bool declared; };
-struct Stats { int arrived = 0, registered = 0, cured = 0, failed = 0, left = 0, collapsed = 0; std::map<std::string, int> why; };
+struct Stats { int arrived = 0, registered = 0, cured = 0, failed = 0, left = 0, collapsed = 0, mice = 0; std::map<std::string, int> why; };
 struct Research { double pts = 0; std::set<std::string> done; double cure = 0, diag = 0; int steps = 0; };
 
 struct Hosp {
@@ -146,6 +149,7 @@ struct Hosp {
   double charge = 1; struct { double guess = 0.6, rest = 0.28; } policy; Research research; double loan = 0;
   std::deque<Fax> fax; std::map<std::string, double> next;
   std::optional<Emerg> emerg; std::optional<Epi> epi; struct VipRef { int id; std::string name; }; std::optional<VipRef> vip;
+  std::map<std::string, std::array<int, 2>> book; std::map<std::string, double> prices; std::vector<Mouse> mice; std::array<int, 4> awardStats{0, 0, 0, 0};
   std::set<std::string> seenDis; bool dirty = false, stepsDone = false;
   // map
   int W = 0, H = 0; struct { int i0, j0, i1, j1, door; } bld;
@@ -163,7 +167,7 @@ const std::vector<int16_t>& field(int t);
 bool reachable(int fi, int fj, int ti, int tj);
 std::array<int, 2> foot(const Obj& o);
 std::array<int, 2> foot(const std::string& type, bool turn);
-std::optional<Spot> spot(const Obj& o, char who);
+std::optional<Spot> spot(const Obj& o, char who);   // 'p' patient, 's' staff, '2' second member of staff
 struct Seat { double x, y; int n; };
 std::vector<Seat> seats(const Obj& o);
 OP objAt(int i, int j);
@@ -217,6 +221,18 @@ struct Goal { std::string kind, type; double need; };
 std::optional<Goal> researchGoal();
 void answerFax(bool yes);
 std::vector<PP> infected();
+bool staffReady(const Room& r);
+std::string cureRoom(const Person& p);
+double price(const std::string& dis);
+double cureFee(const std::string& dis);
+double replaceCost(const Room& r);
+bool replaceMachine(const Room& r);
+bool callHandyman(const Room& r);
+int freeDesks();
+bool canClass(const Person& p, const std::string& kind);
+bool sendClass(Person& p, const std::string& kind);
+void leaveClass(Person& p);
+void catchMouse(int id);
 bool winter();
 void news(const std::string& s, const std::string& kind = "info");
 void repAdd(double v);

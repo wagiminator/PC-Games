@@ -17,158 +17,30 @@ std::map<std::string, ObjDef> OBJ;
 std::map<std::string, RoomDef> ROOMS;
 std::map<std::string, Disease> DIS;
 std::map<std::string, StaffDef> STAFF;
-std::vector<std::string> CORRIDOR = {"reception", "bench", "drinks", "cooler", "plant", "bin", "magazines", "radiator", "extinguisher"};
-std::vector<std::string> EQUIP = {"cabinet", "bookshelf", "screen", "basin", "medcab", "armchair", "sofa", "table", "coffee", "cubicle", "handbasin"};
-std::vector<std::string> ROOM_ORDER = {"gp", "exam", "scope", "pharmacy", "psych", "sunlamp", "shrinker", "toilets", "staff", "research"};
-std::vector<std::string> DIS_ORDER = {"raincloud", "bulbnose", "polkapox", "echoears", "jellyknees", "statichair", "disco", "mirror", "grumble", "teaspoon", "foggy", "honker"};
-std::vector<std::string> CATCHING = {"polkapox", "echoears", "statichair", "grumble"};
-std::vector<std::string> PATIENT_SPRITES = {"pat0", "pat1", "pat2", "pat3", "pat4", "pat5", "pat6", "pat7", "pat8", "pat9"};
-std::vector<std::string> VIPS = {"Sir Reginald Pumphrey", "Lady Arabella Fothergill", "The Mayor of Wobbling", "Professor Ignatius Bunce", "Dame Prudence Willoughby", "Councillor Horace Tibbs"};
-std::map<std::string, double> RESEARCH = {{"scope", 18}, {"sunlamp", 22}, {"shrinker", 26}, {"psych", 16}};
+std::vector<std::string> CORRIDOR, EQUIP, ROOM_ORDER, DIS_ORDER, CATCHING, PATIENT_SPRITES, VIPS, SB_SIZES;
+std::map<std::string, double> RESEARCH;
 const double IMPROVE = 24;
 std::vector<Level> LEVELS;
-std::map<std::string, Diff> DIFF = {
-  {"easy", {"easy", "Easy", 1.3, 1.3, 0.85, 0.9, 1.2}},
-  {"normal", {"normal", "Normal", 1, 1, 1, 1, 1}},
-  {"hard", {"hard", "Hard", 0.8, 0.8, 1.15, 1.12, 0.85}},
-};
-std::vector<std::pair<std::string, std::string>> PA = {
-  {"welcome", "Welcome to Bedside Manor. Please mind the doctors."},
-  {"needGP", "Patients are waiting. Is there a doctor in the house?"},
-  {"needRecep", "Would a receptionist please report to the front desk."},
-  {"needRoom", "A patient needs a room we do not have."},
-  {"breakdown", "A machine has broken down. Handyman, please."},
-  {"queue", "Thank you for waiting. And waiting. And waiting."},
-  {"cured", "Another patient leaves in perfect health."},
-  {"litter", "Please do not feed the floor."},
-  {"vip", "Attention: we have a very important visitor."},
-  {"month", "The monthly accounts are ready."},
-  {"emergency", "Emergency! Emergency! Patients arriving at the front door."},
-  {"epidemic", "Would all staff please wash their hands. Twice."},
-  {"quake", "Please remain calm. The building is just a little nervous."},
-  {"raise", "A member of staff would like a word about money."},
-};
+std::map<std::string, Diff> DIFF;
+std::vector<std::pair<std::string, std::string>> PA;
 std::string paText(const std::string& key) { for (auto& p : PA) if (p.first == key) return p.second; return ""; }
-static const std::vector<std::string> FIRST_F = {"Ada", "Cora", "Edna", "Gwen", "Iris", "Kitty", "Mabel", "Olive", "Queenie", "Sybil", "Ursula", "Winnie", "Yolanda", "Dot", "Hattie", "Peggy", "Rosalind", "Bunty"};
-static const std::vector<std::string> FIRST_M = {"Basil", "Dexter", "Felix", "Hector", "Jasper", "Lionel", "Nigel", "Percy", "Rupert", "Theo", "Vernon", "Xander", "Zeb", "Cyril", "Monty", "Reggie", "Wilf", "Ambrose"};
-static const std::set<std::string> FEMALE = {"doc2", "doc4", "nurse1", "nurse3", "recep", "handy2", "pat1", "pat3", "pat5", "pat6", "pat8"};
-static const std::vector<std::string> LAST = {"Pockett", "Fumble", "Bandage", "Snodgrass", "Wobble", "Pillbury", "Plaster", "Sneezby", "Quill", "Murmur", "Splint", "Pottle", "Hiccup", "Bramble", "Tweedle", "Gauze", "Muddle", "Crumpet", "Fizzwick", "Noodle"};
+static std::vector<std::string> FIRST_F, FIRST_M, LAST;
+static std::set<std::string> FEMALE;
 bool female(const std::string& spr) { return FEMALE.count(spr) > 0; }
 
 bool ObjDef::flag(const std::string& f) const {
-  return f == "tidy" ? tidy : f == "smart" ? smart : f == "cosy" ? cosy : f == "clean" ? clean : f == "perk" ? perk : f == "machine" ? machine : false;
+  return f == "tidy" ? tidy : f == "smart" ? smart : f == "cosy" ? cosy : f == "clean" ? clean : f == "perk" ? perk : f == "machine" ? machine : f == "sweet" ? sweet : false;
 }
 
-const char* SB_SIZES[4] = {"Small", "Medium", "Large", "Huge"};
-static const MapDef SB_MAP[4] = {{34, 28, {5, 5, 24, 18}, 16}, {40, 32, {5, 5, 30, 21}, 19}, {44, 36, {5, 5, 34, 25}, 21}, {52, 42, {5, 5, 42, 31}, 25}};
-static const double SB_CROWD[4] = {40, 50, 60, 75};
+static std::vector<MapDef> SB_MAP;
+static std::vector<double> SB_CROWD;
 const double SB_MONEY[5] = {25000, 50000, 100000, 250000, 1000000}, SB_REP[4] = {100, 300, 500, 800}, SB_RATE[4] = {0.6, 1, 1.5, 2.2};
 static const double OFTEN[4][4] = {{0, 90, 50, 28}, {0, 150, 90, 50}, {0, 120, 75, 40}, {0, 150, 95, 55}};  // emergency, vip, epidemic, quake
-static const std::vector<std::pair<std::string, double>> SB_UNLOCK = {{"polkapox", 0}, {"echoears", 0}, {"grumble", 6}, {"jellyknees", 12}, {"statichair", 18}, {"disco", 24}, {"teaspoon", 32}, {"mirror", 40}, {"foggy", 50}, {"raincloud", 58}, {"bulbnose", 68}, {"honker", 80}};
+static std::vector<std::pair<std::string, double>> SB_UNLOCK;
 
 void initData() {
   if (!OBJ.empty()) return;
-  auto add = [](ObjDef d) { OBJ[d.key] = d; };
-  auto o = [](const char* key, const char* name, const char* spr, int fw, int fh, double cost = 0) { ObjDef d; d.key = key; d.name = name; d.spr = spr; d.fw = fw; d.fh = fh; d.cost = cost; return d; };
-  auto use = [](double a, double b, const char* pose) { Use u; u.has = true; u.a = a; u.b = b; u.pose = pose; return u; };
-  /* fw x fh: footprint facing +j (front towards the lower left); turned objects swap it and face +i.
-     use: where people stand or sit, relative to the object in its unturned direction ([di, dj], pose).
-       "p" patient, "s" staff; pose "stand", "sit", "lie", "in" (inside a machine, hidden behind it) */
-  // corridor
-  // the counter is drawn facing the viewer, so it stands on a 2 x 2 square: receptionist at the back corner, patients at the front corner
-  { auto d = o("reception", "Reception Desk", "reception", 3, 3, 1000); d.corridor = true; d.s = use(-1, -1, "stand"); d.p = use(2.6, 2.6, "stand"); d.hasStaffDraw = true; d.staffDraw[0] = 1.45; d.staffDraw[1] = 1.45; d.info = "Patients register here. Needs a receptionist."; add(d); }
-  { auto d = o("bench", "Bench", "bench", 2, 1, 80); d.corridor = d.inRooms = true; d.seats = {{0.17, 0.5}, {0.5, 0.5}, {0.83, 0.5}}; d.seatPx = {{-49, -57.5}, {-21, -47.5}, {6, -36.5}}; d.info = "Waiting patients sit here."; add(d); }
-  { auto d = o("drinks", "Drinks Machine", "drinks", 1, 1, 300); d.corridor = true; d.p = use(0, 1, "stand"); d.price = 20; d.info = "Thirsty patients buy a can – $20 a drink."; add(d); }
-  { auto d = o("cooler", "Water Cooler", "cooler", 1, 1, 150); d.corridor = d.inRooms = true; d.p = use(0, 1, "stand"); d.info = "Free water for thirsty patients."; add(d); }
-  { auto d = o("plant", "Plant", "plant", 1, 1, 50); d.corridor = d.inRooms = true; d.plant = true; d.info = "Cheers people up. The handyman waters it."; add(d); }
-  { auto d = o("bin", "Bin", "bin", 1, 1, 40); d.corridor = d.inRooms = true; d.bin = true; d.info = "Patients throw their cans in here."; add(d); }
-  { auto d = o("magazines", "Magazine Rack", "magazines", 1, 1, 60); d.corridor = d.inRooms = true; d.fun = true; d.info = "Less boredom in the waiting area."; add(d); }
-  { auto d = o("radiator", "Radiator", "radiator", 1, 1, 100); d.corridor = d.inRooms = true; d.warm = true; d.info = "Keeps the corridor cosy."; add(d); }
-  { auto d = o("extinguisher", "Fire Extinguisher", "extinguisher", 1, 1, 30); d.corridor = d.inRooms = true; d.info = "Safety first. Pure decoration."; add(d); }
-  // rooms
-  { auto d = o("gpdesk", "Desk", "gpdesk", 2, 1); d.chair = "chair_doc"; d.s = use(0.5, -1, "sit"); d.p = use(0.5, 1, "stand"); add(d); }
-  { auto d = o("cabinet", "Filing Cabinet", "cabinet", 1, 1, 150); d.rooms = {"gp", "exam", "scope", "psych"}; d.tidy = true; d.info = "Tidy notes: treatments here go a little faster."; add(d); }
-  { auto d = o("bookshelf", "Bookshelf", "bookshelf", 1, 1, 120); d.rooms = {"gp", "exam", "scope", "psych", "staff"}; d.smart = true; d.info = "Reference books: a little more certainty in every diagnosis."; add(d); }
-  { auto d = o("couch", "Examination Couch", "couch", 2, 1); d.hasSitPx = true; d.sitPx[0] = -9; d.sitPx[1] = -53; d.hasLiePx = true; d.liePx[0] = -17; d.liePx[1] = -74; d.lieRot = 6.5; d.p = use(0.5, 0, "lie"); d.s = use(0.5, 1, "stand"); add(d); }
-  { auto d = o("screen", "Privacy Screen", "screen", 2, 1, 90); d.rooms = {"gp", "exam", "scope", "pharmacy", "toilets"}; d.cosy = true; d.info = "Patients feel more at ease in this room."; add(d); }
-  { auto d = o("basin", "Wash Basin", "basin", 1, 1, 200); d.rooms = {"gp", "exam", "scope", "pharmacy", "psych", "sunlamp", "shrinker"}; d.clean = true; d.info = "Clean hands: treatments here succeed a little more often."; add(d); }
-  { auto d = o("scanner", "Brain-o-Scope", "scanner", 2, 2); d.hasSitPx = true; d.sitPx[0] = 6; d.sitPx[1] = -33; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
-  { auto d = o("counter", "Pharmacy Counter", "counter", 2, 1); d.s = use(-1, 0.1, "stand"); d.p = use(0.5, 1, "stand"); add(d); }
-  { auto d = o("medcab", "Medicine Cabinet", "medcab", 1, 1, 250); d.rooms = {"pharmacy", "gp"}; d.clean = true; d.info = "Well stocked: treatments here succeed a little more often."; add(d); }
-  { auto d = o("chaise", "Chaise Longue", "chaise", 2, 1); d.hasSitPx = true; d.sitPx[0] = -10; d.sitPx[1] = -43; d.hasLiePx = true; d.liePx[0] = -23; d.liePx[1] = -49; d.p = use(0.5, 0, "lie"); add(d); }
-  { auto d = o("armchair", "Armchair", "armchair", 1, 1, 200); d.rooms = {"staff", "psych"}; d.s = use(0, 0, "sit"); d.seats = {{0.5, 0.5}}; d.seatPx = {{-1, -27}}; d.hasSitPx = true; d.sitPx[0] = -1; d.sitPx[1] = -27; d.info = "One more comfy seat for tired staff."; add(d); }
-  { auto d = o("sunlamp", "Sunlamp", "sunlamp", 2, 2); d.hasSitPx = true; d.sitPx[0] = 45; d.sitPx[1] = -44; d.inScale = 0.84; d.inTop = 46; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
-  { auto d = o("shrinker", "Snoot Shrinker", "shrinker", 2, 2); d.hasSitPx = true; d.sitPx[0] = 1; d.sitPx[1] = -45; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
-  { auto d = o("cubicle", "Toilet Cubicle", "cubicle", 1, 1, 300); d.rooms = {"toilets"}; d.info = "One more cubicle: shorter queues for the loo."; d.p = use(0, 0, "in"); add(d); }
-  { auto d = o("handbasin", "Hand Basin", "handbasin", 1, 1, 150); d.rooms = {"toilets"}; d.cosy = true; d.info = "Patients leave the loo a little happier."; d.p = use(0, 1, "stand"); add(d); }
-  { auto d = o("sofa", "Sofa", "sofa", 2, 1, 350); d.rooms = {"staff"}; d.s = use(0.5, 0, "sit"); d.seats = {{0.25, 0.5}, {0.75, 0.5}}; d.seatPx = {{-22.9, -43.1}, {-2.7, -33.8}}; d.info = "Two more seats for tired staff."; add(d); }
-  { auto d = o("coffee", "Coffee Bar", "coffee", 1, 1, 300); d.rooms = {"staff"}; d.perk = true; d.info = "Staff recover faster after a coffee."; d.s = use(0, 1, "stand"); add(d); }
-  { auto d = o("table", "Table & Chairs", "table", 2, 2, 180); d.rooms = {"staff"}; d.cosy = true; d.info = "A nice spot for a break: staff recover a little faster."; add(d); }
-
-  /* rooms – items: what the room gets, in order of importance; "main" is the object a patient uses.
-     need: what the player has to put in before the room opens (included in the price).
-     staff: who works there; kind: diag (adds to the diagnosis), cure, gp, need (toilets), rest (staff room) */
-  auto room = [](RoomDef r) { ROOMS[r.key] = r; };
-  room({"gp", "GP's Office", "GP's Office", 2500, 4, 4, "doctor", false, "gp", 0, 2, "#cfe3d8", 4, false, {"gpdesk", "cabinet", "bookshelf"}, "gpdesk", {"gpdesk", "cabinet"}, "The first stop: the doctor finds out what is wrong and sends patients on."});
-  room({"exam", "Examination Room", "Examination", 2000, 4, 4, "doctor", false, "diag", 0.32, 1, "#d7e6f2", 4, false, {"couch", "screen", "basin"}, "couch", {"couch", "screen"}, "A thorough check-up – the diagnosis gets more certain."});
-  room({"scope", "Brain-o-Scope", "Brain-o-Scope", 6000, 5, 5, "doctor", false, "diag", 0.55, 1, "#e6dcf2", 6, true, {"scanner", "cabinet"}, "scanner", {"scanner"}, "Looks right inside the head. A big step towards the diagnosis."});
-  room({"pharmacy", "Pharmacy", "Pharmacy", 3500, 4, 4, "nurse", false, "cure", 0, 1, "#f2e6cf", 3, false, {"counter", "medcab"}, "counter", {"counter"}, "Pills, syrups and drops. Cures four diseases."});
-  room({"psych", "Psychiatry", "Psychiatry", 4000, 5, 4, "doctor", true, "cure", 0, 3, "#ead6e4", 8, false, {"chaise", "armchair", "bookshelf"}, "chaise", {"chaise", "armchair"}, "Talks people out of strange ideas. Needs a doctor trained in psychiatry."});
-  room({"sunlamp", "Sunlamp Studio", "Sunlamp", 5000, 5, 5, "doctor", false, "cure", 0, 2, "#fbeec4", 6, true, {"sunlamp", "cabinet"}, "sunlamp", {"sunlamp"}, "Blasts away personal rain clouds with pure sunshine."});
-  room({"shrinker", "Snoot Shrinker", "Snoot Shrinker", 6500, 5, 5, "doctor", false, "cure", 0, 1, "#d6eef0", 6, true, {"shrinker", "cabinet"}, "shrinker", {"shrinker"}, "Squeezes oversized noses back to normal. Mostly painless."});
-  room({"toilets", "Toilets", "Toilets", 1500, 3, 4, "", false, "need", 0, 4, "#d8f0e6", 3, false, {"cubicle*", "handbasin"}, "cubicle", {"cubicle", "cubicle", "handbasin"}, "Everybody has to go sometime."});
-  room({"staff", "Staff Room", "Staff Room", 2000, 4, 4, "", false, "rest", 0, 3, "#f0dccc", 0, false, {"sofa", "coffee", "table"}, "sofa", {"sofa"}, "Tired staff put their feet up here."});
-  room({"research", "Research Lab", "Research", 5000, 4, 4, "doctor", false, "research", 0, 2, "#dfe6cf", 0, false, {"gpdesk", "bookshelf", "cabinet"}, "gpdesk", {"gpdesk", "bookshelf"}, "A doctor works out new rooms and better treatments here. The cleverer the doctor, the faster it goes."});
-
-  auto dis = [](Disease d) { DIS[d.key] = d; };
-  dis({"raincloud", "Personal Raincloud", "sunlamp", 1200, 0.45, "cloud", "A small, very personal rain cloud follows the patient everywhere. Umbrellas only make it sulk."});
-  dis({"bulbnose", "Bulb Nose", "shrinker", 1500, 0.4, "nose", "The nose has swollen to the size of a pear and glows in the dark. Handy, but embarrassing."});
-  dis({"polkapox", "Polka Pox", "pharmacy", 700, 0.25, "dots", "Bright green polka dots all over. Not contagious, just loud."});
-  dis({"echoears", "Echo Ears", "pharmacy", 600, 0.35, "rings", "Everything is heard twice. Everything is heard twice. Drops quieten the echo."});
-  dis({"jellyknees", "Jelly Knees", "pharmacy", 650, 0.3, "wobble", "The knees have turned to jelly. The patient wobbles like a pudding on a train."});
-  dis({"statichair", "Static Hair", "pharmacy", 700, 0.3, "spark", "Hair stands on end and crackles. Shaking hands is not recommended."});
-  dis({"disco", "Disco Fever", "psych", 1100, 0.5, "note", "The patient cannot stop dancing. The music is only in their head."});
-  dis({"mirror", "Mirror Mania", "psych", 1000, 0.55, "mirror", "Utterly fascinated by their own reflection. Has not looked away since Tuesday."});
-  dis({"grumble", "Grumble Tummy", "pharmacy", 650, 0.3, "note", "The stomach growls like a small dog. Lately it has started to answer back."});
-  dis({"teaspoon", "Teaspoon Syndrome", "psych", 1050, 0.5, "spoon", "Firmly believes they are a teaspoon and refuses to be put away in a drawer."});
-  dis({"foggy", "Foggy Noggin", "sunlamp", 1250, 0.45, "fog", "A thick grey fog hangs around the head. Thoughts wander off into it and get lost."});
-  dis({"honker", "Honking Hooter", "shrinker", 1400, 0.4, "nose", "The nose has grown to twice its size and honks like a goose at every sneeze."});
-
-  STAFF["doctor"] = {"doctor", "Doctor", {"doc1", "doc2", "doc3", "doc4"}, {900, 2300}, 2.2};
-  STAFF["nurse"] = {"nurse", "Nurse", {"nurse1", "nurse2", "nurse3", "nurse4"}, {600, 1100}, 2.2};
-  STAFF["handyman"] = {"handyman", "Handyman", {"handy", "handy2"}, {450, 600}, 2.0};
-  STAFF["receptionist"] = {"receptionist", "Receptionist", {"recep", "recep2"}, {400, 550}, 2.0};
-
-  /* the levels – rooms: what can be built; locked: rooms that need research first; events: how often (in days) things
-     happen, 0 = never; maxCollapse: the hospital closes when more patients than this collapse */
-  Level a;
-  a.name = "Little Mumbling"; a.money = 50000; a.rep = 300; a.months = 12; a.loanMax = 30000; a.maxCollapse = 30;
-  a.map = {34, 28, {5, 5, 24, 18}, 16}; a.goalCured = 130; a.goalRep = 600; a.goalMoney = 110000;
-  a.rooms = {"gp", "exam", "scope", "pharmacy", "psych", "sunlamp", "shrinker", "toilets", "staff"};
-  a.diseases = {"raincloud", "bulbnose", "polkapox", "echoears", "jellyknees", "statichair", "disco", "mirror"};
-  // the day each ailment first turns up: the simple ones first, the ones that need special rooms later
-  a.unlock = {{"polkapox", 0}, {"echoears", 0}, {"jellyknees", 8}, {"statichair", 14}, {"disco", 24}, {"mirror", 34}, {"raincloud", 44}, {"bulbnose", 60}};
-  a.events = {75, 110, 0, 0, false};
-  a.intro = "Welcome to Little Mumbling Cottage Hospital! The village is full of strange ailments and the old manor stands empty. Build a reception and a GP's office first, hire a receptionist and a doctor – then the patients can come.";
-  LEVELS.push_back(a);
-  Level b;
-  b.name = "Upper Wobbling"; b.money = 45000; b.rep = 300; b.months = 12; b.loanMax = 40000; b.maxCollapse = 25;
-  b.map = {40, 32, {5, 5, 30, 21}, 19}; b.goalCured = 180; b.goalRep = 650; b.goalMoney = 120000;
-  b.rooms = ROOM_ORDER; b.locked = {"scope", "sunlamp"};
-  b.diseases = {"raincloud", "bulbnose", "polkapox", "echoears", "jellyknees", "statichair", "disco", "mirror", "grumble", "teaspoon", "foggy"};
-  b.unlock = {{"polkapox", 0}, {"grumble", 0}, {"echoears", 6}, {"jellyknees", 12}, {"disco", 20}, {"statichair", 26}, {"teaspoon", 34}, {"bulbnose", 44}, {"mirror", 52}, {"raincloud", 64}, {"foggy", 80}};
-  b.events = {50, 95, 85, 0, true};
-  b.intro = "The cottage hospital did so well that the trustees bought the old spa hotel in Upper Wobbling. It is bigger, the villagers are odder, and the Brain-o-Scope and the Sunlamp have to be worked out in a Research Lab first. Watch out for catching ailments – the health inspector is never far away.";
-  LEVELS.push_back(b);
-  Level c;
-  c.name = "Muddlecombe"; c.money = 40000; c.rep = 250; c.months = 15; c.loanMax = 50000; c.maxCollapse = 20;
-  c.map = {44, 36, {5, 5, 34, 25}, 21}; c.goalCured = 260; c.goalRep = 700; c.goalMoney = 150000;
-  c.rooms = ROOM_ORDER; c.locked = {"scope", "psych", "sunlamp", "shrinker"};
-  c.diseases = DIS_ORDER;
-  c.unlock = {{"polkapox", 0}, {"grumble", 0}, {"echoears", 0}, {"statichair", 8}, {"jellyknees", 14}, {"disco", 22}, {"teaspoon", 28}, {"mirror", 40}, {"foggy", 50}, {"raincloud", 58}, {"bulbnose", 70}, {"honker", 84}};
-  c.events = {40, 80, 70, 95, true};
-  c.intro = "Muddlecombe sits on a wobbly bit of the map: the ground shakes now and then, and machines that are already worn can blow up. Everything special has to be researched. The town is large, impatient and expects the best hospital in the county.";
-  LEVELS.push_back(c);
+#include "data.inc"
 }
 
 /* ---------- the sandbox: a level made from the player's settings ---------- */
@@ -176,7 +48,7 @@ Level sandboxLevel(const SandboxOpts& o) {
   Level L;
   L.sandbox = true; L.name = "Sandbox"; L.money = SB_MONEY[o.money]; L.rep = SB_REP[o.rep]; L.months = 0; L.loanMax = 100000; L.maxCollapse = 1e9;
   L.map = SB_MAP[o.size]; L.crowd = SB_CROWD[o.size]; L.rate = SB_RATE[o.patients]; L.hasGoals = false; L.bankrupt = !!o.bankrupt; L.noWinter = !o.winter;
-  L.rooms = ROOM_ORDER; if (o.research) L.locked = {"scope", "psych", "sunlamp", "shrinker"};
+  L.rooms = ROOM_ORDER; if (o.research) for (auto& k : ROOM_ORDER) if (RESEARCH.count(k)) L.locked.push_back(k);
   L.diseases = DIS_ORDER;
   if (o.ailments) for (auto& k : DIS_ORDER) L.unlock.push_back({k, 0}); else L.unlock = SB_UNLOCK;
   L.events = {OFTEN[0][o.emergency], OFTEN[1][o.vip], OFTEN[2][o.epidemic], OFTEN[3][o.quake], !!o.demands};
@@ -291,7 +163,7 @@ bool reachable(int fi, int fj, int ti, int tj) { return field(idx(ti, tj))[idx(f
 std::array<int, 2> foot(const std::string& type, bool turn) { const ObjDef& d = OBJ.at(type); return turn ? std::array<int, 2>{d.fh, d.fw} : std::array<int, 2>{d.fw, d.fh}; }
 std::array<int, 2> foot(const Obj& o) { return foot(o.type, o.turn); }
 std::optional<Spot> spot(const Obj& o, char who) {
-  const ObjDef& d = o.def(); const Use& u = who == 'p' ? d.p : d.s;
+  const ObjDef& d = o.def(); const Use& u = who == 'p' ? d.p : who == '2' ? d.s2 : d.s;
   if (!u.has) return std::nullopt;
   Spot s; s.pose = u.pose;
   if (o.turn) { s.x = o.i + u.b + 0.5; s.y = o.j + u.a + 0.5; } else { s.x = o.i + u.a + 0.5; s.y = o.j + u.b + 0.5; }
@@ -343,7 +215,7 @@ static bool allReachable() {
   for (auto& t : keyTiles()) if (f[idx(t[0], t[1])] < 0) return false;
   for (auto& o : S->objs) {
     if (o->room) continue;
-    for (char who : {'p', 's'}) { auto s = spot(*o, who); if (s && f[idx(fl(s->x), fl(s->y))] < 0) return false; }
+    for (char who : {'p', 's', '2'}) { auto s = spot(*o, who); if (s && f[idx(fl(s->x), fl(s->y))] < 0) return false; }
   }
   return true;
 }
@@ -417,19 +289,19 @@ Check checkObj(const std::string& type, int i, int j, bool turn, const RP& room)
     if (y > j && !OPEN[eHat(x, y)]) return fail("A wall is in the way");
   }
   Obj g; g.type = type; g.i = i; g.j = j; g.turn = turn;
-  for (char who : {'p', 's'}) {
+  for (char who : {'p', 's', '2'}) {
     auto s = spot(g, who);
     if (s && !s->on) { int si = fl(s->x), sj = fl(s->y); if (!inMap(si, sj) || !S->inside[idx(si, sj)] || S->room[idx(si, sj)] != rid || S->block[idx(si, sj)]) return fail("Leave room in front of it"); }
   }
   for (auto& [x, y] : fronts(g)) if (!inMap(x, y) || S->room[idx(x, y)] != rid || S->block[idx(x, y)]) return fail("Leave room in front of it");
-  for (char who : {'p', 's'}) {
+  for (char who : {'p', 's', '2'}) {
     auto s = spot(g, who);
     if (s && !s->on) for (auto& t : keys) if (t[0] == fl(s->x) && t[1] == fl(s->y)) return fail("Keep doorways clear");
   }
   if (r) {
     // nothing may stand where the room's own furniture is used
     for (auto& o2 : roomObjs(*r)) {
-      for (char who : {'p', 's'}) { auto s2 = spot(*o2, who); if (s2 && !s2->on && fl(s2->x) >= i && fl(s2->x) < i + fw && fl(s2->y) >= j && fl(s2->y) < j + fh) return fail("Leave room around the furniture"); }
+      for (char who : {'p', 's', '2'}) { auto s2 = spot(*o2, who); if (s2 && !s2->on && fl(s2->x) >= i && fl(s2->x) < i + fw && fl(s2->y) >= j && fl(s2->y) < j + fh) return fail("Leave room around the furniture"); }
       for (auto& [x, y] : fronts(*o2)) if (x >= i && x < i + fw && y >= j && y < j + fh) return fail("Leave room around the furniture");
     }
   }
@@ -570,7 +442,7 @@ static bool furnish(const RP& r, const std::vector<std::string>* given) {
   const RoomDef& def = r->def();
   std::vector<std::string> list = given ? *given : std::vector<std::string>{};
   if (!given) for (auto& it : def.items) {
-    if (!it.empty() && it.back() == '*') { std::string t = it.substr(0, it.size() - 1); int n = std::max(2, r->w - 1); for (int k = 0; k < std::min(n, 5); k++) list.push_back(t); }
+    if (!it.empty() && it.back() == '*') { std::string t = it.substr(0, it.size() - 1); int a = r->w * r->h, n = t == "bed" ? std::max(2, (a - 12) / 7) : t == "schoolchair" ? std::max(2, (a - 11) / 5) : std::max(2, r->w - 1); for (int k = 0; k < std::min(n, 5); k++) list.push_back(t); }
     else list.push_back(it);
   }
   Pt di = doorInner(*r);
@@ -589,6 +461,12 @@ static bool furnish(const RP& r, const std::vector<std::string>* given) {
           int need = d.s.has && d.s.b < 0 ? 1 : 0;  // a seat behind the desk
           double score = std::abs(back - need) * 10 + side * 0.6 + (attempt ? rnd() * attempt * 4 : 0);
           if (type == def.main) score -= 3;
+          // pupils sit along the west wall, not under the nose of the teacher
+          if (type == "schoolchair") {
+            bool near = false;
+            for (auto& o : placed) if (o->def().s.has) { auto t = spot(*o, 's'); near = t && std::max(std::abs(fl(t->x) - i), std::abs(fl(t->y) - j)) < 2; break; }
+            score = (turn ? i - r->i0 : 30 + j - r->j0) * 4 + (turn ? j - r->j0 : i - r->i0) + (near ? 22 : 0) + (attempt ? rnd() * attempt * 4 : 0);
+          }
           cands.push_back({i, j, turn, score});
         }
       }
@@ -611,7 +489,7 @@ static bool tryPlace(const Room& r, const std::string& type, int ci, int cj, boo
   }
   Obj g; g.type = type; g.i = ci; g.j = cj; g.turn = turn;
   for (auto& [x, y] : fronts(g)) if (x >= r.i0 + r.w || y >= r.j0 + r.h || S->block[idx(x, y)]) return false;
-  for (char who : {'p', 's'}) {
+  for (char who : {'p', 's', '2'}) {
     auto s = spot(g, who); if (!s) continue;
     int si = fl(s->x), sj = fl(s->y);
     if (s->on) continue;
@@ -621,7 +499,7 @@ static bool tryPlace(const Room& r, const std::string& type, int ci, int cj, boo
   }
   addObj(type, ci, cj, turn, r.id);
   // a use spot of an earlier object must not be covered
-  for (auto& o2 : roomObjs(r)) for (char who : {'p', 's'}) {
+  for (auto& o2 : roomObjs(r)) for (char who : {'p', 's', '2'}) {
     auto s = spot(*o2, who); if (!s || s->on) continue;
     int id = S->block[idx(fl(s->x), fl(s->y))];
     if (id && id != o2->id) { removeObj(S->objs.back()); return false; }
@@ -634,7 +512,7 @@ static bool tryPlace(const Room& r, const std::string& type, int ci, int cj, boo
 }
 static bool roomUsable(const Room& r) {
   const auto& f = field(idx(r.door.i, r.door.j));
-  for (auto& o : S->objs) if (o->room == r.id) for (char who : {'p', 's'}) {
+  for (auto& o : S->objs) if (o->room == r.id) for (char who : {'p', 's', '2'}) {
     auto s = spot(*o, who); if (!s) continue;
     int k = idx(fl(s->x), fl(s->y));
     if (s->on) {
@@ -652,25 +530,26 @@ std::vector<Cand> candidates(const std::string& role) {
   const StaffDef& d = STAFF.at(role); std::vector<Cand> out;
   for (int n = 0; n < 3; n++) {
     int skill = randi(1, role == "doctor" || role == "nurse" ? 5 : 3);
-    bool psych = role == "doctor" && rnd() < 0.35;
-    double wage = std::round((d.wage[0] + (d.wage[1] - d.wage[0]) * ((skill - 1) / 4.0) * rand2(0.85, 1.1) + (psych ? 250 : 0)) / 10) * 10;
+    bool psych = role == "doctor" && rnd() < 0.3, surgeon = role == "doctor" && rnd() < 0.3;
+    double wage = std::round((d.wage[0] + (d.wage[1] - d.wage[0]) * ((skill - 1) / 4.0) * rand2(0.85, 1.1) + (psych ? 250 : 0) + (surgeon ? 300 : 0)) / 10) * 10;
     std::string spr = pick(d.sprites);
-    out.push_back({role, rname(spr), skill, psych, wage, spr});
+    out.push_back({role, rname(spr), skill, psych, wage, spr, surgeon});
   }
   return out;
 }
 PP hire(const Cand& c) {
   auto p = std::make_shared<Person>();
-  p->id = S->nextId++; p->kind = "staff"; p->role = c.role; p->name = c.name; p->skill = c.skill; p->psych = c.psych; p->wage = c.wage; p->spr = c.spr;
+  p->id = S->nextId++; p->kind = "staff"; p->role = c.role; p->name = c.name; p->skill = c.skill; p->psych = c.psych; p->surgeon = c.surgeon; p->wage = c.wage; p->spr = c.spr;
   p->x = S->spawn.i + 0.5; p->y = S->spawn.j + 0.5; p->state = "idle"; p->speed = STAFF.at(c.role).speed; p->hired = S->day; p->morale = 0.8;
   S->people.push_back(p);
   auto& list = S->cands[c.role];
   for (size_t k = 0; k < list.size(); k++) if (list[k].name == c.name && list[k].wage == c.wage && list[k].skill == c.skill) { list.erase(list.begin() + k); break; }
   return p;
 }
+static void dropRest(Person& p);
 void fire(Person& p) {
-  if (p.job) { RP r = roomById(p.job); if (r && r->staff == p.id) r->staff = 0; OP o = objById(p.job); if (o && o->staff == p.id) o->staff = 0; }
-  p.job = 0; p.state = "leave"; p.fired = true; p.path = false;
+  if (p.job) { RP r = roomById(p.job); if (r && r->staff == p.id) r->staff = 0; if (r && r->staff2 == p.id) r->staff2 = 0; OP o = objById(p.job); if (o && o->staff == p.id) o->staff = 0; }
+  dropRest(p); p.job = 0; p.state = "leave"; p.fired = true; p.path = false;
 }
 const Level& level() { return S->custom ? *S->custom : LEVELS[S->level]; }
 const Diff& diffSet() { auto it = DIFF.find(S->diff); return it != DIFF.end() ? it->second : DIFF.at("normal"); }
@@ -686,7 +565,7 @@ static void spawnPatient(const std::string& force = "") {
   auto p = std::make_shared<Person>();
   p->id = S->nextId++; p->kind = "patient"; p->name = rname(spr); p->spr = spr; p->disease = dk;
   p->x = S->spawn.i + 0.5; p->y = S->spawn.j + 0.2 + rnd() * 0.6;
-  p->state = "toReception"; p->happy = 0.85 + rnd() * 0.15; p->thirst = rnd() * 0.4; p->bladder = rnd() * 0.3;
+  p->state = "toReception"; p->happy = 0.85 + rnd() * 0.15; p->thirst = rnd() * 0.4; p->bladder = rnd() * 0.3; p->hunger = rnd() * 0.35;
   p->speed = 1.6 + rnd() * 0.3; p->arrived = S->day;
   S->people.push_back(p);
   S->stats.arrived++;
@@ -713,6 +592,9 @@ static std::optional<std::array<int, 2>> escapeStep(int ci, int cj, const std::v
   }
   return std::nullopt;
 }
+// long corridors make for brisk steps: in the big buildings everybody walks a little faster
+static double hurry() { return 1 + clampd((S->bld.i1 - S->bld.i0 - 30) / 60.0, 0, 0.6); }
+static double slowed(const std::string& d) { return d == "jellyknees" || d == "monday" ? 0.75 : d == "permafrost" ? 0.72 : d == "rusty" ? 0.78 : d == "dizzy" ? 0.85 : 1; }
 static void goTo(Person& p, double x, double y) { p.goal = {x, y}; p.path = true; }
 static bool stepWalk(Person& p, double dt) {
   if (!p.path) return true;
@@ -755,8 +637,8 @@ static bool stepWalk(Person& p, double dt) {
     tx = ci + bi + 0.5; ty = cj + bj + 0.5;
   }
   double dx = tx - p.x, dy = ty - p.y, l = std::hypot(dx, dy);
-  double sp = p.speed * (p.kind == "staff" ? 1 - 0.35 * p.fatigue : p.disease == "jellyknees" ? 0.75 : 1);
-  double st = sp * dt;
+  double sp = p.speed * (p.kind == "staff" ? 1 - 0.35 * p.fatigue : p.kind == "patient" ? slowed(p.disease) : 1);
+  double st = sp * dt * hurry();
   if (l <= st) {
     p.x = tx; p.y = ty;
     if (ci == gi && cj == gj && std::fabs(p.x - g.x) < 0.01 && std::fabs(p.y - g.y) < 0.01) { p.path = false; return true; }
@@ -777,14 +659,37 @@ std::vector<RP> roomsOf(const std::string& type) { std::vector<RP> out; for (aut
 static bool hasRoom(const std::string& type) { for (auto& r : S->rooms) if (r->type == type && !r->building) return true; return false; }
 static bool roomReady(const Room& r) {
   const RoomDef& def = r.def();
-  if (r.patient && r.type != "toilets") return false;
+  if (r.patient && def.multi.empty()) return false;
   if (def.machine) { OP m = mainObj(r); if (!m || m->broken) return false; }
-  if (def.staff.empty()) return true;
-  PP s = personById(r.staff);
-  return s && s->state == "duty";
+  return staffReady(r);
+}
+// everybody the room needs is there: both surgeons at the table, the cook at the counter, the nurse anywhere on her ward
+bool staffReady(const Room& r) {
+  const RoomDef& def = r.def(); if (def.staff.empty()) return true;
+  PP s = personById(r.staff); if (!s) return false;
+  if (r.type == "ward") return (s->state == "duty" || s->state == "toJob") && S->room[idx(fl(s->x), fl(s->y))] == r.id;
+  if (s->state != "duty") return false;
+  if (r.type == "canteen") { OP m = mainObj(r); auto c = m ? spot(*m, 's') : std::nullopt; return c && std::fabs(s->x - c->x) + std::fabs(s->y - c->y) < 0.2; }
+  if (def.staffN == 2) { PP s2 = personById(r.staff2); return s2 && s2->state == "duty"; }
+  return true;
+}
+// which special training a room asks for
+static bool fitFor(const RoomDef& d, const Person& q) { return (!d.psych || q.psych) && (!d.surgeon || q.surgeon) && (!d.teacher || q.skill >= 5); }
+static bool special(const RoomDef& d) { return d.psych || d.surgeon || d.teacher; }
+// the theatre and the training room only keep staff while there is something to do
+static bool wantsStaff(const Room& r) {
+  const RoomDef& def = r.def();
+  if (r.type == "theatre") {
+    if (!r.queue.empty() || r.patient) return true;
+    for (auto& q : S->people) if (q->kind == "patient" && q->state == "inRoom" && !q->rested && DIS.at(q->disease).op) { RP w = roomById(q->room); if (w && w->type == "ward" && q->t > ROOMS.at("ward").time * 0.6) return true; }
+    return false;
+  }
+  if (def.kind == "class") { for (auto& q : S->people) if (q->state == "class") return true; return false; }
+  return true;
 }
 static void freeSeat(Person& p) {
   if (p.waitAt && !p.waitAt->seat.empty()) { auto it = S->seatTaken.find(p.waitAt->seat); if (it != S->seatTaken.end() && it->second == p.id) S->seatTaken.erase(it); }
+  if (p.eat) { auto it = S->seatTaken.find(p.eat->k); if (it != S->seatTaken.end() && it->second == p.id) S->seatTaken.erase(it); p.eat.reset(); }
   p.sitting = false;
 }
 // give up the waiting place: free the seat and stand up
@@ -797,7 +702,7 @@ static bool joinQueue(Person& p, const std::string& type, bool front = false) {
   RP best; double bs = 1e9;
   for (auto& r : rs) {
     double staffed = ROOMS.at(type).staff.empty() || r->staff ? 0 : 30;
-    double sc = r->queue.size() * 3 + staffed + dist(p, r->door.i, r->door.j) * 0.05;
+    double sc = r->queue.size() * 3 + staffed + std::min(300.0, dist(p, r->door.i, r->door.j)) * 0.12;
     if (sc < bs) { bs = sc; best = r; }
   }
   // emergencies and patients the player moved up go to the front (behind others who were moved up)
@@ -875,21 +780,29 @@ static void sendHome(Person& p, const std::string& why, bool angry) {
   for (auto& r : S->rooms) { if (r->patient == p.id) r->patient = 0; erase1(r->users, p.id); }
   p.atDesk = false; p.goingDesk = false; p.called = false; p.goingIn = false; p.errand.clear();
   if (p.room) { RP r = roomById(p.room); if (r) { if (r->patient == p.id) r->patient = 0; erase1(r->users, p.id); } p.room = 0; }
-  p.state = "home"; p.angry = angry; p.why = why; p.path = false; p.useObj = 0; p.sitting = false; p.pose.clear();
+  p.bookObj = 0; p.state = "home"; p.angry = angry; p.why = why; p.path = false; p.useObj = 0; p.sitting = false; p.pose.clear();
 }
+// operations: first a rest on the ward, then the theatre
+std::string cureRoom(const Person& p) { const Disease& dd = DIS.at(p.disease); return dd.op && !p.rested ? "ward" : dd.cure; }
 static void nextStep(Person& p) {
   // where does the patient go next?
   const Disease& dd = DIS.at(p.disease);
   if (p.cert >= THRESH) {
     p.known = true;
-    if (joinQueue(p, dd.cure)) { p.need.clear(); return; }
-    p.state = "needRoom"; p.need = dd.cure; p.needSince = S->day;
-    news("A patient with " + dd.name + " needs a " + ROOMS.at(dd.cure).name + ".", "need");
+    std::string to = cureRoom(p);
+    if (joinQueue(p, to)) { p.need.clear(); return; }
+    p.state = "needRoom"; p.need = to; p.needSince = S->day;
+    news("A patient with " + dd.name + " needs a " + ROOMS.at(to).name + ".", "need");
     pa("needRoom");
     return;
   }
   // further diagnosis: a diagnosis room not yet used, else the GP once more
-  for (const char* t : {"scope", "exam"}) if (hasRoom(t) && !p.seen.count(t)) { if (joinQueue(p, t)) return; break; }
+  {
+    auto load = [](const std::string& t) { double b = 1e9; for (auto& r : roomsOf(t)) b = std::min(b, (double)r->queue.size() + (r->staff ? 0 : 6)); return b * 0.12 - ROOMS.at(t).diag; };
+    std::string best; double bl = 1e9;
+    for (const char* t : {"scope", "xray", "cardio", "exam"}) if (hasRoom(t) && !p.seen.count(t)) { double v = load(t); if (v < bl) { bl = v; best = t; } }
+    if (!best.empty() && joinQueue(p, best)) return;
+  }
   if (p.gpVisits < 3 && joinQueue(p, "gp")) return;
   // no more ideas: guess the cure if the doctors are sure enough (the hospital policy), otherwise send the patient home
   if (p.cert < S->policy.guess && !p.emergency) {
@@ -897,8 +810,9 @@ static void nextStep(Person& p) {
     sendHome(p, "not diagnosed", true); return;
   }
   p.known = true;
-  if (joinQueue(p, dd.cure)) return;
-  p.state = "needRoom"; p.need = dd.cure; p.needSince = S->day;
+  std::string to = cureRoom(p);
+  if (joinQueue(p, to)) return;
+  p.state = "needRoom"; p.need = to; p.needSince = S->day;
 }
 
 // extra furniture helps a little (each kind counts at most twice)
@@ -908,18 +822,27 @@ static void payFee(Person& p, double v) {
   if (S->charge > 1.2) p.happy = std::max(0.0, p.happy - (S->charge - 1.2) * 0.12);
 }
 static void failCure(Person& p, const std::string& why) {
-  S->stats.failed++; repAdd(-10);
+  S->stats.failed++; repAdd(-10); S->book[p.disease][1]++;
   news(p.name + " went home – " + why + ".", "bad");
   sendHome(p, why, true);
 }
+// what a cure costs: the general price level times the price set for this ailment in the casebook
+double price(const std::string& dis) { auto it = S->prices.find(dis); return it != S->prices.end() && it->second > 0 ? it->second : 1; }
+double cureFee(const std::string& dis) { return fee(DIS.at(dis).fee * price(dis)); }
+static double diagFee(const std::string& t) { return t == "scope" ? 300 : t == "xray" ? 220 : t == "cardio" ? 160 : 120; }
+double replaceCost(const Room& r) { return std::round(r.def().cost * 0.45 / 50) * 50; }
+bool replaceMachine(const Room& r) { OP m = mainObj(r); if (!m) return false; pay(replaceCost(r), "build"); m->uses = 0; m->wear = 0; m->broken = false; m->call = false; return true; }
+bool callHandyman(const Room& r) { OP m = mainObj(r); if (!m) return false; m->call = true; for (auto& q : S->people) if (q->role == "handyman" && q->state != "leave") return true; return false; }
 static void wearOut(const Room& r) {
   OP m = mainObj(r); if (!m) return;
-  m->wear = std::min(1.0, m->wear + 0.07 + rnd() * 0.03);
+  m->uses++;       // old machines wear out faster and faster
+  m->wear = std::min(1.0, m->wear + (0.07 + rnd() * 0.03) * (1 + std::min(1.5, m->uses * 0.012)));
   if (m->wear >= 1 && !m->broken) { m->broken = true; news("The " + r.def().name + " has broken down!", "bad"); pa("breakdown"); }
 }
+static void onward(Person& p);
 static void treat(Person& p, const RP& r) {
   const RoomDef& def = r->def(); const Disease& dd = DIS.at(p.disease);
-  PP st = r->staff ? personById(r->staff) : nullptr; double skill = st ? st->skill : 3;
+  PP st = personById(r->staff), st2 = personById(r->staff2); double skill = st ? (st2 ? (st->skill + st2->skill) / 2.0 : st->skill) : 3;
   if (def.kind == "gp") {
     p.gpVisits++;
     p.cert = std::min(1.0, p.cert + (0.45 + skill * 0.05) * (1 - dd.diff * 0.4) * (1 + 0.08 * perk(r, "smart") + S->research.diag) / std::pow(p.gpVisits, 0.4));
@@ -927,7 +850,7 @@ static void treat(Person& p, const RP& r) {
     p.seen.insert("gp");
   } else if (def.kind == "diag") {
     p.cert = std::min(1.0, p.cert + def.diag * (0.75 + skill * 0.08) * (1 - dd.diff * 0.3) * (1 + 0.08 * perk(r, "smart") + S->research.diag));
-    payFee(p, fee(r->type == "scope" ? 300 : 120));
+    payFee(p, fee(diagFee(r->type)));
     p.seen.insert(r->type);
     if (def.machine) wearOut(*r);
   } else if (def.kind == "cure") {
@@ -935,9 +858,13 @@ static void treat(Person& p, const RP& r) {
     if (dd.cure != r->type) { failCure(p, "the wrong treatment"); return; }
     double chance = 0.5 + 0.38 * p.cert + skill * 0.035 + 0.03 * perk(r, "clean") + S->research.cure;
     if (rnd() < chance) {
-      double f = fee(dd.fee); earn(f, "treatment"); fxText(p.x, p.y, "+$" + money(f), "#ffe070");
+      double f = cureFee(p.disease), lvl = S->charge * price(p.disease);
+      // a bill far above the usual price is not always paid
+      if (lvl > 1.5 && rnd() < (lvl - 1.5) * 0.5) { fxText(p.x, p.y, "No way!", "#ff9a8a"); news(p.name + " is cured, but refuses to pay $" + money(f) + ".", "bad"); repAdd(-4); }
+      else { earn(f, "treatment"); fxText(p.x, p.y, "+$" + money(f), "#ffe070"); }
+      S->book[p.disease][0]++;
       // high prices make people grumble about the bill, low ones make them sing the hospital's praises
-      S->stats.cured++; S->month.cured++; repAdd((6 + p.happy * 4) * clampd(1.6 - 0.6 * S->charge, 0.3, 1.4) * diffSet().rep);
+      S->stats.cured++; S->month.cured++; repAdd((6 + p.happy * 4) * clampd(1.6 - 0.6 * lvl, 0.3, 1.4) * diffSet().rep);
       if (p.emergency && S->emerg) S->emerg->cured++;
       if (p.infected) { p.infected = false; if (S->epi) S->epi->cured++; }
       p.cured = true; if (onCure) onCure(p, *r);
@@ -945,11 +872,17 @@ static void treat(Person& p, const RP& r) {
       if (S->stats.cured % 10 == 0) pa("cured");
     } else failCure(p, "the treatment did not work");
     return;
+  } else if (def.kind == "ward") {
+    p.rested = true; p.happy = std::min(1.0, p.happy + 0.1); p.health = std::min(1.0, p.health + 0.3); payFee(p, fee(150));
   } else if (def.kind == "need") {
     p.bladder = 0; p.happy = std::min(1.0, p.happy + 0.05);
   }
   // back out of the room, then on
   p.room = 0;
+  onward(p);
+}
+// back into the queue one had left for the loo or the cafeteria, or to the next room
+static void onward(Person& p) {
   if (p.queueBack) {
     int qb = p.queueBack; p.queueBack = 0; RP r2 = roomById(qb);
     if (r2) { r2->queue.insert(r2->queue.begin() + std::min<size_t>(r2->queue.size(), 1), p.id); p.queueRoom = r2->id; p.state = "queue"; dropWait(p); return; }
@@ -968,27 +901,32 @@ bool winter() { if (level().noWinter) return false; int m = fl(S->day / MONTH) %
 
 static void walkToWait(Person& p, double dt);
 struct CallSpot { double x, y; std::string pose; int obj; bool hasFace = false; Pt face; };
-static CallSpot callSpot(const Room& r, const Person& p);
+static CallSpot callSpot(const Room& r, Person& p);
+static void serve(Person& p, const RP& r);
+static void eatUpdate(Person& p, double dt);
 static bool drinkErrand(Person& p, double dt);
 
 static void patientUpdate(Person& p, double dt) {
   double days = dt / DAY;
   // needs and mood
   if (p.state != "home" && p.state != "inRoom") {
-    p.thirst = std::min(1.0, p.thirst + days * 0.22);
-    p.bladder = std::min(1.0, p.bladder + days * 0.1);
-    if (p.state != "toReception") p.health = std::max(0.0, p.health - days * 0.045);
+    p.thirst = std::min(1.0, p.thirst + days * 0.17);
+    p.bladder = std::min(1.0, p.bladder + days * 0.075);
+    p.hunger = std::min(1.0, p.hunger + days * 0.055);
+    if (p.state != "toReception") p.health = std::max(0.0, p.health - days * 0.034);
     double mood = -0.015;
     if (p.state == "queue" || p.state == "needRoom" || p.state == "regWait") {
-      mood -= p.sitting ? 0.008 : 0.03;
+      // on the way to somewhere is not waiting
+      bool under = p.path && !(p.waitAt && p.waitAt->door);
+      mood -= p.sitting ? 0.008 : under ? 0.012 : 0.03;
       // nobody waits for ever: after a while (a bit longer with a seat) one gives up
-      p.waitDays += days * (p.sitting ? 0.8 : 1);
+      p.waitDays += days * (p.sitting ? 0.8 : under ? 0.35 : 1);
       if (!p.patience) p.patience = (9 + rnd() * 5) * diffSet().patience * (p.emergency ? 3 : 1);
       if (p.waitDays > p.patience && !p.called) { S->stats.left++; repAdd(-5); news(p.name + " was tired of waiting and went home.", "bad"); sendHome(p, "fed up", true); return; }
-      mood -= p.thirst > 0.8 ? 0.03 : 0; mood -= p.bladder > 0.9 ? 0.05 : 0;
+      mood -= p.thirst > 0.8 ? 0.03 : 0; mood -= p.bladder > 0.9 ? 0.05 : 0; mood -= p.hunger > 0.9 ? 0.03 : 0;
     } else if (p.state == "inRoom") p.waitDays = 0;
     if (p.state == "inRoom") mood += 0.02 * perk(roomById(p.room), "cosy");
-    mood += near(p, "plant") * 0.012 + near(p, "magazines") * 0.02 + near(p, "radiator") * 0.008 - litterNear(p) * 0.02;
+    mood += near(p, "plant") * 0.012 + near(p, "magazines") * 0.02 + near(p, "radiator") * 0.008 + near(p, "aquarium") * 0.016 + near(p, "jukebox") * 0.02 - litterNear(p) * 0.02;
     // winter: a radiator nearby keeps people happy, a cold corridor does not
     if (winter()) mood += near(p, "radiator") ? 0.01 : -0.012;
     // very unhappy or very ill people are sick on the floor now and then
@@ -1056,19 +994,26 @@ static void patientUpdate(Person& p, double dt) {
       bool any = false; for (auto& o : S->objs) if (o->type == "drinks" || o->type == "cooler") any = true;
       if (any) { p.errand = "drink"; dropWait(p); p.path = false; }
     }
-    if (p.errand.empty() && !p.called && p.bladder > 0.85 && hasRoom("toilets") && r->type != "toilets") { p.queueBack = r->id; leaveQueue(p); dropWait(p); joinQueue(p, "toilets"); return; }
-    if (p.errand == "drink") { if (drinkErrand(p, dt)) { p.errand.clear(); dropWait(p); } return; }
+    if (p.errand.empty() && !p.called && p.bladder > 0.85 && hasRoom("toilets") && r->type != "toilets") { if (r->type != "canteen") p.queueBack = r->id; leaveQueue(p); dropWait(p); joinQueue(p, "toilets"); return; }
+    // hungry: a hot meal if there is a cook, otherwise a snack from the machine
+    if (p.errand.empty() && !p.called && p.hunger > 0.7 && !p.queueBack && r->type != "toilets" && r->type != "canteen") {
+      bool cook = false; for (auto& q : roomsOf("canteen")) if (q->staff && q->queue.size() < 7) cook = true;
+      if (cook) { p.queueBack = r->id; leaveQueue(p); dropWait(p); joinQueue(p, "canteen"); return; }
+      bool any = false; for (auto& o : S->objs) if (o->type == "snacks") any = true;
+      if (any) { p.errand = "snack"; dropWait(p); p.path = false; }
+    }
+    if (!p.errand.empty()) { if (drinkErrand(p, dt)) { p.errand.clear(); dropWait(p); } return; }
     if (p.called) {
       CallSpot m = callSpot(*r, p);
       if (!p.goingIn) { dropWait(p); goTo(p, m.x, m.y); p.goingIn = true; }
-      if (stepWalk(p, dt)) { p.goingIn = false; p.called = false; p.state = "inRoom"; p.room = r->id; p.t = 0; p.pose = m.pose; p.useObj = m.obj; if (m.hasFace) face(p, m.face.x, m.face.y); }
+      if (stepWalk(p, dt)) { p.goingIn = false; p.called = false; p.state = "inRoom"; p.room = r->id; p.t = 0; p.pose = m.pose; p.useObj = m.obj; p.bookObj = 0; if (m.hasFace) face(p, m.face.x, m.face.y); }
       return;
     }
     // the next in line waits right at the door, so the room is never idle for long
-    bool head = !r->queue.empty() && r->queue[0] == p.id && r->type != "toilets";
+    size_t pos = std::find(r->queue.begin(), r->queue.end(), p.id) - r->queue.begin(); bool head = pos < r->queue.size() && pos < (r->type == "toilets" ? 3u : 1u);
     if (head && !(p.waitAt && p.waitAt->door)) {
       Pt f = doorFront(*r);
-      freeSeat(p); WaitAt w; w.x = f.x + 0.5 + rand2(-0.15, 0.15); w.y = f.y + 0.5 + rand2(-0.15, 0.15); w.door = true; p.waitAt = w; goTo(p, w.x, w.y); p.onSeat = false; p.pose.clear();
+      freeSeat(p); WaitAt w; w.x = f.x + 0.5 + rand2(-0.15, 0.15) * (pos ? 2 : 1); w.y = f.y + 0.5 + rand2(-0.15, 0.15) * (pos ? 2 : 1); w.door = true; p.waitAt = w; goTo(p, w.x, w.y); p.onSeat = false; p.pose.clear();
     }
     if (!head && p.waitAt && p.waitAt->door) dropWait(p);
     if (!p.waitAt) { Pt f = doorFront(*r); p.waitAt = waitSpot(p, (int)f.x, (int)f.y); goWait(p); }
@@ -1079,13 +1024,14 @@ static void patientUpdate(Person& p, double dt) {
     if (!r) { p.state = "decide"; p.pose.clear(); return; }
     const RoomDef& def = r->def();
     PP st = !def.staff.empty() ? personById(r->staff) : nullptr;
-    if (!def.staff.empty() && (!st || st->state != "duty")) { p.t = std::max(0.0, p.t - dt * 0.2); return; }  // waits for the doctor to come back
+    if (!def.staff.empty() && (!st || !staffReady(*r))) { p.t = std::max(0.0, p.t - dt * 0.2); return; }  // waits for the doctor to come back
     double speed = st ? (0.75 + st->skill * 0.08) * (1 - 0.4 * st->fatigue) : 1;
     p.t += dt * speed;
     if (st) st->fatigue = std::min(1.0, st->fatigue + dt * 0.004);
     if (p.t >= def.time * (1 - 0.08 * perk(r, "tidy"))) {
       p.t = 0;
-      if (r->type == "toilets") erase1(r->users, p.id); else r->patient = 0;
+      if (def.kind == "food") { r->patient = 0; p.pose.clear(); p.useObj = 0; serve(p, r); return; }
+      if (!def.multi.empty()) erase1(r->users, p.id); else r->patient = 0;
       // done: get off the furniture (a short step, not a jump) and walk out through the door; the result counts there
       OP on = objById(S->block[idx(fl(p.x), fl(p.y))]);
       p.pose.clear(); p.useObj = 0; p.state = "leaving"; p.path = false;
@@ -1108,7 +1054,8 @@ static void patientUpdate(Person& p, double dt) {
     Pt di = doorInner(*r);
     if (!p.path && (fl(p.x) != di.x || fl(p.y) != di.y)) goTo(p, di.x + 0.5, di.y + 0.5);
     if (!p.path || stepWalk(p, dt)) { p.path = false; p.state = "inRoom"; treat(p, r); }
-  } else if (p.state == "needRoom") {
+  } else if (p.state == "eating") eatUpdate(p, dt);
+  else if (p.state == "needRoom") {
     if (hasRoom(p.need)) { if (p.need == "gp") joinQueue(p, "gp"); else nextStep(p); return; }
     if (!p.waitAt) { p.waitAt = waitSpot(p, S->ent.i, S->ent.j - 2); goWait(p); }
     walkToWait(p, dt);
@@ -1133,16 +1080,42 @@ static void walkToWait(Person& p, double dt) {
     } else if (!p.idleT || (p.idleT -= dt) < 0) { p.idleT = 2 + rnd() * 4; if (rnd() < 0.3) p.flip = !p.flip; }
   } else { p.onSeat = false; if (p.pose == "sit") p.pose.clear(); }
 }
+// the free floor in front of a seat
+static Pt seatFront(const Obj& o, double sx, double sy) { auto [fw, fh] = foot(o); return o.turn ? Pt{o.i + fw + 0.5, fl(sy) + 0.5} : Pt{fl(sx) + 0.5, o.j + fh + 0.5}; }
+// the cafeteria: pay at the counter, take the plate to a free seat, eat, go
+static void serve(Person& p, const RP& r) {
+  double v = fee(35 * (1 + 0.2 * perk(r, "sweet")));
+  earn(v, "food"); fxText(p.x, p.y, "+$" + money(v), "#9fe08a"); if (onDrink) onDrink(p);
+  p.hunger = 0; p.happy = std::min(1.0, p.happy + 0.1); p.health = std::min(1.0, p.health + 0.05); p.meal = randi(0, 2);
+  p.state = "eating"; p.path = false; p.t = 0; p.eat.reset(); p.sitting = false;
+  for (auto& o : roomObjs(*r)) if (o->def().front && !p.eat) for (auto& q : seats(*o)) {
+    std::string k = std::to_string(o->id) + ":" + std::to_string(q.n); auto it = S->seatTaken.find(k); if (it != S->seatTaken.end() && it->second) continue;
+    Pt f = seatFront(*o, q.x, q.y); S->seatTaken[k] = p.id; p.eat = EatAt{k, o->id, f.x, f.y, o->turn}; goTo(p, f.x, f.y); break;
+  }
+}
+static void eatUpdate(Person& p, double dt) {
+  RP r = roomById(p.room); if (!r) { freeSeat(p); p.pose.clear(); onward(p); return; }
+  if (p.eat && !objById(p.eat->obj)) { p.eat.reset(); p.sitting = false; p.pose.clear(); p.path = false; }
+  if (p.eat) {
+    if (!p.sitting) { if (stepWalk(p, dt)) { p.sitting = true; p.pose = "sit"; p.back = false; p.flip = p.eat->turn; p.t = 0; } return; }
+    p.t += dt; if (p.t < 7) return;
+    freeSeat(p); p.pose.clear(); p.path = false; p.happy = std::min(1.0, p.happy + 0.05);
+  }
+  Pt di = doorInner(*r);
+  if (!p.path && (fl(p.x) != di.x || fl(p.y) != di.y)) goTo(p, di.x + 0.5, di.y + 0.5);
+  if (!p.path || stepWalk(p, dt)) { p.path = false; p.room = 0; onward(p); }
+}
 // the spot inside the room where the patient is treated
-static CallSpot callSpot(const Room& r, const Person& p) {
-  if (r.type == "toilets") {
+static CallSpot callSpot(const Room& r, Person& p) {
+  const std::string& unit = r.def().multi;
+  if (!unit.empty()) {
     OP o;
-    for (auto& c : roomObjs(r)) if (c->type == "cubicle") {
-      bool used = false; for (auto& q : S->people) if (q.get() != &p && q->useObj == c->id) used = true;
+    for (auto& c : roomObjs(r)) if (c->type == unit) {
+      bool used = false; for (auto& q : S->people) if (q.get() != &p && (q->useObj == c->id || q->bookObj == c->id)) used = true;
       if (!used) { o = c; break; }
     }
     if (!o) o = mainObj(r);
-    Spot s = *spot(*o, 'p'); return {s.x, s.y, "in", o->id};
+    Spot s = *spot(*o, 'p'); p.bookObj = o->id; return {s.x, s.y, s.pose, o->id};
   }
   OP m = mainObj(r); Spot s = *spot(*m, 'p'); auto st = spot(*m, 's');
   CallSpot c{s.x, s.y, s.pose, m->id};
@@ -1158,7 +1131,8 @@ static void dropCan(Person& p) {
 static bool drinkErrand(Person& p, double dt) {
   if (!p.drinkObj) {
     OP best; double bd = 1e9;
-    for (auto& o : S->objs) if (o->type == "drinks" || o->type == "cooler") {
+    bool snack = p.errand == "snack";
+    for (auto& o : S->objs) if (snack ? o->type == "snacks" : o->type == "drinks" || o->type == "cooler") {
       Spot s = *spot(*o, 'p'); int users = 0; for (auto& q : S->people) if (q.get() != &p && q->drinkObj == o->id) users++;
       double d = dist(p, fl(s.x), fl(s.y)) + users * 8; if (d < bd) { bd = d; best = o; }
     }
@@ -1169,7 +1143,7 @@ static bool drinkErrand(Person& p, double dt) {
   Spot s = *spot(*o, 'p');
   // somebody else is at the machine: wait a step back until it is free
   bool before = false;
-  for (auto& q : S->people) if (q.get() != &p && q->drinkObj == o->id && q->atMachine && q->errand == "drink" && q->state == "queue") before = true;
+  for (auto& q : S->people) if (q.get() != &p && q->drinkObj == o->id && q->atMachine && !q->errand.empty() && q->state == "queue") before = true;
   if (before && !p.atMachine) {
     int bi = fl(s.x) + (o->turn ? 1 : 0), bj = fl(s.y) + (o->turn ? 0 : 1);
     if (!p.path && (fl(p.x) != bi || fl(p.y) != bj) && inMap(bi, bj) && !S->block[idx(bi, bj)]) goTo(p, bi + 0.5, bj + 0.5);
@@ -1181,7 +1155,10 @@ static bool drinkErrand(Person& p, double dt) {
   face(p, s.x, s.y - 1);
   p.drinkT += dt;
   if (p.drinkT > 1.2) {
-    p.thirst = 0; p.bladder = std::min(1.0, p.bladder + 0.3); p.happy = std::min(1.0, p.happy + 0.05);
+    if (o->type == "snacks") { p.hunger = std::max(0.0, p.hunger - 0.6); p.thirst = std::min(1.0, p.thirst + 0.1); }
+    else { p.thirst = 0; p.bladder = std::min(1.0, p.bladder + 0.22); }
+    p.happy = std::min(1.0, p.happy + 0.05);
+    if (o->type == "snacks") { earn(OBJ.at("snacks").price, "food"); fxText(p.x, p.y, "+$" + money(OBJ.at("snacks").price), "#9fe08a"); if (onDrink) onDrink(p); dropCan(p); }
     if (o->type == "drinks") { earn(OBJ.at("drinks").price, "drinks"); fxText(p.x, p.y, "+$20", "#9fe08a"); if (onDrink) onDrink(p); dropCan(p); }
     p.drinkObj = 0; p.atMachine = false;
     return true;
@@ -1190,8 +1167,34 @@ static bool drinkErrand(Person& p, double dt) {
 }
 
 /* ---------- staff ---------- */
-static Spot staffSpot(const Room& r) {
-  OP m = mainObj(r); auto s = m ? spot(*m, 's') : std::nullopt;
+static Spot staffSpot(const Room& r, Person& p) {
+  OP m = mainObj(r);
+  // the nurse sits at her desk and goes round the beds in between
+  if (r.type == "ward") {
+    OP desk; std::vector<OP> beds;
+    for (auto& o : roomObjs(r)) {
+      if (o->type == "nursedesk" && !desk) desk = o;
+      if (o->type == "bed") for (auto& q : S->people) if (q->useObj == o->id) { beds.push_back(o); break; }
+    }
+    int ph = fl(S->day * DAY / 6 + r.id);
+    if (!beds.empty() && ph % 2) {
+      OP o = beds[(ph >> 1) % beds.size()]; auto [fw, fh] = foot(*o);
+      Spot b; b.x = o->i + (o->turn ? fw + 0.5 : 0.5); b.y = o->j + (o->turn ? 0.5 : fh + 0.5); b.pose = "stand"; b.obj = o->id; b.hasFace = true; b.face = {o->i + fw / 2.0, o->j + fh / 2.0}; return b;
+    }
+    if (desk) { Spot b = *spot(*desk, 's'); b.obj = desk->id; return b; }
+  }
+  // no customer at the counter: the cook goes and stirs the soup
+  if (r.type == "canteen" && r.queue.empty() && !r.patient)
+    for (auto& o : roomObjs(r)) if (o->type == "range") { Spot b = *spot(*o, 's'); b.obj = o->id; b.hasFace = true; b.face = {o->i + 0.5, o->j + 0.5}; return b; }
+  // the teacher writes something on the board and turns round to explain it
+  if (r.type == "training" && m) {
+    Spot b = *spot(*m, 's'); b.obj = m->id; auto [fw, fh] = foot(*m); int dx = m->turn ? 1 : 0; b.hasFace = true;
+    b.face = fl(S->day * DAY / 4) % 2 ? Pt{m->i + fw / 2.0, m->j + fh / 2.0} : Pt{b.x + dx, b.y + 1 - dx};
+    if (p.state == "duty") face(p, b.face.x, b.face.y);
+    return b;
+  }
+  if (r.staff2 == p.id && m && m->def().s2.has) { Spot b = *spot(*m, '2'); b.obj = m->id; return b; }
+  auto s = m ? spot(*m, 's') : std::nullopt;
   if (s) { s->obj = m->id; return *s; }
   for (auto& a : roomObjs(r)) if (a->def().s.has) { Spot s2 = *spot(*a, 's'); s2.obj = a->id; return s2; }
   Spot d; d.x = r.door.i + 0.5; d.y = r.door.j + 0.5; d.pose = "stand"; return d;
@@ -1203,7 +1206,7 @@ static void faceJob(Person& p, const RP& r, const OP& desk) {
 }
 void unassign(Person& p) {
   if (!p.job) return;
-  RP r = roomById(p.job); if (r && r->staff == p.id) r->staff = 0;
+  RP r = roomById(p.job); if (r && r->staff == p.id) r->staff = 0; if (r && r->staff2 == p.id) r->staff2 = 0;
   OP o = objById(p.job); if (o && o->staff == p.id) o->staff = 0;
   p.job = 0; p.path = false; p.pose.clear();
 }
@@ -1224,6 +1227,48 @@ static std::optional<std::array<int, 2>> randomCorridor(const Person& p) {
   }
   return std::nullopt;
 }
+// give up the seat or the place in the staff room
+static void dropRest(Person& p) { if (p.restAt) { auto it = S->seatTaken.find(p.restAt->k); if (it != S->seatTaken.end() && it->second == p.id) S->seatTaken.erase(it); } p.restAt.reset(); }
+/* ---------- the training room: a consultant teaches, everybody else listens ---------- */
+static void learned(Person& p, const std::string& how) {
+  if (p.course == "psych") { p.psych = true; p.wage += 150; news(p.name + " " + how + " – a fully trained psychiatrist now.", "good"); }
+  else if (p.course == "surgeon") { p.surgeon = true; p.wage += 200; news(p.name + " " + how + " – a surgeon with a steady hand now.", "good"); }
+  else { p.skill = std::min(5, p.skill + 1); p.wage = std::round(p.wage * 1.12 / 10) * 10; news(p.name + " " + how + " – now " + rank(p) + ", skill " + std::to_string(p.skill) + " of 5.", "good"); }
+  p.course.clear();
+}
+static OP freeDesk(int* count = nullptr) {
+  OP first;
+  for (auto& r : roomsOf("training")) for (auto& o : roomObjs(*r)) if (o->type == "schoolchair") {
+    bool used = false; for (auto& q : S->people) if (q->state == "class" && q->classObj == o->id) used = true;
+    if (used) continue;
+    if (!first) first = o;
+    if (count) ++*count;
+  }
+  return first;
+}
+int freeDesks() { int n = 0; freeDesk(&n); return n; }
+bool canClass(const Person& p, const std::string& kind) { return canCourse(p, kind) && p.state != "class" && hasRoom("training"); }
+bool sendClass(Person& p, const std::string& kind) {
+  OP o = freeDesk(); if (!o || !canClass(p, kind)) return false;
+  unassign(p); dropRest(p); p.state = "class"; p.course = kind; p.learn = 0; p.classObj = o->id; p.path = false; p.pose.clear(); p.task.reset();
+  return true;
+}
+void leaveClass(Person& p) { p.state = "idle"; p.classObj = 0; p.pose.clear(); p.path = false; p.course.clear(); }
+static void classUpdate(Person& p, double dt) {
+  OP o = objById(p.classObj); RP r = o ? roomById(o->room) : nullptr;
+  if (!o || !r) { leaveClass(p); return; }
+  if (p.pose != "sit") {
+    Seat q = seats(*o)[0]; Pt f = seatFront(*o, q.x, q.y);
+    if (!p.path) goTo(p, f.x, f.y);
+    if (stepWalk(p, dt)) { p.pose = "sit"; p.back = false; p.flip = o->turn; }
+    return;
+  }
+  PP t = personById(r->staff);
+  p.fatigue = std::max(0.0, p.fatigue - dt * 0.004);
+  if (!t || t->state != "duty") return;
+  p.learn += dt / DAY * (1 + 0.1 * perk(r, "smart")) / (p.course == "skill" ? 9 : 13);
+  if (p.learn >= 1) { learned(p, "has finished the class"); p.morale = std::min(1.0, p.morale + 0.1); leaveClass(p); }
+}
 static void research(Person& p, const RP& r, double dt);
 static void handyUpdate(Person& p, double dt);
 static void staffUpdate(Person& p, double dt) {
@@ -1232,6 +1277,7 @@ static void staffUpdate(Person& p, double dt) {
     if (stepWalk(p, dt) || (fl(p.x) == S->exit.i && fl(p.y) == S->exit.j)) p.gone = true;
     return;
   }
+  if (p.state == "class") { classUpdate(p, dt); return; }
   // tired: off to the staff room (not in the middle of a treatment)
   bool busy = false;
   if (p.job) { RP r = roomById(p.job); if (r && r->patient) { PP q = personById(r->patient); busy = q && q->state == "inRoom"; } }
@@ -1240,23 +1286,28 @@ static void staffUpdate(Person& p, double dt) {
     if (!p.away) { if (!p.path) goTo(p, S->exit.i + 0.5, S->exit.j + 0.5); if (stepWalk(p, dt) || (fl(p.x) == S->exit.i && fl(p.y) == S->exit.j)) { p.away = true; p.path = false; } return; }
     if (S->day >= p.courseUntil) {
       p.away = false; p.state = "idle"; p.x = S->spawn.i + 0.5; p.y = S->spawn.j + 0.5; p.fatigue = 0; p.morale = std::min(1.0, (p.morale ? p.morale : 0.7) + 0.2);
-      if (p.course == "psych") { p.psych = true; news(p.name + " is back from the course – a fully trained psychiatrist now.", "good"); }
-      else { p.skill = std::min(5, p.skill + 1); p.wage = std::round(p.wage * 1.12 / 10) * 10; news(p.name + " is back from the course – now " + rank(p) + ", skill " + std::to_string(p.skill) + " of 5.", "good"); }
+      learned(p, "is back from the course");
     }
     return;
   }
-  if (p.state != "rest" && p.fatigue > 1 - S->policy.rest && hasRoom("staff") && !busy && !p.task) {
+  if (p.state != "rest" && p.fatigue > 1 - S->policy.rest && (hasRoom("staff") || hasRoom("canteen")) && !busy && !p.task) {
     unassign(p); p.state = "rest"; p.restAt.reset();
   }
   if (p.state == "rest") {
-    auto srs = roomsOf("staff");
-    if (srs.empty()) { p.state = "idle"; return; }
-    RP sr = srs[0];
+    // the staff room, or a table in the cafeteria when that is full (or there is none)
+    auto srs = roomsOf("staff"); for (auto& q : roomsOf("canteen")) srs.push_back(q);
+    if (srs.empty()) { dropRest(p); p.pose.clear(); p.state = "idle"; return; }
+    if (p.restAt && !roomById(p.restAt->r)) { dropRest(p); p.path = false; }
+    RP sr = p.restAt ? roomById(p.restAt->r) : srs[0];
     if (!p.restAt) {
       std::set<std::string> taken;
       for (auto& q : S->people) if (q.get() != &p && q->state == "rest" && q->restAt) taken.insert(q->restAt->k);
       bool found = false;
-      for (auto& o : roomObjs(*sr)) { for (auto& s : seats(*o)) { std::string k = std::to_string(o->id) + ":" + std::to_string(s.n); if (!taken.count(k)) { p.restAt = RestAt{s.x, s.y, k, true, o->turn}; found = true; break; } } if (found) break; }
+      for (auto& q : srs) { for (auto& o : roomObjs(*q)) { for (auto& s : seats(*o)) {
+        std::string k = std::to_string(o->id) + ":" + std::to_string(s.n); auto it = S->seatTaken.find(k);
+        if (taken.count(k) || (it != S->seatTaken.end() && it->second)) continue;
+        sr = q; p.restAt = RestAt{s.x, s.y, k, true, o->turn, q->id}; if (q->type == "canteen") { S->seatTaken[k] = p.id; p.meal = randi(0, 2); } found = true; break;
+      } if (found) break; } if (found) break; }
       if (!found) {
         // no seat left: stand somewhere free in the room, not on top of somebody else
         std::set<std::string> taken2;
@@ -1270,17 +1321,17 @@ static void staffUpdate(Person& p, double dt) {
           free2.push_back({i, j});
         }
         std::array<int, 2> t = !free2.empty() ? pick(free2) : std::array<int, 2>{sr->door.i, sr->door.j};
-        p.restAt = RestAt{t[0] + 0.5 + rand2(-0.15, 0.15), t[1] + 0.5 + rand2(-0.15, 0.15), "floor" + std::to_string(p.id), false, false};
+        p.restAt = RestAt{t[0] + 0.5 + rand2(-0.15, 0.15), t[1] + 0.5 + rand2(-0.15, 0.15), "floor" + std::to_string(p.id), false, false, sr->id};
       }
       if (p.restAt->sit) {
-        OP sofa2 = objById(std::atoi(p.restAt->k.c_str())); auto [fw, fh] = foot(*sofa2);
-        goTo(p, sofa2->turn ? sofa2->i + fw + 0.5 : p.restAt->x, sofa2->turn ? p.restAt->y : sofa2->j + fh + 0.5);
+        Pt f = seatFront(*objById(std::atoi(p.restAt->k.c_str())), p.restAt->x, p.restAt->y); goTo(p, f.x, f.y);
       } else goTo(p, p.restAt->x, p.restAt->y);
     }
     if (p.path) { stepWalk(p, dt); p.pose.clear(); return; }
+    if (p.restAt->sit && !objById(std::atoi(p.restAt->k.c_str()))) { dropRest(p); p.pose.clear(); return; }
     if (p.restAt->sit) { p.pose = "sit"; p.back = false; p.flip = p.restAt->turn; }
-    p.fatigue = std::max(0.0, p.fatigue - dt * 0.06 * (1 + 0.35 * perk(sr, "perk") + 0.15 * perk(sr, "cosy")));
-    if (p.fatigue < 0.05) { p.state = "idle"; p.restAt.reset(); p.pose.clear(); }
+    p.fatigue = std::max(0.0, p.fatigue - dt * 0.06 * (1 + 0.35 * perk(sr, "perk") + 0.15 * perk(sr, "cosy") + (sr->type == "canteen" ? 0.3 : 0)));
+    if (p.fatigue < 0.05) { p.state = "idle"; dropRest(p); p.pose.clear(); }
     return;
   }
   if (p.role == "handyman") { handyUpdate(p, dt); return; }
@@ -1288,11 +1339,11 @@ static void staffUpdate(Person& p, double dt) {
   if (p.job) {
     RP r = p.role == "receptionist" ? nullptr : roomById(p.job); OP desk = p.role == "receptionist" ? objById(p.job) : nullptr;
     if (!r && !desk) { p.job = 0; p.state = "idle"; return; }
-    Spot sp = desk ? *spot(*desk, 's') : staffSpot(*r);
+    Spot sp = desk ? *spot(*desk, 's') : staffSpot(*r, p);
     if (p.state != "duty") {
       if (!p.path) { goTo(p, sp.x, sp.y); p.state = "toJob"; }
       if (stepWalk(p, dt)) {
-        p.state = "duty"; p.pose = sp.pose == "sit" ? "sit" : ""; p.sitObj = sp.pose == "sit" ? (desk ? desk->id : sp.obj) : 0; faceJob(p, r, desk);
+        p.state = "duty"; p.pose = sp.pose == "sit" ? "sit" : ""; p.sitObj = sp.pose == "sit" ? (desk ? desk->id : sp.obj) : 0; if (sp.hasFace) face(p, sp.face.x, sp.face.y); else faceJob(p, r, desk);
         if (p.sitObj) { OP so = objById(p.sitObj); if (so) { p.back = false; p.flip = so->turn; } }
       } else p.pose.clear();
     } else {
@@ -1310,49 +1361,65 @@ static void staffUpdate(Person& p, double dt) {
 }
 // every second: free staff take free jobs
 static void assignJobs() {
-  auto freeOf = [](const std::string& role, bool psych) {
+  auto freeOf = [](const std::string& role, const RoomDef* def) {
     std::vector<PP> out;
-    for (auto& q : S->people) if (q->kind == "staff" && q->role == role && !q->job && q->state != "rest" && q->state != "leave" && q->state != "course" && (!psych || q->psych) && q->fatigue < 1 - S->policy.rest) out.push_back(q);
+    for (auto& q : S->people) if (q->kind == "staff" && q->role == role && !q->job && q->state != "rest" && q->state != "leave" && q->state != "course" && q->state != "class" && (!def || fitFor(*def, *q)) && q->fatigue < 1 - S->policy.rest) out.push_back(q);
     return out;
   };
-  static const std::vector<std::string> order = {"gp", "pharmacy", "psych", "sunlamp", "shrinker", "scope", "exam", "research"};
+  static const std::vector<std::string> order = {"gp", "pharmacy", "theatre", "ward", "psych", "sunlamp", "shrinker", "toaster", "spa", "washer", "magnet", "painter", "scope", "xray", "cardio", "exam", "canteen", "training", "research"};
   auto ord = [](const std::string& t) { auto it = std::find(order.begin(), order.end(), t); return it == order.end() ? -1 : (int)(it - order.begin()); };
+  // the theatre and the training room let their people go when nothing is left to do
+  for (auto& r : S->rooms) if ((r->type == "theatre" || r->type == "training") && (r->staff || r->staff2)) {
+    if (wantsStaff(*r)) { r->idle = 0; continue; }
+    if ((r->idle += 0.5) > 6) { r->idle = 0; for (int id : {r->staff, r->staff2}) if (PP q = personById(id)) { unassign(*q); q->state = "idle"; } r->staff = r->staff2 = 0; }
+  }
+  auto open = [](const Room& r) { const RoomDef& d = r.def(); return (d.staffN == 2 ? !r.staff || !r.staff2 : !r.staff) && !r.building && !d.staff.empty() && wantsStaff(r); };
   std::vector<RP> rooms;
-  for (auto& r : S->rooms) if (!r->def().staff.empty() && !r->staff && !r->building) rooms.push_back(r);
+  for (auto& r : S->rooms) if (open(*r)) rooms.push_back(r);
   std::stable_sort(rooms.begin(), rooms.end(), [&](const RP& a, const RP& b) {
     int ra = a->type == "research", rb = b->type == "research";
     if (ra != rb) return ra < rb;
+    bool sa = special(a->def()), sb = special(b->def()); if (sa != sb) return sa;
     if (a->queue.size() != b->queue.size()) return a->queue.size() > b->queue.size();
     return ord(a->type) < ord(b->type);
   });
-  for (auto& r : rooms) {
+  for (auto& r : rooms) for (int n = 0; n < r->def().staffN; n++) {
     const RoomDef& def = r->def();
-    auto cands = freeOf(def.staff, def.psych);
-    // keep the psychiatrists for psychiatry if a psychiatry room is waiting
-    bool psychWaits = false; for (auto& q : S->rooms) if (q->type == "psych" && !q->staff) psychWaits = true;
-    if (!def.psych && def.staff == "doctor" && psychWaits) { std::vector<PP> non; for (auto& q : cands) if (!q->psych) non.push_back(q); if (!non.empty()) cands = non; }
-    if (cands.empty()) continue;
+    if (r->staff && (def.staffN != 2 || r->staff2)) break;
+    auto cands = freeOf(def.staff, &def);
+    // keep the specialists for the rooms that need them, as long as such a room is waiting
+    if (!special(def) && def.staff == "doctor") {
+      std::vector<PP> non; bool wait = false;
+      for (auto& w : S->rooms) if (special(w->def()) && open(*w)) wait = true;
+      if (wait) for (auto& q : cands) { bool f = false; for (auto& w : S->rooms) if (special(w->def()) && open(*w) && fitFor(w->def(), *q)) f = true; if (!f) non.push_back(q); }
+      if (!non.empty()) cands = non;
+    }
+    if (cands.empty()) break;
     std::stable_sort(cands.begin(), cands.end(), [&](const PP& a, const PP& b) { return dist(*a, r->door.i, r->door.j) < dist(*b, r->door.i, r->door.j); });
-    PP s = cands[0]; s->job = r->id; s->state = "toJob"; s->path = false; r->staff = s->id;
+    PP s = cands[0]; s->job = r->id; s->state = "toJob"; s->path = false; if (r->staff) r->staff2 = s->id; else r->staff = s->id;
   }
   for (auto& desk : S->objs) if (desk->type == "reception" && !desk->staff) {
-    auto c = freeOf("receptionist", false); if (c.empty()) continue;
+    auto c = freeOf("receptionist", nullptr); if (c.empty()) continue;
     c[0]->job = desk->id; c[0]->state = "toJob"; c[0]->path = false; desk->staff = c[0]->id;
   }
-  // a psychiatrist in an ordinary room moves on when the psychiatry is empty
-  for (auto& r : S->rooms) if (r->type == "psych" && !r->staff && !r->building) {
+  // a specialist in an ordinary room moves on when the special room is empty
+  for (auto& r : S->rooms) if (special(r->def()) && open(*r)) {
+    PP s; int surgeons = 0;
     for (auto& q : S->people) {
+      if (q->surgeon && q->state != "leave") surgeons++;
       RP j = q->job ? roomById(q->job) : nullptr;
-      if (q->kind == "staff" && q->psych && j && j->type != "psych" && !j->patient) { unassign(*q); break; }
+      if (!s && q->kind == "staff" && q->role == "doctor" && fitFor(r->def(), *q) && j && !special(j->def()) && !j->patient) s = q;
     }
+    if (s) unassign(*s); else if (r->type == "theatre" && !r->queue.empty() && surgeons < 2) pa("surgeons");
   }
 }
 // call the next patient into every room that is ready
 static void callPatients() {
   for (auto& r : S->rooms) {
     if (r->building || r->queue.empty() || !roomReady(*r)) continue;
-    if (r->type == "toilets") {
-      int cubes = 0; for (auto& o : roomObjs(*r)) if (o->type == "cubicle") cubes++;
+    const std::string& unit = r->def().multi;
+    if (!unit.empty()) {
+      int cubes = 0; for (auto& o : roomObjs(*r)) if (o->type == unit) cubes++;
       if ((int)r->users.size() >= cubes) continue;
       int pid = 0; for (int id : r->queue) { PP q = personById(id); if (q && !q->called && q->errand.empty()) { pid = id; break; } }
       if (!pid) continue;
@@ -1370,10 +1437,10 @@ static void handyUpdate(Person& p, double dt) {
     // the most urgent job nearby
     std::optional<Task> best; double bs = 1e9;
     for (auto& o : S->objs) {
-      if (o->def().machine && o->wear > 0.55) { double s = (o->broken ? 0 : 30) + dist(p, o->i, o->j) * 0.3; if (s < bs) { bs = s; best = Task{"fix", o->id}; } }
-      if (o->type == "plant" && o->water < 0.35) { double s = 40 + dist(p, o->i, o->j) * 0.3; if (s < bs) { bs = s; best = Task{"water", o->id}; } }
+      if (o->def().machine && (o->wear > 0.55 || o->call)) { double s = (o->call ? -200 : o->broken ? 0 : 30) - (p.focus == "fix" ? 60 : 0) + dist(p, o->i, o->j) * 0.3; if (s < bs) { bs = s; best = Task{"fix", o->id}; } }
+      if (o->type == "plant" && o->water < 0.35) { double s = 40 - (p.focus == "water" ? 60 : 0) + dist(p, o->i, o->j) * 0.3; if (s < bs) { bs = s; best = Task{"water", o->id}; } }
     }
-    for (auto& l : S->litter) { double s = 25 + dist(p, fl(l.i), fl(l.j)) * 0.3; if (s < bs) { bs = s; best = Task{"litter", l.id}; } }
+    for (auto& l : S->litter) { double s = 25 - (p.focus == "litter" ? 60 : 0) + dist(p, fl(l.i), fl(l.j)) * 0.3; if (s < bs) { bs = s; best = Task{"litter", l.id}; } }
     if (best) {
       bool other = false; for (auto& q : S->people) if (q.get() != &p && q->task && q->task->id == best->id) other = true;
       if (!other) { p.task = best; p.path = false; p.t = 0; }
@@ -1391,7 +1458,7 @@ static void handyUpdate(Person& p, double dt) {
       if (!p.path && !p.working) {
         // a free tile next to the piece, not where the doctor or the patient belong
         auto [fw, fh] = foot(*o); std::set<std::string> sp;
-        for (char w : {'s', 'p'}) { auto q = spot(*o, w); if (q) sp.insert(std::to_string(fl(q->x)) + "," + std::to_string(fl(q->y))); }
+        for (char w : {'s', 'p', '2'}) { auto q = spot(*o, w); if (q) sp.insert(std::to_string(fl(q->x)) + "," + std::to_string(fl(q->y))); }
         std::optional<std::array<int, 2>> bt; double bd = 1e9;
         for (int j = o->j - 1; j <= o->j + fh; j++) for (int i = o->i - 1; i <= o->i + fw; i++) {
           bool inside = i >= o->i && i < o->i + fw && j >= o->j && j < o->j + fh, corner = (i < o->i || i >= o->i + fw) && (j < o->j || j >= o->j + fh);
@@ -1411,7 +1478,7 @@ static void handyUpdate(Person& p, double dt) {
       else {
         OP o = objById(t.id);
         if (o) {
-          if (t.kind == "fix") { o->wear = 0; if (o->broken) { RP r = roomById(o->room); news("The " + (r ? r->def().name : o->def().name) + " is working again.", "good"); } o->broken = false; }
+          if (t.kind == "fix") { o->wear = 0; o->call = false; if (o->broken) { RP r = roomById(o->room); news("The " + (r ? r->def().name : o->def().name) + " is working again.", "good"); } o->broken = false; }
           else o->water = 1;
         }
       }
@@ -1428,14 +1495,14 @@ static void handyUpdate(Person& p, double dt) {
 std::string rank(const Person& p) { return p.role != "doctor" ? STAFF.at(p.role).name : p.skill >= 5 ? "Consultant" : p.skill >= 3 ? "Doctor" : "Junior Doctor"; }
 double borrow(double v) { double room = level().loanMax - S->loan; v = std::min(v, room); if (v <= 0) return 0; S->loan += v; earn(v, "loan"); return v; }
 double repay(double v) { v = std::min({v, S->loan, std::max(0.0, S->money)}); if (v <= 0) return 0; S->loan -= v; pay(v, "repay"); return v; }
-double courseCost(const Person& p, const std::string& kind) { return kind == "psych" ? 2500 : 600 * p.skill; }
+double courseCost(const Person& p, const std::string& kind) { return kind == "psych" ? 2500 : kind == "surgeon" ? 3000 : 600 * p.skill; }
 bool canCourse(const Person& p, const std::string& kind) {
-  return (p.role == "doctor" || p.role == "nurse") && p.state != "course" && !p.fired && (kind == "psych" ? p.role == "doctor" && !p.psych && p.skill >= 3 : p.skill < 5);
+  return (p.role == "doctor" || p.role == "nurse") && p.state != "course" && !p.fired && (kind == "psych" ? p.role == "doctor" && !p.psych && p.skill >= 3 : kind == "surgeon" ? p.role == "doctor" && !p.surgeon && p.skill >= 3 : p.skill < 5);
 }
 bool sendCourse(Person& p, const std::string& kind) {
   if (!canCourse(p, kind)) return false;
   pay(courseCost(p, kind), "training");
-  unassign(p); p.state = "course"; p.course = kind; p.courseUntil = S->day + (kind == "psych" ? 12 : 8); p.path = false; p.pose.clear(); p.restAt.reset();
+  unassign(p); dropRest(p); p.classObj = 0; p.state = "course"; p.course = kind; p.courseUntil = S->day + (kind == "skill" ? 8 : 12); p.path = false; p.pose.clear();
   return true;
 }
 
@@ -1459,7 +1526,7 @@ static void research(Person& p, const RP& r, double dt) {
 }
 
 /* ---------- staff morale and pay rises ---------- */
-static double fairWage(const Person& p) { const StaffDef& d = STAFF.at(p.role); return d.wage[0] + (d.wage[1] - d.wage[0]) * ((p.skill - 1) / 4.0) + (p.psych ? 250 : 0); }
+static double fairWage(const Person& p) { const StaffDef& d = STAFF.at(p.role); return d.wage[0] + (d.wage[1] - d.wage[0]) * ((p.skill - 1) / 4.0) + (p.psych ? 150 : 0) + (p.surgeon ? 150 : 0); }
 static void morale() {
   bool rest = hasRoom("staff");
   for (auto& p : std::vector<PP>(S->people)) {
@@ -1518,7 +1585,7 @@ static bool due(const std::string& kind, double first) {
 // emergencies: a group of patients with one known ailment, a time limit and a bonus
 static void offerEmergency() {
   auto ks = knownDiseases(); std::vector<std::string> ok;
-  for (auto& k : ks) if (hasRoom(DIS.at(k).cure)) ok.push_back(k);
+  for (auto& k : ks) if (hasRoom(DIS.at(k).cure) && (!DIS.at(k).op || hasRoom("ward"))) ok.push_back(k);
   if (ks.empty()) return;
   std::string dk = pick(!ok.empty() ? ok : ks);
   const Disease& d = DIS.at(dk);
@@ -1535,7 +1602,8 @@ static void startEmergency(const Fax& f) {
     spawnPatient(f.dis);
     Person& p = *S->people.back();
     p.emergency = true; p.cert = 1; p.known = true; p.x = S->ent.i + 0.5 + rand2(-0.4, 0.4); p.y = S->bld.j1 + 0.6 + k * 0.3;
-    if (!joinQueue(p, DIS.at(f.dis).cure, true)) { p.state = "needRoom"; p.need = DIS.at(f.dis).cure; p.needSince = S->day; }
+    std::string to = cureRoom(p);
+    if (!joinQueue(p, to, true)) { p.state = "needRoom"; p.need = to; p.needSince = S->day; }
   }
   news("The emergency patients are here: " + std::to_string(f.n) + " cases of " + DIS.at(f.dis).name + ".", "need");
 }
@@ -1549,7 +1617,7 @@ static void endEmergency() {
 static void startVip() {
   std::string name = pick(VIPS);
   auto p = std::make_shared<Person>();
-  p->id = S->nextId++; p->kind = "vip"; p->name = name; p->spr = pick(std::vector<std::string>{"pat9", "pat6", "pat2"});
+  p->id = S->nextId++; p->kind = "vip"; p->name = name; p->spr = pick(std::vector<std::string>{"pat9", "pat6", "pat2", "pat14", "pat10"});
   p->x = S->spawn.i + 0.5; p->y = S->spawn.j + 0.5; p->state = "visit"; p->speed = 1.5;
   std::vector<RP> rs; for (auto& r : S->rooms) if (!r->building) rs.push_back(r);
   for (size_t k = rs.size(); k > 1; k--) std::swap(rs[k - 1], rs[(size_t)std::floor(rnd() * k) % k]);
@@ -1559,9 +1627,9 @@ static void startVip() {
   news(name + " has come to look round the hospital. Make a good impression!", "need"); pa("vip");
 }
 static void vipVerdict(Person& p) {
-  auto& v = p.vseen; int plants = 0, wilted = 0, benches = 0;
-  for (auto& o : S->objs) { if (o->type == "plant") { plants++; if (o->water < 0.3) wilted++; } if (o->type == "bench") benches++; }
-  double sc = 52 + v.rooms * 2 + v.looks * 2 + v.mood * 4 - v.litter * 3 - v.broken * 10 - v.queue * 2 - wilted * 4 + std::min(8, plants) + std::min(6, benches);
+  auto& v = p.vseen; int plants = 0, wilted = 0, benches = 0, statues = 0;
+  for (auto& o : S->objs) { if (o->type == "plant") { plants++; if (o->water < 0.3) wilted++; } if (o->type == "bench") benches++; if (o->type == "statue") statues++; }
+  double sc = 52 + v.rooms * 2 + v.looks * 2 + v.mood * 4 - v.litter * 3 - v.broken * 10 - v.queue * 2 - wilted * 4 + std::min(8, plants) + std::min(6, benches) + std::min(8, statues * 4) - (int)S->mice.size() * 3;
   sc = std::round(clampd(sc, 0, 100));
   std::string name = p.name; S->vip.reset();
   std::string text, scs = std::to_string((int)sc);
@@ -1620,7 +1688,7 @@ static void spread(double dt) {
     if (p->state == "inRoom") continue;
     for (auto& q : S->people) {
       if (q->kind != "patient" || q->infected || q->emergency || q->state == "home" || q->state == "inRoom" || q->cured) continue;
-      if (std::fabs(q->x - p->x) + std::fabs(q->y - p->y) > 1.8 || rnd() > 0.08) continue;
+      if (std::fabs(q->x - p->x) + std::fabs(q->y - p->y) > 1.8 || rnd() > (near(*q, "gel") ? 0.02 : 0.08)) continue;
       if (q->disease != S->epi->dis) { leaveQueueSafe(*q); q->disease = S->epi->dis; q->cert *= 0.5; q->known = false; }
       q->infected = true;
     }
@@ -1649,7 +1717,7 @@ static void quake() {
           leaveQueue(*p); if (p->kind == "patient" && p->state != "home") p->state = "decide";
         }
         r->patient = 0; r->users.clear();
-        if (r->staff) { PP st = personById(r->staff); if (st) unassign(*st); }
+        for (int id : {r->staff, r->staff2}) if (PP st = personById(id)) unassign(*st);
       }
       pay(std::round(ROOMS.at(r ? r->type : "scope").cost * 0.35), "build"); repAdd(-15);
       news("The " + o->def().name + " exploded! The room needs a new one (furnish it again).", "bad");
@@ -1697,6 +1765,51 @@ Hosp* newGame(int lv, const std::string& diff, const Level* custom) {
 
 static void checkGoals();
 static void newMonth();
+/* ---------- mice: where nobody cleans up, somebody moves in ---------- */
+static void mice() {
+  auto& M = S->mice;
+  if (S->litter.size() > 4 && M.size() < std::min(5.0, S->litter.size() / 4.0) && rnd() < 0.03) {
+    const Litter& l = S->litter[randi(0, (int)S->litter.size() - 1)]; M.push_back({S->nextId++, l.i, l.j, l.i, l.j});
+    if (M.size() == 1) news("A mouse! Somebody should sweep the corridors. (Click it to catch it.)", "bad");
+  }
+  if (S->litter.empty() && !M.empty() && rnd() < 0.05) M.erase(M.begin());
+}
+static void miceUpdate(double dt) {
+  for (auto& m : S->mice) {
+    m.t -= dt;
+    double dx = m.tx - m.x, dy = m.ty - m.y, l = std::hypot(dx, dy), st = dt * 3.2;
+    if (l > st) { m.x += dx / l * st; m.y += dy / l * st; m.run = true; m.dx = dx; m.dy = dy; continue; }
+    m.x = m.tx; m.y = m.ty; m.run = false;
+    if (m.t > 0) continue;
+    // on to a neighbouring tile that is free
+    int i = fl(m.x), j = fl(m.y); const int* d = DIRS[randi(0, 3)]; m.t = rnd() < 0.4 ? 0.6 + rnd() * 2 : 0;
+    if (canStep(i, j, d[0], d[1]) && S->inside[idx(i + d[0], j + d[1])] && !S->block[idx(i + d[0], j + d[1])]) { m.tx = i + d[0] + rand2(0.2, 0.8); m.ty = j + d[1] + rand2(0.2, 0.8); }
+    else m.t = 0.1;
+  }
+}
+void catchMouse(int id) {
+  for (size_t n = 0; n < S->mice.size(); n++) if (S->mice[n].id == id) { fxText(S->mice[n].x, S->mice[n].y, "+$10", "#9fe08a"); S->mice.erase(S->mice.begin() + n); S->stats.mice++; earn(10, "bonus"); return; }
+}
+/* ---------- once a year: the awards ---------- */
+static void awards() {
+  auto& st = S->stats; auto& last = S->awardStats; int cured = st.cured - last[0], failed = st.failed - last[1], left = st.left - last[2], collapsed = st.collapsed - last[3];
+  last = {st.cured, st.failed, st.left, st.collapsed};
+  std::string list; auto say = [&](const std::string& t) { list += (list.empty() ? "" : "; ") + t; };
+  auto give = [&](const std::string& name, double v, double rp) { say(name + " ($" + money(v) + ")"); earn(v, "bonus"); repAdd(rp); };
+  double rate = cured / (double)std::max(1, cured + failed + left);
+  if (cured >= 100) give("Busiest Bandagers: " + std::to_string(cured) + " patients cured", 5000, 10);
+  if (rate > 0.85) give("The Golden Thermometer for the best cure rate", 6000, 15);
+  if (collapsed == 0) give("Nobody Fell Over medal", 3000, 10);
+  int plants = 0; for (auto& o : S->objs) if (o->type == "plant" && o->water > 0.3) plants++;
+  if (plants >= 12) give("Greenest Corridor", 2000, 5);
+  if (S->litter.size() < 3 && S->mice.empty()) give("Shiniest Floor", 2000, 5);
+  int team = 0; double mor = 0; for (auto& q : S->people) if (q->kind == "staff" && q->state != "leave") { team++; mor += q->morale; }
+  if (team >= 8 && mor / team > 0.7) give("Happiest Tea Breaks", 2500, 5);
+  if (collapsed > 8) { say("The Wooden Stretcher for the most collapsed patients"); repAdd(-15); }
+  Fax f; f.kind = "info"; f.title = "THE AWARDS OF THE YEAR"; f.yes = "Thank you!";
+  f.text = !list.empty() ? "The county looks back on a year at your hospital. " + list + "." : "The county looks back on a year at your hospital – and politely looks away again. No awards this time.";
+  fax(f); pa("award");
+}
 static void newDay() {
   int d = fl(S->day);
   // wages and upkeep are paid daily, the report comes monthly
@@ -1705,6 +1818,9 @@ static void newDay() {
   // heating in winter, interest on the loan
   if (winter()) { int n = 0; for (auto& o : S->objs) if (o->type == "radiator") n++; pay(n * 15 / MONTH, "heating"); }
   if (S->loan > 0) pay(S->loan * 0.012 / MONTH, "interest");
+  // new applicants every ten days, as long as there is a free chair in the waiting room
+  if (d % 10 == 0 && d % (int)MONTH) for (auto& [r, q] : STAFF) { auto& l = S->cands[r]; for (auto& c : candidates(r)) if (l.size() < 3) l.push_back(c); }
+  { int st = 0; for (auto& o : S->objs) if (o->type == "statue") st++; if (st) repAdd(0.12 * std::min(2, st)); }
   morale();
   events();
   checkGoals();
@@ -1716,6 +1832,7 @@ static void newMonth() {
   S->month = MonthBook();
   for (auto& [r, d] : STAFF) S->cands[r] = candidates(r);
   if (level().events.demands) demands();
+  if (S->history.size() % 12 == 0) awards();
   if (onMonth) onMonth(S->history.back());
   const Level& L = level();
   if (L.months && (int)S->history.size() >= L.months && !S->won && !S->endless) { S->lost = true; S->lostWhy = "The year is over and the goals were not reached."; if (onEnd) onEnd(false); }
@@ -1758,6 +1875,7 @@ void update(double dt) {
     PP p = S->people[n];
     if (p->kind == "patient") patientUpdate(*p, dt); else if (p->kind == "vip") vipUpdate(*p, dt); else staffUpdate(*p, dt);
   }
+  if (!S->mice.empty()) miceUpdate(dt);
   if (S->epi) spread(dt);
   bool anyGone = false; for (auto& p : S->people) if (p->gone) anyGone = true;
   if (anyGone) {
@@ -1776,6 +1894,7 @@ void update(double dt) {
     }
     if (gpWait && !doctor) pa("needGP");
     if (S->litter.size() > 6) pa("litter");
+    mice();
   }
   for (auto& n : S->news) n.t += dt;
   if (fl(S->day) != before) newDay();
@@ -1809,6 +1928,12 @@ std::string serialize() {
                  std::to_string(S->won) + " " + std::to_string(S->lost) + " " + std::to_string(S->endless) + " " + num(S->charge) + " " + num(S->policy.guess) + " " + num(S->policy.rest) + " " + num(S->loan) + " " +
                  std::to_string(S->cam.i) + " " + std::to_string(S->cam.j) + " " + std::to_string(S->stepsDone));
   L("lostWhy", esc(S->lostWhy));
+  { const auto& b = S->bld; L("mapdef", std::to_string(S->W) + " " + std::to_string(S->H) + " " + std::to_string(b.i0) + " " + std::to_string(b.j0) + " " + std::to_string(b.i1 - b.i0) + " " + std::to_string(b.j1 - b.j0) + " " + std::to_string(b.door)); }
+  L("extra", std::to_string(S->stats.mice) + " " + std::to_string(S->awardStats[0]) + " " + std::to_string(S->awardStats[1]) + " " + std::to_string(S->awardStats[2]) + " " + std::to_string(S->awardStats[3]));
+  if (S->custom) { std::string l; for (auto& k : S->custom->locked) l += k + " "; L("lockedRooms", l); }
+  for (auto& [k, v] : S->book) L("book", k + "|" + std::to_string(v[0]) + "|" + std::to_string(v[1]));
+  for (auto& [k, v] : S->prices) L("price", k + "|" + num(v));
+  for (auto& m : S->mice) L("mouse", std::to_string(m.id) + " " + num(m.x) + " " + num(m.y));
   auto& st = S->stats;
   L("stats", std::to_string(st.arrived) + " " + std::to_string(st.registered) + " " + std::to_string(st.cured) + " " + std::to_string(st.failed) + " " + std::to_string(st.left) + " " + std::to_string(st.collapsed));
   for (auto& [k, v] : st.why) L("why", esc(k) + "|" + std::to_string(v));
@@ -1833,13 +1958,13 @@ std::string serialize() {
   if (S->epi) L("epi", S->epi->dis + " " + num(S->epi->until) + " " + std::to_string(S->epi->cured) + " " + num(S->epi->fine) + " " + std::to_string(S->epi->declared));
   if (S->vip) L("vip", std::to_string(S->vip->id) + "|" + esc(S->vip->name));
   for (auto& f : S->fax) L("fax", f.kind + "|" + std::to_string(f.id) + "|" + num(f.ask) + "|" + f.dis + "|" + std::to_string(f.n) + "|" + num(f.days) + "|" + num(f.bonus) + "|" + num(f.fine) + "|" + esc(f.title) + "|" + esc(f.text) + "|" + esc(f.yes) + "|" + esc(f.no));
-  for (auto& [role, list] : S->cands) for (auto& c : list) L("cand", c.role + "|" + esc(c.name) + "|" + std::to_string(c.skill) + "|" + std::to_string(c.psych) + "|" + num(c.wage) + "|" + c.spr);
+  for (auto& [role, list] : S->cands) for (auto& c : list) L("cand", c.role + "|" + esc(c.name) + "|" + std::to_string(c.skill) + "|" + std::to_string(c.psych) + "|" + num(c.wage) + "|" + c.spr + "|" + std::to_string(c.surgeon));
   L("map", arr(S->room) + " " + arr(S->block));
   for (auto& r : S->rooms)
     L("room", std::to_string(r->id) + " " + r->type + " " + std::to_string(r->i0) + " " + std::to_string(r->j0) + " " + std::to_string(r->w) + " " + std::to_string(r->h) + " " + r->door.side + " " + std::to_string(r->door.i) + " " + std::to_string(r->door.j) + " " +
-              std::to_string(r->staff) + " " + std::to_string(r->patient) + " " + num(r->cost) + " " + num(r->made) + " " + std::to_string(r->building) + " " + ids(r->users) + " " + ids(r->queue));
+              std::to_string(r->staff) + " " + std::to_string(r->patient) + " " + num(r->cost) + " " + num(r->made) + " " + std::to_string(r->building) + " " + ids(r->users) + " " + ids(r->queue) + " " + std::to_string(r->staff2));
   for (auto& b : S->objs)
-    L("obj", std::to_string(b->id) + " " + b->type + " " + std::to_string(b->i) + " " + std::to_string(b->j) + " " + std::to_string(b->turn) + " " + std::to_string(b->room) + " " + num(b->wear) + " " + num(b->water) + " " + std::to_string(b->broken) + " " + std::to_string(b->extra) + " " + std::to_string(b->staff));
+    L("obj", std::to_string(b->id) + " " + b->type + " " + std::to_string(b->i) + " " + std::to_string(b->j) + " " + std::to_string(b->turn) + " " + std::to_string(b->room) + " " + num(b->wear) + " " + num(b->water) + " " + std::to_string(b->broken) + " " + std::to_string(b->extra) + " " + std::to_string(b->staff) + " " + std::to_string(b->uses) + " " + std::to_string(b->call));
   for (auto& l : S->litter) L("litter", num(l.i) + " " + num(l.j) + " " + std::to_string(l.id) + " " + num(l.rot) + " " + (l.kind.empty() ? "-" : l.kind));
   // people: the state that matters; walking goals and waiting places are found again after loading
   for (auto& p : S->people) {
@@ -1851,7 +1976,8 @@ std::string serialize() {
                     std::to_string(p->infected) + "|" + std::to_string(p->cured) + "|" + esc(p->why) + "|" + std::to_string(p->carried) + "|" + esc(p->role) + "|" + std::to_string(p->skill) + "|" + std::to_string(p->psych) + "|" + num(p->wage) + "|" +
                     std::to_string(p->job) + "|" + num(p->fatigue) + "|" + num(p->hired) + "|" + num(p->morale) + "|" + std::to_string(p->fired) + "|" + std::to_string(p->away) + "|" + esc(p->course) + "|" + num(p->courseUntil) + "|" + num(p->asked) + "|" +
                     esc(stops) + "|" + std::to_string(p->queueBack) + "|" + num(p->t) + "|" + esc(p->pose) + "|" + std::to_string(p->useObj) + "|" + num(p->speed) + "|" + std::to_string(p->flip) + "|" + std::to_string(p->back) + "|" +
-                    num(p->vseen.litter) + "|" + num(p->vseen.broken) + "|" + num(p->vseen.queue) + "|" + num(p->vseen.mood) + "|" + num(p->vseen.rooms) + "|" + num(p->vseen.looks) + "|" + std::to_string(p->atDesk) + "|" + std::to_string(p->regK));
+                    num(p->vseen.litter) + "|" + num(p->vseen.broken) + "|" + num(p->vseen.queue) + "|" + num(p->vseen.mood) + "|" + num(p->vseen.rooms) + "|" + num(p->vseen.looks) + "|" + std::to_string(p->atDesk) + "|" + std::to_string(p->regK) + "|" +
+                    num(p->hunger) + "|" + std::to_string(p->rested) + "|" + std::to_string(p->surgeon) + "|" + num(p->learn) + "|" + std::to_string(p->classObj) + "|" + esc(p->focus) + "|" + std::to_string(p->meal));
   }
   return o.str();
 }
@@ -1920,7 +2046,7 @@ bool load(const std::string& text) {
   initData();
   std::istringstream in(text); std::string line;
   Hosp h; bool okVersion = false; std::optional<Level> custom; int lockedN = 0;
-  std::vector<int16_t> room; std::vector<int32_t> block;
+  std::vector<int16_t> room; std::vector<int32_t> block; std::optional<MapDef> mapdef; std::vector<std::string> lockedRooms;
   auto rdIds = [](std::istream& s) { size_t n = 0; s >> n; std::vector<int> v(n); for (auto& x : v) s >> x; return v; };
   while (std::getline(in, line)) {
     size_t bar = line.find('|'); if (bar == std::string::npos) continue;
@@ -1935,7 +2061,6 @@ bool load(const std::string& text) {
       int bk, nw, dm;
       s >> c.map.W >> c.map.H >> c.map.b[0] >> c.map.b[1] >> c.map.b[2] >> c.map.b[3] >> c.map.door >> c.money >> c.rep >> c.crowd >> c.rate >> bk >> nw >> lockedN >> c.events.emergency >> c.events.vip >> c.events.epidemic >> c.events.quake >> dm;
       c.bankrupt = bk; c.noWinter = nw; c.events.demands = dm;
-      if (lockedN) c.locked = {"scope", "psych", "sunlamp", "shrinker"};
       std::string t; while (s >> t) { size_t e = t.find('='); if (e != std::string::npos) c.unlock.push_back({t.substr(0, e), std::atof(t.c_str() + e + 1)}); }
       c.intro = "Your own hospital, your own rules: no goals and no time limit. Build, experiment and see how big Bedside Manor can grow.";
       custom = c;
@@ -1944,6 +2069,12 @@ bool load(const std::string& text) {
       s >> h.money >> h.rep >> h.day >> h.nextId >> h.nextRoom >> h.spawnAcc >> h.secAcc >> won >> lost >> endless >> h.charge >> h.policy.guess >> h.policy.rest >> h.loan >> h.cam.i >> h.cam.j >> sd;
       h.won = won; h.lost = lost; h.endless = endless; h.stepsDone = sd;
     } else if (k == "lostWhy") h.lostWhy = unesc(v);
+    else if (k == "mapdef") { MapDef m; s >> m.W >> m.H >> m.b[0] >> m.b[1] >> m.b[2] >> m.b[3] >> m.door; mapdef = m; }
+    else if (k == "extra") s >> h.stats.mice >> h.awardStats[0] >> h.awardStats[1] >> h.awardStats[2] >> h.awardStats[3];
+    else if (k == "lockedRooms") { std::string t; while (s >> t) if (ROOMS.count(t)) lockedRooms.push_back(t); }
+    else if (k == "book" && f.size() >= 3) { if (DIS.count(f[0])) h.book[f[0]] = {std::atoi(f[1].c_str()), std::atoi(f[2].c_str())}; }
+    else if (k == "price" && f.size() >= 2) { if (DIS.count(f[0])) h.prices[f[0]] = std::atof(f[1].c_str()); }
+    else if (k == "mouse") { Mouse m{}; s >> m.id >> m.x >> m.y; m.tx = m.x; m.ty = m.y; m.dx = 1; h.mice.push_back(m); }
     else if (k == "stats") s >> h.stats.arrived >> h.stats.registered >> h.stats.cured >> h.stats.failed >> h.stats.left >> h.stats.collapsed;
     else if (k == "why" && f.size() >= 2) h.stats.why[unesc(f[0])] = std::atoi(f[1].c_str());
     else if (k == "research") s >> h.research.pts >> h.research.cure >> h.research.diag >> h.research.steps;
@@ -1964,17 +2095,17 @@ bool load(const std::string& text) {
     else if (k == "fax" && f.size() >= 12) {
       Fax x; x.kind = f[0]; x.id = std::atoi(f[1].c_str()); x.ask = std::atof(f[2].c_str()); x.dis = f[3]; x.n = std::atoi(f[4].c_str()); x.days = std::atof(f[5].c_str()); x.bonus = std::atof(f[6].c_str()); x.fine = std::atof(f[7].c_str());
       x.title = unesc(f[8]); x.text = unesc(f[9]); x.yes = unesc(f[10]); x.no = unesc(f[11]); h.fax.push_back(x);
-    } else if (k == "cand" && f.size() >= 6) h.cands[f[0]].push_back({f[0], unesc(f[1]), std::atoi(f[2].c_str()), f[3] == "1", std::atof(f[4].c_str()), f[5]});
+    } else if (k == "cand" && f.size() >= 6) h.cands[f[0]].push_back({f[0], unesc(f[1]), std::atoi(f[2].c_str()), f[3] == "1", std::atof(f[4].c_str()), f[5], f.size() > 6 && f[6] == "1"});
     else if (k == "map") { size_t n; s >> n; room.resize(n); for (auto& x : room) s >> x; s >> n; block.resize(n); for (auto& x : block) s >> x; }
     else if (k == "room") {
       auto r = std::make_shared<Room>(); int b;
       s >> r->id >> r->type >> r->i0 >> r->j0 >> r->w >> r->h >> r->door.side >> r->door.i >> r->door.j >> r->staff >> r->patient >> r->cost >> r->made >> b;
-      r->building = b; r->users = rdIds(s); r->queue = rdIds(s);
+      r->building = b; r->users = rdIds(s); r->queue = rdIds(s); if (!(s >> r->staff2)) r->staff2 = 0;
       if (!ROOMS.count(r->type)) return false;
       h.rooms.push_back(r);
     } else if (k == "obj") {
       auto b = std::make_shared<Obj>(); int t, br;
-      s >> b->id >> b->type >> b->i >> b->j >> t >> b->room >> b->wear >> b->water >> br >> b->extra >> b->staff;
+      s >> b->id >> b->type >> b->i >> b->j >> t >> b->room >> b->wear >> b->water >> br >> b->extra >> b->staff; int cl = 0; if (!(s >> b->uses >> cl)) { b->uses = 0; cl = 0; } b->call = cl;
       b->turn = t; b->broken = br;
       if (!OBJ.count(b->type)) return false;
       h.objs.push_back(b);
@@ -1992,6 +2123,8 @@ bool load(const std::string& text) {
       for (auto& x : split(S_(), ',')) { int a, b, c; if (std::sscanf(x.c_str(), "%d:%d:%d", &a, &b, &c) == 3) p->stops.push_back({a, b, c}); }
       p->queueBack = I_(); p->t = D_(); p->pose = S_(); p->useObj = I_(); p->speed = D_(); p->flip = I_(); p->back = I_();
       p->vseen.litter = D_(); p->vseen.broken = D_(); p->vseen.queue = D_(); p->vseen.mood = D_(); p->vseen.rooms = D_(); p->vseen.looks = D_(); p->atDesk = I_(); p->regK = I_();
+      if (f.size() >= 66) { p->hunger = D_(); p->rested = I_(); p->surgeon = I_(); p->learn = D_(); p->classObj = I_(); p->focus = S_(); p->meal = I_(); }
+      else if (p->kind == "patient") p->hunger = rnd() * 0.4;
       if (p->kind == "patient" && !DIS.count(p->disease)) return false;
       if (p->kind == "staff" && !STAFF.count(p->role)) return false;
       h.people.push_back(p);
@@ -2000,11 +2133,15 @@ bool load(const std::string& text) {
   if (!okVersion) return false;
   if (h.level < 0 && !custom) return false;
   if (h.level >= (int)LEVELS.size()) return false;
-  if (custom) { custom->locked.clear(); if (lockedN) custom->locked = {"scope", "psych", "sunlamp", "shrinker"}; }
+  if (custom) { custom->locked = lockedRooms; if (lockedN && lockedRooms.empty()) custom->locked = {"scope", "psych", "sunlamp", "shrinker"}; }
   h.custom = custom;
   game = std::move(h); S = &game;
   fields.clear(); fieldVer = -1;
-  newMap(level());
+  // the second and the third hospital were smaller once: a saved game keeps its building
+  static const MapDef OLD[3] = {{34, 28, {5, 5, 24, 18}, 16}, {40, 32, {5, 5, 30, 21}, 19}, {44, 36, {5, 5, 34, 25}, 21}};
+  Level lv = level(); if (mapdef) lv.map = *mapdef; else if (!custom && S->level < 3) lv.map = OLD[S->level];
+  newMap(lv);
+  for (auto& [r, q] : STAFF) if (!S->cands.count(r)) S->cands[r] = candidates(r);
   if (room.size() != S->room.size() || block.size() != S->block.size()) return false;
   S->room = room; S->block = block;
   computeWalls();
@@ -2012,7 +2149,7 @@ bool load(const std::string& text) {
   S->seatTaken.clear();
   for (auto& p : S->people) {
     p->path = false; p->goingIn = false; p->goingDesk = false; p->working = false; p->inLine = false; p->waitAt.reset(); p->sitting = false; p->onSeat = false;
-    if (p->pose == "sit" && p->state != "duty" && p->state != "rest") p->pose.clear();
+    if (p->pose == "sit" && p->state != "duty" && p->state != "rest" && p->state != "class") p->pose.clear();
     if (p->state == "rest") p->restAt.reset();
     if (p->kind == "vip" && p->state == "visit" && !p->looking) p->at.reset();
   }

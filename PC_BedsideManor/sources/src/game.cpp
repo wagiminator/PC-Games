@@ -95,7 +95,7 @@ struct Tool {
   std::optional<Rect> rc; std::optional<Door> door;
 };
 struct Sel { PP p; RP r; OP o; bool any() const { return p || r || o; } };
-struct Modal { std::string kind; double t = 0; std::string tab = "overview"; int level = 0; std::string diff = "normal"; SandboxOpts o; };
+struct Modal { std::string kind; double t = 0; std::string tab = "overview"; int level = 0; std::string diff = "normal"; SandboxOpts o; int page = 0; };
 struct Toast { std::string s; double t; };
 struct Tick { std::string s; double t; bool pa; };
 struct Tile { int i, j; double fi, fj; };
@@ -141,7 +141,7 @@ static Rc catRect(int n) { return {10 + n * (CATW + 6), H - BAR + 8, CATW, 30}; 
 static RP building() { for (auto& r : S->rooms) if (r->building) return r; return nullptr; }
 static const std::vector<std::string> DECOR = {"plant", "radiator", "bin", "magazines", "extinguisher", "cooler", "bench"};
 struct ItemB { std::string k, kind; bool need = false; int left = 0; std::string label; double cost = 0; std::string icon; bool locked = false; };
-static std::vector<ItemB> items() {
+static std::vector<ItemB> allItems() {
   std::vector<ItemB> out;
   RP br = building();
   if (br) {
@@ -155,7 +155,6 @@ static std::vector<ItemB> items() {
     }
     for (auto& k : DECOR) extra.push_back(k);
     for (auto& k : extra) { ItemB it; it.k = k; it.kind = "obj"; it.label = OBJ.at(k).name; it.cost = OBJ.at(k).cost; it.icon = OBJ.at(k).spr; out.push_back(it); }
-    if (out.size() > 11) out.resize(11);
     return out;
   }
   if (cat == "rooms") for (auto& k : ROOM_ORDER) if (roomOffered(k)) { ItemB it; it.k = k; it.kind = "room"; it.label = ROOMS.at(k).shortName; it.cost = ROOMS.at(k).cost; it.icon = OBJ.at(ROOMS.at(k).main).spr; it.locked = roomLocked(k); out.push_back(it); }
@@ -163,14 +162,27 @@ static std::vector<ItemB> items() {
   if (cat == "equip") for (auto& k : EQUIP) { ItemB it; it.k = k; it.kind = "obj"; it.label = OBJ.at(k).name; it.cost = OBJ.at(k).cost; it.icon = OBJ.at(k).spr; out.push_back(it); }
   return out;
 }
+// the row shows eleven pieces at a time
+static const size_t PER = 11;
+static size_t page = 0;
+static size_t pages() { return std::max<size_t>(1, (allItems().size() + PER - 1) / PER); }
+static std::vector<ItemB> items() {
+  auto a = allItems(); size_t n = std::max<size_t>(1, (a.size() + PER - 1) / PER); page = std::min(page, n - 1);
+  return std::vector<ItemB>(a.begin() + std::min(a.size(), page * PER), a.begin() + std::min(a.size(), page * PER + PER));
+}
+static void turnPage(int d) { size_t n = pages(); if (n > 1) { page = (page + d + n) % n; A::sfx("tool"); } }
 static Rc itemRect(int n) { return {10 + n * 112.f, H - BAR - 96, 106, 92}; }
 
 /* ---------- drawing the interface ---------- */
 static void rr(Canvas& c, float x, float y, float w, float h, float r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
-static void btn(Canvas& c, float x, float y, float w, const std::string& label, std::function<void()> act, const char* col = "rgba(59,179,168,0.9)", float h = 28) {
+static void btn(Canvas& c, float x, float y, float w, const std::string& label, std::function<void()> act, const char* col = "rgba(59,179,168,0.9)", float h = 28, float size = 15) {
   bool hov = inRect(x, y, w, h);
   c.fillStyle(hov ? "#5fd0c4" : col); rr(c, x, y, w, h, 7); c.fill();
-  bodyText(c, label, x + w / 2, y + h / 2 + 1, 15, "#ffffff");
+  if (label == "‹" || label == "›") {   // the page arrows are drawn: the built-in fonts have no such letters
+    float d = label == "‹" ? -1.f : 1.f, mx = x + w / 2, my = y + h / 2; c.strokeStyle("#ffffff"); c.lineWidth(3); c.lineCap(BL_STROKE_CAP_ROUND); c.lineJoin(BL_STROKE_JOIN_ROUND);
+    c.beginPath(); c.moveTo(mx - d * 3, my - 6); c.lineTo(mx + d * 3, my); c.lineTo(mx - d * 3, my + 6); c.stroke(); c.lineCap(BL_STROKE_CAP_BUTT);
+  } else
+    bodyText(c, label, x + w / 2, y + h / 2 + 1, size, "#ffffff", Align::Center, w - 4);
   buttons.push_back({x, y, w, h, std::move(act)});
 }
 struct SpeedBtn { int s; float x, y, w, h; };
@@ -264,6 +276,11 @@ static void drawBar(Canvas& c) {
   if (!its.empty()) {
     Rc r0 = itemRect(0), r1 = itemRect((int)its.size() - 1);
     c.fillStyle("rgba(18,30,46,0.88)"); rr(c, r0.x - 6, r0.y - 6, r1.x + r1.w - r0.x + 12, r0.h + 12, 12); c.fill();
+    if (size_t pn = pages(); pn > 1) {
+      float px = itemRect((int)PER - 1).x + 110;
+      btn(c, px, r0.y, 30, "›", [] { turnPage(1); }, "rgba(59,179,168,0.9)", 44); btn(c, px, r0.y + 48, 30, "‹", [] { turnPage(-1); }, "rgba(40,66,88,0.95)", 44);
+      bodyText(c, "Page " + std::to_string(page + 1) + " of " + std::to_string(pn), px + 26, r0.y - 14, 13, "#ffffff", Align::Right);
+    }
     for (size_t n = 0; n < its.size(); n++) {
       const ItemB& it = its[n]; Rc r = itemRect((int)n);
       bool on = tool && tool->type == it.k, hov = inRect(r.x, r.y, r.w, r.h);
@@ -288,7 +305,7 @@ static void drawBar(Canvas& c) {
       if (it.kind == "room") {
         const RoomDef& rd = ROOMS.at(it.k);
         info = (it.locked ? "Not invented yet – build a Research Lab and let a doctor work on it. " : "") + rd.info;
-        if (!rd.staff.empty()) { std::string sn = STAFF.at(rd.staff).name; for (auto& ch : sn) ch = (char)std::tolower((unsigned char)ch); info += " Needs a " + sn + (rd.psych ? " with psychiatry training" : "") + "."; }
+        if (!rd.staff.empty() && !rd.surgeon && !rd.teacher && it.k != "canteen") { std::string sn = STAFF.at(rd.staff).name; for (auto& ch : sn) ch = (char)std::tolower((unsigned char)ch); info += " Needs a " + sn + (rd.psych ? " with psychiatry training" : "") + "."; }
       } else {
         const ObjDef& od = OBJ.at(it.k);
         if (it.need) info = "Needed in the " + ROOMS.at(building()->type).name + " – included in its price." + (od.info.empty() ? "" : " " + od.info);
@@ -298,8 +315,8 @@ static void drawBar(Canvas& c) {
           else if (od.inRooms) info += " Fits in the hall and in rooms.";
         }
       }
-      float tw = 360, tx = std::min(W - tw - 10, r.x), ty = r.y - 104;
-      panel(c, tx, ty, tw, 96);
+      float tw = 380, tx = std::min(W - tw - 10, r.x), ty = r.y - 122;
+      panel(c, tx, ty, tw, 114);
       bodyText(c, it.kind == "room" ? ROOMS.at(it.k).name : OBJ.at(it.k).name, tx + 12, ty + 18, 17, GOLD, Align::Left);
       wrap(c, info, tx + 12, ty + 40, tw - 24, 18, 14, "#ffffff");
     }
@@ -382,9 +399,10 @@ static std::string patientStatus(const Person& p) {
   if (p.state == "queue") {
     RP r = roomById(p.queueRoom); if (!r) return "Waiting";
     auto it = std::find(r->queue.begin(), r->queue.end(), p.id);
-    return p.errand == "drink" ? "Getting a drink" : "Waiting for the " + r->def().name + (it != r->queue.end() ? " (" + std::to_string(it - r->queue.begin() + 1) + ". in line)" : "");
+    return p.errand == "drink" ? "Getting a drink" : p.errand == "snack" ? "Getting a snack" : "Waiting for the " + r->def().name + (it != r->queue.end() ? " (" + std::to_string(it - r->queue.begin() + 1) + ". in line)" : "");
   }
-  if (p.state == "inRoom") { RP r = roomById(p.room); return r ? "In the " + r->def().name : "In a room"; }
+  if (p.state == "eating") return p.sitting ? "Enjoying a meal" : "Carrying a tray";
+  if (p.state == "inRoom") { RP r = roomById(p.room); return r ? r->type == "ward" ? "Resting on the Ward · " + std::to_string(std::min(99, (int)std::lround(p.t / ROOMS.at("ward").time * 100))) + " %" : "In the " + r->def().name : "In a room"; }
   if (p.state == "leaving") { RP r = roomById(p.room); return r ? "Leaving the " + r->def().name : "Leaving"; }
   if (p.state == "needRoom") return "Needs a " + ROOMS.at(p.need).name;
   if (p.state == "home") return p.cured ? "Cured – going home" : "Going home";
@@ -396,7 +414,7 @@ static void drawPanel(Canvas& c) {
   float h = 200;
   if (sel.p) {
     PP p = sel.p; if (!contains(S->people, p)) { sel = Sel(); return; }
-    h = p->kind == "patient" ? 250 : p->kind == "vip" ? 160 : 268;
+    h = p->kind == "patient" ? 276 : p->kind == "vip" ? 160 : p->role == "doctor" || p->role == "nurse" ? 330 : 268;
     panel(c, PX, PY, PW, h);
     R::icon(c, p->spr + "_fi", PX + 34, PY + 44, 64);
     bodyText(c, p->name, PX + 70, PY + 22, 19, "#ffffff", Align::Left, PW - 114);
@@ -412,8 +430,9 @@ static void drawPanel(Canvas& c) {
       bar(c, PX + 14, PY + 114, PW - 28, p->happy, p->happy > 0.4 ? "#ffd36b" : "#e85d5d", "Mood");
       bar(c, PX + 14, PY + 136, PW - 28, 1 - p->thirst, "#6ab8ff", "Thirst");
       bar(c, PX + 14, PY + 158, PW - 28, 1 - p->bladder, "#b48cff", "Toilet");
+      bar(c, PX + 14, PY + 180, PW - 28, 1 - p->hunger, "#f0a45c", "Food");
       if (tag) bodyText(c, p->emergency ? "EMERGENCY" : "CONTAGIOUS", PX + PW - 14, PY + 46, 13, p->emergency ? "#ff8a80" : "#9fe08a", Align::Right);
-      if (p->known || p->cured) wrap(c, dd.text, PX + 14, PY + 186, PW - 28, 17, 13, "#dfe8ee");
+      if (p->known || p->cured) wrap(c, dd.text, PX + 14, PY + 206, PW - 28, 15, 12.5, "#dfe8ee");
       if (p->state == "queue" && !p->called) btn(c, PX + 14, PY + h - 38, 116, "Treat first", [p] { if (treatFirst(*p)) toast(p->name + " goes to the front of the queue"); });
       if (p->state != "home") btn(c, PX + PW - 130, PY + h - 38, 116, "Send home", [p] {
         repAdd(-2); p->state = "home"; p->path = false;
@@ -421,10 +440,11 @@ static void drawPanel(Canvas& c) {
         sel = Sel();
       });
     } else {
-      bodyText(c, rank(*p) + (p->psych ? " · Psychiatrist" : ""), PX + 70, PY + 46, 15, PINK, Align::Left, PW - 84);
+      bodyText(c, rank(*p) + (p->psych ? " · Psychiatrist" : "") + (p->surgeon ? " · Surgeon" : ""), PX + 70, PY + 46, 15, PINK, Align::Left, PW - 84);
       bodyText(c, p->role == "doctor" || p->role == "nurse" ? stars(p->skill) : "Skill " + stars(p->skill), PX + 70, PY + 68, 15, GOLD, Align::Left, PW - 84);
       std::string job;
-      if (p->state == "course") job = "On a course – back in " + std::to_string((int)std::max(1.0, std::ceil(p->courseUntil - S->day))) + " days";
+      if (p->state == "class") job = std::string("In class: ") + (p->course == "psych" ? "psychiatry" : p->course == "surgeon" ? "surgery" : "medicine") + " – " + std::to_string((int)std::lround(p->learn * 100)) + " %";
+      else if (p->state == "course") job = "On a course – back in " + std::to_string((int)std::max(1.0, std::ceil(p->courseUntil - S->day))) + " days";
       else if (p->job) job = p->role == "receptionist" ? "At the reception" : roomById(p->job) ? "Works in the " + roomById(p->job)->def().name : "";
       else if (p->state == "rest") job = "Having a break";
       else if (p->task) job = p->task->kind == "fix" ? "Repairing a machine" : p->task->kind == "water" ? "Watering a plant" : "Cleaning up";
@@ -433,30 +453,66 @@ static void drawPanel(Canvas& c) {
       bar(c, PX + 14, PY + 118, PW - 28, 1 - p->fatigue, p->fatigue < 0.7 ? "#6ad08a" : "#e85d5d", "Energy");
       bar(c, PX + 14, PY + 140, PW - 28, p->morale, p->morale > 0.4 ? "#ffd36b" : "#e85d5d", "Morale");
       bodyText(c, "Wage $" + fmt(p->wage) + " a month", PX + 14, PY + 170, 15, SOFT, Align::Left, PW - 28);
-      if (canCourse(*p, "skill")) btn(c, PX + 14, PY + 186, 136, "Course $" + fmt(courseCost(*p, "skill")), [p] {
-        if (S->money < courseCost(*p, "skill") && !cheat) { A::sfx("deny"); toast("Not enough money"); return; }
-        sendCourse(*p, "skill"); toast(p->name + " is off on a course for 8 days");
-      });
-      if (canCourse(*p, "psych")) btn(c, PX + 156, PY + 186, 136, "Psychiatry $" + fmt(courseCost(*p, "psych")), [p] {
-        if (S->money < courseCost(*p, "psych") && !cheat) { A::sfx("deny"); toast("Not enough money"); return; }
-        sendCourse(*p, "psych"); toast(p->name + " learns psychiatry – 12 days away");
-      });
-      if (p->job && p->role != "handyman" && p->state != "course") btn(c, PX + 14, PY + h - 38, 130, "Free to move", [p] { unassign(*p); p->state = "idle"; });
+      if (p->role == "doctor" || p->role == "nurse") {
+        // learning: away on a course for money, or in the hospital's own training room for free
+        std::vector<std::pair<std::string, std::string>> kinds;
+        for (auto& k : {std::pair<std::string, std::string>{"skill", "Skill"}, {"psych", "Psychiatry"}, {"surgeon", "Surgery"}}) if (canCourse(*p, k.first)) kinds.push_back(k);
+        if (p->state == "class") btn(c, PX + 14, PY + 192, 130, "Leave the class", [p] { leaveClass(*p); }, "rgba(255,255,255,0.18)", 26);
+        else if (!kinds.empty()) {
+          bodyText(c, "Course (8 – 12 days away)", PX + 14, PY + 192, 13, SOFT, Align::Left);
+          for (size_t n = 0; n < kinds.size(); n++) {
+            std::string k = kinds[n].first; char b[16]; std::snprintf(b, sizeof b, " $%.1fk", courseCost(*p, k) / 1000);
+            btn(c, PX + 14 + n * 94, PY + 202, 90, (k == "psych" ? "Psych." : kinds[n].second) + b, [p, k] {
+              if (S->money < courseCost(*p, k) && !cheat) { A::sfx("deny"); toast("Not enough money"); return; }
+              sendCourse(*p, k); toast(p->name + " is off on a course for " + (k == "skill" ? "8" : "12") + " days");
+            }, "rgba(59,179,168,0.9)", 26, 12.5f);
+          }
+          if (roomOffered("training")) {
+            bool hasT = !roomsOf("training").empty(); int fr = hasT ? freeDesks() : 0;
+            bodyText(c, hasT ? fr ? "Class in the Training Room (free)" : "The Training Room is full" : "Class: build a Training Room", PX + 14, PY + 240, 13, SOFT, Align::Left);
+            if (fr) for (size_t n = 0; n < kinds.size(); n++) {
+              std::string k = kinds[n].first;
+              btn(c, PX + 14 + n * 94, PY + 250, 90, kinds[n].second, [p, k] {
+                if (!sendClass(*p, k)) { A::sfx("deny"); return; }
+                toast(p->name + " goes to class"); bool any = false;
+                for (auto& q : S->people) if (q->role == "doctor" && q->skill >= 5 && q != p && q->state != "leave") any = true;
+                if (!any) ticker("The class needs a consultant (five stars) as a teacher.");
+              }, "rgba(120,110,200,0.9)", 26);
+            }
+          }
+        }
+      }
+      if (p->role == "handyman") {
+        std::string f = p->focus.empty() ? "all" : p->focus;
+        bodyText(c, "Priority", PX + 14, PY + 203, 14, SOFT, Align::Left);
+        btn(c, PX + 100, PY + 190, PW - 114, f == "fix" ? "Repairs first" : f == "litter" ? "Cleaning first" : f == "water" ? "Plants first" : "Everything", [p, f] { p->focus = f == "all" ? "fix" : f == "fix" ? "litter" : f == "litter" ? "water" : "all"; }, "rgba(59,179,168,0.9)", 26);
+      }
+      if (p->job && p->role != "handyman" && p->state != "course" && p->state != "class") btn(c, PX + 14, PY + h - 38, 130, "Free to move", [p] { unassign(*p); p->state = "idle"; });
       btn(c, PX + PW - 100, PY + h - 38, 86, "Fire", [p] { fire(*p); sel = Sel(); A::sfx("demolish"); }, "rgba(200,80,80,0.9)");
     }
   } else if (sel.r) {
     RP r = sel.r; if (!contains(S->rooms, r)) { sel = Sel(); return; }
     const RoomDef& def = r->def(); OP m = mainObj(*r);
-    h = def.machine ? 222 : 196;
+    h = def.machine ? 262 : 196;
     panel(c, PX, PY, PW, h);
     R::icon(c, OBJ.at(def.main).spr, PX + 40, PY + 44, 62);
     bodyText(c, def.name, PX + 80, PY + 24, 19, "#ffffff", Align::Left, PW - 124);
     PP st = r->staff ? personById(r->staff) : nullptr;
     std::string sn = def.staff.empty() ? "" : STAFF.at(def.staff).name; for (auto& ch : sn) ch = (char)std::tolower((unsigned char)ch);
-    bodyText(c, !def.staff.empty() ? (st ? st->name + (st->state == "duty" ? "" : " (on the way)") : "No " + sn + (def.psych ? " (psychiatrist)" : "") + "!") : "No staff needed", PX + 80, PY + 48, 15, !def.staff.empty() && !st ? "#ff9a8a" : GOLD, Align::Left, PW - 94);
-    bodyText(c, std::to_string(r->queue.size()) + " waiting · " + std::to_string(r->w) + " x " + std::to_string(r->h), PX + 80, PY + 70, 15, SOFT, Align::Left, PW - 94);
+    PP st2 = r->staff2 ? personById(r->staff2) : nullptr; auto last = [](const std::string& n) { size_t q = n.rfind(' '); return q == std::string::npos ? n : n.substr(q + 1); };
+    bool classOn = false; for (auto& q : S->people) if (q->state == "class") classOn = true;
+    if (def.staffN == 2) { int n = (st ? 1 : 0) + (st2 ? 1 : 0); bool need = !r->queue.empty() || r->patient; bodyText(c, n == 2 ? last(st->name) + " & " + last(st2->name) : need ? std::to_string(n) + " of 2 surgeons!" : "Surgeons come when needed", PX + 80, PY + 48, 15, n == 2 || !need ? GOLD : "#ff9a8a", Align::Left, PW - 94); }
+    else if (def.teacher && !st) bodyText(c, classOn ? "No consultant to teach!" : "No students at the moment", PX + 80, PY + 48, 15, classOn ? "#ff9a8a" : GOLD, Align::Left, PW - 94);
+    else bodyText(c, !def.staff.empty() ? (st ? st->name + (st->state == "duty" ? "" : " (on the way)") : "No " + sn + (def.psych ? " (psychiatrist)" : "") + "!") : "No staff needed", PX + 80, PY + 48, 15, !def.staff.empty() && !st ? "#ff9a8a" : GOLD, Align::Left, PW - 94);
+    std::string beds;
+    if (r->type == "ward") { int a = 0, b = 0; for (auto& q : S->people) if (q->room == r->id && q->pose == "lie") a++; for (auto& o : roomObjs(*r)) if (o->type == "bed") b++; beds = std::to_string(a) + " of " + std::to_string(b) + " beds taken · "; }
+    bodyText(c, beds + std::to_string(r->queue.size()) + " waiting · " + std::to_string(r->w) + " x " + std::to_string(r->h), PX + 80, PY + 70, 15, SOFT, Align::Left, PW - 94);
     wrap(c, def.info, PX + 14, PY + 100, PW - 28, 17, 13, "#dfe8ee");
     if (def.machine && m) bar(c, PX + 14, PY + 148, PW - 28, 1 - m->wear, m->wear < 0.6 ? "#6ad08a" : "#e85d5d", m->broken ? "BROKEN" : "Condition");
+    if (def.machine && m && !r->building) {
+      btn(c, PX + 14, PY + 174, 134, m->call ? "Handyman called" : "Call handyman", [r] { if (callHandyman(*r)) toast("The handyman is on the way"); else { A::sfx("deny"); toast("There is no handyman"); } }, m->call ? "rgba(255,255,255,0.18)" : "rgba(59,179,168,0.9)", 28);
+      btn(c, PX + 158, PY + 174, 134, "Replace $" + fmt(replaceCost(*r)), [r] { if (S->money < replaceCost(*r) && !cheat) { A::sfx("deny"); toast("Not enough money"); return; } replaceMachine(*r); A::sfx("build"); toast("A brand new machine"); }, "rgba(120,110,200,0.9)", 28);
+    }
     if (r->building) {
       bodyText(c, "Under construction", PX + 14, PY + h - 24, 15, "#ffd27a", Align::Left, 120);
       btn(c, PX + PW - 166, PY + h - 38, 152, "Furnish it", [r] {
@@ -489,7 +545,7 @@ static SandboxOpts sandboxOpts() {
   int v[13];
   for (int k = 0; k < 13; k++) if (!(in >> v[k])) return o;
   int* f[13] = {&o.size, &o.money, &o.rep, &o.patients, &o.ailments, &o.research, &o.emergency, &o.vip, &o.epidemic, &o.quake, &o.demands, &o.winter, &o.bankrupt};
-  const int lim[13] = {4, 5, 4, 4, 2, 2, 4, 4, 4, 4, 2, 2, 2};
+  const int lim[13] = {(int)SB_SIZES.size(), 5, 4, 4, 2, 2, 4, 4, 4, 4, 2, 2, 2};
   for (int k = 0; k < 13; k++) *f[k] = std::max(0, std::min(lim[k] - 1, v[k]));
   return o;
 }
@@ -517,25 +573,25 @@ static void drawModal(Canvas& c) {
     float x = W / 2 - 430, y = 90, w = 860, h = 500;
     panel(c, x, y, w, h);
     txt(c, "HIRE STAFF", W / 2, y + 34, 34, GOLD);
-    const char* roles[4] = {"doctor", "nurse", "handyman", "receptionist"};
-    for (int n = 0; n < 4; n++) {
+    const char* roles[5] = {"doctor", "nurse", "handyman", "cook", "receptionist"};
+    for (int n = 0; n < 5; n++) {
       std::string role = roles[n], lb = role == "handyman" ? "HANDYMEN" : STAFF.at(role).name + "S"; for (auto& ch : lb) ch = (char)std::toupper((unsigned char)ch);
-      btn(c, x + 40 + n * 196, y + 64, 186, lb, [role] { hireRole = role; }, hireRole == role ? "rgba(59,179,168,0.95)" : "rgba(255,255,255,0.14)", 32);
+      btn(c, x + 34 + n * 160, y + 64, 152, lb, [role] { hireRole = role; }, hireRole == role ? "rgba(59,179,168,0.95)" : "rgba(255,255,255,0.14)", 32);
     }
     auto& list = S->cands[hireRole];
     for (size_t n = 0; n < list.size(); n++) {
       Cand cd = list[n]; float cx = x + 40 + n * 266, cy = y + 120;
       c.fillStyle("rgba(255,255,255,0.08)"); rr(c, cx, cy, 250, 300, 12); c.fill();
-      R::icon(c, cd.spr + "_fi", cx + 125, cy + 72, 120);
+      R::icon(c, cd.spr + "_fi", cx + 125, cy + 62, 104);
       bodyText(c, cd.name, cx + 125, cy + 150, 18, "#ffffff", Align::Center, 230);
       if (cd.role == "doctor") { Person tmp; tmp.role = cd.role; tmp.skill = cd.skill; bodyText(c, rank(tmp), cx + 125, cy + 128, 14, PINK); }
       bodyText(c, stars(cd.skill), cx + 125, cy + 176, 20, GOLD);
-      if (cd.psych) bodyText(c, "Psychiatrist", cx + 125, cy + 200, 15, PINK);
+      if (cd.psych || cd.surgeon) bodyText(c, cd.psych && cd.surgeon ? "Psychiatrist · Surgeon" : cd.psych ? "Psychiatrist" : "Surgeon", cx + 125, cy + 200, 15, PINK);
       bodyText(c, "$" + fmt(cd.wage) + " a month", cx + 125, cy + 226, 16, SOFT);
       btn(c, cx + 45, cy + 252, 160, "Hire", [cd] { hire(cd); A::sfx("hire"); toast(cd.name + " joins the team"); }, "rgba(59,179,168,0.95)", 34);
     }
-    if (list.empty()) bodyText(c, "No more applicants this month – new ones come at the start of next month.", W / 2, y + 260, 18, SOFT);
-    bodyText(c, "New applicants arrive every month. Wages are paid daily.", W / 2, y + h - 26, 15, SOFT);
+    if (list.empty()) bodyText(c, "No more applicants at the moment – new ones come every ten days.", W / 2, y + 260, 18, SOFT);
+    bodyText(c, "New applicants arrive every ten days. Wages are paid daily.", W / 2, y + h - 26, 15, SOFT);
     close(x + w - 44, y + 12);
   } else if (kind == "staff") {
     float x = W / 2 - 420, y = 80, w = 840, h = 540;
@@ -543,13 +599,15 @@ static void drawModal(Canvas& c) {
     txt(c, "YOUR STAFF", W / 2, y + 32, 32, GOLD);
     std::vector<PP> st; for (auto& p : S->people) if (p->kind == "staff" && !p->fired) st.push_back(p);
     if (st.empty()) bodyText(c, "Nobody works here yet. Hire staff with HIRE STAFF.", W / 2, y + 120, 18, SOFT);
-    for (size_t n = 0; n < st.size() && n < 15; n++) {
-      PP p = st[n]; float yy = y + 70 + n * 30;
+    int sp = std::max(1, ((int)st.size() + 13) / 14), pg = std::min(modal->page, sp - 1);
+    if (sp > 1) { btn(c, x + 30, y + 14, 34, "‹", [pg, sp] { modal->page = (pg - 1 + sp) % sp; }, "rgba(255,255,255,0.16)", 28); bodyText(c, std::to_string(pg + 1) + " / " + std::to_string(sp), x + 92, y + 28, 15, SOFT); btn(c, x + 120, y + 14, 34, "›", [pg, sp] { modal->page = (pg + 1) % sp; }, "rgba(255,255,255,0.16)", 28); }
+    for (size_t n = 0; n < 14 && pg * 14 + n < st.size(); n++) {
+      PP p = st[pg * 14 + n]; float yy = y + 70 + n * 30;
       if (n % 2 == 0) { c.fillStyle("rgba(255,255,255,0.05)"); c.fillRect(x + 16, yy - 13, w - 32, 28); }
       bodyText(c, p->name, x + 30, yy, 15, "#ffffff", Align::Left, 190);
-      bodyText(c, rank(*p) + (p->psych ? " (psy)" : ""), x + 230, yy, 15, PINK, Align::Left, 150);
+      bodyText(c, rank(*p) + (p->psych ? " · psy" : "") + (p->surgeon ? " · surg" : ""), x + 230, yy, 15, PINK, Align::Left, 150);
       bodyText(c, stars(p->skill), x + 390, yy, 15, GOLD, Align::Left);
-      std::string where = p->state == "course" ? "Course" : p->state == "rest" ? "Break" : p->job ? (p->role == "receptionist" ? "Reception" : roomById(p->job) ? roomById(p->job)->def().shortName : "") : p->role == "handyman" ? (p->task ? "Working" : "Idle") : "Free";
+      std::string where = p->state == "course" ? "Course" : p->state == "class" ? "In class" : p->state == "rest" ? "Break" : p->job ? (p->role == "receptionist" ? "Reception" : roomById(p->job) ? roomById(p->job)->def().shortName : "") : p->role == "handyman" ? (p->task ? "Working" : "Idle") : "Free";
       bodyText(c, where, x + 500, yy, 15, SOFT, Align::Left, 132);
       bodyText(c, std::to_string((int)std::lround((1 - p->fatigue) * 100)) + "%", x + 612, yy, 15, p->fatigue > 0.7 ? "#ff9a8a" : "#8fd8a8", Align::Left);
       bodyText(c, p->morale < 0.4 ? "☹" : p->morale > 0.7 ? "☺" : "–", x + 668, yy, 17, p->morale < 0.4 ? "#ff9a8a" : "#8fd8a8", Align::Left);
@@ -562,8 +620,8 @@ static void drawModal(Canvas& c) {
     panel(c, x, y, w, h);
     txt(c, "BEDSIDE MANOR", W / 2, y + 30, 30, GOLD);
     bodyText(c, L.name + " · " + diffSet().name + " · " + (L.months ? std::to_string(S->history.size()) + " of " + std::to_string(L.months) + " months" : "month " + std::to_string(S->history.size() + 1)), W / 2, y + 58, 16, SOFT);
-    const char* TABS[4][2] = {{"overview", "OVERVIEW"}, {"money", "BANK & PRICES"}, {"policy", "POLICY"}, {"research", "RESEARCH"}};
-    for (int n = 0; n < 4; n++) { std::string k = TABS[n][0]; btn(c, x + 40 + n * 196, y + 76, 186, TABS[n][1], [k] { modal->tab = k; }, modal->tab == k ? "rgba(59,179,168,0.95)" : "rgba(255,255,255,0.14)", 30); }
+    const char* TABS[5][2] = {{"overview", "OVERVIEW"}, {"money", "BANK & PRICES"}, {"policy", "POLICY"}, {"casebook", "CASEBOOK"}, {"research", "RESEARCH"}};
+    for (int n = 0; n < 5; n++) { std::string k = TABS[n][0]; btn(c, x + 34 + n * 160, y + 76, 152, TABS[n][1], [k] { modal->tab = k; }, modal->tab == k ? "rgba(59,179,168,0.95)" : "rgba(255,255,255,0.14)", 30); }
     float ty = y + 126;
     if (modal->tab == "overview") {
       bodyText(c, "GOALS", x + 40, ty, 18, GOLD, Align::Left);
@@ -581,7 +639,7 @@ static void drawModal(Canvas& c) {
       for (int n = 0; n < 5; n++) { bodyText(c, pr[n].first, x + 40, ty + 178 + n * 25.f, 16, "#ffffff", Align::Left); bodyText(c, fmt(pr[n].second), x + 380, ty + 178 + n * 25.f, 16, SOFT, Align::Right); }
       bodyText(c, "MONEY THIS MONTH", x + 470, ty, 18, GOLD, Align::Left);
       auto& mi = S->month.in; auto& mo = S->month.out;
-      std::pair<const char*, double> rows[9] = {{"Treatments", get(mi, "treatment")}, {"Drinks", get(mi, "drinks")}, {"Bonuses", get(mi, "bonus")}, {"Building", -get(mo, "build")}, {"Wages", -get(mo, "wages")}, {"Upkeep", -get(mo, "upkeep")},
+      std::pair<const char*, double> rows[9] = {{"Treatments", get(mi, "treatment")}, {"Food & drinks", get(mi, "drinks") + get(mi, "food")}, {"Bonuses", get(mi, "bonus")}, {"Building", -get(mo, "build")}, {"Wages", -get(mo, "wages")}, {"Upkeep", -get(mo, "upkeep")},
                                                 {"Heating", -get(mo, "heating")}, {"Courses", -get(mo, "training")}, {"Interest & fines", -(get(mo, "interest") + get(mo, "fines"))}};
       double net = 0;
       for (int n = 0; n < 9; n++) {
@@ -591,9 +649,11 @@ static void drawModal(Canvas& c) {
       }
       bodyText(c, "Balance", x + 470, ty + 28 + 9 * 24, 16, GOLD, Align::Left); bodyText(c, std::string(net < 0 ? "-" : "+") + "$" + fmt(std::fabs(net)), x + 820, ty + 28 + 9 * 24, 16, net < 0 ? "#ff9a8a" : "#8fd8a8", Align::Right);
       if (!S->history.empty()) { auto& hm = S->history.back(); double nt = sum(hm.b.in) - sum(hm.b.out); bodyText(c, "Last month: " + std::to_string(hm.b.cured) + " cured, " + (nt >= 0 ? "+" : "-") + "$" + fmt(std::fabs(nt)), x + 470, ty + 296, 15, SOFT, Align::Left); }
-      bodyText(c, "AILMENTS SO FAR", x + 40, ty + 334, 18, GOLD, Align::Left);
-      auto kd = knownDiseases();
-      for (size_t n = 0; n < kd.size(); n++) { const Disease& dd = DIS.at(kd[n]); bodyText(c, dd.name + " → " + ROOMS.at(dd.cure).shortName, x + 40 + (n % 3) * 262, ty + 360 + (n / 3) * 20.f, 13, roomOffered(dd.cure) && !roomLocked(dd.cure) ? "#ffffff" : "#ff9a8a", Align::Left, 255); }
+      auto kd = knownDiseases(); std::vector<std::string> miss; auto add = [&](const std::string& q) { if (roomsOf(q).empty() && !contains(miss, ROOMS.at(q).name)) miss.push_back(ROOMS.at(q).name); };
+      for (auto& k : kd) { if (DIS.at(k).op) add("ward"); add(DIS.at(k).cure); }
+      std::string ms; for (auto& m : miss) ms += (ms.empty() ? "" : ", ") + m;
+      bodyText(c, "AILMENTS SO FAR: " + std::to_string(kd.size()) + " of " + std::to_string(L.diseases.size()), x + 40, ty + 344, 18, GOLD, Align::Left);
+      wrap(c, !ms.empty() ? "Still without a cure here – build: " + ms + "." : "Every ailment that has turned up so far can be cured here. The CASEBOOK has the details.", x + 40, ty + 370, w - 80, 20, 15, !ms.empty() ? "#ffb0a4" : "#8fd8a8");
     } else if (modal->tab == "money") {
       bodyText(c, "THE BANK", x + 40, ty, 18, GOLD, Align::Left);
       wrap(c, "The bank lends up to $" + fmt(L.loanMax) + " at 1.2 % interest a month. Interest is paid every day.", x + 40, ty + 30, 360, 20, 15, "#ffffff");
@@ -607,8 +667,27 @@ static void drawModal(Canvas& c) {
       btn(c, x + 770, ty + 116, 50, "+", [] { S->charge = std::min(2.0, std::round((S->charge + 0.1) * 10) / 10); }, "rgba(255,255,255,0.16)", 30);
       bodyText(c, "SOME PRICES AT THIS LEVEL", x + 470, ty + 190, 16, GOLD, Align::Left);
       auto kd = knownDiseases();
-      for (size_t n = 0; n < kd.size() && n < 10; n++) { bodyText(c, DIS.at(kd[n]).name, x + 470, ty + 218 + n * 21.f, 14, "#ffffff", Align::Left, 220); bodyText(c, "$" + fmt(fee(DIS.at(kd[n]).fee)), x + 820, ty + 218 + n * 21.f, 14, GOLD, Align::Right); }
-      bodyText(c, "GP visit $" + fmt(fee(80)) + " · Examination $" + fmt(fee(120)) + " · Brain-o-Scope $" + fmt(fee(300)), x + 40, ty + 200, 15, SOFT, Align::Left, 380);
+      for (size_t n = 0; n < kd.size() && n < 10; n++) { bodyText(c, DIS.at(kd[n]).name, x + 470, ty + 218 + n * 21.f, 14, "#ffffff", Align::Left, 220); bodyText(c, "$" + fmt(cureFee(kd[n])), x + 820, ty + 218 + n * 21.f, 14, GOLD, Align::Right); }
+      bodyText(c, "GP $" + fmt(fee(80)) + " · Examination $" + fmt(fee(120)) + " · Heart $" + fmt(fee(160)) + " · Bones $" + fmt(fee(220)) + " · Brain $" + fmt(fee(300)), x + 40, ty + 200, 14, SOFT, Align::Left, 390);
+      bodyText(c, "Prices for single ailments are set in the CASEBOOK.", x + 40, ty + 226, 14, SOFT, Align::Left, 390);
+    } else if (modal->tab == "casebook") {
+      auto kn = knownDiseases(); const int RP_ = 12; int n0 = std::max(1, ((int)kn.size() + RP_ - 1) / RP_), pg = std::min(modal->page, n0 - 1);
+      const float X[6] = {40, 280, 452, 506, 560, 640}; const char* HD[5] = {"Ailment", "Treatment", "Cured", "Lost", "Price"};
+      for (int n = 0; n < 5; n++) bodyText(c, HD[n], x + X[n], ty, 14, GOLD, Align::Left);
+      const Disease* tip = nullptr;
+      for (int n = 0; n < RP_ && pg * RP_ + n < (int)kn.size(); n++) {
+        std::string k = kn[pg * RP_ + n]; float yy = ty + 26 + n * 27; const Disease& dd = DIS.at(k); auto bk = S->book.count(k) ? S->book[k] : std::array<int, 2>{0, 0}; double pr = price(k);
+        bool hasR = !roomsOf(dd.cure).empty() && (!dd.op || !roomsOf("ward").empty());
+        if (n % 2 == 0) { c.fillStyle("rgba(255,255,255,0.05)"); c.fillRect(x + 28, yy - 13, w - 56, 26); }
+        if (inRect(x + 28, yy - 13, w - 56, 26)) tip = &dd;
+        bodyText(c, dd.name, x + X[0], yy, 15, "#ffffff", Align::Left, 232); bodyText(c, (dd.op ? "Ward + " : "") + ROOMS.at(dd.cure).shortName, x + X[1], yy, 14, hasR ? SOFT : "#ff9a8a", Align::Left, 165);
+        bodyText(c, std::to_string(bk[0]), x + X[2] + 34, yy, 15, "#8fd8a8", Align::Right); bodyText(c, std::to_string(bk[1]), x + X[3] + 28, yy, 15, bk[1] ? "#ff9a8a" : SOFT, Align::Right); bodyText(c, "$" + fmt(cureFee(k)), x + X[4], yy, 15, GOLD, Align::Left);
+        btn(c, x + X[5], yy - 11, 30, "–", [k, pr] { S->prices[k] = std::max(0.5, std::round((pr - 0.1) * 10) / 10); }, "rgba(255,255,255,0.16)", 22);
+        bodyText(c, std::to_string((int)std::lround(pr * 100)) + " %", x + X[5] + 64, yy, 14, pr > 1.25 ? "#ff9a8a" : pr < 0.85 ? "#8fd8a8" : "#ffffff");
+        btn(c, x + X[5] + 98, yy - 11, 30, "+", [k, pr] { S->prices[k] = std::min(2.0, std::round((pr + 0.1) * 10) / 10); }, "rgba(255,255,255,0.16)", 22);
+      }
+      if (n0 > 1) { btn(c, x + w - 82, ty + 8, 30, "‹", [pg, n0] { modal->page = (pg - 1 + n0) % n0; }, "rgba(255,255,255,0.16)", 26); btn(c, x + w - 48, ty + 8, 30, "›", [pg, n0] { modal->page = (pg + 1) % n0; }, "rgba(59,179,168,0.9)", 26); bodyText(c, std::to_string(pg + 1) + " / " + std::to_string(n0), x + w - 50, ty + 46, 13, SOFT); }
+      wrap(c, tip ? tip->text : "Point at an ailment to read about it. Patients grumble about high prices, and some refuse to pay a bill far above the usual.", x + 40, ty + 372, w - 80, 20, 15, tip ? "#ffffff" : SOFT);
     } else if (modal->tab == "policy") {
       bodyText(c, "GUESSING THE CURE", x + 40, ty, 18, GOLD, Align::Left);
       wrap(c, "When there is nothing left to examine, the doctors guess the cure if they are at least this sure. Below that the patient is sent home.", x + 40, ty + 30, 380, 20, 15, "#ffffff");
@@ -687,7 +766,7 @@ static void drawModal(Canvas& c) {
     panel(c, x, y, w, h);
     c.fillStyle("rgba(255,255,255,0.06)"); c.fillRect(x + 24, y + 70, w - 48, 170);
     txt(c, f.title, W / 2, y + 40, 32, f.kind == "info" ? GOLD : "#ff9a8a");
-    wrap(c, f.text, x + 44, y + 98, w - 88, 25, 18, "#ffffff");
+    bool lng = f.text.size() > 330; wrap(c, f.text, x + 44, y + (lng ? 92 : 98), w - 88, lng ? 20 : 25, lng ? 14.5f : 18.f, "#ffffff");
     if (!f.no.empty()) {
       btn(c, x + 50, y + h - 66, 260, f.yes, [] { answerFax(true); modal.reset(); }, "rgba(59,179,168,0.9)", 42);
       btn(c, x + w - 310, y + h - 66, 260, f.no, [] { answerFax(false); modal.reset(); }, "rgba(255,255,255,0.18)", 42);
@@ -697,24 +776,33 @@ static void drawModal(Canvas& c) {
     panel(c, x, y, w, h);
     txt(c, "CHOOSE A HOSPITAL", W / 2, y + 40, 36, GOLD);
     for (int n = 0; n < (int)LEVELS.size(); n++) {
-      const Level& L = LEVELS[n]; float cx = x + 30 + n * 300, cy = y + 80; bool open = n <= top, on = modal->level == n;
-      c.fillStyle(on ? "rgba(59,179,168,0.35)" : "rgba(255,255,255,0.07)"); rr(c, cx, cy, 280, 300, 12); c.fill();
+      const float cw = 214, ch = 158;
+      const Level& L = LEVELS[n]; float cx = x + 24 + (n % 4) * (cw + 12), cy = y + 72 + (n / 4) * (ch + 10); bool open = n <= top, on = modal->level == n;
+      c.fillStyle(on ? "rgba(59,179,168,0.35)" : "rgba(255,255,255,0.07)"); rr(c, cx, cy, cw, ch, 12); c.fill();
       if (on) { c.strokeStyle(TEAL); c.lineWidth(3); c.stroke(); }
       c.globalAlpha(open ? 1 : 0.45);
-      bodyText(c, std::to_string(n + 1) + ". " + L.name, cx + 140, cy + 28, 22, open ? GOLD : SOFT, Align::Center, 260);
-      std::string evs = L.events.epidemic && L.events.quake ? "epidemics & earthquakes" : L.events.epidemic ? "epidemics" : L.events.quake ? "earthquakes" : "gentle start";
-      std::string lines[7] = {"Cure " + fmt(L.goalCured) + " patients", "Reputation " + fmt(L.goalRep), "Bank balance $" + fmt(L.goalMoney), std::to_string(L.months) + " months", std::to_string(L.diseases.size()) + " ailments",
-                              !L.locked.empty() ? std::to_string(L.locked.size()) + " rooms to research" : "No research needed", evs};
-      for (int k = 0; k < 7; k++) bodyText(c, lines[k], cx + 140, cy + 70 + k * 28.f, 16, "#ffffff", Align::Center, 260);
+      bodyText(c, std::to_string(n + 1) + ". " + L.name, cx + cw / 2, cy + 22, 18, open ? GOLD : SOFT, Align::Center, cw - 16);
+      int size = L.map.b[2] * L.map.b[3];
+      std::string evs = L.events.epidemic && L.events.quake ? "epidemics & earthquakes" : L.events.epidemic ? "epidemics" : L.events.quake ? "earthquakes" : "a gentle start";
+      std::string lines[5] = {"Cure " + fmt(L.goalCured) + " · reputation " + fmt(L.goalRep), "$" + fmt(L.goalMoney) + " in " + std::to_string(L.months) + " months", std::to_string(L.rooms.size()) + " kinds of rooms, " + (L.locked.empty() ? "none" : std::to_string(L.locked.size())) + " to research",
+                              std::to_string(L.diseases.size()) + " ailments · " + (size < 500 ? "small" : size < 1000 ? "medium" : size < 1600 ? "large" : size < 2000 ? "huge" : "enormous") + " building", evs};
+      for (int k = 0; k < 5; k++) bodyText(c, lines[k], cx + cw / 2, cy + 47 + k * 19.f, 13, "#ffffff", Align::Center, cw - 14);
       c.globalAlpha(1);
-      if (!open) bodyText(c, "Finish the hospital before", cx + 140, cy + 272, 15, "#ff9a8a");
-      buttons.push_back({cx, cy, 280, 300, [n, open] { if (open) modal->level = n; else A::sfx("deny"); }});
+      if (!open) bodyText(c, "Finish the hospital before", cx + cw / 2, cy + 144, 12.5f, "#ff9a8a");
+      buttons.push_back({cx, cy, cw, ch, [n, open] { if (open) modal->level = n; else A::sfx("deny"); }});
     }
-    bodyText(c, "DIFFICULTY", W / 2, y + 410, 18, GOLD);
+    {
+      // the eighth card: the sandbox
+      const float cw = 214, ch = 158, cx = x + 24 + 3 * (cw + 12), cy = y + 72 + ch + 10;
+      c.fillStyle(inRect(cx, cy, cw, ch) ? "rgba(242,193,78,0.45)" : "rgba(242,193,78,0.25)"); rr(c, cx, cy, cw, ch, 12); c.fill();
+      bodyText(c, "Sandbox", cx + cw / 2, cy + 22, 18, GOLD); const char* t[4] = {"Your own rules: no goals,", "no time limit, every room", "and every ailment,", "buildings up to colossal"};
+      for (int k = 0; k < 4; k++) bodyText(c, t[k], cx + cw / 2, cy + 52 + k * 20.f, 13.5f, "#ffffff");
+      buttons.push_back({cx, cy, cw, ch, [] { Modal m{"sandbox"}; m.o = sandboxOpts(); m.diff = modal->diff; modal = m; }});
+    }
+    bodyText(c, "DIFFICULTY", W / 2, y + 428, 16, GOLD);
     const char* df[3] = {"easy", "normal", "hard"};
-    for (int n = 0; n < 3; n++) { std::string k = df[n]; btn(c, W / 2 - 300 + n * 205, y + 428, 190, DIFF.at(k).name, [k] { modal->diff = k; }, modal->diff == k ? "rgba(59,179,168,0.95)" : "rgba(255,255,255,0.14)", 34); }
+    for (int n = 0; n < 3; n++) { std::string k = df[n]; btn(c, W / 2 - 300 + n * 205, y + 444, 190, DIFF.at(k).name, [k] { modal->diff = k; }, modal->diff == k ? "rgba(59,179,168,0.95)" : "rgba(255,255,255,0.14)", 34); }
     btn(c, x + 40, y + h - 64, 200, "Back", [] { goTitle(); }, "rgba(255,255,255,0.18)", 42);
-    btn(c, W / 2 - 130, y + h - 64, 260, "Sandbox …", [] { Modal m{"sandbox"}; m.o = sandboxOpts(); m.diff = modal->diff; modal = m; }, "rgba(242,193,78,0.85)", 42);
     btn(c, x + w - 300, y + h - 64, 260, "Start", [] { startLevel(modal->level, modal->diff); }, "rgba(59,179,168,0.9)", 42);
   } else if (kind == "sandbox") {
     float x = W / 2 - 480, y = 40, w = 960, h = 640; SandboxOpts& o = modal->o;
@@ -726,7 +814,7 @@ static void drawModal(Canvas& c) {
     std::vector<std::string> reps; for (double v : SB_REP) reps.push_back(fmt(v));
     struct Row { const char* label; int* v; std::vector<std::string> opts; };
     std::vector<Row> rows = {
-      {"Hospital size", &o.size, {SB_SIZES[0], SB_SIZES[1], SB_SIZES[2], SB_SIZES[3]}},
+      {"Hospital size", &o.size, SB_SIZES},
       {"Starting money", &o.money, money_}, {"Reputation", &o.rep, reps}, {"Patients", &o.patients, {"Few", "Normal", "Many", "Crowds"}},
       {"Ailments", &o.ailments, {"One by one", "All at once"}}, {"Research needed", &o.research, {"No", "Yes"}},
       {"Emergencies", &o.emergency, LV4}, {"Visitors", &o.vip, LV4}, {"Epidemics", &o.epidemic, LV4}, {"Earthquakes", &o.quake, LV4},
@@ -808,7 +896,7 @@ static void under(Canvas& c) {
     if (tool->room) { RP br = roomById(tool->room); if (br) R::tileOutline(c, br->i0, br->j0, br->w, br->h, "rgba(255,220,120,0.8)", 2); }
     Check chk = checkObj(o.type, o.i, o.j, o.turn, objOptRoom()); auto [fw, fh] = foot(o);
     R::tileRect(c, o.i, o.j, fw, fh, chk.ok ? "rgba(90,220,190,0.35)" : "rgba(240,90,90,0.4)");
-    auto sp = spot(o, 'p'); if (sp) R::tileRect(c, std::floor(sp->x), std::floor(sp->y), 1, 1, "rgba(255,255,255,0.15)");
+    for (char w : {'p', 's', '2'}) if (auto sp = spot(o, w); sp && !sp->on) R::tileRect(c, std::floor(sp->x), std::floor(sp->y), 1, 1, "rgba(255,255,255,0.15)");
   }
 }
 static void over(Canvas& c, double t) {
@@ -821,8 +909,8 @@ static void over(Canvas& c, double t) {
 static bool overUI(float mx, float my) {
   if (my < TOP || my > H - BAR) return true;
   auto in = [&](float x, float y, float w, float h) { return UI::inRect(mx, my, x, y, w, h); };
-  auto its = items(); if (!its.empty()) { Rc r0 = itemRect(0), r1 = itemRect((int)its.size() - 1); if (in(r0.x - 6, r0.y - 6, r1.x + r1.w - r0.x + 12, r0.h + 12)) return true; }
-  if (sel.any() && in(PX, PY, PW, 280)) return true;
+  auto its = items(); if (!its.empty()) { Rc r0 = itemRect(0), r1 = itemRect((int)its.size() - 1); if (in(r0.x - 6, r0.y - 6, (pages() > 1 ? 1276 : r1.x + r1.w) - r0.x + 12, r0.h + 12)) return true; }
+  if (sel.any() && in(PX, PY, PW, 334)) return true;
   if (!S->stepsDone && in(10, TOP + 10, 290, 200)) return true;
   if (in(W - 280, TOP + 10, 270, 98)) return true;
   int nev = nEvents();
@@ -866,7 +954,7 @@ static void clickWorld(float mx, float my) {
     Rect rc = *tool->rc; Check res = buildRoom(tool->type, rc.i0, rc.j0, rc.w, rc.h, *tool->door, true);
     if (res.ok) {
       A::sfx("room"); R::invalidate(); R::text(rc.i0 + rc.w / 2.0, rc.j0 + rc.h / 2.0, "-$" + fmt(res.room->cost), "#ff9a8a");
-      sel = Sel(); cat.clear();
+      sel = Sel(); cat.clear(); page = 0;
       auto ns = needs(*res.room);
       if (!ns.empty()) { Tool nt; nt.kind = "obj"; nt.type = ns[0].type; nt.room = res.room->id; setTool(nt); } else setTool(std::nullopt);
       toast("Now put in the furniture");
@@ -874,6 +962,7 @@ static void clickWorld(float mx, float my) {
     return;
   }
   if (!tool) {
+    if (int mouse = R::pickMouse(mx, my)) { catchMouse(mouse); A::sfx("coin"); return; }
     PP pk = R::pick(mx, my);
     if (pk) { sel = Sel(); sel.p = pk; A::sfx("select"); return; }
     OP o = objAt(hoverTile->i, hoverTile->j);
@@ -918,6 +1007,7 @@ static void playInput(float dt) {
   if (I::keys.count("KeyD") || I::keys.count("ArrowRight")) cam.x += ps;
   if (I::pressed.count("KeyQ")) zoom(-1, W / 2, H / 2);
   if (I::pressed.count("KeyE")) zoom(1, W / 2, H / 2);
+  if (m.wheel && m.y > H - BAR - 102 && m.y < H - BAR && pages() > 1) turnPage(m.wheel > 0 ? 1 : -1);
   if (m.wheel && !overUI(m.x, m.y)) zoom(m.wheel > 0 ? -1 : 1, m.x, m.y);
   // right mouse: drag the view or cancel
   if (m.buttons & 6) {
@@ -943,7 +1033,7 @@ static void playInput(float dt) {
         std::string k = CATS[n].k; A::sfx("tool");
         if (k == "hire") { modal = Modal{"hire"}; return; }
         if (k == "sell") { cat.clear(); if (tool && tool->kind == "sell") setTool(std::nullopt); else { Tool st; st.kind = "sell"; setTool(st); } return; }
-        cat = cat == k ? "" : k; setTool(std::nullopt); return;
+        cat = cat == k ? "" : k; page = 0; setTool(std::nullopt); return;
       }
     }
     auto its = items();
@@ -1001,7 +1091,7 @@ struct Play : State {
     drawSteps(c); drawGoals(c);
     buttons.clear();
     drawTop(c); drawBar(c); drawPanel(c);
-    if (timePaused && !modal) txt(c, "PAUSED", W / 2, TOP + 40, 34, "#ffffff");
+    if (timePaused && !modal) txt(c, "PAUSED", W / 2, TOP + 74, 34, "#ffffff");
     if (toastMsg) {
       double a = std::min(1.0, (2.6 - toastMsg->t) * 2); float ty = building() ? H - BAR - 230 : H - BAR - 150;
       c.globalAlpha(a); panel(c, W / 2 - 220, ty, 440, 44); bodyText(c, toastMsg->s, W / 2, ty + 22, 18, "#ffffff", Align::Center, 420); c.globalAlpha(1);
@@ -1031,7 +1121,7 @@ void initGame() {
   Sim::onPA = [](const std::string& k) { say(k); };
   Sim::onNews = [](const std::string& s, const std::string& kind) { ticker(s); A::sfx(kind == "bad" ? "bad" : "news"); };
   Sim::onText = [](double i, double j, const std::string& s, const std::string& col) { R::text(i, j, s, col); };
-  Sim::onCure = [](const Person&, const Room& r) { A::sfx("cure"); if (r.type == "sunlamp" || r.type == "scope") A::sfx("zap"); if (r.type == "shrinker") A::sfx("boing"); };
+  Sim::onCure = [](const Person&, const Room& r) { A::sfx("cure"); if (r.type == "sunlamp" || r.type == "scope") A::sfx("zap"); if (r.type == "shrinker" || r.type == "toaster" || r.type == "magnet") A::sfx("boing"); };
   Sim::onDrink = [](const Person&) { A::sfx("can"); };
   Sim::onMonth = [](const History& h) { A::sfx("month"); double net = sum(h.b.in) - sum(h.b.out); ticker("Month report: " + std::to_string(h.b.cured) + " cured, " + (net >= 0 ? "+" : "-") + "$" + fmt(std::fabs(net))); saveGame(true); };
   Sim::onEnd = [](bool won) {

@@ -211,7 +211,7 @@ struct Controls : State {
     static const Col cols[3] = {
       {"MOUSE", {{"left click", "build · select"}, {"left drag", "draw a room"}, {"right drag", "move the view"}, {"right click", "cancel"}, {"wheel", "zoom"}}},
       {"KEYBOARD", {{"W A S D / arrows", "move the view"}, {"Q / E", "zoom"}, {"Space · 1 2 3", "pause · speed"}, {"R", "turn an object"}, {"Esc", "cancel · menu"}, {"F5", "save"}}},
-      {"HOSPITAL", {{"reception", "+ receptionist"}, {"GP's office", "+ doctor"}, {"diagnosis", "exam · scope"}, {"cures", "pharmacy & co."}, {"research lab", "new rooms"}, {"HOSPITAL window", "bank · prices"}}},
+      {"HOSPITAL", {{"reception", "+ receptionist"}, {"GP's office", "+ doctor"}, {"diagnosis", "exam · scope"}, {"cures", "pharmacy & co."}, {"operations", "ward + theatre"}, {"HOSPITAL window", "bank · prices"}}},
     };
     float cw = (W - 80) / 3;
     for (int k = 0; k < 3; k++) {
@@ -224,8 +224,8 @@ struct Controls : State {
       }
     }
     panel(ctx, 48, 526, W - 96, 136);
-    wrap(ctx, "Patients register at the reception, see the GP, go on to a diagnosis room if the doctor is not sure, then need the right treatment room. Drag a rectangle for a room, click a wall for the door and place its equipment. Faxes bring emergencies, visitors, epidemics and pay demands; the HOSPITAL window holds the bank, the prices, the policy and the research. Three hospitals, each harder than the last – or a sandbox with your own settings.",
-         72, 556, W - 144, 26, 20, "#ffffff");
+    wrap(ctx, "Patients register at the reception, see the GP, go on to a diagnosis room if the doctor is not sure, then need the right treatment room. Drag a rectangle for a room, click a wall for the door and place its equipment. Faxes bring emergencies, visitors, epidemics and pay demands; the HOSPITAL window holds the bank, the prices, the policy and the research. Hungry people need a cafeteria and a cook, operations need a ward and two surgeons, and a consultant teaches in the training room. Seven hospitals, each bigger and harder than the last – or a sandbox with your own settings.",
+         72, 550, W - 144, 22, 17, "#ffffff");
     bodyText(ctx, "Press any button", W / 2, 694, 20, "#e6eef4");
   }
 };

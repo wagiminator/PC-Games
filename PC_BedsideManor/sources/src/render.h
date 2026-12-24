@@ -31,6 +31,7 @@ void invalidate();
 void text(double i, double j, const std::string& s, const std::string& col = "#ffffff");
 void clearFx();
 Sim::PP pick(double sx, double sy);
+int pickMouse(double sx, double sy);   // number of the mouse under the pointer, 0 = none
 bool spr(Canvas& c, const std::string& key, double x, double y, double s = 1, bool flip = false, double alpha = 1);
 void icon(Canvas& c, const std::string& key, double x, double y, double size);
 void objDraw(Canvas& c, const Sim::Obj& o, double t, double z, double alpha = 1, const char* tint = nullptr);
