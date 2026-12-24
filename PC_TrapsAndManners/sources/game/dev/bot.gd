@@ -183,3 +183,25 @@ func t_pad() -> void:
 	M.party.time = M.party.length - 0.5; await f(420); print("state ", M.state, " focus ", foc()); await tap(JOY_BUTTON_A); await f(90); print("again: ", M.state)
 	G.players = 2; G.fake = {0: {"a": {JOY_AXIS_LEFT_X: 1.0}, "b": []}, 1: {"a": {JOY_AXIS_LEFT_X: -1.0}, "b": []}}; await M.begin(); var a: Thief = M.party.thieves[0]; var b: Thief = M.party.thieves[1]; var pa_ := a.p; var pb_ := b.p; await f(20); print("two pads: ", a.p.x > pa_.x, " ", b.p.x < pb_.x or b.room != a.room, " split ", M.split)
 func t_none() -> void: pass
+func t_out() -> void:
+	await setup_game(); M.set_process(false); var P: Party = M.party; var bad := 0
+	for who in 2:
+		var t: Thief = P.thieves[who]; t.loot = ["pearls"]; t.gem = false; P.raise(t, 1.0); var tm := 0.0
+		print("thief %d: %s, loot %d" % [who, t.st, t.loot.size()])
+		while t.st == "out" and tm < 40: P.tick(0.0333); tm += 0.0333
+		print("  after %.1f s: %s, room %d, y %.1f, suspicion %.2f" % [tm, t.st, t.room, t.y, t.susp])
+		if t.st == "out": bad += 1
+		var q := t.p; var r := t.room; for i in 600: P.tick(0.0333)
+		print("  20 s later moved: ", t.p.distance_to(q) > 0.3 or t.room != r, "  state ", t.st)
+	print("RESULT ", "stuck" if bad else "ok")
+func t_outpic() -> void:
+	await setup_game(); M.set_process(false); var P: Party = M.party
+	for i in 200: P.tick(0.0333); M._frame(0.0333)
+	for q in [[G.hero, true, "a"], [G.hero, false, "b"], [1 - G.hero, true, "c"]]:
+		var t: Thief = P.thieves[q[0]]; if arg("same") != "": P.thieves[1].room = P.thieves[0].room; P.thieves[1].p = P.thieves[0].p + Vector2(1.5, 0.3)
+		t.st = "free"; t.loot.assign(["pearls", "watch"] if q[1] else []); P.raise(t, 1.0)
+		for i in (6 if q[2] == "b" else 60): P.tick(0.0333); M._frame(0.0333)
+		await save("%s_%s.png" % [arg("o"), q[2]])
+		for i in 110: P.tick(0.0333); M._frame(0.0333)
+		if q[2] == "a": await save("%s_back.png" % arg("o"))
+		for i in 60: P.tick(0.0333); M._frame(0.0333)

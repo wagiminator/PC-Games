@@ -75,11 +75,14 @@ func _draw() -> void:
 	if M.pip_on: var r: Rect2 = M.pip_rect; c.draw_rect(r.grow(5), DARK, false, 6); c.draw_rect(r.grow(3), GOLD, false, 2.5); c.draw_rect(r.grow(8), GOLD, false, 1.2); c.draw_rect(Rect2(r.position.x, r.end.y - 24, r.size.x, 24), Color(DARK, 0.72)); txt(Vector2(r.get_center().x, r.end.y - 7), G.L("Meanwhile, in the %s") % G.room(party.house.rooms[M.pip_eye.room].name), 15, CREAM, 1, F2, r.size.x - 14)
 	if M.split:
 		c.draw_rect(Rect2(S.x / 2 - 4, 0, 8, S.y), DARK); c.draw_line(Vector2(S.x / 2 - 3, 0), Vector2(S.x / 2 - 3, S.y), GOLD, 1.5); c.draw_line(Vector2(S.x / 2 + 3, 0), Vector2(S.x / 2 + 3, S.y), GOLD, 1.5)
+	var outs: bool = not M.demo and party.state != "over"
+	if outs: _outs(S, true)
 	if G.players == 2 and not M.demo:
 		_card(party.thieves[M.left_pid()], Rect2(10, S.y - 128, S.x / 2 - 20, 118), M.left_pid()); _card(party.thieves[1 - M.left_pid()], Rect2(S.x / 2 + 10, S.y - 128, S.x / 2 - 20, 118), 1 - M.left_pid())
 		for i in 2: var t: Thief = party.thieves[M.left_pid() if i == 0 else 1 - M.left_pid()]; _custard(t, Rect2(S.x / 2 * i, 0, S.x / 2, S.y) if M.split else Rect2())
 	elif not M.demo:
 		var t: Thief = party.thieves[G.hero]; _custard(t, Rect2(Vector2.ZERO, S)); _card(t, Rect2(14, S.y - 128, 640, 118), 0); _plan(Rect2(S.x - 262, S.y - 172, 248, 158), t); _rival(t.rival(), Vector2(S.x - 14, 14))
+	if outs: _outs(S, false)
 	_clock(Vector2(S.x / 2, 0))
 	if news.size() > 0: _news(S)
 	if sub_t > 0 and sub != "": var w := wid(sub, 21, F2) + 40; var y := S.y - 158.0; c.draw_rect(Rect2(S.x / 2 - w / 2, y - 24, w, 34), Color(DARK, 0.78)); txt(Vector2(S.x / 2, y), sub, 21, CREAM, 1, F2, S.x - 80)
@@ -157,6 +160,37 @@ func _card(t: Thief, r: Rect2, _i: int) -> void:
 			elif j == k.n: c.draw_arc(p, 2.6, -PI / 2, -PI / 2 + TAU * k.t / Data.REFILL, 12, Color(GOLD, 0.8), 2.2, true)
 	var ky := y + 107; var K: Dictionary = t.kit[t.sel]; var nm: String = G.L(Data.TRAPS[K.key].name)
 	if t.st == "free" or t.st == "act": var a := x2 + chip(Vector2(x2, ky), G.key("trap", slot), 13) + 7; txt(Vector2(a, ky), nm + ("" if can[0] else "  –  " + G.L(can[1])), 15, CREAM if can[0] else Color(1, 0.72, 0.6), 0, F2, r.end.x - a - 96); var kc := G.key("cycle", slot); chip(Vector2(r.end.x - 14 - wid(kc, 12) - 12, ky), kc, 12)
+# shown the door: big and in the way, because there is nothing else to do for five seconds
+func _outs(S: Vector2, dim: bool) -> void:
+	for t in party.thieves:
+		if t.st != "out" or (G.players == 1 and t.pid != G.hero): continue
+		var a := clampf((Party.OUT_TIME - t.st_t) * 4.0, 0, 1)
+		if G.players == 2 and not M.split:            # the other one plays on in the same picture: keep to the side
+			var w := minf(S.x / 2 - 60, 470)
+			if not dim: _out(t, Rect2(20.0 if t.pid == M.left_pid() else S.x - 20 - w, S.y - 138 - 176, w, 166), a, false)
+			continue
+		var r := Rect2(Vector2.ZERO, S)
+		if G.players == 2: r = Rect2(0.0 if t.pid == M.left_pid() else S.x / 2, 0, S.x / 2, S.y)
+		if dim: c.draw_rect(r, Color(DARK, 0.80 * a)); continue
+		var w := minf(r.size.x - 40, 760); _out(t, Rect2(r.get_center().x - w / 2, 150 if G.players == 1 else 204, w, 310), a, w > 700)
+func _out(t: Thief, r: Rect2, a: float, door: bool) -> void:
+	var big := r.size.y > 200; panel(r, 0.96 * a, RED); var x := r.position.x + 26; var y := r.position.y; var e: float = Party.OUT_TIME - t.st_t
+	if door:                                       # the light in the doorway goes out as the door falls shut
+		var d := Rect2(x + 6, y + 36, 132, 226); var k := clampf(e * 2.2, 0, 1); k = k * k; var gap := (1.0 - k) * d.size.x
+		c.draw_rect(d.grow(9), Color(GOLD, a)); c.draw_rect(d.grow(5), Color(0.28, 0.13, 0.10, a)); c.draw_rect(d, Color(1.0, 0.86, 0.52, a)); var l := Rect2(d.position.x + gap, d.position.y, d.size.x - gap, d.size.y); c.draw_rect(l, Color(0.55, 0.20, 0.15, a))
+		if l.size.x > 40:
+			for q in [Rect2(0.14, 0.07, 0.72, 0.36), Rect2(0.14, 0.52, 0.72, 0.40)]: c.draw_rect(Rect2(l.position + q.position * l.size, q.size * l.size), Color(0.80, 0.45, 0.28, a), false, 2.5)
+			c.draw_circle(Vector2(l.position.x + 13, l.position.y + l.size.y * 0.475), 6, Color(GOLD, a), true, -1, true)
+		x += 180
+	var m := r.end.x - 24 - x; var ring := 40.0 if big else 27.0
+	txt(Vector2(x, y + (74 if big else 46)), G.L("Thrown out!"), 52 if big else 32, Color(RED, a), 0, F0, m - (0.0 if big else ring * 2 + 14))
+	var body: Array = lines(G.L("Too many guests saw what you were up to. The butler has shown you the door."), 21 if big else 16, m if big else m - ring * 2 - 14); var lh := 27 if big else 20; var yy := y + (112 if big else 70)
+	for q in body: txt(Vector2(x, yy), q, 21 if big else 16, Color(CREAM, a), 0, F2, m); yy += lh
+	if big: yy += 8
+	for q in lines(G.L("Your loot is gone. What you have hidden stays yours." if t.out_took else "Your pockets were empty. What you have hidden stays yours."), 21 if big else 16, m if big else m - ring * 2 - 14): txt(Vector2(x, yy), q, 21 if big else 16, Color(GOLD, a), 0, F2, m); yy += lh
+	var cn := Vector2(x + ring, r.end.y - ring - 16) if big else Vector2(r.end.x - ring - 18, r.get_center().y); c.draw_circle(cn, ring, Color(0, 0, 0, 0.5 * a), true, -1, true); c.draw_arc(cn, ring - 4, -PI / 2, -PI / 2 + TAU * clampf(t.st_t / Party.OUT_TIME, 0, 1), 48, Color(GOLD, a), 6, true)
+	txt(cn + Vector2(0, ring * 0.32), str(ceili(maxf(0, t.st_t))), int(ring * 0.95), Color(CREAM, a), 1, F1)
+	if big: txt(Vector2(cn.x + ring + 16, cn.y + 8), G.L("seconds, then you slip back in"), 21, Color(CREAM, a), 0, F2, r.end.x - 24 - cn.x - ring - 16)
 func _rival(t: Thief, p: Vector2) -> void:
 	var w := 236.0; panel(Rect2(p.x - w, p.y, w, 50), 0.80, (t.info.col as Color).lerp(GOLD, 0.5)); txt(Vector2(p.x - w + 14, p.y + 32), t.who, 21, (t.info.col as Color).lerp(CREAM, 0.25), 0, F0); txt(Vector2(p.x - 14, p.y + 24), Data.money(t.score), 20, GOLD, 2, F1)
 	var s := t.susp; c.draw_rect(Rect2(p.x - 100, p.y + 33, 86, 6), Color(0, 0, 0, 0.6)); c.draw_rect(Rect2(p.x - 100, p.y + 33, 86 * s, 6), Color(1, 0.75, 0.25).lerp(RED, s))

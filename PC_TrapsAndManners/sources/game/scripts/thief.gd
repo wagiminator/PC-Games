@@ -27,6 +27,7 @@ var poise_t := 0.0
 var soc_t := 0.0
 var step_t := 0.0
 var sneaking := false
+var out_took := false         # thrown out with something in the pockets
 var stats := {"hits": 0, "got": 0, "best": 0, "loot": 0, "out": 0, "barbs": 0, "style": 0, "framed": 0, "slaps": 0}
 var tache: Sprite3D
 var bucket: Node3D

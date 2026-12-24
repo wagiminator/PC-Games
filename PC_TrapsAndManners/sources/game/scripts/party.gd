@@ -11,6 +11,7 @@ class Drop:
 var house: House
 var rng := RandomNumberGenerator.new()
 var thieves: Array = []
+const OUT_TIME := 5.0         # seconds in front of the door
 var guests: Array = []        # butler is the last one
 var butler: Guest
 var traps: Array = []
@@ -78,6 +79,7 @@ func tick(dt: float) -> void:
 	for t in thieves:
 		if t.brain: t.brain.think(dt)
 		t.tick(dt)
+		if t.st == "out" and t.st_t <= 0 and state != "over": _back_in(t)     # through the door again
 	for g in guests: g.tick(dt)
 	_bodies(dt); _floor(); _drops(dt); _suspicion(dt)
 	for t in traps: t.age += dt
@@ -193,17 +195,21 @@ func raise(t: Thief, v: float) -> void:
 	t.susp = clampf(t.susp + v, 0, 1)
 	if t.susp >= 1.0: escort(t)
 func escort(t: Thief) -> void:
-	t.stats.out += 1; news.emit(G.L("%s is shown the door") % t.who, "Everything carried is lost.", t.info.col); popup.emit(t.room, t.p, "Out!", "", Color(1, 0.4, 0.3), -1); snap.emit(t, G.L("%s shown the door") % t.info.name, 3); log.append(["out", t.pid]); say_butler(9 if rng.randf() < 0.5 else 10, 0.3); fx.puff(t.room, t.p, 1.4)
+	t.stats.out += 1; t.out_took = t.gem or not t.loot.is_empty()
+	if G.players == 2 or t.pid != G.hero or G.main.demo: news.emit(G.L("%s is shown the door") % t.who, "Everything carried is lost.", t.info.col)      # the player gets the big notice of the Hud
+	else: sound2("door", t, 2, 0.7); sound2("wah", t, -3)
+	if not G.main.demo and (G.players == 2 or t.pid == G.hero): G.rumble(G.main.slot(t.pid), 1.0, 0.5)
+	popup.emit(t.room, t.p, "Out!", "", Color(1, 0.4, 0.3), -1); snap.emit(t, G.L("%s shown the door") % t.info.name, 3); log.append(["out", t.pid]); say_butler(9 if rng.randf() < 0.5 else 10, 0.3); fx.puff(t.room, t.p, 1.4)
 	_return_loot(t)
 	if t.gem: _drop_gem(t)
-	t.cancel(); t.st = "out"; t.st_t = 5.0; t.y = -50; t.susp = 0.0
+	t.cancel(); t.st = "out"; t.st_t = OUT_TIME; t.y = -50; t.susp = 0.0
 func _return_loot(t: Thief) -> void:
 	for k in t.loot:
 		var s: Array = house.spots.filter(func(q: House.Spot) -> bool: return q.search and q.loot == "" and q.item == "" and q.trap == null)
 		if s.size() > 0:
 			var q: House.Spot = s[rng.randi() % s.size()]; q.loot = k; q.empty_for = [false, false]; q.open = false
 	t.loot.clear()
-func _back_in(t: Thief) -> void: t.st = "free"; t.y = 0; t.susp = 0.25; t.room = house.start_room; t.p = house.push(t.room, Vector2(-0.8 + 1.6 * t.pid, 1.4), 0.4); t.dir = 0; t.shy = 2.0; t.soot = 0; t.stink = 0; t.custard = 0; t.sneeze = 0; fx.puff(t.room, t.p, 1.0)
+func _back_in(t: Thief) -> void: t.st = "free"; t.y = 0; t.susp = 0.25; t.room = house.start_room; t.p = house.push(t.room, Vector2(-0.8 + 1.6 * t.pid, 1.4), 0.4); t.dir = 0; t.shy = 2.0; t.soot = 0; t.stink = 0; t.custard = 0; t.sneeze = 0; fx.puff(t.room, t.p, 1.0); sound("door", t.room, -4); popup.emit(t.room, t.p, "Back again!", "", Color(0.75, 1, 0.75), t.pid)
 
 # ---------- traps
 func trap_near(t: Thief) -> Trap:         # enemy trap that is known and within reach
