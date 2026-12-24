@@ -1,5 +1,5 @@
 // BEDSIDE MANOR (native): the painted sprites (counterpart of js/sprites.js and spr() in js/render.js).
-// Every frame of the two atlas pages is cut out once and halved step by step (a mipmap chain); a sprite is drawn from
+// Every frame of the atlas pages is cut out once and halved step by step (a mipmap chain); a sprite is drawn from
 // the level closest above its size on screen, so that people and furniture stay smooth when the view is zoomed out.
 #include <cmath>
 #include <cstdio>
@@ -44,8 +44,8 @@ static const BLImage& level(const std::vector<BLImage>& mips, const BLMatrix2D& 
 bool load(const std::string& dir) {
   std::ifstream f(dir + "/gen/frames.txt");
   if (!f) return false;
-  BLImage atlas[3];
-  for (int n = 0; n < 3; n++) {
+  BLImage atlas[4];
+  for (int n = 0; n < 4; n++) {
     if (atlas[n].read_from_file((dir + "/img/atlas" + std::to_string(n) + ".png").c_str()) != BL_SUCCESS) return false;
     atlas[n].convert(BL_FORMAT_PRGB32);
   }
@@ -63,7 +63,7 @@ bool load(const std::string& dir) {
     BLImage crop((int)fr.sw, (int)fr.sh, BL_FORMAT_PRGB32);
     BLContext g(crop);
     g.set_comp_op(BL_COMP_OP_SRC_COPY);
-    g.blit_image(BLPointI(0, 0), atlas[fr.atlas % 3], BLRectI((int)fr.sx, (int)fr.sy, (int)fr.sw, (int)fr.sh));
+    g.blit_image(BLPointI(0, 0), atlas[fr.atlas % 4], BLRectI((int)fr.sx, (int)fr.sy, (int)fr.sw, (int)fr.sh));
     g.end();
     fr.mips = mipChain(crop);
     F[name] = std::move(fr);
@@ -87,6 +87,7 @@ const float* hips(const std::string& key) { auto it = HIPS.find(key); return it 
 const float* fix(const std::string& spr) { auto it = FIX.find(spr); return it == FIX.end() ? nullptr : it->second.data(); }
 bool hasFrame(const std::string& key) { return F.count(key) > 0; }
 const float* rect(const std::string& key) { auto it = F.find(key); return it == F.end() ? nullptr : it->second.r; }
+const float* size(const std::string& key) { auto it = F.find(key); return it == F.end() ? nullptr : &it->second.sw; }
 const BLImage& floorTex(int q) { return floors[std::max(0, std::min(5, q))]; }
 const Img& title() { return titleImg; }
 

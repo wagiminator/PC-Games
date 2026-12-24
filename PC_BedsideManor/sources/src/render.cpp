@@ -255,7 +255,7 @@ static std::array<double, 2> seatAt(const Obj& o, const double* pt) {
   return {a[0] + (o.turn ? -1 : 1) * x * cam.z, a[1] + y * cam.z};
 }
 static const double CHAIR_SEAT = -28;  // the seat of an office chair above its feet, in game pixels
-struct SeatPt { double x, y; OP o; bool lying = false; double rot = 0; };
+struct SeatPt { double x, y; OP o; bool lying = false; double rot = 0, scale = 1; };
 static std::optional<SeatPt> seatPoint(const Person& p) {
   if (p.pose == "sit") {
     std::string key;
@@ -275,13 +275,162 @@ static std::optional<SeatPt> seatPoint(const Person& p) {
   if ((p.pose == "lie" || p.pose == "in") && p.useObj) {
     OP o = objById(p.useObj);
     if (o && p.pose == "lie" && o->def().hasLiePx && Gfx::hasFrame(p.spr + "_fl")) { auto s = seatAt(*o, o->def().liePx); return SeatPt{s[0], s[1], o, true, o->def().lieRot * U::PI / 180}; }
-    if (o && o->def().hasSitPx) { auto s = seatAt(*o, o->def().sitPx); return SeatPt{s[0], s[1], o}; }
+    if (o && o->def().hasSitPx) { auto s = seatAt(*o, o->def().sitPx); double k = 1;
+      if (o->def().inScale < 1) { const float *h = Gfx::hips(p.spr + "_fs"), *f = Gfx::rect(p.spr + "_fs"); k = std::min(o->def().inScale, o->def().inTop / (h && f ? h[1] - f[1] : 50)); }
+      return SeatPt{s[0], s[1], o, false, 0, k};
+    }
   }
   return std::nullopt;
 }
 static double hashf(int i) { return U::hash(i); }
+
+/* ---------- machines at work ---------- */
+// Each machine is drawn in layers (atlas3): the body, then the patient, then what is in front of the patient.
+// All numbers are pixels of the painted machine; run goes from 0 to 1 when it starts up, ph is the time it has been running.
+struct Mach { double run = 0, ph = 0; Person* q = nullptr; };
+static std::unordered_map<int, Mach> anim;
+static Mach* machOf(int id) { auto it = anim.find(id); return it == anim.end() ? nullptr : &it->second; }
+static Mach& machStep(const Obj& o) {
+  Mach& a = anim[o.id];
+  RP r = o.room ? roomById(o.room) : nullptr; PP st = r && r->staff ? personById(r->staff) : nullptr;
+  a.q = nullptr;
+  for (auto& q : S->people) if (q->useObj == o.id && q->pose == "in") { a.q = q.get(); break; }
+  bool on = a.q && !o.broken && st && st->state == "duty";
+  a.run = std::min(1.0, std::max(0.0, a.run + (on ? 2 : -1.6) * frameDt)); a.ph += frameDt * a.run;
+  return a;
+}
+// the gloves of the Snoot Shrinker: 0 open, 1 squeezing
+static double grip(const Mach& a) { double u = std::fmod(a.ph * 0.72, 1); return a.run * (u < 0.3 ? 0 : u < 0.42 ? (u - 0.3) / 0.12 : u < 0.8 ? 1 : u < 0.86 ? (0.86 - u) / 0.06 : 0); }
+// sunglasses for the patients: x and y from the nose, size
+static const double* eyesOf(const std::string& spr) {
+  static const double E[10][3] = {{2.5, -5, 0.29}, {-2, -3, 0.27}, {2.7, -4, 0.27}, {-1.7, -2.5, 0.28}, {2.3, -3.8, 0.27}, {1.2, -2.8, 0.25}, {0.8, -2.3, 0.2}, {1, -2.3, 0.22}, {0, -2.2, 0.22}, {0.5, -3, 0.21}}, D[3] = {1, -3, 0.24};
+  return spr.size() == 4 && spr.compare(0, 3, "pat") == 0 && spr[3] >= '0' && spr[3] <= '9' ? E[spr[3] - '0'] : D;
+}
+static BLRgba32 rgba(int r, int g, int b, double a) { return BLRgba32(r, g, b, (uint32_t)std::lround(std::min(1.0, std::max(0.0, a)) * 255)); }
+static void machSpace(Canvas& c, const Obj& o, const Mach& a, double z, double alpha) {
+  const float *r = Gfx::rect(o.def().spr), *s = Gfx::size(o.def().spr); auto at = objAnchor(o); double j = std::sin(a.ph * 15) * 0.008 * a.run;
+  c.save(); if (alpha != 1) c.globalAlpha(c.globalAlpha() * alpha);
+  c.translate(at[0], at[1]); c.scale((o.turn ? -z : z) * (1 - j), z * (1 + j)); c.translate(r[0], r[1]); c.scale(r[2] / s[0], r[3] / s[1]);
+}
+static void part(Canvas& c, const char* key, double x, double y, double sx = 1, double sy = 1, double rot = 0, double alpha = 1) {
+  if (sx == 0 || sy == 0 || alpha <= 0) return;
+  c.save(); c.translate(x, y); c.scale(sx, sy); if (rot != 0) c.rotate(rot); if (alpha != 1) c.globalAlpha(c.globalAlpha() * alpha);
+  Gfx::spr(c, key); c.restore();
+}
+// a round thing seen at an angle keeps its outline while it turns
+static void turning(Canvas& c, const char* key, double x, double y, double flat, double rot) { c.save(); c.translate(x, y); c.scale(flat, 1); c.rotate(rot); c.scale(1 / flat, 1); Gfx::spr(c, key); c.restore(); }
+static void hand(Canvas& c, double x, double y, double flat, double len, double ang) {
+  c.save(); c.translate(x, y); c.scale(flat, 1); c.rotate(ang); c.strokeStyle("#3a1812"); c.lineCap(BL_STROKE_CAP_ROUND);
+  c.lineWidth(2.6); c.beginPath(); c.moveTo(-len * 0.55, 0); c.lineTo(len, 0); c.stroke(); c.fillStyle("#3a1812"); c.beginPath(); c.arc(0, 0, 2.6, 0, U::TAU); c.fill(); c.restore();
+}
+static void glow(Canvas& c, double x, double y, double rx, double ry, BLRgba32 col) { c.save(); c.comp(Comp::Lighter); c.fillStyle(col); c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, U::TAU); c.fill(); c.restore(); }
+static void line(Canvas& c, double x0, double y0, double x1, double y1, double w, BLRgba32 col) { c.strokeStyle(col); c.lineWidth(w); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
+static void rod(Canvas& c, double x0, double y0, double x1, double y1, double w) {
+  c.lineCap(BL_STROKE_CAP_ROUND);
+  if (x0 == x1 && y0 == y1) x1 += 0.01;
+  line(c, x0, y0, x1, y1, w + 4, BLRgba32(42, 18, 10)); line(c, x0, y0, x1, y1, w, BLRgba32(185, 192, 204)); line(c, x0, y0 - w * 0.2, x1, y1 - w * 0.2, w * 0.3, BLRgba32(244, 247, 251));
+}
+static void machBack(Canvas& c, const Obj& o, const Mach& a, double z, double alpha) {
+  machSpace(c, o, a, z, alpha);
+  const double run = a.run, ph = a.ph;
+  if (o.type == "sunlamp") {
+    static const double TUBES[5][3] = {{52, 139, 195}, {99.5, 136, 190}, {134.5, 132, 160}, {148.5, 132, 162}, {164.5, 134, 216}};
+    part(c, "sun_base", 0, 0);
+    if (run > 0) for (int n = 0; n < 5; n++) {
+      const double *q = TUBES[n], b = 0.5 + 0.5 * std::sin(ph * 10 - n * 1.25);
+      c.save(); c.comp(Comp::Lighter); c.lineCap(BL_STROKE_CAP_ROUND);
+      line(c, q[0], q[1] + 5, q[0], q[2] - 5, 15, rgba(255, 240, 150, 0.3 * run * b)); line(c, q[0], q[1] + 3, q[0], q[2] - 3, 7, rgba(255, 255, 220, 0.6 * run * b)); c.restore();
+    }
+  } else if (o.type == "shrinker") {
+    part(c, "shr_base", 0, 0);
+    double g = grip(a), w = ph * 2.6, dy = 5 * g;
+    turning(c, "shr_gear2", 198.8, 160.4, 0.83, -ph * 3.3); turning(c, "shr_gear1", 190.8, 122.4, 0.78, ph * 2.2);
+    // the hand wheel screws itself down with every squeeze
+    c.lineCap(BL_STROKE_CAP_BUTT);
+    for (int k = 0; k < 2; k++) for (int n = 0; n < 3; n++) { double q = w + 0.42 + n * U::TAU / 3; line(c, 105, 17 + dy, 105 + std::cos(q) * 33, 17.5 + dy + std::sin(q) * 13, k ? 4.2 : 7.5, k ? BLRgba32(232, 165, 68) : BLRgba32(42, 18, 10)); }
+    part(c, "shr_hub", 105, 17 + dy); part(c, "shr_rim", 105, 17 + dy);
+    hand(c, 21, 90.4, 0.82, 12, -0.8 + run * (0.9 * g + 1.3 + std::sin(ph * 31) * 0.12)); hand(c, 18.6, 141.6, 0.86, 6.5, -0.75 + run * std::sin(ph * 5) * 1.6);
+    if (run > 0) { glow(c, 144, 116.5, 11, 12, rgba(255, 90, 190, 0.65 * run * g)); glow(c, 144.5, 148.5, 11, 12, rgba(170, 255, 60, 0.6 * run * (1 - g))); }
+  } else {
+    part(c, "sca_base", 0, 0);
+    // the wave on the screen runs along
+    c.strokeStyle("#f0ec4e"); c.lineWidth(1.8); c.lineCap(BL_STROKE_CAP_ROUND); c.lineJoin(BL_STROKE_JOIN_ROUND); c.beginPath();
+    for (int n = 0; n <= 24; n++) { double x = 176.5 + n, w = std::sin(n * 0.52 - ph * 11) * (6 + run * 2.5 * std::sin(n * 1.7 + ph * 23)), y = 171 + n * 0.28 - w * 0.95; if (n) c.lineTo(x, y); else c.moveTo(x, y); }
+    c.stroke();
+    hand(c, 41.6, 154.2, 0.84, 10.5, -0.82 + run * (1.2 + std::sin(ph * 4) * 1.1 + std::sin(ph * 33) * 0.1)); hand(c, 30.5, 191, 0.84, 7.5, -0.75 - std::fmod(run * ph * 2.2, U::TAU));
+    if (run > 0) {
+      for (int n = 0; n < 3; n++) { double k = std::fmod(ph * 1.1 + n / 3.0, 1); glow(c, 28, 121 - k * 44, 15, 6, rgba(230, 150, 255, 0.75 * run * std::sin(k * U::PI))); }
+      double b = 0.6 + 0.4 * std::sin(ph * 17) * std::sin(ph * 5.3);
+      c.save(); c.comp(Comp::Lighter); c.fillStyle(rgba(255, 190, 110, 0.26 * run * b)); c.beginPath(); c.moveTo(118, 92); c.lineTo(152, 101); c.lineTo(168, 205); c.lineTo(72, 205); c.closePath(); c.fill(); c.restore();
+      for (int n = 0; n < 6; n++) { double v = ph * 0.8 + n * 0.37, k = std::fmod(v, 1), s = 0.4 * std::sin(k * U::PI); int m = (int)std::floor(v) * 7 + n; part(c, "mc_star", 72 + hashf(m) * 120, 70 + hashf(m + 50) * 90, s, s, k * 2, run); }
+      bool on = std::sin(ph * 12) > 0;
+      glow(c, 176, 199, 7, 7, rgba(255, 120, 210, on ? 0.6 * run : 0)); glow(c, 190.5, 203, 7, 7, rgba(150, 255, 150, on ? 0 : 0.6 * run));
+    }
+  }
+  c.restore();
+}
+static void puffs(Canvas& c, double x, double y, double ph, double run, double n0, int side) {
+  for (int n = 0; n < 3; n++) { double k = std::fmod(ph * 0.8 + n / 3.0 + n0, 1); c.fillStyle(rgba(255, 255, 255, 0.75 * run * (1 - k))); c.beginPath(); c.arc(x + side * k * 14 + std::sin(k * 7 + n * 2) * 4, y - k * 46, 5 + k * 11, 0, U::TAU); c.fill(); }
+}
+static void machFront(Canvas& c, const Obj& o, const Mach& a, double z, double alpha) {
+  machSpace(c, o, a, z, alpha);
+  const double run = a.run, ph = a.ph; Person* p = a.q;
+  // where the nose and the eyes of the patient are, in pixels of the machine
+  double nx = 100, ny = 110, ex = 100, ey = 104;
+  if (p && p->hasNose) {
+    const float *r = Gfx::rect(o.def().spr), *s = Gfx::size(o.def().spr); auto at = objAnchor(o); double zx = o.turn ? -z : z;
+    nx = ((p->nosePt[0] - at[0]) / zx - r[0]) * s[0] / r[2]; ny = ((p->nosePt[1] - at[1]) / z - r[1]) * s[1] / r[3];
+    ex = ((p->eyePt[0] - at[0]) / zx - r[0]) * s[0] / r[2]; ey = ((p->eyePt[1] - at[1]) / z - r[1]) * s[1] / r[3];
+  }
+  if (o.type == "sunlamp") {
+    part(c, "sun_front", 0, 0);
+    std::string dfx = p && p->kind == "patient" ? DIS.at(p->disease).fx : "";
+    if (run > 0) { puffs(c, 40, 62, ph, run, 0, -1); puffs(c, 168, 62, ph, run, 0.17, 1); }
+    // the rain cloud is steamed out through the roof and gets smaller and smaller
+    if (dfx == "cloud" || dfx == "fog") { double s = 1.5 * p->ns; part(c, "cloud", 170 + std::sin(ph * 2.3) * 7, 34 + std::sin(ph * 3.1) * 4, s, s * (1 + std::sin(ph * 13) * 0.06 * run)); }
+    double s = 1 + run * (0.05 + 0.05 * std::sin(ph * 6));
+    if (run > 0) { c.save(); c.comp(Comp::Lighter); part(c, "mc_glow", 95, 54.6, 1.75 * s, 1.75 * s, 0, 0.5 * run); c.restore(); }
+    part(c, "sun_rays", 95, 54.6, s, s, ph * 1.3);
+    // cool as a sun can be
+    c.save(); c.translate(95, 54.6); c.rotate(std::sin(ph * 6) * 0.12 * run); part(c, "sun_face", 0, 0);
+    if (run > 0) part(c, "mc_shades", -1.5, -5 - 42 * (1 - run) * (1 - run), 0.92, 0.92, 0.11, std::min(1.0, run * 2));
+    c.restore();
+  } else if (o.type == "shrinker" && run > 0) {
+    double g = grip(a), u = std::fmod(ph * 0.72, 1), ns = p ? p->ns : 1, half = 5 + 7.5 * ns * (1 - 0.35 * g), open = (1 - g) * 17, so = std::min(1.0, run * 2);
+    for (int side : {-1, 1}) {
+      double from = side < 0 ? 58 : 141, to = nx + side * (half + open), tip = from + (to - from) * std::min(1.0, run * 1.4), gx = tip + side * 15;
+      rod(c, from, ny, side < 0 ? std::max(from, gx - 8) : std::min(from, gx + 8), ny, 5);
+      c.fillStyle("#2a120a"); c.beginPath(); c.ellipse(from, ny, 4.55 * so, 6.5 * so, 0, 0, U::TAU); c.fill(); c.fillStyle("#e8a544"); c.beginPath(); c.ellipse(from, ny, 3.08 * so, 4.4 * so, 0, 0, U::TAU); c.fill();
+      part(c, "mc_glove", gx, ny, -side * 0.8 * run, 0.8 * run, side * 0.1 * std::sin(ph * 40) * g);
+    }
+    // pop!
+    if (u > 0.84) { double k = (u - 0.84) / 0.16, s = 0.8 * (1 - k * 0.5); for (int n = 0; n < 5; n++) { double q = -U::PI / 2 + (n - 2) * 0.62; part(c, "mc_star", nx + std::cos(q) * (14 + k * 34), ny + std::sin(q) * (14 + k * 34), s, s, k * 3, run * (1 - k)); } }
+    if (g > 0) { puffs(c, 48, 50, ph * 1.6, run * g, 0, -1); puffs(c, 154, 68, ph * 1.6, run * g, 0.2, 1); }
+  } else if (o.type == "scanner" && run > 0) {
+    // a lens comes down from the lamp and shows what is going on inside the head
+    double k = 1 - (1 - run) * (1 - run), x = 134 + (ex + 3 - 134) * k + std::sin(ph * 2.1) * 1.5, y = 92 + (ey - 29 - 92) * k;
+    rod(c, 134, 92, x, y - 14, 4);
+    c.save(); c.translate(x, y); c.scale(0.74 * run, 0.74 * run); if (o.turn) c.scale(-1, 1);
+    int what = ((int)std::floor(ph / 2.2) + (p ? p->id : 0)) % 5; double v = std::fmod(ph, 2.2);
+    static const char* BACK[5] = {"#ffe9c4", "#c9d6e6", "#3b2f63", "#7fd4f2", "#55506e"};
+    c.fillStyle(BACK[what]); c.beginPath(); c.arc(0, 0, 29, 0, U::TAU); c.fill();
+    if (what == 0) { part(c, "mc_wheel", 0, 0, 0.98, 0.98, ph * 7); part(c, (int)std::floor(ph * 11) % 2 ? "mc_ham1" : "mc_ham0", 0, 6 - std::fabs(std::sin(ph * 17)) * 2, 0.86, 0.86, std::sin(ph * 17) * 0.06); }
+    else if (what == 1) { turning(c, "shr_gear1", -8, 4, 0.8, ph * 3); turning(c, "shr_gear2", 14, -8, 0.8, -ph * 4.4); }
+    else if (what == 2) { bool on = v > 0.9 && (v > 1.25 || (int)std::floor(v * 24) % 2); if (on) glow(c, 0, -5, 25, 25, rgba(255, 220, 90, 0.55)); part(c, "mc_bulb", 0, 1, 0.95, 0.95, 0, on ? 1 : 0.4); }
+    else if (what == 3) {
+      c.fillStyle("rgba(255,255,255,0.8)");
+      for (int n = 0; n < 4; n++) { double q = std::fmod(ph * 0.7 + n / 4.0, 1); c.beginPath(); c.arc(-14 + n * 9 + std::sin(ph * 5 + n) * 2, 22 - q * 42, 1.6 + n % 2, 0, U::TAU); c.fill(); }
+      part(c, "mc_fish", std::sin(ph * 2.4) * 7, std::sin(ph * 4) * 3, std::cos(ph * 2.4) >= 0 ? 0.86 : -0.86, 0.86, std::sin(ph * 14) * 0.08);
+    } else { part(c, "mc_web", 1, -1, 0.72, 0.72); double q = 2 + std::sin(ph * 3.4) * 9; line(c, 3, -26, 3, q - 6, 1.4, BLRgba32(233, 236, 255)); part(c, "mc_spid", 3, q, 0.82, 0.82, std::sin(ph * 6) * 0.12); }
+    part(c, "mc_lens", 0, 0); c.restore();
+  }
+  c.restore();
+}
+
 // the visible signs of each disease
 static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, double y, double hgt, double t, double z, int lying = 0, const std::array<double, 2>* nose = nullptr) {
+  OP inside = p.pose == "in" && p.useObj ? objById(p.useObj) : nullptr;
+  if (inside && inside->type == "sunlamp" && (dd.fx == "cloud" || dd.fx == "fog")) return;  // driven out through the roof, see machFront
   double head = y - hgt + 8 * z; int dir = lying ? lying : p.flip ? 1 : -1; bool fwd = !p.back || lying;
   const std::string& fx = dd.fx;
   if (fx == "cloud") {
@@ -291,8 +440,10 @@ static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, d
     for (int n = 0; n < 4; n++) { double ry = std::fmod(t * 40 + n * 9 + p.id * 7, 26) * z; c.beginPath(); c.moveTo(x - 9 * z + n * 6 * z, cy + 2 * z + ry); c.lineTo(x - 10 * z + n * 6 * z, cy + 6 * z + ry); c.stroke(); }
   } else if (fx == "nose") {
     if (nose) {
-      c.save(); c.comp(Comp::Lighter); c.fillStyle(BLRgba32(255, 90, 90, (uint32_t)std::lround((0.25 + 0.15 * std::sin(t * 4 + p.id)) * 255))); c.beginPath(); c.arc((*nose)[0], (*nose)[1], 9 * z, 0, U::TAU); c.fill(); c.restore();
-      spr(c, "nose", (*nose)[0], (*nose)[1] + 4.2 * z, z * 0.75);
+      c.save(); c.comp(Comp::Lighter); c.fillStyle(BLRgba32(255, 90, 90, (uint32_t)std::lround((0.25 + 0.15 * std::sin(t * 4 + p.id)) * 255))); c.beginPath(); c.arc((*nose)[0], (*nose)[1], 9 * z * p.ns, 0, U::TAU); c.fill(); c.restore();
+      // between the two gloves it gets narrow and long
+      const Mach* m = inside ? machOf(inside->id) : nullptr; double g = m ? grip(*m) : 0, k = z * 0.75 * p.ns;
+      c.save(); c.translate((*nose)[0], (*nose)[1]); c.scale(k * (1 - 0.35 * g), k * (1 + 0.4 * g)); c.translate(0, 5.6); Gfx::spr(c, "nose"); c.restore();
     }
   } else if (fx == "dots") {
     c.fillStyle("rgba(70,200,90,0.85)");
@@ -324,6 +475,8 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
   auto [x, y] = toScreen(p.x, p.y);
   const std::string& pose = p.pose;
   auto sp = seatPoint(p);
+  const Mach* mach = sp && pose == "in" ? machOf(sp->o->id) : nullptr;
+  if (sp) z *= sp->scale;  // behind the glass of a machine
   bool flip = p.flip;
   // the receptionist stands right at the inner edge of the counter (her tile is the one behind it)
   // she walks in and out of it
@@ -348,16 +501,29 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
   double sx = 1, ox = 0, oy = 0;
   if (dd && dd->fx == "wobble") { sx = 1 + std::sin(t * 9 + p.id) * 0.06; ox = std::sin(t * 9 + p.id) * 1.5 * z; }
   if (dd && dd->fx == "note" && pose.empty()) oy = -std::fabs(std::sin(t * 7 + p.id)) * 5 * z;
+  // squeezed by the Snoot Shrinker: a shudder and a stretch
+  double sy = 1;
+  if (mach && sp->o->type == "shrinker") { double g = grip(*mach); ox += std::sin(t * 60) * 0.7 * g * z; sy = 1 + 0.05 * g; sx *= 1 - 0.03 * g; }
   const float* f = Gfx::rect(key);
   if (!f) return;
-  c.save(); c.translate(x + ox, y + oy); c.scale((flip ? -1 : 1) * sx * z, z);
+  c.save(); c.translate(x + ox, y + oy); c.scale((flip ? -1 : 1) * sx * z, sy * z);
   if (sp && sp->rot) c.rotate(sp->rot);
   Gfx::spr(c, key);
   c.restore();
   // signs and marks belong to the head; of a lying person it is at the upper end of the picture
   double fh = -f[1]; int lying = sp && sp->lying ? (flip ? -1 : 1) : 0;
-  auto turned = [&, x0 = x, y0 = y](double px, double py) { double r = sp ? sp->rot : 0, c1 = std::cos(r), s1 = std::sin(r); return std::array<double, 2>{x0 + ox + (flip ? -1 : 1) * (px * c1 - py * s1) * z, y0 + oy + (px * s1 + py * c1) * z}; };
+  auto turned = [&, x0 = x, y0 = y](double px, double py) { double r = sp ? sp->rot : 0, c1 = std::cos(r), s1 = std::sin(r); return std::array<double, 2>{x0 + ox + (flip ? -1 : 1) * (px * c1 - py * s1) * z, y0 + oy + (px * s1 + py * c1) * sy * z}; };
   std::array<double, 2> noseAt{}; const float* np = Gfx::nose(key); if (np) noseAt = turned(np[0], np[1]);
+  p.hasNose = np;
+  if (np) { const double* e = eyesOf(p.spr); auto q = turned(np[0] + e[0], np[1] + e[1]); p.nosePt[0] = noseAt[0]; p.nosePt[1] = noseAt[1]; p.eyePt[0] = q[0]; p.eyePt[1] = q[1]; }
+  // the ailment gives way little by little while the machine works on it
+  if (dd) {
+    RP r = mach ? roomById(p.room) : nullptr;
+    double want = r && dd->cure == r->type ? 1 - 0.65 * std::min(1.0, p.t / ROOMS.at(r->type).time) : p.state == "leaving" ? p.ns : 1;
+    p.ns += (want - p.ns) * std::min(1.0, frameDt * 5);
+  }
+  // everybody gets sunglasses in the sunlamp
+  if (mach && np && sp->o->type == "sunlamp" && mach->run > 0) spr(c, "mc_shades", p.eyePt[0], p.eyePt[1] - 24 * (1 - mach->run) * z, z * eyesOf(p.spr)[2], false, mach->run);
   if (lying) { auto h = turned(-20, f[1] + 20); x = h[0]; y = h[1]; fh = 20; }
   if (dd && showFx) diseaseFx(c, p, *dd, x + ox, y + oy, fh * z, t, z, lying, np ? &noseAt : nullptr);
   if (p.kind == "patient" && p.happy < 0.3 && p.state != "home" && (int)std::floor(t * 2 + p.id) % 4 == 0) spr(c, "steam", x + 10 * z, y - fh * z - 4 * z, z * 0.8);
@@ -417,7 +583,9 @@ void objDraw(Canvas& c, const Obj& o, double t, double z, double alpha, const ch
   // a cubicle in use has its door shut
   bool inUse = false;
   if (o.type == "cubicle") for (auto& q : S->people) if (q->useObj == o.id && q->pose == "in") inUse = true;
-  spr(c, inUse && Gfx::hasFrame("cubicle_closed") ? "cubicle_closed" : d.spr, x, y, z, o.turn, alpha);
+  const Mach* a = o.id ? machOf(o.id) : nullptr;
+  if (a && d.machine && (a->ph > 0 || a->q)) machBack(c, o, *a, z, alpha);
+  else spr(c, inUse && Gfx::hasFrame("cubicle_closed") ? "cubicle_closed" : d.spr, x, y, z, o.turn, alpha);
   if (o.broken || o.wear > 0.75) {
     // smoke from a worn or broken machine
     for (int n = 0; n < 3; n++) {
@@ -469,6 +637,7 @@ void draw(Canvas& c, double t, const Opt& opt) {
   for (int j = 0; j < S->H; j++) for (int i = 0; i <= S->W; i++) { int v = eVat(i, j); if (v && vis(i, j + 0.5)) { Ent e; e.k = i + j + 0.5; e.kind = 0; e.e = {v, i, j, false}; list.push_back(e); } }
   for (auto& o : S->objs) {
     Ent e; e.k = objKey(*o); e.kind = 1; e.o = o.get(); list.push_back(e);
+    if (o->def().machine) { Mach& a = machStep(*o); if (a.ph > 0 || a.q) { Ent m; m.k = objKey(*o) + 0.012; m.kind = 5; m.o = o.get(); list.push_back(m); } }
     if (!o->def().chair.empty()) { auto sp = spot(*o, 's'); Ent ch; ch.k = tileKey(sp->x, sp->y) - 0.005; ch.kind = 4; ch.o = o.get(); ch.sp = *sp; list.push_back(ch); }
   }
   for (auto& l : S->litter) { Ent e; e.k = l.i + l.j - 0.2; e.kind = 3; e.l = &l; list.push_back(e); }
@@ -476,7 +645,7 @@ void draw(Canvas& c, double t, const Opt& opt) {
     Person& p = *pp;
     if (p.away) continue;
     double k = tileKey(p.x, p.y);
-    if (p.pose == "in" || p.pose == "lie") { OP o = objById(p.useObj); if (o) k = objKey(*o) + (o->def().spr == "sunlamp" || o->type == "cubicle" ? -0.01 : 0.01); }
+    if (p.pose == "in" || p.pose == "lie") { OP o = objById(p.useObj); if (o) k = objKey(*o) + 0.01; }
     if (p.pose == "in" && p.useObj) { OP o = objById(p.useObj); if (o && o->type == "cubicle") continue; }
     if (p.sitting && p.waitAt && p.waitAt->obj) { OP o = objById(p.waitAt->obj); if (o) k = objKey(*o) + 0.02; }
     if (p.state == "rest" && p.pose == "sit") { OP o = p.restAt ? objById(std::atoi(p.restAt->k.c_str())) : nullptr; if (o) k = objKey(*o) + 0.02; }
@@ -528,7 +697,8 @@ void draw(Canvas& c, double t, const Opt& opt) {
       } else if (it.kind == 4) {
         auto [x, y] = toScreen(it.sp.x, it.sp.y);
         spr(c, it.o->def().chair, x, y, z, it.o->turn, opt.fade && opt.fade(*it.o) ? 0.45 : 1);
-      } else { Person& p = *it.p; p.moving = p.path || (bool)p.stepOff; personDraw(c, p, t, z, opt.sel == &p); }
+      } else if (it.kind == 5) machFront(c, *it.o, *machOf(it.o->id), z, opt.fade && opt.fade(*it.o) ? 0.45 : 1);
+      else { Person& p = *it.p; p.moving = p.path || (bool)p.stepOff; personDraw(c, p, t, z, opt.sel == &p); }
     }
   }
   if (opt.over) opt.over(c);

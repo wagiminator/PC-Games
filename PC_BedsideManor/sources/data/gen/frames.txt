@@ -638,6 +638,28 @@ frame handy_fl 2 406 255 135 89 -32.5 -22 67.5 44.5
 frame recep_fl 2 543 255 133 89 -30 -22.5 66.5 44.5
 frame handy2_fl 2 281 161 129 92 -30.5 -23.5 64.5 46
 frame recep2_fl 2 548 161 134 91 -31.5 -24 67 45.5
+frame sun_face 3 193 313 62 62 -31 -30.6 62 62
+frame sun_rays 3 2 313 115 111 -54 -54.6 115 111
+frame sun_base 3 2 2 200 309 0 4 200 309
+frame sun_front 3 452 2 200 227 0 86 200 227
+frame shr_rim 3 541 313 76 38 -38 -17 76 38
+frame shr_hub 3 883 313 21 18 -10 -8 21 18
+frame shr_gear1 3 319 313 43 56 -22.8 -28.4 43 56
+frame shr_gear2 3 508 313 31 39 -17.8 -19.4 31 39
+frame shr_base 3 654 2 211 226 0 31 211 226
+frame sca_base 3 204 2 246 279 0 0 246 279
+frame mc_shades 3 821 313 60 26 -30 -13 60 26
+frame mc_glove 3 460 313 46 40 -23 -20 46 40
+frame mc_lens 3 119 313 72 72 -36 -36 72 72
+frame mc_wheel 3 364 313 56 56 -28 -28 56 56
+frame mc_ham0 3 619 313 44 34 -22 -17 44 34
+frame mc_ham1 3 665 313 44 34 -22 -17 44 34
+frame mc_bulb 3 422 313 36 48 -18 -24 36 48
+frame mc_fish 3 711 313 46 32 -23 -16 46 32
+frame mc_web 3 257 313 60 60 -30 -30 60 60
+frame mc_spid 3 759 313 30 28 -15 -14 30 28
+frame mc_glow 3 867 2 120 120 -60 -60 120 120
+frame mc_star 3 791 313 28 28 -14 -14 28 28
 hips pat0_fl 0 0
 hips pat1_fl 0 0
 hips pat2_fl 0 0

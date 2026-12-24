@@ -42,8 +42,36 @@ void buildCottage() {
   obj("drinks", 24, 13); obj("plant", 11, 14); obj("plant", 19, 14); obj("bin", 23, 13); obj("radiator", 10, 13); obj("magazines", 15, 14);
   hireBest("receptionist"); hireBest("doctor"); hireBest("doctor"); hireBest("nurse"); hireBest("handyman"); hireBest("doctor", true);
 }
+// a hospital with the three machines, run until all of them have a patient at the same time
+static void buildMachines() {
+  S->money = 1e6;
+  room("gp", 6, 6, 4, 4, 's', 7, 9);
+  room("scope", 11, 6, 5, 5, 's', 13, 10);
+  room("sunlamp", 17, 6, 5, 5, 's', 19, 10);
+  room("shrinker", 23, 6, 5, 5, 's', 25, 10);
+  room("pharmacy", 6, 18, 4, 4, 'n', 8, 18);
+  obj("reception", 13, 16);
+  for (int i : {8, 19, 23}) obj("bench", i, 13);
+  for (const char* r : {"receptionist", "doctor", "doctor", "doctor", "doctor", "nurse", "handyman"}) hireBest(r);
+  for (int n = 0; n < 60 * 60 * 60; n++) {
+    for (auto& p : S->people) {
+      if (p->kind == "staff") p->fatigue = 0;
+      if (p->kind != "patient" || p->state != "queue" || p->useObj) continue;
+      int k = p->id % 3;
+      p->disease = k == 0 ? "bulbnose" : k == 1 ? "raincloud" : "foggy"; p->happy = 1; p->thirst = p->bladder = 0;
+      if (p->gpVisits) { p->cert = k == 2 ? 0.1 : 1; if (k != 2) p->seen.insert("scope"); }
+    }
+    S->rep = 700; S->emerg.reset();
+    Sim::update(1 / 60.0);
+    while (!S->fax.empty()) answerFax(true);
+    int busy = 0;
+    for (auto& p : S->people) if (p->pose == "in" && p->state == "inRoom" && p->t < 3) busy++;
+    if (busy == 3) break;
+  }
+}
 void scene(int n) {
   startLevel(0, false);
+  if (n == 3) { buildMachines(); R::centerOn(19, 8); return; }
   if (n >= 1) buildCottage();
   if (n >= 2) {
     // the room under construction and a few figures to look at

@@ -23,6 +23,7 @@ void drawFrame(Canvas& c, const std::string& key, double dx, double dy, double d
 bool hasFrame(const std::string& key);
 const BLImage& floorTex(int q);   // corridor, lino, parquet, carpet, bath, grass (256 px each)
 const Img& title();               // the painted picture behind the menus
+const float* size(const std::string& key);  // its size on the atlas page
 const float* nose(const std::string& key);  // where the nose of a patient is: x, y
 const float* hips(const std::string& key);  // where the seat of a sitting figure is: x, y
 const float* fix(const std::string& spr);   // seat points of a piece of furniture: scale, dx, dy

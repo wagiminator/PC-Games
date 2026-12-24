@@ -97,7 +97,7 @@ void initData() {
   { auto d = o("medcab", "Medicine Cabinet", "medcab", 1, 1, 250); d.rooms = {"pharmacy", "gp"}; d.clean = true; d.info = "Well stocked: treatments here succeed a little more often."; add(d); }
   { auto d = o("chaise", "Chaise Longue", "chaise", 2, 1); d.hasSitPx = true; d.sitPx[0] = -10; d.sitPx[1] = -43; d.hasLiePx = true; d.liePx[0] = -23; d.liePx[1] = -49; d.p = use(0.5, 0, "lie"); add(d); }
   { auto d = o("armchair", "Armchair", "armchair", 1, 1, 200); d.rooms = {"staff", "psych"}; d.s = use(0, 0, "sit"); d.seats = {{0.5, 0.5}}; d.seatPx = {{-1, -27}}; d.hasSitPx = true; d.sitPx[0] = -1; d.sitPx[1] = -27; d.info = "One more comfy seat for tired staff."; add(d); }
-  { auto d = o("sunlamp", "Sunlamp", "sunlamp", 2, 2); d.hasSitPx = true; d.sitPx[0] = 32; d.sitPx[1] = -44; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
+  { auto d = o("sunlamp", "Sunlamp", "sunlamp", 2, 2); d.hasSitPx = true; d.sitPx[0] = 45; d.sitPx[1] = -44; d.inScale = 0.84; d.inTop = 46; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
   { auto d = o("shrinker", "Snoot Shrinker", "shrinker", 2, 2); d.hasSitPx = true; d.sitPx[0] = 1; d.sitPx[1] = -45; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
   { auto d = o("cubicle", "Toilet Cubicle", "cubicle", 1, 1, 300); d.rooms = {"toilets"}; d.info = "One more cubicle: shorter queues for the loo."; d.p = use(0, 0, "in"); add(d); }
   { auto d = o("handbasin", "Hand Basin", "handbasin", 1, 1, 150); d.rooms = {"toilets"}; d.cosy = true; d.info = "Patients leave the loo a little happier."; d.p = use(0, 1, "stand"); add(d); }

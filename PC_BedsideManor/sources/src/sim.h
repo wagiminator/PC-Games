@@ -26,7 +26,7 @@ struct ObjDef {
   Use s, p;
   std::vector<std::array<double, 2>> seats, seatPx;
   bool hasSitPx = false; double sitPx[2] = {0, 0};
-  bool hasLiePx = false; double liePx[2] = {0, 0}, lieRot = 0;  // the middle of a person lying on it
+  bool hasLiePx = false; double liePx[2] = {0, 0}, lieRot = 0, inScale = 1, inTop = 1e9;  // the middle of a person lying on it
   bool hasStaffDraw = false; double staffDraw[2] = {0, 0};
   std::string chair;
   std::vector<std::string> rooms;
@@ -119,7 +119,9 @@ struct Person {
   std::vector<Stop> stops; std::optional<Stop> at; bool looking = false;
   struct { double litter = 0, broken = 0, wilted = 0, queue = 0, mood = 0, rooms = 0, looks = 0; } vseen;
   // where the figure was drawn last (for clicking)
-  double deskIn = 0, deskOff[2] = {0, 0}; double drawX = 1e9, drawY = 1e9; std::string drawKey;
+  double deskIn = 0, deskOff[2] = {0, 0};
+  // in a machine: how much is left of the ailment, where nose and eyes were drawn
+  double ns = 1, nosePt[2] = {0, 0}, eyePt[2] = {0, 0}; bool hasNose = false; double drawX = 1e9, drawY = 1e9; std::string drawKey;
 };
 using PP = std::shared_ptr<Person>;
 struct Cand { std::string role, name; int skill; bool psych; double wage; std::string spr; };
