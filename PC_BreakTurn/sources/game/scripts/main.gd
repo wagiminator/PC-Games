@@ -114,9 +114,14 @@ func apply_gfx() -> void:
 func _scale() -> void:
 	var s: float = G.res_scale if G.res_scale > 0 else dyn * [0.77, 1.0, 1.0, 1.0][G.quality]; get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR if G.is_gl() or s >= 0.99 else Viewport.SCALING_3D_MODE_FSR; get_viewport().scaling_3d_scale = s
 func _adapt(dt: float) -> void:      # automatic resolution: down below 48 pictures per second, up again above 57
+	_awake(not state in ["menu", "pause"])
 	if G.res_scale > 0 or state != "fight" or _testing(): return
 	_dt_avg = lerpf(_dt_avg, dt, 0.04); _dy += dt
 	if _dy < 1.5: return
 	var f := 1.0 / maxf(_dt_avg, 0.001)
 	if f < 48 and dyn > 0.55: dyn = maxf(0.55, dyn - 0.1); _dy = 0; _scale()
 	elif f > 57.5 and dyn < 1.0 and _dy > 6.0: dyn = minf(1.0, dyn + 0.05); _dy = 0; _scale()
+# the screen saver stays away during the flight and may come in the start menu and in the pause
+var _kept := false
+func _awake(on: bool) -> void:
+	if on != _kept: _kept = on; DisplayServer.screen_set_keep_on(on)

@@ -154,6 +154,11 @@ func _take(q: Array) -> void:
 func _process(dt: float) -> void:
 	if party and state in ["play", "menu", "end"]: _step(minf(dt, 0.1))
 	_adapt(dt)
+	_awake(not state in ["menu", "pause"])
+# the screen saver stays away during the game and may come in the start menu and in the pause
+var _kept := false
+func _awake(on: bool) -> void:
+	if on != _kept: _kept = on; DisplayServer.screen_set_keep_on(on)
 func _step(dt: float) -> void:
 	var g := dt
 	if slowmo > 0: slowmo -= dt; g = dt * 0.45
