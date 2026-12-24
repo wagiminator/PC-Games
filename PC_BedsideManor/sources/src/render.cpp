@@ -3,6 +3,7 @@
 // The floor is cached in one picture at 1.5 times the game's scale, as in the browser; with a graphics card it goes
 // there as a texture (with a half and a quarter size copy for zoomed-out views) and is drawn under the CPU picture.
 #include "render.h"
+#include <unordered_map>
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <chrono>
@@ -235,6 +236,7 @@ static std::string personKey(const Person& p, bool front = false) {
     if (p.pose == "sit") { if (Gfx::hasFrame(p.spr + "_ft" + ph)) return p.spr + "_ft" + ph; }
     else if (Gfx::hasFrame(p.spr + "_" + side + "w" + ph)) return p.spr + "_" + side + "w" + ph;
   }
+  if (p.pose == "lie" && Gfx::hasFrame(p.spr + "_fl")) return p.spr + "_fl";  // flat on the back, the head at the head rest
   if (p.pose == "sit" || p.pose == "lie" || p.pose == "in") fr = "s";
   else if (p.moving) fr = std::to_string((int)std::floor(p.walk * 7.2) % 8);  // one full stride (both legs) every 1.1 tiles
   else if (p.kind == "staff" && p.role == "nurse" && p.state == "duty") fr = "c";
@@ -253,7 +255,7 @@ static std::array<double, 2> seatAt(const Obj& o, const double* pt) {
   return {a[0] + (o.turn ? -1 : 1) * x * cam.z, a[1] + y * cam.z};
 }
 static const double CHAIR_SEAT = -28;  // the seat of an office chair above its feet, in game pixels
-struct SeatPt { double x, y; OP o; };
+struct SeatPt { double x, y; OP o; bool lying = false; };
 static std::optional<SeatPt> seatPoint(const Person& p) {
   if (p.pose == "sit") {
     std::string key;
@@ -272,14 +274,15 @@ static std::optional<SeatPt> seatPoint(const Person& p) {
   }
   if ((p.pose == "lie" || p.pose == "in") && p.useObj) {
     OP o = objById(p.useObj);
+    if (o && p.pose == "lie" && o->def().hasLiePx && Gfx::hasFrame(p.spr + "_fl")) { auto s = seatAt(*o, o->def().liePx); return SeatPt{s[0], s[1], o, true}; }
     if (o && o->def().hasSitPx) { auto s = seatAt(*o, o->def().sitPx); return SeatPt{s[0], s[1], o}; }
   }
   return std::nullopt;
 }
 static double hashf(int i) { return U::hash(i); }
 // the visible signs of each disease
-static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, double y, double hgt, double t, double z) {
-  double head = y - hgt + 8 * z; int dir = p.flip ? 1 : -1; bool fwd = !p.back;
+static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, double y, double hgt, double t, double z, int lying = 0) {
+  double head = y - hgt + 8 * z; int dir = lying ? lying : p.flip ? 1 : -1; bool fwd = !p.back || lying;
   const std::string& fx = dd.fx;
   if (fx == "cloud") {
     double cy = y - hgt - 12 * z + std::sin(t * 2 + p.id) * 2 * z;
@@ -288,12 +291,12 @@ static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, d
     for (int n = 0; n < 4; n++) { double ry = std::fmod(t * 40 + n * 9 + p.id * 7, 26) * z; c.beginPath(); c.moveTo(x - 9 * z + n * 6 * z, cy + 2 * z + ry); c.lineTo(x - 10 * z + n * 6 * z, cy + 6 * z + ry); c.stroke(); }
   } else if (fx == "nose") {
     if (fwd) {
-      c.save(); c.comp(Comp::Lighter); c.fillStyle(BLRgba32(255, 90, 90, (uint32_t)std::lround((0.25 + 0.15 * std::sin(t * 4 + p.id)) * 255))); c.beginPath(); c.arc(x + dir * 5 * z, head + 6 * z, 9 * z, 0, U::TAU); c.fill(); c.restore();
-      spr(c, "nose", x + dir * 5 * z, head + 11 * z, z * 0.75);
+      c.save(); c.comp(Comp::Lighter); c.fillStyle(BLRgba32(255, 90, 90, (uint32_t)std::lround((0.25 + 0.15 * std::sin(t * 4 + p.id)) * 255))); c.beginPath(); c.arc(x + dir * 5 * z, head + (lying ? 1 : 6) * z, 9 * z, 0, U::TAU); c.fill(); c.restore();
+      spr(c, "nose", x + dir * 5 * z, head + (lying ? 5 : 11) * z, z * 0.75);
     }
   } else if (fx == "dots") {
     c.fillStyle("rgba(70,200,90,0.85)");
-    for (int n = 0; n < 7; n++) { double a = hashf(p.id * 13 + n) - 0.5, b = hashf(p.id * 7 + n * 3); c.beginPath(); c.arc(x + a * 16 * z, y - hgt * (0.25 + b * 0.6), 1.9 * z, 0, U::TAU); c.fill(); }
+    for (int n = 0; n < 7; n++) { double a = hashf(p.id * 13 + n) - 0.5, b = hashf(p.id * 7 + n * 3); c.beginPath(); c.arc(x + (lying ? lying * b * 44 - a * 7 : a * 16) * z, lying ? y + (b * 22 - 9 + a * 14) * z : y - hgt * (0.25 + b * 0.6), 1.9 * z, 0, U::TAU); c.fill(); }
   } else if (fx == "rings") {
     c.strokeStyle("rgba(160,120,255,0.7)"); c.lineWidth(1.3 * z);
     double ga = c.globalAlpha();
@@ -314,7 +317,7 @@ static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, d
   } else if (fx == "note") {
     double k = std::fmod(t * 0.7 + p.id * 0.3, 1); spr(c, "note", x + (8 + k * 8) * z * -dir, head - k * 18 * z, z * 0.7, false, 1 - k);
   } else if (fx == "mirror") {
-    if (!p.back) spr(c, "mirror", x + dir * 8 * z, head + 14 * z, z * 0.7);
+    if (fwd) spr(c, "mirror", x + dir * 8 * z, head + 14 * z, z * 0.7);
   }
 }
 static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
@@ -348,10 +351,13 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
   c.save(); c.translate(x + ox, y + oy); c.scale((flip ? -1 : 1) * sx * z, z);
   Gfx::spr(c, key);
   c.restore();
-  if (dd && showFx) diseaseFx(c, p, *dd, x + ox, y + oy, -f[1] * z, t, z);
-  if (p.kind == "patient" && p.happy < 0.3 && p.state != "home" && (int)std::floor(t * 2 + p.id) % 4 == 0) spr(c, "steam", x + 10 * z, y - (-f[1]) * z - 4 * z, z * 0.8);
-  if (p.kind == "patient" && p.cured && p.state == "home") spr(c, "heart", x, y - (-f[1] + 10) * z - std::sin(t * 4) * 2 * z, z * 0.8);
-  double top = y - (-f[1] + 8) * z;
+  // signs and marks belong to the head; of a lying person it is at the upper end of the picture
+  double fh = -f[1]; int lying = sp && sp->lying ? (flip ? -1 : 1) : 0;
+  if (lying) { x -= lying * 20 * z; y += (f[1] + 20) * z; fh = 20; }
+  if (dd && showFx) diseaseFx(c, p, *dd, x + ox, y + oy, fh * z, t, z, lying);
+  if (p.kind == "patient" && p.happy < 0.3 && p.state != "home" && (int)std::floor(t * 2 + p.id) % 4 == 0) spr(c, "steam", x + 10 * z, y - fh * z - 4 * z, z * 0.8);
+  if (p.kind == "patient" && p.cured && p.state == "home") spr(c, "heart", x, y - (fh + 10) * z - std::sin(t * 4) * 2 * z, z * 0.8);
+  double top = y - (fh + 8) * z;
   if (p.kind == "vip") {
     // a gold star over the visitor
     c.fillStyle("#ffd84a"); c.strokeStyle("rgba(90,60,0,0.8)"); c.lineWidth(1.2 * z); c.beginPath();
@@ -370,12 +376,26 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
   }
   if (p.kind == "staff" && p.fatigue > 0.72) {
     c.fillStyle("rgba(255,255,255,0.9)"); c.font(800, 12 * z, Family::Body); c.textAlign(Align::Center); c.textBaseline(Baseline::Alphabetic);
-    c.fillText("z", x + 10 * z, y - (-f[1] + 4 - std::sin(t * 3) * 3) * z);
+    c.fillText("z", x + 10 * z, y - (fh + 4 - std::sin(t * 3) * 3) * z);
   }
 }
 
 /* ---------- furniture ---------- */
 static double objKey(const Obj& o) { auto [fw, fh] = foot(o); return o.i + fw + o.j + fh - 1; }
+// things of the same depth: whatever stands beyond the near edge of a longer piece is drawn after it
+static std::unordered_map<const Obj*, double> objKeys() {
+  std::unordered_map<const Obj*, double> keys; std::unordered_map<int, std::vector<const Obj*>> same;
+  for (auto& o : S->objs) { double k = objKey(*o); keys[o.get()] = k; same[(int)k].push_back(o.get()); }
+  auto behind = [](const Obj& a, const Obj& b) { auto [aw, ah] = foot(a); return a.i + aw <= b.i || a.j + ah <= b.j; };
+  for (auto& [key, g] : same) {
+    bool again = true;
+    for (size_t n = 1; n < g.size() && again; n++) {
+      again = false;
+      for (auto* a : g) for (auto* b : g) if (a != b && behind(*a, *b) && !behind(*b, *a) && keys[b] < keys[a] + 0.03) { keys[b] = keys[a] + 0.03; again = true; }
+    }
+  }
+  return keys;
+}
 void tileRect(Canvas& c, double i, double j, double w, double h, const std::string& col) {
   auto a = toScreen(i, j), b = toScreen(i + w, j), d = toScreen(i + w, j + h), e = toScreen(i, j + h);
   c.fillStyle(col); quad(c, a, b, d, e);
@@ -437,6 +457,7 @@ void draw(Canvas& c, double t, const Opt& opt) {
   if (opt.under) opt.under(c);
   // everything that stands up, sorted back to front
   std::vector<Ent> list;
+  auto keys = objKeys(); auto objKey = [&](const Obj& o) { return keys[&o]; };
   list.reserve(1024);
   auto vis = [&](double i, double j) { auto s = toScreen(i, j); return s[0] > -160 && s[0] < W + 160 && s[1] > -60 && s[1] < H + 240; };
   for (int j = 0; j <= S->H; j++) for (int i = 0; i < S->W; i++) { int v = eHat(i, j); if (v && vis(i + 0.5, j)) { Ent e; e.k = i + j + 0.5; e.kind = 0; e.e = {v, i, j, true}; list.push_back(e); } }
@@ -531,8 +552,8 @@ PP pick(double sx, double sy) {
     auto s = toScreen(p.x, p.y);
     double x = p.drawX < 1e8 ? p.drawX : s[0], y = p.drawY < 1e8 ? p.drawY : s[1];
     const float* f = Gfx::rect(!p.drawKey.empty() ? p.drawKey : personKey(p)); if (!f) continue;
-    double top = y + f[1] * z, bot = y;
-    if (sx > x - 14 * z && sx < x + 14 * z && sy > top && sy < bot + 4) { double d = std::fabs(sx - x) + (p.x + p.y) * -0.01; if (d < bd) { bd = d; best = pp; } }
+    double top = y + f[1] * z, bot = y + std::max(0.f, f[1] + f[3]) * z, hw = std::max(14.f, p.pose == "lie" ? f[2] / 2 : 0.f) * z;
+    if (sx > x - hw && sx < x + hw && sy > top && sy < bot + 4) { double d = std::fabs(sx - x) + (p.x + p.y) * -0.01; if (d < bd) { bd = d; best = pp; } }
   }
   return best;
 }

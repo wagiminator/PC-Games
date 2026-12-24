@@ -77,7 +77,7 @@ void initData() {
   // corridor
   // the counter is drawn facing the viewer, so it stands on a 2 x 2 square: receptionist at the back corner, patients at the front corner
   { auto d = o("reception", "Reception Desk", "reception", 2, 2, 1000); d.corridor = true; d.s = use(-1, -1, "stand"); d.p = use(2, 2, "stand"); d.hasStaffDraw = true; d.staffDraw[0] = 1.05; d.staffDraw[1] = 1.05; d.info = "Patients register here. Needs a receptionist."; add(d); }
-  { auto d = o("bench", "Bench", "bench", 2, 1, 80); d.corridor = d.inRooms = true; d.seats = {{0.17, 0.5}, {0.5, 0.5}, {0.83, 0.5}}; d.seatPx = {{-58, -56}, {-30, -46}, {-3, -35}}; d.info = "Waiting patients sit here."; add(d); }
+  { auto d = o("bench", "Bench", "bench", 2, 1, 80); d.corridor = d.inRooms = true; d.seats = {{0.17, 0.5}, {0.5, 0.5}, {0.83, 0.5}}; d.seatPx = {{-49, -57.5}, {-21, -47.5}, {6, -36.5}}; d.info = "Waiting patients sit here."; add(d); }
   { auto d = o("drinks", "Drinks Machine", "drinks", 1, 1, 300); d.corridor = true; d.p = use(0, 1, "stand"); d.price = 20; d.info = "Thirsty patients buy a can – $20 a drink."; add(d); }
   { auto d = o("cooler", "Water Cooler", "cooler", 1, 1, 150); d.corridor = d.inRooms = true; d.p = use(0, 1, "stand"); d.info = "Free water for thirsty patients."; add(d); }
   { auto d = o("plant", "Plant", "plant", 1, 1, 50); d.corridor = d.inRooms = true; d.plant = true; d.info = "Cheers people up. The handyman waters it."; add(d); }
@@ -89,21 +89,21 @@ void initData() {
   { auto d = o("gpdesk", "Desk", "gpdesk", 2, 1); d.chair = "chair_doc"; d.s = use(0.5, -1, "sit"); d.p = use(0.5, 1, "stand"); add(d); }
   { auto d = o("cabinet", "Filing Cabinet", "cabinet", 1, 1, 150); d.rooms = {"gp", "exam", "scope", "psych"}; d.tidy = true; d.info = "Tidy notes: treatments here go a little faster."; add(d); }
   { auto d = o("bookshelf", "Bookshelf", "bookshelf", 1, 1, 120); d.rooms = {"gp", "exam", "scope", "psych", "staff"}; d.smart = true; d.info = "Reference books: a little more certainty in every diagnosis."; add(d); }
-  { auto d = o("couch", "Examination Couch", "couch", 2, 1); d.hasSitPx = true; d.sitPx[0] = -18; d.sitPx[1] = -56; d.p = use(0.5, 0, "lie"); d.s = use(0.5, 1, "stand"); add(d); }
-  { auto d = o("screen", "Privacy Screen", "screen", 1, 1, 90); d.rooms = {"gp", "exam", "scope", "pharmacy", "toilets"}; d.cosy = true; d.info = "Patients feel more at ease in this room."; add(d); }
+  { auto d = o("couch", "Examination Couch", "couch", 2, 1); d.hasSitPx = true; d.sitPx[0] = -9; d.sitPx[1] = -53; d.hasLiePx = true; d.liePx[0] = -16; d.liePx[1] = -65; d.p = use(0.5, 0, "lie"); d.s = use(0.5, 1, "stand"); add(d); }
+  { auto d = o("screen", "Privacy Screen", "screen", 2, 1, 90); d.rooms = {"gp", "exam", "scope", "pharmacy", "toilets"}; d.cosy = true; d.info = "Patients feel more at ease in this room."; add(d); }
   { auto d = o("basin", "Wash Basin", "basin", 1, 1, 200); d.rooms = {"gp", "exam", "scope", "pharmacy", "psych", "sunlamp", "shrinker"}; d.clean = true; d.info = "Clean hands: treatments here succeed a little more often."; add(d); }
-  { auto d = o("scanner", "Brain-o-Scope", "scanner", 2, 2); d.hasSitPx = true; d.sitPx[0] = -1; d.sitPx[1] = -30; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
+  { auto d = o("scanner", "Brain-o-Scope", "scanner", 2, 2); d.hasSitPx = true; d.sitPx[0] = 6; d.sitPx[1] = -33; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
   { auto d = o("counter", "Pharmacy Counter", "counter", 2, 1); d.s = use(-1, 0.1, "stand"); d.p = use(0.5, 1, "stand"); add(d); }
   { auto d = o("medcab", "Medicine Cabinet", "medcab", 1, 1, 250); d.rooms = {"pharmacy", "gp"}; d.clean = true; d.info = "Well stocked: treatments here succeed a little more often."; add(d); }
-  { auto d = o("chaise", "Chaise Longue", "chaise", 2, 1); d.hasSitPx = true; d.sitPx[0] = -16; d.sitPx[1] = -42; d.p = use(0.5, 0, "lie"); add(d); }
-  { auto d = o("armchair", "Armchair", "armchair", 1, 1, 200); d.rooms = {"staff", "psych"}; d.s = use(0, 0, "sit"); d.seats = {{0.5, 0.5}}; d.seatPx = {{-8, -24}}; d.hasSitPx = true; d.sitPx[0] = -8; d.sitPx[1] = -24; d.info = "One more comfy seat for tired staff."; add(d); }
+  { auto d = o("chaise", "Chaise Longue", "chaise", 2, 1); d.hasSitPx = true; d.sitPx[0] = -10; d.sitPx[1] = -43; d.hasLiePx = true; d.liePx[0] = -19; d.liePx[1] = -46; d.p = use(0.5, 0, "lie"); add(d); }
+  { auto d = o("armchair", "Armchair", "armchair", 1, 1, 200); d.rooms = {"staff", "psych"}; d.s = use(0, 0, "sit"); d.seats = {{0.5, 0.5}}; d.seatPx = {{-1, -27}}; d.hasSitPx = true; d.sitPx[0] = -1; d.sitPx[1] = -27; d.info = "One more comfy seat for tired staff."; add(d); }
   { auto d = o("sunlamp", "Sunlamp", "sunlamp", 2, 2); d.hasSitPx = true; d.sitPx[0] = 32; d.sitPx[1] = -44; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
-  { auto d = o("shrinker", "Snoot Shrinker", "shrinker", 2, 2); d.hasSitPx = true; d.sitPx[0] = -7; d.sitPx[1] = -43; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
+  { auto d = o("shrinker", "Snoot Shrinker", "shrinker", 2, 2); d.hasSitPx = true; d.sitPx[0] = 1; d.sitPx[1] = -45; d.machine = true; d.p = use(0.5, 0.5, "in"); d.s = use(2, 0.5, "stand"); add(d); }
   { auto d = o("cubicle", "Toilet Cubicle", "cubicle", 1, 1, 300); d.rooms = {"toilets"}; d.info = "One more cubicle: shorter queues for the loo."; d.p = use(0, 0, "in"); add(d); }
   { auto d = o("handbasin", "Hand Basin", "handbasin", 1, 1, 150); d.rooms = {"toilets"}; d.cosy = true; d.info = "Patients leave the loo a little happier."; d.p = use(0, 1, "stand"); add(d); }
-  { auto d = o("sofa", "Sofa", "sofa", 2, 1, 350); d.rooms = {"staff"}; d.s = use(0.5, 0, "sit"); d.seats = {{0.25, 0.5}, {0.75, 0.5}}; d.seatPx = {{-31, -40}, {-13, -32}}; d.info = "Two more seats for tired staff."; add(d); }
+  { auto d = o("sofa", "Sofa", "sofa", 2, 1, 350); d.rooms = {"staff"}; d.s = use(0.5, 0, "sit"); d.seats = {{0.25, 0.5}, {0.75, 0.5}}; d.seatPx = {{-22.9, -43.1}, {-2.7, -33.8}}; d.info = "Two more seats for tired staff."; add(d); }
   { auto d = o("coffee", "Coffee Bar", "coffee", 1, 1, 300); d.rooms = {"staff"}; d.perk = true; d.info = "Staff recover faster after a coffee."; d.s = use(0, 1, "stand"); add(d); }
-  { auto d = o("table", "Table & Chairs", "table", 1, 1, 180); d.rooms = {"staff"}; d.cosy = true; d.info = "A nice spot for a break: staff recover a little faster."; add(d); }
+  { auto d = o("table", "Table & Chairs", "table", 2, 2, 180); d.rooms = {"staff"}; d.cosy = true; d.info = "A nice spot for a break: staff recover a little faster."; add(d); }
 
   /* rooms – items: what the room gets, in order of importance; "main" is the object a patient uses.
      need: what the player has to put in before the room opens (included in the price).
@@ -353,6 +353,8 @@ OP mainObj(const Room& r) { const std::string& m = r.def().main; for (auto& o : 
 // the floor in front of something people sit or lie on stays free, so they can always get up again
 static std::vector<std::array<int, 2>> fronts(const Obj& o) {
   const ObjDef& d = o.def(); auto [fw, fh] = foot(o); std::vector<std::array<int, 2>> out;
+  // the chair behind a desk stands on the line between two tiles: both stay clear
+  if (!d.chair.empty()) { if (o.turn) for (int y = o.j; y < o.j + fh; y++) out.push_back({o.i - 1, y}); else for (int x = o.i; x < o.i + fw; x++) out.push_back({x, o.j - 1}); }
   bool onIt = !d.seats.empty();
   if (!onIt) for (char w : {'p', 's'}) { auto s = spot(o, w); if (s && s->on) onIt = true; }
   if (!onIt) return out;
@@ -572,7 +574,7 @@ static bool furnish(const RP& r, const std::vector<std::string>* given) {
     else list.push_back(it);
   }
   Pt di = doorInner(*r);
-  for (int attempt = 0; attempt < 6; attempt++) {
+  for (int attempt = 0; attempt < 16; attempt++) {
     std::vector<OP> placed;
     bool failed = false;
     for (auto& type : list) {
@@ -1863,6 +1865,32 @@ static void book(const std::string& s, MonthBook& b) {
   std::istringstream in(s); in >> b.cured; std::string t;
   while (in >> t) { size_t e = t.find('='); if (e == std::string::npos || t.size() < 2) continue; (t[0] == '+' ? b.in : b.out)[t.substr(1, e - 1)] = std::atof(t.c_str() + e + 1); }
 }
+// games saved before the privacy screen and the table got their larger floor areas: they move to the nearest place in
+// their room where they fit; a piece that finds none is paid back
+static void fixOldAreas() {
+  std::vector<OP> all(S->objs.begin(), S->objs.end());
+  for (auto& o : all) {
+    if (!o->room || o->type == "reception") continue;
+    auto [fw, fh] = foot(*o); RP r = roomById(o->room);
+    if (!r || std::count(S->block.begin(), S->block.end(), o->id) == fw * fh) continue;
+    removeObj(o);
+    struct C { int i, j; bool turn; double score; };
+    std::vector<C> cands; const ObjDef& d = o->def();
+    for (bool turn : {o->turn, !o->turn}) for (int j = r->j0; j < r->j0 + r->h; j++) for (int i = r->i0; i < r->i0 + r->w; i++) {
+      int w = turn ? d.fh : d.fw, h = turn ? d.fw : d.fh;
+      if (i + w <= r->i0 + r->w && j + h <= r->j0 + r->h) cands.push_back({i, j, turn, std::abs(i - o->i) + std::abs(j - o->j) + (turn != o->turn ? 0.5 : 0)});
+    }
+    std::stable_sort(cands.begin(), cands.end(), [](const C& a, const C& b) { return a.score < b.score; });
+    bool placed = false;
+    for (auto& c : cands) {
+      if (!tryPlace(*r, o->type, c.i, c.j, c.turn, doorInner(*r))) continue;
+      OP n = S->objs.back();
+      if (roomUsable(*r)) { n->extra = o->extra; placed = true; break; }
+      removeObj(n);
+    }
+    if (!placed) { S->money += d.cost; news("The " + d.name + " no longer fits its room and was paid back.", "info"); }
+  }
+}
 bool load(const std::string& text) {
   initData();
   std::istringstream in(text); std::string line;
@@ -1964,6 +1992,7 @@ bool load(const std::string& text) {
     if (p->kind == "vip" && p->state == "visit" && !p->looking) p->at.reset();
   }
   S->mapVer++;
+  fixOldAreas();
   return true;
 }
 }  // namespace Sim

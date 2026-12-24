@@ -26,6 +26,7 @@ struct ObjDef {
   Use s, p;
   std::vector<std::array<double, 2>> seats, seatPx;
   bool hasSitPx = false; double sitPx[2] = {0, 0};
+  bool hasLiePx = false; double liePx[2] = {0, 0};  // the middle of a person lying on it
   bool hasStaffDraw = false; double staffDraw[2] = {0, 0};
   std::string chair;
   std::vector<std::string> rooms;

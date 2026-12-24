@@ -44,8 +44,8 @@ static const BLImage& level(const std::vector<BLImage>& mips, const BLMatrix2D& 
 bool load(const std::string& dir) {
   std::ifstream f(dir + "/gen/frames.txt");
   if (!f) return false;
-  BLImage atlas[2];
-  for (int n = 0; n < 2; n++) {
+  BLImage atlas[3];
+  for (int n = 0; n < 3; n++) {
     if (atlas[n].read_from_file((dir + "/img/atlas" + std::to_string(n) + ".png").c_str()) != BL_SUCCESS) return false;
     atlas[n].convert(BL_FORMAT_PRGB32);
   }
@@ -62,7 +62,7 @@ bool load(const std::string& dir) {
     BLImage crop((int)fr.sw, (int)fr.sh, BL_FORMAT_PRGB32);
     BLContext g(crop);
     g.set_comp_op(BL_COMP_OP_SRC_COPY);
-    g.blit_image(BLPointI(0, 0), atlas[fr.atlas & 1], BLRectI((int)fr.sx, (int)fr.sy, (int)fr.sw, (int)fr.sh));
+    g.blit_image(BLPointI(0, 0), atlas[fr.atlas % 3], BLRectI((int)fr.sx, (int)fr.sy, (int)fr.sw, (int)fr.sh));
     g.end();
     fr.mips = mipChain(crop);
     F[name] = std::move(fr);

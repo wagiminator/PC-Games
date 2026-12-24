@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export the original browser game's pictures for the native version of BEDSIDE MANOR.
 
-Converts the two painted sprite atlases, the floor textures and the title picture from WebP (which Blend2D does not
+Converts the painted sprite atlases, the floor textures and the title picture from WebP (which Blend2D does not
 read) to PNG and writes the tables of js/sprites.js to data/gen/frames.txt:
   frame <name> <atlas> <sx> <sy> <sw> <sh> <dx> <dy> <dw> <dh>   (destination in game pixels around the ground point)
   hips <name> <x> <y>                                             (where a sitting figure's seat is)
