@@ -165,7 +165,7 @@ struct Walk : GameState {
     if (real && playingLine) for (auto& p : playedNotes()) {
       double len = bars() * 4.0, b = std::fmod(std::max(0.0, p.beat), len);
       int i = (int)std::lround(b) % (int)line.size();
-      if (std::fabs(b - std::lround(b)) < 0.25 && midi(i) > 0 && ((int)std::lround(p.midi) - midi(i)) % 12 == 0) { matched++; Gfx::burst(slotX(i) + 28, slotY(i) + 30, Rgb{140, 255, 170}, 6, 70); }
+      if (std::fabs(b - std::lround(b)) < 0.35 && midi(i) > 0 && ((int)std::lround(p.midi) - midi(i)) % 12 == 0) { matched++; Gfx::burst(slotX(i) + 28, slotY(i) + 30, Rgb{140, 255, 170}, 6, 70); }
     }
   }
   void tick(double dt) override {

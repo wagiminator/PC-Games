@@ -15,6 +15,7 @@ std::string deviceName();
 void update();                          // main thread, every frame: analysis
 bool pop(Note& n);                      // the next detected note
 void clearNotes();
+double decidedFrame();                  // every note played before this heard-timeline frame has been reported
 float pitch();                          // the current pitch as a MIDI number (0: none), for the tuner
 float level();                          // input level 0..1
 extern float monitor;                   // how loud the live bass is heard (0..1)

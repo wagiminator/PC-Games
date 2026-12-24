@@ -142,7 +142,8 @@ struct Roots : GameState {
     if (done) return;
     BassIn::update();
     double b = Band::beat();
-    for (auto& t : targets) if (t.grade < 0 && b > t.beat + 1.2) { t.grade = 0; flash = L("missed", "verpasst"); flashC = Rgb{255, 120, 110}; flashT = 0.6f; }
+    double bd = real ? Band::beatAtFrame(BassIn::decidedFrame()) : b;   // the real bass is heard a little later
+    for (auto& t : targets) if (t.grade < 0 && bd > t.beat + 1.2) { t.grade = 0; flash = L("missed", "verpasst"); flashC = Rgb{255, 120, 110}; flashT = 0.6f; }
     if (Test::autoplay) {
       while (autoNext < (int)targets.size()) {
         auto& t = targets[autoNext];

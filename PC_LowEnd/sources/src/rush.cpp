@@ -31,6 +31,7 @@ struct Rush : GameState {
   int pc = 0; bool flatName = false;
   std::vector<std::pair<int, int>> found;   // string, fret
   int points = 0, notesDone = 0, wrongs = 0;
+  int lastPc = -1; float askedT = 0;
   float left = 60, autoT = 0, wrongT = 0, doneT = 0;
   int wrongS = -1, wrongF = -1;
   bool real = false, started = false;
@@ -82,7 +83,7 @@ struct Rush : GameState {
     notesDone++;
     if (lv().all) { points++; Gfx::floatText(800, 250, "+1", Rgb{255, 220, 120}, 26); }
     A::sfx("right", 0.7f);
-    doneT = 0.35f;
+    doneT = 0.35f; lastPc = pc; askedT = 0.6f;
   }
   void play(double) override {
     if (doneInput()) return;
@@ -95,6 +96,7 @@ struct Rush : GameState {
     }
     if (real) for (float m : playedPitches()) {
       int p = ((int)std::lround(m) % 12 + 12) % 12;
+      if (p != pc && p == lastPc && askedT > 0) continue;
       if (p == pc) { points += 2; Gfx::burst(640, 260, Rgb{140, 255, 170}, 12, 110); noteDone(); }
       else { wrongs++; left = std::max(0.f, left - 2); A::sfx("wrong", 0.6f); Gfx::floatText(640, 330, Music::pcName(p, flatName) + "?", Rgb{255, 130, 120}, 26); }
     }
@@ -102,8 +104,10 @@ struct Rush : GameState {
   void tick(double dt) override {
     wrongT = std::max(0.f, wrongT - (float)dt);
     if (done) return;
-    if (doneT > 0) { doneT -= (float)dt; if (doneT <= 0) next(); return; }
     BassIn::update();
+    if (doneT > 0) { doneT -= (float)dt; if (doneT <= 0) next(); return; }
+    // what still rings from the note before is no answer to this one
+    if (askedT > 0) askedT -= (float)dt;
     left -= (float)dt;
     if (Test::autoplay) {
       autoT += (float)dt;

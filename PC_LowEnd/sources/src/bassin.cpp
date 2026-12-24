@@ -25,7 +25,17 @@ const int RATE = Band::RATE;
 const int RING = 1 << 18;
 float ring[RING];
 std::atomic<int64_t> written{0};
-std::atomic<int64_t> cbWritten{0}, cbOutput{0};   // at the last callback: frames captured, output frame then
+// output frame minus captured frames: how the two timelines lie to each other. Callbacks may come late or in bursts,
+// never early, so the smallest value of the last one to two seconds is the true one.
+std::atomic<int64_t> shift{0};
+int64_t shiftCur = INT64_MAX, shiftPrev = INT64_MAX, shiftFrames = 0;   // callback thread
+std::atomic<bool> shiftReset{true};
+void mapTime(int64_t output, int64_t captured, int n) {
+  if (shiftReset.exchange(false)) { shiftCur = shiftPrev = INT64_MAX; shiftFrames = 0; }
+  shiftCur = std::min(shiftCur, output - captured);
+  shift.store(std::min(shiftCur, shiftPrev));
+  if ((shiftFrames += n) >= Band::RATE) { shiftPrev = shiftCur; shiftCur = INT64_MAX; shiftFrames = 0; }
+}
 int64_t monRead = 0;
 int64_t analysed = 0;
 bool ctxOk = false, devOk = false;
@@ -53,12 +63,28 @@ int64_t decStart = -1;                // decimated index of decBuf[0] (capture i
 // onsets
 const int HOP = 64;                   // 1.33 ms
 const int REF_FROM = 47, REF_TO = 20; // reference window: 63 … 27 ms ago, longer than one period of B0
-const float GATE = 0.008f;
+float GATE = 0.008f;                  // follows the noise of the input: a quiet cable is heard as well
 const float JUMP = 1.5f;
 std::deque<float> hopMax, hopHF;      // peak of each hop: whole signal, above 500 Hz (the click of a pluck)
 float curHop = 0, curHF = 0; int hopN = 0; float ref = 1, refHF = 1;
-const float JUMP_HF = 2.5f, GATE_HF = 0.004f;
+const float JUMP_HF = 2.5f;
+std::deque<float> floors; float floorNow = 1; int floorN = 0;   // the quietest moments of the last seconds
 int64_t lastOnset = -1000000;
+// A note plucked again while the string still rings is as loud as before. But a ringing string repeats itself period by
+// period, and a new pluck breaks that: watch how well the signal matches itself one period ago.
+struct Again {
+  double period = 0;                  // of the ringing note, in decimated samples (0: none)
+  int age = 0;                        // hops since the period was last confirmed
+  int steady = 0;                     // hops the signal has been repeating itself
+  int64_t rise = -1;                  // the mismatch began to grow here
+  bool broken = false; int64_t at = 0; int hops = 0;   // the repetition broke here, and hops since then
+  double sum = 0;                     // of the mismatch since then
+  float before = 0, low = 1e9f;       // level before, and the lowest since
+  std::deque<float> peaks;            // peak of each hop, decimated signal
+  int64_t next = -1;                  // the next hop to look at (decimated index)
+  int count = 0;
+  void restart() { period = 0; age = steady = hops = 0; broken = false; rise = -1; }
+} again;
 std::deque<int64_t> pending;          // onsets waiting for enough samples for the pitch
 std::deque<Note> notes;
 float lvl = 0, curPitch = 0, smoothPitch = 0;
@@ -68,11 +94,12 @@ void resetAnalysis() {
   decBuf.clear(); decStart = -1; dec1.lp(2400); dec2.lp(2400);
   hopMax.clear(); hopHF.clear(); curHop = 0; curHF = 0; hopN = 0; ref = 1; refHF = 1; hpf.hp(500);
   lastOnset = -1000000; pending.clear(); notes.clear();
+  again = Again(); floors.clear(); floorNow = 1; floorN = 0; GATE = 0.008f;
   lvl = 0; curPitch = 0; smoothPitch = 0;
 }
 
 double heardOf(int64_t c) {
-  return (double)cbOutput.load() - (double)(cbWritten.load() - c) - A::latencyFrames() - offsetFrames;
+  return (double)(shift.load() + c) - A::latencyFrames() - offsetFrames;
 }
 
 // YIN on decBuf from decimated index d0 over W samples; returns MIDI (0: none), cl = clarity 0..1
@@ -109,13 +136,77 @@ float pitchAt(int64_t d0, int W, float& cl) {
   return (float)(69 + 12 * std::log2(f / 440.0));
 }
 
+void newOnset(int64_t c) {
+  if (c - lastOnset > RATE * 0.07) { lastOnset = c; pending.push_back(c); }
+  // the same pluck, now known to have begun earlier
+  else if (c < lastOnset && lastOnset - c < RATE * 0.035 && !pending.empty() && pending.back() == lastOnset) pending.back() = lastOnset = c;
+}
+
+void lookAgain() {
+  Again& g = again;
+  const int H = HOP / DEC;            // 16 decimated samples: 1.33 ms
+  const int64_t end = decStart + (int64_t)decBuf.size();
+  if (g.next < decStart + 2 * DRATE / 29) g.next = decStart + 2 * DRATE / 29;
+  for (; g.next + H <= end; g.next += H) {
+    const float* x = decBuf.data() + (g.next - decStart);
+    float pk = 0; for (int i = 0; i < H; i++) pk = std::max(pk, std::fabs(x[i]));
+    g.peaks.push_back(pk); if (g.peaks.size() > 48) g.peaks.pop_front();
+    // the period of what rings now, from the last 60 ms
+    if (++g.count % 6 == 0 && !g.broken) {
+      const int W = 360; float cl = 0, m = 0;
+      int64_t d0 = g.next + H - (W + DRATE / 29 + 2);
+      if (d0 >= decStart && pk > 0) m = pitchAt(d0, W, cl);
+      if (m > 20 && cl > 0.8f) { g.period = DRATE / (440.0 * std::pow(2.0, (m - 69) / 12.0)); g.age = 0; }
+    }
+    if (++g.age > 40) { g.period = 0; g.steady = 0; }
+    // difference to one period ago, over 5 ms, against the level of a whole period
+    // (the best of a few near periods: strings are not exactly periodic and the pitch moves a little)
+    double ratio = 0, level = 0;
+    if (g.period > 0) {
+      const int N = 64;
+      double all = 0, best = 1e18; const int T0 = (int)g.period;
+      for (int q = -4; q <= 4; q++) {
+        double pd = g.period + q * 0.5; int T = (int)pd; float fr = (float)(pd - T); double diff = 0;
+        for (int i = H - N; i < H; i++) diff += std::fabs(x[i] - (x[i - T] * (1 - fr) + x[i - T - 1] * fr));
+        best = std::min(best, diff);
+      }
+      for (int i = H - N - T0; i < H - N; i++) all += std::fabs(x[i]);
+      level = all / T0; ratio = (best / N) / (level + 1e-6);
+    }
+    if (g.broken) {
+      g.hops++; g.sum += ratio;
+      float last3 = 0; for (size_t k = g.peaks.size() < 4 ? 0 : g.peaks.size() - 4; k < g.peaks.size(); k++) last3 = std::max(last3, g.peaks[k]);
+      bool dip = g.low < 0.35f * g.before;
+      if (dip && pk > GATE * 0.4f && pk > 2.5f * g.low && pk > 0.15f * g.before) {   // silenced by the finger, then plucked
+        newOnset(g.next * DEC); g.restart();
+        continue;
+      }
+      g.low = std::min(g.low, last3);
+      if (!dip && g.hops == 9) {      // no pause at all: the string was plucked where the repetition broke
+        float now = 0; for (size_t k = g.peaks.size() - 9; k < g.peaks.size(); k++) now = std::max(now, g.peaks[k]);
+        if (g.sum > 0.5 * 9 && now > 0.6f * g.before && g.low >= 0.35f * g.before) { newOnset(g.at * DEC); g.restart(); continue; }
+      }
+      if (g.hops > 60) g.restart();   // just let go
+      continue;
+    }
+    if (g.period <= 0) continue;
+    if (level < GATE * 0.15) { g.steady = 0; continue; }
+    if (ratio < 0.3) g.rise = -1; else if (g.rise < 0) g.rise = g.next;
+    if (ratio < 0.45) { g.steady++; continue; }
+    if (g.steady > 12 && ratio > 0.6) {
+      g.broken = true; g.sum = 0; g.at = g.next - g.rise < 24 * H ? g.rise : g.next; g.hops = 0; g.low = 1e9f; g.before = 0;
+      for (size_t k = 0; k + 3 < g.peaks.size(); k++) g.before = std::max(g.before, g.peaks[k]);
+      g.steady = 0;
+    } else if (ratio > 0.6) g.steady = 0;
+  }
+}
+
 void capture(ma_device*, void*, const void* in, ma_uint32 n) {
   const float* s = (const float*)in;
   int64_t w = written.load();
   for (ma_uint32 i = 0; i < n; i++) ring[(w + i) & (RING - 1)] = s ? s[i] : 0.f;
   written.store(w + n);
-  cbOutput.store((int64_t)A::nowFrame());
-  cbWritten.store(w + n);
+  mapTime((int64_t)A::nowFrame(), w + n, (int)n);
 }
 
 const std::vector<float>& sampleFor(int midi) {
@@ -171,6 +262,7 @@ bool open(int i) {
   cfg.dataCallback = capture;
   if (ma_device_init(&ctx, &cfg, &dev) != MA_SUCCESS) return false;
   if (ma_device_start(&dev) != MA_SUCCESS) { ma_device_uninit(&dev); return false; }
+  shiftReset.store(true);
   devOk = true; devIndex = i; devName = infos[i].name;
   monRead = written.load();
   resetAnalysis();
@@ -201,7 +293,11 @@ void fake(int midi, double atFrame) {
   sampleFor(midi);
   if (!fakeMode.load()) { fakeMode.store(true); resetAnalysis(); }
   std::lock_guard<std::mutex> g(fakeMx);
-  fakes.push_back({atFrame + A::latencyFrames(), midi});
+  // LE_FAKE_DELAY: milliseconds the test input lags behind, like a real cable
+  static const double delay = std::getenv("LE_FAKE_DELAY") ? std::atof(std::getenv("LE_FAKE_DELAY")) * RATE / 1000 : 0;
+  // LE_FAKE_JITTER: and is played by a human (milliseconds, evenly spread both ways)
+  static const double jitter = std::getenv("LE_FAKE_JITTER") ? std::atof(std::getenv("LE_FAKE_JITTER")) * RATE / 1000 : 0;
+  fakes.push_back({atFrame + A::latencyFrames() + delay + jitter * (std::rand() / (double)RAND_MAX * 2 - 1), midi});
 }
 
 void produce(int frames, long long first) {
@@ -230,8 +326,7 @@ void produce(int frames, long long first) {
     ring[(w + k) & (RING - 1)] = s;
   }
   written.store(w + frames);
-  cbOutput.store(first + frames);
-  cbWritten.store(w + frames);
+  mapTime(first + frames, w + frames, frames);
   // forget voices that have been replaced for a while
   if (fakes.size() > 4) {
     std::sort(fakes.begin(), fakes.end(), [](const FakeVoice& a, const FakeVoice& b) { return a.startOut < b.startOut; });
@@ -266,7 +361,7 @@ void update() {
     // onset: louder than everything in the reference window
     // (or the click of the pluck: a repeated note on a ringing string hardly gets louder)
     float ah = std::fabs(hpf.run(x));
-    if ((ax > JUMP * ref + GATE || (ah > JUMP_HF * refHF + GATE_HF && ax > GATE)) && c - lastOnset > RATE * 0.07) { lastOnset = c; pending.push_back(c); }
+    if (ax > JUMP * ref + GATE || (ah > JUMP_HF * refHF + GATE / 2 && ax > GATE)) newOnset(c);
     curHop = std::max(curHop, ax); curHF = std::max(curHF, ah);
     if (++hopN == HOP) {
       hopMax.push_back(curHop); hopHF.push_back(curHF); curHop = curHF = 0; hopN = 0;
@@ -274,12 +369,18 @@ void update() {
       ref = refHF = 0;
       int n = (int)hopMax.size();
       for (int h = std::max(0, n - REF_FROM); h < n - REF_TO; h++) { ref = std::max(ref, hopMax[h]); refHF = std::max(refHF, hopHF[h]); }
+      // the gate: three times the quietest 36 ms of the last twenty seconds
+      floorNow = std::min(floorNow, n < REF_FROM ? 1.f : ref);
+      if (++floorN == 375) { floors.push_back(floorNow); if (floors.size() > 40) floors.pop_front(); floorNow = 1; floorN = 0; }
+      float fl = floorNow; for (float f : floors) fl = std::min(fl, f);
+      GATE = std::clamp(3 * fl, 0.0015f, 0.008f);
       if (n < REF_FROM) ref = refHF = 1;   // just started: no onsets until the window is filled
     }
   }
   analysed = w;
   if ((int)decBuf.size() > DEC_KEEP) { int cut = (int)decBuf.size() - DEC_KEEP; decBuf.erase(decBuf.begin(), decBuf.begin() + cut); decStart += cut; }
   lvl = std::max(peak, lvl * 0.9f);
+  lookAgain();
   // pitches for the onsets once enough has arrived
   while (!pending.empty()) {
     int64_t on = pending.front();
@@ -301,6 +402,12 @@ void update() {
 }
 bool pop(Note& n) { if (notes.empty()) return false; n = notes.front(); notes.pop_front(); return true; }
 void clearNotes() { notes.clear(); }
+double decidedFrame() {
+  double now = A::heardFrame();
+  if (!active()) return now;
+  double d = heardOf(pending.empty() ? analysed : pending.front()) - 1;
+  return std::clamp(d, now - RATE * 0.8, now);   // an input that stopped delivering does not stop the game
+}
 float pitch() { return curPitch; }
 float level() { return lvl; }
 }  // namespace BassIn

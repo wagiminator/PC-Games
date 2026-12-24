@@ -54,7 +54,7 @@ LOW END can be played with the mouse. Everything with a button can also be reach
 ## The Games
 | Game | How |
 |:-|:-|
-| Lock In | Press `Space` (or `Enter`, `J`, `F`, the left mouse button, A on the gamepad) when a note reaches the line – or play it on your bass. Exact (within 40 ms), good (80 ms) and early/late (130 ms); with the bass a wrong note counts as wrong. Three stars from 88 % accuracy. |
+| Lock In | Press `Space` (or `Enter`, `J`, `F`, the left mouse button, A on the gamepad) when a note reaches the line – or play it on your bass. The first levels forgive more: exact is within 60, 50 or 40 ms, good within 120, 100 or 80 ms and early/late within 180, 150 or 130 ms (styles 1–2, 3–4, 5–6; gigs likewise by stage). With the bass a wrong note counts as wrong, and if all your notes arrive equally late because the input was never calibrated, the game adjusts the timing after a few notes and rates the song again from its start. Three stars from 88 % accuracy. |
 | Root Notes | Click the root of the shown chord on the fretboard (or move the ring and press `Space`, or play it on your bass) on beat one. `H` shows or hides where the notes lie on the neck. |
 | Walk the Line | Click a beat, then a note of the chord (or keys `1`–`7`); `Backspace` clears a beat, `Tab` goes to the next one. CHECK (`C`) marks what breaks a rule: beat one is the root (R or the octave 8), the note changes on every beat, no big jumps, beat four leads into the next chord (a step away, or its fifth), the approach note (→, a half step next to the next root) belongs on beat four. PLAY (`Space`) lets the band play your line. The fewer checks you need, the more stars. |
 | Fretboard Rush | Click every place of the note (or move the ring and press `Space`). A wrong place costs two seconds; a completed note gives a bonus point. With your bass: play the note anywhere. |
@@ -104,11 +104,14 @@ The band (`band.cpp`) renders its instruments once at the start: bass notes from
 
 ## Hearing the Bass
 `bassin.cpp` opens the capture device (mono, 48 kHz, 256 frames) and writes into a ring buffer. The playback callback reads it back for "hear yourself" (through the effects chain); the main thread analyses it every frame:
-- **Onsets:** a new note starts where the signal jumps above everything of the 27 to 63 ms before – longer than one period of the lowest string (B0, 31 Hz), so the slow wave of a low note never looks like a new note – or where the click of the pluck (above 500 Hz) jumps above its own past. A repeated note on a ringing string hardly gets louder, but it clicks.
+- **Onsets:** a new note starts where the signal jumps above everything of the 27 to 63 ms before – longer than one period of the lowest string (B0, 31 Hz), so the slow wave of a low note never looks like a new note – or where the click of the pluck (above 500 Hz) jumps above its own past.
+- **Repeated notes:** a note plucked again while the string still rings is hardly louder. But a ringing string repeats itself period by period, and a new pluck breaks that. `lookAgain()` compares the last 5 ms with the signal one period earlier; when they stop matching, the new note starts there, or – if the finger silenced the string first – where the sound comes back.
+- **Gate:** three times the quietest moment of the last twenty seconds, between 0.0015 and 0.008, so a quiet cable is heard as well.
 - **Pitch:** 12 ms after an onset, the YIN algorithm (cumulative mean normalized difference, threshold 0.15, parabolic interpolation) runs on a copy filtered and decimated to 12 kHz, over 35 ms, for 30 to 420 Hz. The tuner runs YIN on the newest 58 ms.
-- **Time:** every capture callback stores how many frames were captured and which output frame was heard then. From that a captured sample maps to the heard timeline, minus the calibration – so a note played exactly with the drums lands exactly on the beat.
+- **Time:** every capture callback compares how many frames were captured with the output frame of that moment. Callbacks come late or in bursts but never early, so the smallest difference of the last one to two seconds counts. With it a captured sample maps to the heard timeline, minus the calibration – so a note played exactly with the drums lands exactly on the beat.
+- **Missed notes:** a note is known 80 ms after it was plucked at the earliest, later with a slow cable. `decidedFrame()` tells up to which moment everything played has been reported; only then does a game call a note missed.
 
-The test mode feeds synthesized plucked notes into the same input (`--bass`), so the whole path from the "string" to the judged note can be tested without a bass; the autoplay of Lock In hits every note exact this way, in all six styles.
+The test mode feeds synthesized plucked notes into the same input (`--bass`), so the whole path from the "string" to the judged note can be tested without a bass; the autoplay of Lock In hits every note exact this way, in all six styles. `LE_FAKE_DELAY=100` lets the notes arrive 100 ms late like a slow cable, `LE_FAKE_JITTER=30` scatters them by up to 30 ms like a human, and `--calibration MS` sets the calibration.
 
 ## The Games
 - **Lock In** judges every note by the distance between the played beat and the note's beat in seconds; accuracy weighs exact 1, good 0.75, early/late 0.45, wrong 0.25, miss 0. The groove meter averages the last eight offsets.
@@ -125,14 +128,14 @@ The fourteen paintings (the rehearsal room, the stage of Lock In, the practice r
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `main.cpp` | 419 | window, main loop, resolution, full screen, test mode |
+| `main.cpp` | 420 | window, main loop, resolution, full screen, test mode |
 | `band.cpp/.h` | 540 | the band: synthesized instruments, sequencer, mixer, effects chain, faults |
-| `bassin.cpp/.h` | 336 | the real bass: capture, monitoring, onsets, YIN pitch, tuner, test input |
+| `bassin.cpp/.h` | 444 | the real bass: capture, monitoring, onsets, YIN pitch, tuner, test input |
 | `songs.cpp/.h` | 234 | songs from styles, backing tracks, tab positions |
-| `lockin.cpp` | 286 | Lock In and the gigs |
-| `roots.cpp` | 242 | Root Notes |
+| `lockin.cpp` | 348 | Lock In and the gigs |
+| `roots.cpp` | 243 | Root Notes |
 | `walk.cpp` | 272 | Walk the Line |
-| `rush.cpp` | 163 | Fretboard Rush |
+| `rush.cpp` | 167 | Fretboard Rush |
 | `ear.cpp` | 243 | Ear Trainer |
 | `pedals.cpp` | 246 | Pedalboard |
 | `soundcheck.cpp` | 198 | Soundcheck |

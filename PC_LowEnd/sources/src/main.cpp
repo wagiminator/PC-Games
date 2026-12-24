@@ -222,6 +222,7 @@ static int testMode(int argc, char** argv) {
     else if (a == "--level") LE::Test::level = std::stoi(next()) - 1;
     else if (a == "--stars") Store::set("testStars", (double)std::stoi(next()));
     else if (a == "--bass") LE::Test::fakeBass = true;
+    else if (a == "--calibration") BassIn::offsetFrames = std::stod(next()) * Band::RATE / 1000;   // ms
     else if (a == "--gig") gigArg = std::stoi(next()) - 1;
     else if (a == "--auto") LE::Test::autoplay = true;
     else if (a == "--scale") setRenderScale(std::stod(next()));

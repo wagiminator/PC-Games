@@ -16,7 +16,9 @@ using namespace UI;
 
 namespace {
 const float HIT_X = 250, PX_PER_SEC = 330;
-const double WIN_PERFECT = 0.040, WIN_GOOD = 0.080, WIN_OK = 0.130;
+// how far off the beat a note may be, in seconds: exact, good, just counted. The first levels forgive more.
+struct Windows { double perfect, good, ok; };
+const Windows WINDOWS[3] = {{0.060, 0.120, 0.180}, {0.050, 0.100, 0.150}, {0.040, 0.080, 0.130}};
 const int LEVEL_STYLE[6] = {QUARTERS, ROCK8, PUNK, RIFF, FUNK, SHUFFLE};
 const int GIG_STYLES[6][3] = {{QUARTERS, ROCK8, QUARTERS}, {ROCK8, RIFF, PUNK}, {RIFF, PUNK, FUNK}, {FUNK, SHUFFLE, RIFF}, {PUNK, FUNK, SHUFFLE}, {RIFF, FUNK, PUNK}};
 }  // namespace
@@ -32,6 +34,9 @@ struct LockIn : GameState {
   int song = 0, songs = 1; std::vector<int> songStars;
   float hype = 0.5f, breakT = 0;
   int autoNext = 0;
+  std::vector<Played> played;      // everything the bass played in this song
+  Windows win = WINDOWS[0];
+  bool adjusted = false;           // the timing has been adjusted to the input during this song
 
   LockIn() : GameState(LOCKIN, 6) {}
   std::string levelName(int i) override { return std::to_string(i + 1) + " · " + styleName(LEVEL_STYLE[i]); }
@@ -49,8 +54,9 @@ struct LockIn : GameState {
   }
   void startSong(int style) {
     chart = makeSong(style, (unsigned)U::randi(1, 1 << 30), gig >= 0 ? 16 : 20);
+    win = WINDOWS[std::clamp(gig >= 0 ? gig : level, 0, 5) / 2];
     judge.assign(chart.notes.size(), -1); offs.assign(chart.notes.size(), 0);
-    recent.clear(); streak = 0; best = 0; extra = 0; over = false; breakT = 0; autoNext = 0;
+    recent.clear(); streak = 0; best = 0; extra = 0; over = false; breakT = 0; autoNext = 0; played.clear(); adjusted = false; tried = 0;
     real = BassIn::active() && !BassIn::faking();
     if (Test::fakeBass) real = true;
     Band::mute[Band::BASSBUS] = real;
@@ -68,12 +74,12 @@ struct LockIn : GameState {
       if (d < bd) { bd = d; bi = (int)i; }
       if (chart.notes[i].beat > b + 1) break;
     }
-    return bd <= WIN_OK ? bi : -1;
+    return bd <= win.ok ? bi : -1;
   }
   void hit(int i, double b, bool pitchOk) {
     double off = (b - chart.notes[i].beat) * spb();
     double a = std::fabs(off);
-    int j = a <= WIN_PERFECT ? 3 : a <= WIN_GOOD ? 2 : 1;
+    int j = a <= win.perfect ? 3 : a <= win.good ? 2 : 1;
     if (!pitchOk) j = 4;
     judge[i] = j; offs[i] = (float)off;
     if (j != 4) { recent.push_back((float)off); if (recent.size() > 8) recent.erase(recent.begin()); }
@@ -121,11 +127,69 @@ struct LockIn : GameState {
     bool press = I::pressed.count("Space") || I::pressed.count("Enter") || I::pressed.count("NumpadEnter") || I::mouse.clicked || I::pad.pressed.count(0) ||
                  I::pressed.count("KeyJ") || I::pressed.count("KeyF");
     if (press && !real) { int i = nearest(b); if (i >= 0) hit(i, b, true); else if (b > chart.startBeat - 0.5) { extra++; streak = 0; } }
-    if (real) for (auto& p : playedNotes()) {
-      int i = nearest(p.beat);
-      if (i < 0) { if (p.beat > chart.startBeat - 0.5) extra++; continue; }
-      int d = (int)std::lround(p.midi) - chart.notes[i].midi;
-      hit(i, p.beat, ((d % 12) + 12) % 12 == 0);
+  }
+  bool samePitch(int i, float midi) const { int d = (int)std::lround(midi) - chart.notes[i].midi; return ((d % 12) + 12) % 12 == 0; }
+  // a note of the real bass
+  void judgePlayed(const Played& p) {
+    // a stray sound just before (a fret, a finger) may have taken the note: the right pitch still gets it
+    int i = -1; double bd = win.ok;
+    for (size_t k = 0; k < chart.notes.size() && chart.notes[k].beat < p.beat + 1; k++) {
+      if (judge[k] != -1 && judge[k] != 4) continue;
+      double d = std::fabs(p.beat - chart.notes[k].beat) * spb();
+      if (d <= bd && samePitch((int)k, p.midi)) { bd = d; i = (int)k; }
+    }
+    if (i >= 0) { hit(i, p.beat, true); return; }
+    i = nearest(p.beat);
+    if (i >= 0) { hit(i, p.beat, false); return; }
+    if (p.beat > chart.startBeat - 0.5) extra++;
+  }
+  // Sound card, cable and speakers delay every note by the same time. When the input was never calibrated, that time
+  // shows as soon as a few notes came equally late: take it out and judge the song again from its start.
+  size_t tried = 0;
+  void adjustTiming() {
+    if (adjusted || played.size() < 6 || played.size() == tried) return;
+    tried = played.size();
+    // try every delay: how many notes meet the right pitch on the beat?
+    const int STEPS = 81; const double UNIT = 0.005;   // 0 .. 400 ms
+    int fits[STEPS]; double sum[STEPS];
+    for (int s = 0; s < STEPS; s++) {
+      fits[s] = 0; sum[s] = 0;
+      for (auto& p : played) {
+        double bd = 0.045, be = 0; bool ok = false;
+        for (size_t k = 0; k < chart.notes.size(); k++) {
+          double d = (p.beat - chart.notes[k].beat) * spb() - s * UNIT;
+          if (d < -0.1) break;
+          if (std::fabs(d) < bd && samePitch((int)k, p.midi)) { bd = std::fabs(d); be = d; ok = true; }
+        }
+        if (ok) { fits[s]++; sum[s] += be; }
+      }
+    }
+    int top = *std::max_element(fits, fits + STEPS);
+    if (top < 6 || top * 3 < (int)played.size() * 2) return;
+    int from = 0; while (fits[from] < top) from++;
+    int to = from; while (to + 1 < STEPS && fits[to + 1] == top) to++;
+    // even eighth notes fit one note later as well: wait until the changing pitches have decided it
+    for (int s = 0; s < STEPS; s++) if ((s < from - 16 || s > to + 16) && fits[s] > top - 3) return;
+    int mid = (from + to) / 2;
+    double m = mid * UNIT + sum[mid] / top;
+    if (m < 0.045) return;
+    adjusted = true;
+    BassIn::offsetFrames += m * Band::RATE;
+    if (!BassIn::faking()) BassIn::saveSettings();
+    judge.assign(chart.notes.size(), -1); offs.assign(chart.notes.size(), 0);
+    recent.clear(); streak = best = extra = 0;
+    for (auto& p : played) { p.beat -= m / spb(); judgePlayed(p); }
+    markMisses(Band::beatAtFrame(BassIn::decidedFrame()));
+    flash = std::string(L("timing adjusted: ", "Timing angepasst: ")) + num((float)(m * 1000), 0) + " ms"; flashC = Rgb{160, 210, 255}; flashT = 1.6f;
+  }
+  void markMisses(double b) {
+    for (size_t i = 0; i < chart.notes.size(); i++) {
+      if (judge[i] >= 0) continue;
+      if ((b - chart.notes[i].beat) * spb() > win.ok) {
+        judge[i] = 0; streak = 0; hype = U::clamp(hype - 0.03f, 0, 1);
+        if (!real) Band::mute[Band::BASSBUS] = true;
+        flash = L("miss", "verpasst"); flashC = Rgb{255, 120, 110}; flashT = 0.4f;
+      } else if (chart.notes[i].beat > b + 1) break;
     }
   }
   void tick(double dt) override {
@@ -138,15 +202,13 @@ struct LockIn : GameState {
     }
     BassIn::update();
     double b = Band::beat();
-    // misses
-    for (size_t i = 0; i < chart.notes.size(); i++) {
-      if (judge[i] >= 0) continue;
-      if ((b - chart.notes[i].beat) * spb() > WIN_OK) {
-        judge[i] = 0; streak = 0; hype = U::clamp(hype - 0.03f, 0, 1);
-        if (!real) Band::mute[Band::BASSBUS] = true;
-        flash = L("miss", "verpasst"); flashC = Rgb{255, 120, 110}; flashT = 0.4f;
-      } else if (chart.notes[i].beat > b + 1) break;
-    }
+    // A note of the real bass is known a tenth of a second after it was plucked, later still with a slow cable: a chart
+    // note counts as missed only when everything played up to the end of its window has been heard.
+    if (real) {
+      for (auto& p : playedNotes()) { played.push_back(p); judgePlayed(p); }
+      adjustTiming();
+      markMisses(Band::beatAtFrame(BassIn::decidedFrame()));
+    } else markMisses(b);
     // the autoplay
     if (Test::autoplay) {
       while (autoNext < (int)chart.notes.size()) {
