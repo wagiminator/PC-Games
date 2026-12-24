@@ -5,6 +5,7 @@ Converts the painted sprite atlases, the floor textures and the title picture fr
 read) to PNG and writes the tables of js/sprites.js to data/gen/frames.txt:
   frame <name> <atlas> <sx> <sy> <sw> <sh> <dx> <dy> <dw> <dh>   (destination in game pixels around the ground point)
   hips <name> <x> <y>                                             (where a sitting figure's seat is)
+  nose <name> <x> <y>                                             (where a patient's nose is)
   fix <sprite> <scale> <dx> <dy>                                  (seat points measured before the drawings were fitted)
 
 usage: export_assets.py <path to games/bedside-manor> <output data folder>
@@ -30,6 +31,7 @@ png(spr["floors"], "floors.png")
 png(spr["title"], "title.png")
 lines = ["frame %s %s" % (k, " ".join("%g" % x for x in v)) for k, v in spr["frames"].items()]
 lines += ["hips %s %g %g" % (k, v[0], v[1]) for k, v in spr.get("hips", {}).items()]
+lines += ["nose %s %g %g" % (k, v[0], v[1]) for k, v in spr.get("nose", {}).items()]
 lines += ["fix %s %g %g %g" % (k, v[0], v[1], v[2]) for k, v in spr.get("objfix", {}).items()]
 open(os.path.join(out, "gen", "frames.txt"), "w").write("\n".join(lines) + "\n")
 print(len(spr["frames"]), "frames")

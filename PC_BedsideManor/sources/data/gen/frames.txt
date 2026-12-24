@@ -9,7 +9,7 @@ frame bookshelf 0 1410 2 112 172 -25.76 -88.1 51.52 80.73
 frame chaise 0 1524 2 184 167 -62.08 -91.05 92.16 83.74
 frame sofa 0 1710 2 184 164 -62.08 -89.18 92.16 82.13
 frame cubicle_closed 0 1896 2 110 157 -24.34 -74.45 50.99 73.07
-frame reception 0 2 317 246 156 -47.92 -78.53 95.85 66.3
+frame reception 0 2 317 246 156 -71.27 -111.81 142.54 90.48
 frame drinks 0 250 317 92 154 -23 -81.13 46 76.87
 frame nurse4_f4 0 344 317 58 153 -15.13 -75.77 28.76 76.68
 frame nurse4_f5 0 404 317 52 153 -12.9 -75.77 25.79 76.68
@@ -613,7 +613,7 @@ fix sofa 0.9404 -4.5 -7.21
 fix coffee 1 6.28 -4
 fix table 1.096 21.11 -19.34
 fix medcab 0.91 11.88 -6.58
-fix reception 0.773 -0.98 -12.34
+fix reception 1.1496 -1.45 -21.48
 fix cubicle 0.93 -10.1 -1.43
 fix gpdesk 0.8229 -2.36 -2.46
 frame pat0_fl 2 135 347 127 86 -30.5 -21 63.5 43
@@ -660,3 +660,113 @@ hips handy_fl 0 0
 hips recep_fl 0 0
 hips handy2_fl 0 0
 hips recep2_fl 0 0
+nose pat0_fi -6.5 -49
+nose pat0_fs -11 -41.5
+nose pat0_fl -15.5 -15.5
+nose pat0_f0 -7.8 -48.7
+nose pat0_f1 -7.8 -48.7
+nose pat0_f2 -7.8 -48
+nose pat0_f3 -7.8 -48.3
+nose pat0_f4 -8.2 -48.3
+nose pat0_f5 -8.2 -49
+nose pat0_f6 -7.8 -48.7
+nose pat0_f7 -7.8 -48.7
+nose pat1_fi -4 -50.3
+nose pat1_fs 9.5 -46.5
+nose pat1_fl -8 -11
+nose pat1_f0 -5.7 -50
+nose pat1_f1 -5.7 -50.3
+nose pat1_f2 -5.3 -50.3
+nose pat1_f3 -5.3 -50.3
+nose pat1_f4 -5.7 -49.3
+nose pat1_f5 -5.7 -49.6
+nose pat1_f6 -5.7 -49.3
+nose pat1_f7 -5.3 -49.6
+nose pat2_fi -5.5 -50.5
+nose pat2_fs -8.5 -43
+nose pat2_fl -14.3 -15
+nose pat2_f0 -7.5 -49.2
+nose pat2_f1 -7.5 -49.5
+nose pat2_f2 -7.2 -50.2
+nose pat2_f3 -7.2 -49.8
+nose pat2_f4 -7.2 -48.8
+nose pat2_f5 -7.5 -49.2
+nose pat2_f6 -7.5 -49.8
+nose pat2_f7 -7.5 -49.8
+nose pat3_fi -2.5 -56
+nose pat3_fs 9 -52
+nose pat3_fl -10.5 -12
+nose pat3_f0 -3.8 -54.3
+nose pat3_f1 -3.8 -54.7
+nose pat3_f2 -3.5 -55
+nose pat3_f3 -3.8 -54.3
+nose pat3_f4 -3.8 -55
+nose pat3_f5 -3.8 -55.7
+nose pat3_f6 -3.8 -54.7
+nose pat3_f7 -3.5 -54.3
+nose pat4_fi -6.5 -52
+nose pat4_fs -8.5 -49.5
+nose pat4_fl -15.4 -12.5
+nose pat4_f0 -6.2 -50.7
+nose pat4_f1 -5.8 -50.7
+nose pat4_f2 -5.8 -50.3
+nose pat4_f3 -6.2 -51.3
+nose pat4_f4 -6.2 -51.7
+nose pat4_f5 -6.2 -48.7
+nose pat4_f6 -5.8 -50.3
+nose pat4_f7 -5.8 -50.7
+nose pat5_fi -4.5 -44.5
+nose pat5_fs -1.5 -41
+nose pat5_fl -8.5 -8.5
+nose pat5_f0 -4.2 -43.5
+nose pat5_f1 -4.5 -43.2
+nose pat5_f2 -4.5 -43.2
+nose pat5_f3 -4.5 -43.5
+nose pat5_f4 -4.5 -43.8
+nose pat5_f5 -4.5 -43.8
+nose pat5_f6 -4.5 -43.8
+nose pat5_f7 -4.5 -42.8
+nose pat6_fi -1 -47
+nose pat6_fs -0.3 -44.5
+nose pat6_fl -13 -10.5
+nose pat6_f0 -4 -46.7
+nose pat6_f1 -4 -47
+nose pat6_f2 -3.7 -46.7
+nose pat6_f3 -4 -44.7
+nose pat6_f4 -4 -44.7
+nose pat6_f5 -3.7 -45
+nose pat6_f6 -4 -46
+nose pat6_f7 -4 -45.7
+nose pat7_fi -1 -65
+nose pat7_fs -1 -61.5
+nose pat7_fl -17.5 -17
+nose pat7_f0 -6 -62
+nose pat7_f1 -6 -64
+nose pat7_f2 -5.7 -63
+nose pat7_f3 -5.7 -64.7
+nose pat7_f4 -5.7 -64.7
+nose pat7_f5 -6 -63.7
+nose pat7_f6 -6 -61.3
+nose pat7_f7 -6 -62
+nose pat8_fi -0.7 -55
+nose pat8_fs 3.5 -52.5
+nose pat8_fl -15 -13
+nose pat8_f0 -3 -54.3
+nose pat8_f1 -3 -55
+nose pat8_f2 -3 -54.3
+nose pat8_f3 -3.4 -54
+nose pat8_f4 -3.4 -53.7
+nose pat8_f5 -3 -53.7
+nose pat8_f6 -3.4 -54
+nose pat8_f7 -3 -54
+nose pat9_fi -2 -57.5
+nose pat9_fs 3.7 -54
+nose pat9_fl -17 -14.5
+nose pat9_f0 -2.7 -58.2
+nose pat9_f1 -2.7 -57.5
+nose pat9_f2 -2.7 -56.8
+nose pat9_f3 -3 -57.2
+nose pat9_f4 -3 -57.8
+nose pat9_f5 -2.7 -57.2
+nose pat9_f6 -3 -57.2
+nose pat9_f7 -2.7 -57.8

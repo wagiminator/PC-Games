@@ -37,7 +37,7 @@ void buildCottage() {
   room("toilets", 21, 6, 3, 4, 's', 22, 9);
   room("psych", 24, 6, 5, 4, 's', 25, 9);
   room("staff", 6, 18, 4, 4, 'n', 8, 18);
-  obj("reception", 13, 19);
+  obj("reception", 13, 16);
   for (int i : {8, 12, 16, 20}) obj("bench", i, 12);
   obj("drinks", 24, 13); obj("plant", 11, 14); obj("plant", 19, 14); obj("bin", 23, 13); obj("radiator", 10, 13); obj("magazines", 15, 14);
   hireBest("receptionist"); hireBest("doctor"); hireBest("doctor"); hireBest("nurse"); hireBest("handyman"); hireBest("doctor", true);

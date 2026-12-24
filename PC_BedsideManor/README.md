@@ -321,7 +321,7 @@ The loudspeaker announcements are the MP3 recordings of the browser version. As 
 
 ## Game Data
 The `data` folder holds:
-- the three painted sprite atlas pages, the floor textures and the title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame, hip and seat tables of `js/sprites.js` to `gen/frames.txt`;
+- the three painted sprite atlas pages, the floor textures and the title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame, hip, nose and seat tables of `js/sprites.js` to `gen/frames.txt`;
 - the loudspeaker announcements (`pa`, 14 MP3 files);
 - the two spoken lines (`voice`, with `index.txt`);
 - the fonts.
@@ -346,11 +346,11 @@ Fonts:
 | `src/main.cpp` | 554 | window, main loop with fixed steps, adaptive resolution, the floor on the graphics card, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
 | `src/canvas.h` `.cpp` | 742 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
-| `src/sim.h` `.cpp` | 2241 | the data of objects, rooms, ailments, staff and hospitals; map, walls and rooms, paths, patients, staff, queues, money, reputation, research, events, goals, saving |
-| `src/render.h` `.cpp` | 654 | isometric drawing: the cached floor, walls and doors, furniture, people and their ailments sorted back to front, floating texts, picking, the floor texture of the graphics card |
-| `src/game.h` | 71 | the run, interfaces of the modules |
+| `src/sim.h` `.cpp` | 2267 | the data of objects, rooms, ailments, staff and hospitals; map, walls and rooms, paths, patients, staff, queues, money, reputation, research, events, goals, saving |
+| `src/render.h` `.cpp` | 659 | isometric drawing: the cached floor, walls and doors, furniture, people and their ailments sorted back to front, floating texts, picking, the floor texture of the graphics card |
+| `src/game.h` | 72 | the run, interfaces of the modules |
 | `src/game.cpp` | 1105 | theme, saving, top bar, tool bar, first steps, goals, info window, hire, staff and hospital windows, faxes, choice of the hospital, sandbox, building rooms, input, play state, title menu |
-| `src/gfx.cpp` | 108 | painted sprites of three atlas pages with mipmaps, floor textures, title picture, seat tables |
+| `src/gfx.cpp` | 110 | painted sprites of three atlas pages with mipmaps, floor textures, title picture, seat tables |
 | `src/screens.cpp` | 359 | options, controls, highscores, name entry, menus and text helpers |
 | `src/test.cpp` | 68 | test scenes and the building script for the test mode |
 | `src/synth.h` `.cpp`, `songs.inc`, `sfx.inc` | 952 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |

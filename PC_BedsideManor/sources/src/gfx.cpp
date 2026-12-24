@@ -15,7 +15,7 @@ struct Frame { int atlas = 0; float sx, sy, sw, sh, r[4]; std::vector<BLImage> m
 static std::unordered_map<std::string, Frame> F;
 static BLImage floors[6];
 static Img titleImg;
-static std::unordered_map<std::string, std::array<float, 2>> HIPS;
+static std::unordered_map<std::string, std::array<float, 2>> HIPS, NOSE;
 static std::unordered_map<std::string, std::array<float, 3>> FIX;
 
 static std::vector<BLImage> mipChain(const BLImage& src) {
@@ -55,6 +55,7 @@ bool load(const std::string& dir) {
     std::string kind, name;
     in >> kind >> name;
     if (kind == "hips") { std::array<float, 2> h; in >> h[0] >> h[1]; HIPS[name] = h; continue; }
+    if (kind == "nose") { std::array<float, 2> h; in >> h[0] >> h[1]; NOSE[name] = h; continue; }
     if (kind == "fix") { std::array<float, 3> x; in >> x[0] >> x[1] >> x[2]; FIX[name] = x; continue; }
     if (kind != "frame") continue;
     Frame fr;
@@ -81,6 +82,7 @@ bool load(const std::string& dir) {
   if (titleImg.img.read_from_file((dir + "/img/title.png").c_str()) == BL_SUCCESS) { titleImg.img.convert(BL_FORMAT_PRGB32); titleImg.w = W; titleImg.h = H; }
   return !F.empty();
 }
+const float* nose(const std::string& key) { auto it = NOSE.find(key); return it == NOSE.end() ? nullptr : it->second.data(); }
 const float* hips(const std::string& key) { auto it = HIPS.find(key); return it == HIPS.end() ? nullptr : it->second.data(); }
 const float* fix(const std::string& spr) { auto it = FIX.find(spr); return it == FIX.end() ? nullptr : it->second.data(); }
 bool hasFrame(const std::string& key) { return F.count(key) > 0; }

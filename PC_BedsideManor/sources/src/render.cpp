@@ -23,7 +23,7 @@ bool gpu = false;
 static const double TW = 64, TH = 32;
 static const double CS = 1.5;  // scale of the cached floor
 static const double WALL_IN = 40, WALL_LOW = 13, WALL_BACK = 78, WALL_FRONT = 12, DOOR_H = 50;
-static double clockT = 0;
+static double clockT = 0, frameDt = 0;
 
 /* ---------- sprites ---------- */
 bool spr(Canvas& c, const std::string& key, double x, double y, double s, bool flip, double alpha) {
@@ -255,7 +255,7 @@ static std::array<double, 2> seatAt(const Obj& o, const double* pt) {
   return {a[0] + (o.turn ? -1 : 1) * x * cam.z, a[1] + y * cam.z};
 }
 static const double CHAIR_SEAT = -28;  // the seat of an office chair above its feet, in game pixels
-struct SeatPt { double x, y; OP o; bool lying = false; };
+struct SeatPt { double x, y; OP o; bool lying = false; double rot = 0; };
 static std::optional<SeatPt> seatPoint(const Person& p) {
   if (p.pose == "sit") {
     std::string key;
@@ -274,14 +274,14 @@ static std::optional<SeatPt> seatPoint(const Person& p) {
   }
   if ((p.pose == "lie" || p.pose == "in") && p.useObj) {
     OP o = objById(p.useObj);
-    if (o && p.pose == "lie" && o->def().hasLiePx && Gfx::hasFrame(p.spr + "_fl")) { auto s = seatAt(*o, o->def().liePx); return SeatPt{s[0], s[1], o, true}; }
+    if (o && p.pose == "lie" && o->def().hasLiePx && Gfx::hasFrame(p.spr + "_fl")) { auto s = seatAt(*o, o->def().liePx); return SeatPt{s[0], s[1], o, true, o->def().lieRot * U::PI / 180}; }
     if (o && o->def().hasSitPx) { auto s = seatAt(*o, o->def().sitPx); return SeatPt{s[0], s[1], o}; }
   }
   return std::nullopt;
 }
 static double hashf(int i) { return U::hash(i); }
 // the visible signs of each disease
-static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, double y, double hgt, double t, double z, int lying = 0) {
+static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, double y, double hgt, double t, double z, int lying = 0, const std::array<double, 2>* nose = nullptr) {
   double head = y - hgt + 8 * z; int dir = lying ? lying : p.flip ? 1 : -1; bool fwd = !p.back || lying;
   const std::string& fx = dd.fx;
   if (fx == "cloud") {
@@ -290,9 +290,9 @@ static void diseaseFx(Canvas& c, const Person& p, const Disease& dd, double x, d
     c.strokeStyle("rgba(120,170,230,0.8)"); c.lineWidth(1.2 * z);
     for (int n = 0; n < 4; n++) { double ry = std::fmod(t * 40 + n * 9 + p.id * 7, 26) * z; c.beginPath(); c.moveTo(x - 9 * z + n * 6 * z, cy + 2 * z + ry); c.lineTo(x - 10 * z + n * 6 * z, cy + 6 * z + ry); c.stroke(); }
   } else if (fx == "nose") {
-    if (fwd) {
-      c.save(); c.comp(Comp::Lighter); c.fillStyle(BLRgba32(255, 90, 90, (uint32_t)std::lround((0.25 + 0.15 * std::sin(t * 4 + p.id)) * 255))); c.beginPath(); c.arc(x + dir * 5 * z, head + (lying ? 1 : 6) * z, 9 * z, 0, U::TAU); c.fill(); c.restore();
-      spr(c, "nose", x + dir * 5 * z, head + (lying ? 5 : 11) * z, z * 0.75);
+    if (nose) {
+      c.save(); c.comp(Comp::Lighter); c.fillStyle(BLRgba32(255, 90, 90, (uint32_t)std::lround((0.25 + 0.15 * std::sin(t * 4 + p.id)) * 255))); c.beginPath(); c.arc((*nose)[0], (*nose)[1], 9 * z, 0, U::TAU); c.fill(); c.restore();
+      spr(c, "nose", (*nose)[0], (*nose)[1] + 4.2 * z, z * 0.75);
     }
   } else if (fx == "dots") {
     c.fillStyle("rgba(70,200,90,0.85)");
@@ -326,12 +326,14 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
   auto sp = seatPoint(p);
   bool flip = p.flip;
   // the receptionist stands right at the inner edge of the counter (her tile is the one behind it)
-  if (!sp && p.kind == "staff" && p.state == "duty" && p.job && !p.path) {
-    OP o = objById(p.job);
-    if (o && o->def().hasStaffDraw) {
-      double a = o->def().staffDraw[0], b2 = o->def().staffDraw[1];
-      auto s = toScreen(p.x + (o->turn ? b2 : a), p.y + (o->turn ? a : b2)); x = s[0]; y = s[1];
-    }
+  // she walks in and out of it
+  if (p.role == "receptionist") {
+    OP o = !sp && p.state == "duty" && p.job && !p.path ? objById(p.job) : nullptr;
+    bool in = o && o->def().hasStaffDraw;
+    if (in) { double a = o->def().staffDraw[0], b2 = o->def().staffDraw[1]; p.deskOff[0] = o->turn ? b2 : a; p.deskOff[1] = o->turn ? a : b2; }
+    double k0 = p.deskIn, k = p.deskIn = std::min(1.0, std::max(0.0, k0 + (in ? 1.1 : -1.1) * frameDt));
+    if (k > 0) { auto s = toScreen(p.x + p.deskOff[0] * k, p.y + p.deskOff[1] * k); x = s[0]; y = s[1]; }
+    if (k != k0) { p.moving = true; p.walk += std::fabs(k - k0) * 1.6; if (k > k0) p.back = false; }
   }
   if (sp) {
     flip = sp->o->turn;  // on a seat one looks the way the seat faces
@@ -349,12 +351,15 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
   const float* f = Gfx::rect(key);
   if (!f) return;
   c.save(); c.translate(x + ox, y + oy); c.scale((flip ? -1 : 1) * sx * z, z);
+  if (sp && sp->rot) c.rotate(sp->rot);
   Gfx::spr(c, key);
   c.restore();
   // signs and marks belong to the head; of a lying person it is at the upper end of the picture
   double fh = -f[1]; int lying = sp && sp->lying ? (flip ? -1 : 1) : 0;
-  if (lying) { x -= lying * 20 * z; y += (f[1] + 20) * z; fh = 20; }
-  if (dd && showFx) diseaseFx(c, p, *dd, x + ox, y + oy, fh * z, t, z, lying);
+  auto turned = [&, x0 = x, y0 = y](double px, double py) { double r = sp ? sp->rot : 0, c1 = std::cos(r), s1 = std::sin(r); return std::array<double, 2>{x0 + ox + (flip ? -1 : 1) * (px * c1 - py * s1) * z, y0 + oy + (px * s1 + py * c1) * z}; };
+  std::array<double, 2> noseAt{}; const float* np = Gfx::nose(key); if (np) noseAt = turned(np[0], np[1]);
+  if (lying) { auto h = turned(-20, f[1] + 20); x = h[0]; y = h[1]; fh = 20; }
+  if (dd && showFx) diseaseFx(c, p, *dd, x + ox, y + oy, fh * z, t, z, lying, np ? &noseAt : nullptr);
   if (p.kind == "patient" && p.happy < 0.3 && p.state != "home" && (int)std::floor(t * 2 + p.id) % 4 == 0) spr(c, "steam", x + 10 * z, y - fh * z - 4 * z, z * 0.8);
   if (p.kind == "patient" && p.cured && p.state == "home") spr(c, "heart", x, y - (fh + 10) * z - std::sin(t * 4) * 2 * z, z * 0.8);
   double top = y - (fh + 8) * z;
@@ -381,7 +386,7 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
 }
 
 /* ---------- furniture ---------- */
-static double objKey(const Obj& o) { auto [fw, fh] = foot(o); return o.i + fw + o.j + fh - 1; }
+static double objKey(const Obj& o) { auto [fw, fh] = foot(o); return o.i + o.j + std::max(fw, fh); }
 // things of the same depth: whatever stands beyond the near edge of a longer piece is drawn after it
 static std::unordered_map<const Obj*, double> objKeys() {
   std::unordered_map<const Obj*, double> keys; std::unordered_map<int, std::vector<const Obj*>> same;
@@ -438,7 +443,7 @@ bool gpuActive() { return gpuFrame.active; }
 struct Ent { double k; int kind; Edge e{}; const Obj* o = nullptr; const Litter* l = nullptr; Person* p = nullptr; Spot sp{}; };
 
 void draw(Canvas& c, double t, const Opt& opt) {
-  clockT = t;
+  frameDt = U::clamp((float)(t - clockT), 0, 0.1f); clockT = t;
   double z = cam.z;
   if (floorVer != S->mapVer || floorOf != S) { PROF("floor"); buildFloor(); }
   {
