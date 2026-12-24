@@ -1,2 +1,2 @@
-/* STARHAUL (native): the decoder of the music files (Ogg Vorbis), used by miniaudio */
+/* STARHAUL (native): the decoder of the orchestra's samples (Ogg Vorbis) */
 #include "stb_vorbis.c"

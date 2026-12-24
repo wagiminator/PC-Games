@@ -9,7 +9,7 @@ STARHAUL is a 3D space trading and combat game for Linux, Windows and macOS in t
 - **Others out there:** pirates, traders, police, bounty hunters and an alien race. Pirates come more often and in larger groups as your rating grows.
 - **Flight:** docking by hand into the spinning slot or by computer, a jump drive inside the system, hyperspace with the occasional misjump.
 - **Career:** a combat rating from *Harmless* to *LEGEND*, a legal status with fines and bounties, automatic saving when you dock and one backup save.
-- **Music:** 18 minutes of orchestral music in nine pieces that follow the flight.
+- **Music:** 45 minutes of orchestral music in eleven pieces that follow the flight, played live by a built-in orchestra. The music of the stations and of the open space takes more than 15 minutes each until it repeats.
 - Keyboard, mouse or gamepad.
 - Lean native program: no browser engine; the rules of a flight take less than 0.1 ms per frame, menus and HUD about 2 ms at 1280×720.
 
@@ -136,7 +136,7 @@ Settings, the career and highscores are stored in `settings.txt`:
 | Models and pictures | packed in scripts | the same data as files; WebP is decoded with [simplewebp](https://github.com/MikuAuahDark/simplewebp) |
 | Window, keyboard, mouse, gamepads | DOM, Gamepad API | [SDL3](https://libsdl.org/) |
 | Sound effects | Web Audio | the same graphs of oscillators, filters and reverb (`webaudio.cpp`), played with [miniaudio](https://miniaud.io/) |
-| Music | audio elements | Ogg Vorbis, decoded with [stb_vorbis](https://nothings.org/stb_vorbis/) while it plays |
+| Music | audio elements with recordings | an orchestra that plays scores with recorded notes of real instruments (`music/orchestra.cpp`) |
 | Settings, career, highscores | localStorage | `settings.txt` in the user's data folder |
 
 ## Rules
@@ -159,13 +159,28 @@ In 26 flights every position, energy and bounty was the same to the last printed
 Compared with the browser version in Chrome, planets, ships and menus differ by one to two of 256 brightness steps on average.
 
 ## Sound
-Every effect is built from the same nodes as in the browser. Measured against Chrome, the loudness agrees within 0.3 dB, except for one short noise burst with 0.9 dB. The music player follows the flight: calm pieces while cruising, tension, battle and alien themes, a waltz on the approach. A calm piece that a fight interrupts goes on afterwards where it stopped.
+Every effect is built from the same nodes as in the browser. Measured against Chrome, the loudness agrees within 0.3 dB, except for one short noise burst with 0.9 dB.
+
+The music is not a set of recordings. The game contains the scores of eleven pieces as text (`data/music/*.orc`, about 300 KB, 40 KB compressed) and one bank with 200 seconds of single notes of real instruments (`data/banks`, 1.4 MB). An orchestra of 35 instruments with dynamics, crescendos and the reverberation of a concert hall plays the scores while the game runs. That takes one to two percent of one processor core and 18 MB of memory.
+
+| Piece | When | Length |
+|:-|:-|-:|
+| The Long Road | title and menus | 1:09 |
+| Quiet Harbour | station, ten parts | 17:32 |
+| Between the Stars | open space, nine parts | 15:38 |
+| Docking Waltz | approach to the station | 3:48 |
+| Contact, Shadows on the Scanner | an enemy closes in | 0:53, 0:57 |
+| Broadside, Dogfight, Last Shield | battle | 0:54, 0:50, 0:59 |
+| Xyrrid | aliens | 0:54 |
+| The Road Goes On Without You | game over, played once | 0:43 |
+
+All pieces but the last loop without a gap. The music player follows the flight. A flight that a fight interrupts goes on afterwards where it stopped. Every visit to a station and every new flight begins with the next part of its piece, and the game remembers the place, so that all parts are heard.
 
 ## Changes to the Browser Version
 - **Start:** no start picture; the game starts in the main menu with its music. The main menu has a QUIT entry.
 - **Screen saver:** held off everywhere except in the pause menu and the screens opened from it.
 - **Files:** settings, career and highscores are a file instead of localStorage.
-- **Music:** nine of the 22 pieces, compressed further, so that the packages are less than half as big; the station plays the music of the title.
+- **Music:** newly written scores, played live, instead of 22 recordings with 43 MB.
 
 ![starhaul_icon.png](documentation/starhaul_icon.png)
 
@@ -183,16 +198,17 @@ Every effect is built from the same nodes as in the browser. Measured against Ch
 | `src/state.h` `.cpp` | 255 | commander, trading, saving, highscores (`state.js`) |
 | `src/hud.h` `.cpp` | 198 | the cockpit display (`hud.js`) |
 | `src/ui.h` `.cpp`, `src/states.h` | 851 | all screens (`ui.js`) |
-| `src/audio.h` `.cpp` | 374 | music player, engine hum, effects (`audio.js`) |
+| `src/audio.h` `.cpp` | 388 | music player, engine hum, effects (`audio.js`) |
+| `src/music/` | 336 | the orchestra: scores, instruments, concert hall |
 | `src/webaudio.h` `.cpp` | 543 | audio graph with the behaviour of Web Audio |
 | `src/canvas.h` `.cpp` | 863 | canvas-like 2D layer on Blend2D |
 | `src/input.h` `.cpp` | 199 | keyboard, mouse and gamepad with the browser's key names |
 | `src/math3.h` | 146 | vectors, quaternions and colours with the formulas of three.js |
 | `src/store.h` `.cpp`, `src/core.h`, `src/prof.h` | 142 | settings, helpers, section timer |
-| `tools/export_assets.mjs` | 32 | takes models, pictures and music from the browser version |
+| `tools/export_assets.mjs` | 32 | takes models and pictures from the browser version |
 
 Folders in `sources`:
-- `data`: models, planets, skies, music, fonts, licences
+- `data`: models, planets, skies, scores, the samples of the orchestra, fonts, licences
 - `third_party`: miniaudio, simplewebp, stb_vorbis
 - `packaging/icons`: icon as SVG, framed with `frame.py`
 - `packaging/windows`: installer script, resources
@@ -288,4 +304,5 @@ This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported
 - stb_vorbis: public domain / MIT license.
 - simplewebp: BSD 3-Clause license, three.js (formulas and parts of the shaders): MIT license, see `data/LICENSES.txt`.
 - Fonts Orbitron and Rajdhani: SIL Open Font License 1.1; symbols from DejaVu Sans: Bitstream Vera license (`data/fonts`).
+- Samples of the orchestra: [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), CC0; choir and celesta were made for this orchestra.
 - The music, the ship designs and all names are original.

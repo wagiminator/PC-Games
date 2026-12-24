@@ -8,7 +8,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 # Dependencies: SDL3 (window, input, gamepads, OpenGL), Blend2D (menus and HUD), miniaudio (sound, header only),
-# simplewebp (pictures, header only), stb_vorbis (music, one file). OpenGL is loaded at run time, nothing has to be linked.
+# simplewebp (pictures, header only), stb_vorbis (samples of the orchestra, one file). OpenGL is loaded at run time, nothing has to be linked.
 # Installed copies are used if CMake finds them; otherwise they are fetched from GitHub and built statically.
 option(SH_FETCH_DEPS "Fetch SDL3 and Blend2D if they are not installed" ON)
 include(FetchContent)
@@ -46,7 +46,7 @@ if(NOT MINIAUDIO_DIR)
   set(MINIAUDIO_DIR ${miniaudio_SOURCE_DIR})
 endif()
 
-file(GLOB SH_SOURCES ${CMAKE_SOURCE_DIR}/src/*.cpp ${CMAKE_SOURCE_DIR}/src/*.c)
+file(GLOB SH_SOURCES ${CMAKE_SOURCE_DIR}/src/*.cpp ${CMAKE_SOURCE_DIR}/src/music/*.cpp ${CMAKE_SOURCE_DIR}/src/*.c)
 if(WIN32)
   list(APPEND SH_SOURCES ${CMAKE_SOURCE_DIR}/packaging/windows/starhaul.rc)
 endif()
@@ -82,6 +82,8 @@ endif()
 
 if(NOT MSVC)
   set_source_files_properties(${CMAKE_SOURCE_DIR}/src/vorbis.c PROPERTIES COMPILE_OPTIONS -w)
+  file(GLOB SH_MUSIC ${CMAKE_SOURCE_DIR}/src/music/*.cpp)
+  set_source_files_properties(${SH_MUSIC} PROPERTIES COMPILE_OPTIONS -Wno-misleading-indentation)
 endif()
 
 # the game data sits next to the executable

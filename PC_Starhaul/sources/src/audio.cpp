@@ -1,5 +1,5 @@
 // The effects are built from Web Audio nodes when they play, as in the browser (webaudio.cpp renders the graph); the
-// recorded music is decoded piece by piece while it plays and mixed on top.
+// music is played live by an orchestra of recorded notes and mixed on top.
 #define MINIAUDIO_IMPLEMENTATION
 #define MA_NO_GENERATION
 #define MA_NO_ENCODING
@@ -9,8 +9,7 @@
 #define MA_NO_FLAC
 #define MA_NO_WAV
 #define MA_NO_MP3
-#define STB_VORBIS_HEADER_ONLY
-#include "stb_vorbis.c"
+#define MA_NO_DECODING
 #include "miniaudio.h"
 #include "audio.h"
 #include <SDL3/SDL.h>
@@ -24,6 +23,7 @@
 #include "core.h"
 #include "store.h"
 #include "webaudio.h"
+#include "music/generator.h"
 
 namespace A {
 using namespace WA;
@@ -35,38 +35,40 @@ static std::string dir;
 static ma_device dev;
 
 /* ---------- music ----------
-   Every mood has its own pieces. They are played in random order, and none comes again before all others of its mood were
-   heard; the order is remembered, so a new session goes on where the last one stopped. gain levels out the loudness of
-   the recordings; fade = seconds to blend in, rest = pause between two pieces. */
-struct Mood { double fade, rest0, rest1; bool resume; std::string then; std::vector<std::pair<std::string, double>> list; };
+   An orchestra plays the scores in data/music (music/orchestra.cpp). A mood with several pieces plays them in random order,
+   and none comes again before all others of its mood were heard. The station and the flight have one long piece of many
+   parts: every visit begins with the next part. Both orders are remembered, so a new session goes on where the last one
+   stopped. gain levels out the loudness; fade = seconds to blend in, rest = pause between two pieces. */
+struct Mood { double fade, rest0, rest1; bool parts; std::string then; std::vector<std::pair<std::string, double>> list; };
 static const std::map<std::string, Mood> TRACKS = {
-  {"title", {1.2, 3, 5, false, "", {{"title", 0.62}}}},
-  {"docked", {2, 4, 8, false, "", {{"title", 0.62}}}},
-  {"calm", {3, 5, 12, true, "", {{"flight-nocturne", 1}, {"flight-stardust", 0.63}, {"flight-serenade", 0.65}}}},
-  {"tension", {1.2, 0, 0, false, "", {{"contact-2", 0.95}}}},
-  {"combat", {0.5, 0, 0, false, "", {{"battle-2", 0.65}}}},
-  {"alien", {0.6, 0, 0, false, "", {{"alien", 0.74}}}},
-  {"waltz", {1.5, 1, 2, false, "", {{"waltz-2", 0.8}}}},
-  {"gameover", {0.8, 6, 8, false, "calm", {{"game-over", 0.76}}}},
+  {"title", {1.2, 3, 5, false, "", {{"title", 0.79}}}},
+  {"docked", {2, 4, 8, true, "", {{"station", 0.87}}}},
+  {"calm", {3, 5, 12, true, "", {{"flight", 0.82}}}},
+  {"tension", {0.8, 0, 0, false, "", {{"contact", 0.93}, {"shadows", 0.81}}}},
+  {"combat", {0.3, 0, 0, false, "", {{"battle1", 0.86}, {"battle2", 0.85}, {"battle3", 0.88}}}},
+  {"alien", {0.6, 0, 0, false, "", {{"alien", 1.4}}}},
+  {"waltz", {1.5, 1, 2, false, "", {{"waltz", 1.08}}}},
+  {"gameover", {0.8, 6, 8, false, "calm", {{"gameover", 1.1}}}},
 };
-// one piece: read from the disk by a thread of its own, decoded by the sound thread
+// one piece: read by a thread of its own, played by the sound thread
 struct Track {
   std::string mood, name;
-  double gain = 1, k = 0, fade = 1, at = 0;
-  std::vector<uint8_t> file;
-  ma_decoder dec;
+  double gain = 1, k = 0, fade = 1;
+  std::unique_ptr<Gen::Generator> gen;
+  ma_data_converter conv;                   // the orchestra plays at 44.1 kHz
   bool open = false;
-  double length = 0;
+  std::vector<std::pair<std::string, double>> marks;
   std::future<bool> job;
   std::atomic<bool> ready{false}, failed{false}, ended{false}, playing{false};
   std::atomic<float> vol{0};
-  std::atomic<double> pos{0};
+  std::atomic<double> pos{0}, heardFor{0};
   float now = 0;  // the volume that is heard, follows vol without clicks
-  ~Track() { if (job.valid()) job.wait(); if (open) ma_decoder_uninit(&dec); }
+  ~Track() { if (job.valid()) job.wait(); if (open) ma_data_converter_uninit(&conv, nullptr); }
 };
 using TrackP = std::shared_ptr<Track>;
 static std::vector<TrackP> heard;  // what the sound thread mixes (under lock())
-static struct { std::string mood; TrackP cur, ahead; std::vector<TrackP> out; double wait = 0; int fails = 0; bool keep = false; std::string keepMood, keepName; double keepAt = 0; } M;
+static std::future<bool> bankJob;
+static struct { std::string mood; TrackP cur, ahead, kept; std::vector<TrackP> out; double wait = 0; int fails = 0; } M;
 
 static std::vector<std::string> split(const std::string& s) { std::vector<std::string> v; size_t p = 0, q; while ((q = s.find(',', p)) != std::string::npos) { v.push_back(s.substr(p, q - p)); p = q + 1; } if (p < s.size()) v.push_back(s.substr(p)); return v; }
 // the order of the pieces does not touch the random numbers of the game
@@ -85,24 +87,22 @@ static std::string nextTrack(const std::string& mood) {
   Store::set("music." + mood, rest); Store::set("music." + mood + ".last", name);
   return name;
 }
-static TrackP open(const std::string& mood, const std::string& name, double at = 0) {
+static TrackP open(const std::string& mood, const std::string& name) {
   auto d = std::make_shared<Track>();
-  d->mood = mood; d->name = name; d->at = at;
+  d->mood = mood; d->name = name;
   for (auto& e : TRACKS.at(mood).list) if (e.first == name) d->gain = e.second * MUSIC_GAIN;
+  const int part = TRACKS.at(mood).parts ? (int)Store::getNum("music." + mood + ".part", 0) : 0;
   Track* t = d.get();
-  d->job = std::async(std::launch::async, [t] {
-    size_t size = 0;
-    void* p = SDL_LoadFile((dir + "/music/" + t->name + ".ogg").c_str(), &size);
-    if (!p) { t->failed = true; return false; }
-    t->file.assign((uint8_t*)p, (uint8_t*)p + size);
-    SDL_free(p);
-    ma_decoder_config c = ma_decoder_config_init(ma_format_f32, 2, 48000);
-    c.encodingFormat = ma_encoding_format_vorbis;
-    if (ma_decoder_init_memory(t->file.data(), t->file.size(), &c, &t->dec) != MA_SUCCESS) { t->failed = true; return false; }
+  d->job = std::async(std::launch::async, [t, part] {
+    std::string error;
+    t->gen = Gen::open(dir + "/music/" + t->name + ".orc", "", &error);
+    if (!t->gen) { std::fprintf(stderr, "music: %s\n", error.c_str()); t->failed = true; return false; }
+    t->marks = t->gen->marks();
+    if (part > 0 && !t->marks.empty()) t->gen->from(t->marks[part % t->marks.size()].first);
+    ma_data_converter_config c = ma_data_converter_config_init(ma_format_f32, ma_format_f32, 2, 2, (ma_uint32)t->gen->rate(), 48000);
+    if (ma_data_converter_init(&c, nullptr, &t->conv) != MA_SUCCESS) { t->failed = true; return false; }
     t->open = true;
-    ma_uint64 n = 0;
-    if (ma_decoder_get_length_in_pcm_frames(&t->dec, &n) == MA_SUCCESS) t->length = n / 48000.0;
-    if (t->at > 0 && ma_decoder_seek_to_pcm_frame(&t->dec, (ma_uint64)(t->at * 48000)) == MA_SUCCESS) t->pos = t->at;
+    t->pos = t->gen->position();
     t->ready = true;
     return true;
   });
@@ -110,29 +110,32 @@ static TrackP open(const std::string& mood, const std::string& name, double at =
 }
 static void hear(const TrackP& t) { t->playing = true; std::lock_guard<std::recursive_mutex> lk(lock()); heard.push_back(t); }
 static void close(const TrackP& t) { std::lock_guard<std::recursive_mutex> lk(lock()); heard.erase(std::remove(heard.begin(), heard.end(), t), heard.end()); }
-static void start(const std::string& mood, const std::string& name = "", double at = 0) {
-  if (M.ahead && M.ahead->mood == mood && name.empty()) M.cur = std::move(M.ahead);
-  else M.cur = open(mood, name.empty() ? nextTrack(mood) : name, at);
+static int partOf(const Track& t) { int n = 0; for (size_t i = 0; i < t.marks.size(); i++) if (t.pos >= t.marks[i].second - 0.5) n = (int)i; return n; }
+// the next visit begins with the part after the one that was playing, unless that had only just begun
+static void remember(const TrackP& t) {
+  if (!t || !t->ready || t->marks.empty() || !TRACKS.at(t->mood).parts) return;
+  int n = partOf(*t);
+  if (t->heardFor > 20 && t->pos - t->marks[n].second > 20) n++;
+  Store::set("music." + t->mood + ".part", (double)(n % (int)t->marks.size()));
+}
+static void start(const std::string& mood) {
+  if (M.kept && M.kept->mood == mood) { M.cur = std::move(M.kept); M.kept = nullptr; M.cur->k = 0; }  // goes on where the fight interrupted it
+  else if (M.ahead && M.ahead->mood == mood) { M.cur = std::move(M.ahead); M.ahead = nullptr; }
+  else M.cur = open(mood, nextTrack(mood));
   M.wait = 0;
   hear(M.cur);
-}
-static void begin() {
-  if (M.keep && M.keepMood == M.mood) { M.keep = false; start(M.keepMood, M.keepName, M.keepAt); }
-  else start(M.mood);
 }
 // blends over to the music of another mood; the same mood just goes on
 void playSong(const std::string& mood) {
   if (!ok || M.mood == mood || !TRACKS.count(mood)) return;
-  const auto& L = TRACKS.at(mood).list;
-  if (M.cur && L.size() == 1 && L[0].first == M.cur->name && !M.cur->ended && !M.cur->failed) { M.mood = M.cur->mood = mood; return; }  // the station has the music of the title: it goes on
   TrackP old = std::move(M.cur);
   M.mood = mood; M.cur = nullptr; M.wait = 0;
-  if (old) {
-    // a quiet piece that a fight interrupts is continued afterwards
-    if (TRACKS.at(old->mood).resume && old->ready && old->length - old->pos > 25) { M.keep = true; M.keepMood = old->mood; M.keepName = old->name; M.keepAt = std::max(0.0, old->pos - 1); }
-    old->fade = std::min(1.5, TRACKS.at(mood).fade); M.out.push_back(old);
-  }
-  begin();
+  remember(old);
+  if (mood == "docked" || mood == "title" || mood == "gameover") M.kept = nullptr;
+  if (old) { old->fade = std::min(1.5, TRACKS.at(mood).fade); M.out.push_back(old); }
+  // a flight that comes back at once is still fading out
+  for (size_t i = 0; i < M.out.size(); i++) if (M.out[i]->mood == mood && TRACKS.at(mood).parts) { M.cur = M.out[i]; M.out.erase(M.out.begin() + i); return; }
+  start(mood);
 }
 // the next battle piece is opened in advance, so that it starts without delay
 void prepareSong(const std::string& mood) { if (ok && !M.ahead && M.mood != mood && TRACKS.count(mood)) M.ahead = open(mood, nextTrack(mood)); }
@@ -150,13 +153,17 @@ void tick(double dt) {
   for (size_t i = 0; i < M.out.size();) {
     auto& d = M.out[i];
     d->k -= dt / d->fade;
-    if (d->k <= 0) { close(d); M.out.erase(M.out.begin() + i); continue; }
+    if (d->k <= 0) {
+      close(d);
+      if (d->mood == "calm" && M.mood != "docked" && M.mood != "title" && M.mood != "gameover") M.kept = d;  // waits for the end of the fight
+      M.out.erase(M.out.begin() + i); continue;
+    }
     d->vol = (float)U::clamp(d->k * d->gain * vol, 0, 1); i++;
   }
   auto it = TRACKS.find(M.mood);
   if (it == TRACKS.end()) return;
   const Mood& T = it->second;
-  if (!M.cur) { M.wait -= dt; if (M.wait <= 0) begin(); return; }
+  if (!M.cur) { M.wait -= dt; if (M.wait <= 0) start(M.mood); return; }
   Track& c = *M.cur;
   if (c.k < 1 && c.ready) c.k = std::min(1.0, c.k + dt / T.fade);
   c.vol = (float)U::clamp(c.k * c.gain * vol, 0, 1);
@@ -164,22 +171,26 @@ void tick(double dt) {
   if (c.ended) {
     close(M.cur); M.cur = nullptr; M.wait = T.rest0 + chance() * (T.rest1 - T.rest0);
     if (!T.then.empty()) M.mood = T.then;
-    if (M.wait <= 0) begin();
+    if (M.wait <= 0) start(M.mood);
   } else if (c.failed) { close(M.cur); M.cur = nullptr; M.wait = std::min(30.0, 0.5 * std::pow(2, M.fails++)); }  // a piece that cannot be read is left out
 }
 static void mixMusic(float* out, int frames) {
-  static float buf[2 * 1024];
+  static float buf[2 * 1024], raw[2 * 1024];
   for (auto& t : heard) {
     if (!t->ready || !t->playing || t->ended) continue;
     for (int done = 0; done < frames;) {
       int n = std::min(1024, frames - done);
-      ma_uint64 got = 0;
-      ma_decoder_read_pcm_frames(&t->dec, buf, (ma_uint64)n, &got);
+      ma_uint64 need = 0, got = (ma_uint64)n;
+      ma_data_converter_get_required_input_frame_count(&t->conv, (ma_uint64)n, &need);
+      need = std::min<ma_uint64>(need, 1024);
+      ma_uint64 have = t->gen->render(raw, (size_t)need), used = have;
+      ma_data_converter_process_pcm_frames(&t->conv, raw, &used, buf, &got);
       const float want = t->vol;
       for (int i = 0; i < (int)got; i++) { t->now += (want - t->now) * 0.002f; out[(done + i) * 2] += buf[i * 2] * t->now; out[(done + i) * 2 + 1] += buf[i * 2 + 1] * t->now; }
-      t->pos = t->pos + got / 48000.0;
-      if ((int)got < n) { t->ended = true; break; }
-      done += n;
+      t->pos = t->gen->position();
+      t->heardFor = t->heardFor + got / 48000.0;
+      if (have < need) { t->ended = true; break; }
+      done += std::max(1, (int)got);
     }
   }
 }
@@ -291,6 +302,7 @@ void setEngine(double level, bool jump) {
 
 bool init(const std::string& dataDir) {
   dir = dataDir;
+  bankJob = std::async(std::launch::async, [] { return Gen::preload(dir + "/banks/orchestra.bank"); });  // a quarter of a second in the background
   {
     // the graph is built under the lock; the device is started after it is released: PulseAudio (also PipeWire) and
     // WASAPI fill the first buffers from miniaudio's audio thread while ma_device_start() waits for it, and that thread
@@ -346,7 +358,9 @@ void shutdown() {
       std::fclose(f);
     }
   }
-  heard.clear(); M.cur = M.ahead = nullptr; M.out.clear();
+  remember(M.cur);
+  heard.clear(); M.cur = M.ahead = M.kept = nullptr; M.out.clear();
+  if (bankJob.valid()) bankJob.wait();
   ok = false;
 }
 }  // namespace A

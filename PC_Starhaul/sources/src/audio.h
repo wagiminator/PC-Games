@@ -1,4 +1,4 @@
-// STARHAUL (native): recorded music that follows the flight, the engine hum and synthesized sound effects
+// STARHAUL (native): orchestral music that follows the flight, the engine hum and synthesized sound effects
 // (counterpart of js/audio.js)
 #pragma once
 #include <string>
