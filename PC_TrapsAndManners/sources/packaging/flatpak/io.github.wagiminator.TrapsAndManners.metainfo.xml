@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.TrapsAndManners</id>
+  <name>Traps &amp; Manners</name>
+  <summary>Two master thieves, one elegant party and eleven rude surprises</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same party. Search the furniture, hide the
+      loot in the laundry hampers and leave surprises for your rival. But mind your manners: the guests are watching.</p>
+    <ul>
+      <li>Alone against the rival, or two players on one screen.</li>
+      <li>Four places, eleven traps, five events and a season of four evenings.</li>
+      <li>One trap can throw its victim into the next.</li>
+      <li>The morning paper prints the photos of the night.</li>
+      <li>English and German, keyboard, mouse and gamepads.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.TrapsAndManners.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-24"/></releases>
+</component>

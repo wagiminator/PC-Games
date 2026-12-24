@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Traps & Manners
+GenericName=Party game
+Comment=Two master thieves at one elegant party
+Comment[de]=Zwei Meisterdiebe auf einem eleganten Fest
+Exec=trapsandmanners
+Icon=io.github.wagiminator.TrapsAndManners
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=traps;thief;party;split screen;two players;
+StartupWMClass=Traps & Manners
