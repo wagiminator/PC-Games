@@ -1,0 +1,40 @@
+# Flatpak of BREAK TURN: build-flatpak.sh exports the game (build/stage), packs and installs it (needs flatpak-builder)
+app-id: io.github.wagiminator.BreakTurn
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: breakturn
+finish-args:
+  - --socket=x11          # the game prefers X11 (XWayland) and takes Wayland if there is no X11
+  - --socket=wayland
+  - --share=ipc
+  - --device=all          # graphics and gamepads
+  - --socket=pulseaudio   # sound (also PipeWire)
+build-options:
+  strip: false
+  no-debuginfo: true
+modules:
+  - name: breakturn
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 BreakTurn /app/share/breakturn/BreakTurn
+      - install -Dm644 BreakTurn.pck /app/share/breakturn/BreakTurn.pck
+      - install -Dm644 -t /app/share/breakturn *.txt
+      - install -Dm755 breakturn.sh /app/bin/breakturn
+      - install -Dm644 io.github.wagiminator.BreakTurn.desktop -t /app/share/applications
+      - install -Dm644 io.github.wagiminator.BreakTurn.metainfo.xml -t /app/share/metainfo
+      - for s in 64 128 256 512; do install -Dm644 icons/break-turn-$s.png /app/share/icons/hicolor/${s}x${s}/apps/io.github.wagiminator.BreakTurn.png; done
+    sources:
+      - type: dir
+        path: ../../build/stage
+      - type: dir
+        path: ../icons
+        dest: icons
+      - type: file
+        path: io.github.wagiminator.BreakTurn.desktop
+      - type: file
+        path: io.github.wagiminator.BreakTurn.metainfo.xml
+      - type: script
+        dest-filename: breakturn.sh
+        commands:
+          - exec /app/share/breakturn/BreakTurn "$@"

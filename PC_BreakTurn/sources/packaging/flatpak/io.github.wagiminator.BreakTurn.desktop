@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Break Turn
+GenericName=Air combat game
+Comment=World War II dogfights
+Comment[de]=Luftkämpfe des Zweiten Weltkriegs
+Exec=breakturn
+Icon=io.github.wagiminator.BreakTurn
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=aircraft;flight;combat;dogfight;arcade;3d;
+StartupWMClass=Break Turn

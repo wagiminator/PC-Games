@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.BreakTurn</id>
+  <name>Break Turn</name>
+  <summary>Arcade dogfights with 25 aircraft of the Second World War</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>No story, no missions, no take-off: choose nation, aircraft, enemies, wingmen, landscape and time of day, and the
+      fight begins. Shot down? You carry on in the aircraft of your nearest wingman.</p>
+    <ul>
+      <li>25 aircraft from five nations, from the Polikarpov I-16 to the Me 262.</li>
+      <li>Cockpit with working instruments and chase view, both fully playable.</li>
+      <li>One to twelve enemies, up to eleven wingmen, four levels.</li>
+      <li>Three landscapes at four times of day.</li>
+      <li>Pilots who speak their own language, with English subtitles.</li>
+      <li>Mouse and keyboard or gamepad.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.BreakTurn.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-realistic">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-24"/></releases>
+</component>

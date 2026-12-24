@@ -186,6 +186,20 @@ A 3D space trading and combat game in the spirit of the 8-bit classic Elite. You
 
 Downloads: [Windows installer](PC_Starhaul/binaries/Starhaul-1.0.0-x64-setup.exe) · [Windows portable](PC_Starhaul/binaries/Starhaul-1.0.0-x64-portable.zip) · [Linux](PC_Starhaul/binaries/Starhaul-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Starhaul/binaries/)
 
+# [BREAK TURN](PC_BreakTurn/)
+Arcade dogfights with aircraft of the Second World War. No story, no missions, no take-off: choose nation, aircraft, enemies, wingmen, landscape and time of day, and the fight begins. 25 aircraft from Germany, the United Kingdom, the USA, Japan and the Soviet Union, from the stubby I-16 to the Me 262 jet, differ in speed, turning, roll, firepower and toughness. Fly from a cockpit with working instruments or in the chase view, with mouse or gamepad, against one to twelve enemies and with up to eleven wingmen who take orders and talk over the radio in their own language. Whoever is shot down carries on in the aircraft of the nearest wingman. Three landscapes at four times of day.
+
+[![breakturn_preview.jpg](PC_BreakTurn/documentation/breakturn_preview.jpg)](PC_BreakTurn/)
+
+Downloads: [Windows installer](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-setup.exe) · [Windows portable](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-portable.zip) · [Linux](PC_BreakTurn/binaries/BreakTurn-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BreakTurn/binaries/)
+
+# [TRAPS & MANNERS](PC_TrapsAndManners/)
+A 3D comedy of thieves and traps for one or two players, in English and German. Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same elegant party: search the furniture, hide the loot in the laundry hampers and leave surprises for your rival, from the boxing glove in the drawer to the pudding above the door. One trap throws its victim into the next, and long chains pay best. But mind your manners, because the guests are watching and too much suspicion brings the butler. Four places from a manor with a secret passage to a rolling ocean liner, eleven traps, five events from the power cut to the Charleston, a season of four evenings, split screen for two, and a morning paper that prints the photos of the night.
+
+[![trapsandmanners_preview.jpg](PC_TrapsAndManners/documentation/trapsandmanners_preview.jpg)](PC_TrapsAndManners/)
+
+Downloads: [Windows installer](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-setup.exe) · [Windows portable](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-portable.zip) · [Linux](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_TrapsAndManners/binaries/)
+
 # [CRANE DANCE](PC_CraneDance/)
 A calm rhythm game for two. Two painted cranes dance their courtship dance on a misty moor: leap, bow, spread the wings and call, in time with quiet, atmospheric music. Dance together and fill the harmony until the cranes call in unison, meet in a dance-off of two bars each, or play Echo, the memory duel, where every turn adds one more step to the chain. Five stages from a moor at dawn to a frosty marsh in moonlight, three levels from gentle to lively, one or two players on one keyboard or with two gamepads. Painted cranes and landscapes made with Higgsfield, generated music and crane calls.
 
@@ -235,13 +249,6 @@ A friendly falling-block duel for two. Two white storks build their nests on two
 
 Downloads: [Windows installer](PC_NestDuel/binaries/NestDuel-1.0.0-x64-setup.exe) · [Windows portable](PC_NestDuel/binaries/NestDuel-1.0.0-x64-portable.zip) · [Linux](PC_NestDuel/binaries/NestDuel-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_NestDuel/binaries/)
 
-# [TRAPS & MANNERS](PC_TrapsAndManners/)
-A 3D comedy of thieves and traps for one or two players, in English and German. Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same elegant party: search the furniture, hide the loot in the laundry hampers and leave surprises for your rival, from the boxing glove in the drawer to the pudding above the door. One trap throws its victim into the next, and long chains pay best. But mind your manners, because the guests are watching and too much suspicion brings the butler. Four places from a manor with a secret passage to a rolling ocean liner, eleven traps, five events from the power cut to the Charleston, a season of four evenings, split screen for two, and a morning paper that prints the photos of the night.
-
-[![trapsandmanners_preview.jpg](PC_TrapsAndManners/documentation/trapsandmanners_preview.jpg)](PC_TrapsAndManners/)
-
-Downloads: [Windows installer](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-setup.exe) · [Windows portable](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-portable.zip) · [Linux](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_TrapsAndManners/binaries/)
-
 # Packages
 Each game folder holds its packages in `binaries`:
 
@@ -256,7 +263,7 @@ Each game folder holds its packages in `binaries`:
 The files are not signed: Windows SmartScreen shows a warning about an unknown publisher ("More info" → "Run anyway"). The games run in fullscreen; `F` switches between fullscreen and window. Keyboard, mouse and gamepads are supported.
 
 # Building from Source
-TRAPS & MANNERS is made with [Godot](https://godotengine.org/) 4.6: open `sources/game` in the editor, or run the scripts in `sources/packaging/ci`. Every other game is built with CMake from its `sources` folder. You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git; the libraries [SDL3](https://libsdl.org/), [Blend2D](https://blend2d.com/) and [miniaudio](https://miniaud.io/) are downloaded and built along. On Linux the development headers of SDL3's back-ends are needed, see the README of the game.
+TRAPS & MANNERS and BREAK TURN are made with [Godot](https://godotengine.org/) 4.6: open `sources/game` in the editor, or run the scripts in `sources/packaging/ci`. Every other game is built with CMake from its `sources` folder. You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git; the libraries [SDL3](https://libsdl.org/), [Blend2D](https://blend2d.com/) and [miniaudio](https://miniaud.io/) are downloaded and built along. On Linux the development headers of SDL3's back-ends are needed, see the README of the game.
 ```
 cd PC_Primordia2/sources
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -270,4 +277,4 @@ The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: Godot Engine (MIT), SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), simplewebp (BSD 3-Clause), stb_vorbis (public domain / MIT), three.js (MIT, formulas and parts of the shaders of STARHAUL), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald, Cormorant Garamond, Limelight, Josefin Sans, Old Standard TT and UnifrakturCook (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE, NEST DUEL, MOOR MEADOW, CRANE JOURNEY, PAPER CRANES, GEOSCOPE, LOW END, DREAMHOP and IRONFALL were made with Higgsfield, their music (and the crane calls and nature sounds) with ElevenLabs Music; the effects and voices of DREAMHOP and IRONFALL come from Higgsfield too.
+The libraries keep their own licenses: Godot Engine (MIT), SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), simplewebp (BSD 3-Clause), stb_vorbis (public domain / MIT), three.js (MIT, formulas and parts of the shaders of STARHAUL), the fonts Orbitron, Rajdhani, Press Start 2P, Nunito, Fredoka, Lilita One, Baloo 2, Oswald, Cormorant Garamond, Limelight, Josefin Sans, Old Standard TT, UnifrakturCook, Saira Stencil One and Barlow Semi Condensed (SIL Open Font License 1.1), Luckiest Guy (Apache License 2.0) and DejaVu Sans (Bitstream Vera license), and the spoken lines of DEEP DINER, GARDEN SIEGE, RUNWAY RUSH, BUBBLE PUFF, FEATHER FRENZY, MOSSLING MARCH, MOLE MAYHEM, PEARL PANIC, ALIEN ARMADA, DINO HAVEN, BEDSIDE MANOR and STARLANE COMMAND, recorded with the Kokoro speech model (Apache License 2.0). The pictures of CRANE DANCE, NEST DUEL, MOOR MEADOW, CRANE JOURNEY, PAPER CRANES, GEOSCOPE, LOW END, DREAMHOP and IRONFALL were made with Higgsfield, their music (and the crane calls and nature sounds) with ElevenLabs Music; the effects and voices of DREAMHOP and IRONFALL come from Higgsfield too.
