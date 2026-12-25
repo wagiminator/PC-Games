@@ -34,8 +34,8 @@ void panel(Canvas& ctx, float x, float y, float w, float h) {
   ctx.fillStyle("rgba(18,30,20,0.86)"); ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill();
   ctx.strokeStyle("rgba(200,190,140,0.7)"); ctx.lineWidth(3); ctx.stroke();
 }
-float wrap(Canvas& ctx, const std::string& s, float x, float y, float maxW, float lh, float size, const char* col) {
-  ctx.font(600, size, Family::Body); ctx.textAlign(Align::Left); ctx.textBaseline(Baseline::Middle); ctx.fillStyle(col);
+float wrap(Canvas& ctx, const std::string& s, float x, float y, float maxW, float lh, float size, const char* col, Align align) {
+  ctx.font(600, size, Family::Body); ctx.textAlign(align); ctx.textBaseline(Baseline::Middle); ctx.fillStyle(col);
   std::string line, w;
   float yy = y;
   std::istringstream in(s);
@@ -147,7 +147,7 @@ struct Title : State {
   Menu menu;
   Title() {
     // the entries come from game.cpp (continue, campaign, sandbox ...); QUIT is added there as the last one
-    menu.y = 318; menu.h = 46; menu.gap = 4;  // 330 / 48 / 6 in the browser, which has one entry less
+    menu.y = 314; menu.h = 41; menu.gap = 4;  // 322 / 44 / 5 in the browser, which has one entry less
   }
   void enter(const Arg&) override { titleEnter(); t = 0; A::playSong("title"); Main::setCursor(true); }
   void input(float) override { menuInput(menu); }
@@ -164,7 +164,7 @@ struct Title : State {
 
 /* ---------- options ---------- */
 static bool optionsFromPlay = false, controlsFromPlay = false;
-bool fromPlay() { return (Main::state == "options" && optionsFromPlay) || (Main::state == "controls" && controlsFromPlay); }
+bool fromPlay() { return (Main::state == "options" && optionsFromPlay) || (Main::state == "controls" && controlsFromPlay) || (Main::state == "almanac" && almanacFromPlay()); }
 struct Options : State {
   float t = 0;
   std::string backTo = "title";

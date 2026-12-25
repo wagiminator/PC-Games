@@ -153,6 +153,7 @@ Park* newPark(int seed, Opts opts);
 Park* demo();
 void update(double dt);
 void recalc();
+DP addDino(const std::string& spk, double x, double y);
 bool avail(const std::string& key);
 Check check(const std::string& key, int ci, int cj);
 Check apply(const std::string& key, int ci, int cj, bool flip = false);

@@ -1,11 +1,11 @@
 v000.mp3|1.00|1.00|Island 1: Isla Primera. A small island to start your dream: build paths, an enclosure and hatch your first herbivores.
-v001.mp3|1.00|1.00|Island 2: Fern Cove. Parasaurolophus and Ankylosaurus join the park – keep them healthy with a vet.
-v002.mp3|1.00|1.00|Island 3: Raptor Ridge. The first carnivores. Steel fences and security keep the guests safe.
-v003.mp3|1.00|1.00|Island 4: Permian Point. Creatures older than the dinosaurs: Moschops and Dimetrodon.
-v004.mp3|1.00|1.00|Island 5: Long Neck Lagoon. Bring the giant Brachiosaurus and open a restaurant for the crowds.
-v005.mp3|1.00|1.00|Island 6: Sail Fin Delta. A delta full of water – perfect for the mighty Spinosaurus.
-v006.mp3|1.00|1.00|Island 7: Tyrant Peak. The king arrives. Can your fences hold a Tyrannosaurus?
-v007.mp3|1.00|1.00|Island 8: Dino Haven. Everything you have learned, on one big island: build the perfect park.
+v001.mp3|1.00|1.00|Island 2: Fern Cove. Pachycephalosaurus, Parasaurolophus and Ankylosaurus join the park – keep them healthy with a vet.
+v002.mp3|1.00|1.00|Island 3: Raptor Ridge. The first carnivores, from Velociraptor to the horned Carnotaurus. Steel fences and security keep the guests safe.
+v003.mp3|1.00|1.00|Island 4: Permian Point. Creatures older than the dinosaurs: Moschops, Scutosaurus and Estemmenosuchus – hunted by Dimetrodon and Gorgonopsid.
+v004.mp3|1.00|1.00|Island 5: Long Neck Lagoon. Bring the giants Brachiosaurus and Diplodocus and open a restaurant for the crowds.
+v005.mp3|1.00|1.00|Island 6: Sail Fin Delta. A delta full of water – perfect for the mighty Spinosaurus and the strange Deinocheirus.
+v006.mp3|1.00|1.00|Island 7: Tyrant Peak. The king arrives. Can your fences hold a Tyrannosaurus? Therizinosaurus brings claws of its own.
+v007.mp3|1.00|1.00|Island 8: Dino Haven. Everything you have learned, on one big island, with the gigantic Giganotosaurus: build the perfect park.
 v008.mp3|1.00|1.00|Welcome to your sandbox island!
 v009.mp3|1.00|1.00|Welcome back to your sandbox!
 v010.mp3|1.00|1.00|Welcome back to Isla Primera!
@@ -31,6 +31,18 @@ v029.mp3|1.00|1.00|Your first Dimetrodon has hatched!
 v030.mp3|1.00|1.00|Your first Brachiosaurus has hatched!
 v031.mp3|1.00|1.00|Your first Spinosaurus has hatched!
 v032.mp3|1.00|1.00|Your first Tyrannosaurus has hatched!
+v049.mp3|1.00|1.00|Your first Iguanodon has hatched!
+v050.mp3|1.00|1.00|Your first Pachycephalosaurus has hatched!
+v051.mp3|1.00|1.00|Your first Carnotaurus has hatched!
+v052.mp3|1.00|1.00|Your first Scutosaurus has hatched!
+v053.mp3|1.00|1.00|Your first Estemmenosuchus has hatched!
+v054.mp3|1.00|1.00|Your first Gorgonopsid has hatched!
+v055.mp3|1.00|1.00|Your first Diplodocus has hatched!
+v056.mp3|1.00|1.00|Your first Amargasaurus has hatched!
+v057.mp3|1.00|1.00|Your first Deinocheirus has hatched!
+v058.mp3|1.00|1.00|Your first Allosaurus has hatched!
+v059.mp3|1.00|1.00|Your first Therizinosaurus has hatched!
+v060.mp3|1.00|1.00|Your first Giganotosaurus has hatched!
 v033.mp3|1.00|1.00|Your park now has 1 star!
 v034.mp3|1.00|1.00|Your park now has 2 stars!
 v035.mp3|1.00|1.00|Your park now has 3 stars!

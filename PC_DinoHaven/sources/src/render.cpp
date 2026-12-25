@@ -567,6 +567,7 @@ static void softShadow(Canvas& c, double x, double y, double rx, double ry, doub
   g.stop(0, rgba(15, 20, 8, (float)a)); g.stop(0.6, rgba(15, 20, 8, (float)(a * 0.7))); g.stop(1, rgba(15, 20, 8, 0));
   c.fillStyle(g); c.beginPath(); c.arc(0, 0, rx, 0, U::TAU); c.fill(); c.restore();
 }
+void shadow(Canvas& c, double x, double y, double rx, double ry, double rot) { softShadow(c, x, y, rx, ry, rot, 0.6); }
 static void marker(Canvas& c, double x, double y, const char* s, const char* col, double t) {
   double p = 1 + std::sin(t * 6) * 0.08;
   c.save(); c.translate(x, y); c.scale(p, p);

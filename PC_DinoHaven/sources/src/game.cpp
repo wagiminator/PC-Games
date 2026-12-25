@@ -149,7 +149,7 @@ static void startSession(const std::string& greeting) {
     if (kind == "alarm" && text.find("escaped") != std::string::npos) speak("Warning! A dinosaur has escaped!", true);
   };
   Sim::onEvent = [](const std::string& e, const EventArg& o) {
-    if (e == "roar") { const std::string& s = o.d->sp; A::sfx(s == "raptor" || s == "dilo" || s == "galli" ? "roarSmall" : "roar"); }
+    if (e == "roar") { const std::string& s = o.d->sp; A::sfx(s == "raptor" || s == "dilo" || s == "galli" || s == "pachy" ? "roarSmall" : "roar"); }
     if (e == "break") A::sfx("crash");
     if (e == "scream") A::sfx("scream");
     if (e == "horn") A::sfx("horn");
@@ -226,7 +226,7 @@ static void drawToolbar(Canvas& c, double t) {
     c.beginPath(); c.roundRect(b.x, b.y, b.w, b.h, 6); c.fill();
     drawIcon(c, CATS[n].icon, b.x + 4, b.y - 2, b.w - 8);
     std::string up = CATS[n].name; for (auto& ch : up) ch = (char)std::toupper((unsigned char)ch);
-    bodyText(c, up, b.x + b.w / 2, b.y + b.h - 8, 9, on ? "#fff" : "#b9c4a8");
+    bodyText(c, up, b.x + b.w / 2, b.y + b.h - 8, up.size() > 9 ? 8 : 9, on ? "#fff" : "#b9c4a8");
     if (CATS[n].k == "tools" && al) { c.strokeStyle(rgba(255, 70, 50, pulse(t))); c.lineWidth(2.5); c.beginPath(); c.roundRect(b.x - 1, b.y - 1, b.w + 2, b.h + 2, 7); c.stroke(); }
   }
   for (auto& ib : itemButtons()) {
@@ -391,7 +391,8 @@ static void drawNews(Canvas& c) {
 }
 
 /* ---------- side panel ---------- */
-static const float PX = W - 316, PY = 54, PW = 306;
+static const float PY = 54;
+static float PX = W - 316, PW = 306;  // the DNA lab needs a wider panel
 struct PanelBtn { float x, y, w, h; std::function<void()> act; };
 static std::vector<PanelBtn> panelButtons;
 static float panelH = 0;
@@ -408,8 +409,14 @@ static void btn(Canvas& c, float x, float y, float w, const std::string& label, 
 }
 static const char* checkMark(bool ok) { return ok ? "✔" : "✘"; }
 static void runCheck(const Check& r, const char* okSfx = "menuOk") { if (r.ok) A::sfx(okSfx); else { A::sfx("deny"); if (!r.why.empty()) flash(r.why); } }
-static void frame(Canvas& c, float h) {
-  panelH = h;
+static int lineCount(Canvas& c, const std::string& s, float w, float size) {
+  c.font(600, size, Family::Body);
+  int n = 1; std::string line, word; std::istringstream in(s);
+  while (in >> word) { std::string l = line.empty() ? word : line + " " + word; if (c.measureText(l) > w && !line.empty()) { n++; line = word; } else line = l; }
+  return n;
+}
+static void frame(Canvas& c, float h, float w = 306) {
+  panelH = h; PW = w; PX = W - 10 - w;
   c.fillStyle("rgba(14,22,14,0.92)"); c.beginPath(); c.roundRect(PX, PY, PW, h, 10); c.fill(); c.strokeStyle("rgba(200,190,140,0.6)"); c.lineWidth(1); c.stroke();
   float cx = PX + PW - 26, cy = PY + 8;
   bodyText(c, "✕", cx + 9, cy + 10, 16, inRect(cx, cy, 20, 20) ? GOLD : "#aaa");
@@ -417,7 +424,7 @@ static void frame(Canvas& c, float h) {
 }
 static std::string pct(double v) { return std::to_string((int)std::lround(v)) + "%"; }
 static void drawPanel(Canvas& c) {
-  panelButtons.clear(); panelH = 0;
+  panelButtons.clear(); panelH = 0; PW = 306; PX = W - 316;
   Park& s = *S();
   if (!sel.any() && panelMode.empty()) return;
   float x = PX + 14, w = PW - 28, y = PY + 22;
@@ -470,24 +477,35 @@ static void drawPanel(Canvas& c) {
     return;
   }
   if (panelMode == "lab") {
-    std::vector<std::string> list;
-    for (auto& p : SPECIES) if (avail(p.key)) list.push_back(p.key);
-    frame(c, 96 + list.size() * 30.f);
-    txt(c, "DNA LAB", x, y, 22, GOLD, Align::Left); y += 24;
+    std::vector<std::string> cols[2];
+    size_t n = 0;
+    for (auto& p : SPECIES) if (avail(p.key)) { cols[p.diet == 'c' ? 1 : 0].push_back(p.key); n++; }
+    // many species: herbivores and carnivores side by side
+    const bool two = n > 14;
+    if (!two) { cols[0].clear(); for (auto& p : SPECIES) if (avail(p.key)) cols[0].push_back(p.key); }
+    frame(c, 96 + (two ? 20 : 0) + std::max(cols[0].size(), two ? cols[1].size() : 0) * 30.f, two ? 28 + 278 * 2 + 22 : 306);
+    const float x0 = PX + 14;
+    txt(c, "DNA LAB", x0, y, 22, GOLD, Align::Left);
+    btn(c, PX + PW - 134, y - 12, 96, "ALMANAC", [] { Arg a; a.back = "play"; a.run = true; Main::setState("almanac", a); }, "rgba(40,90,120,0.9)", 24); y += 24;
     bool labs = hasBuilding("lab");
-    if (s.exped) bodyText(c, "Expedition: " + sp(s.exped->sp).name + ", " + std::to_string((int)std::ceil(s.exped->t / DAY)) + " days left", x, y, 13, "#7fd0ff", Align::Left);
-    else bodyText(c, labs ? "Expeditions find fossils: +16–30% DNA" : "Build a research lab for expeditions", x, y, 13, labs ? SOFT : "#ff9a80", Align::Left);
+    if (s.exped) bodyText(c, "Expedition: " + sp(s.exped->sp).name + ", " + std::to_string((int)std::ceil(s.exped->t / DAY)) + " days left", x0, y, 13, "#7fd0ff", Align::Left);
+    else bodyText(c, labs ? "Expeditions find fossils: +16–30% DNA" : "Build a research lab for expeditions", x0, y, 13, labs ? SOFT : "#ff9a80", Align::Left);
     y += 20;
-    for (auto& k : list) {
-      double d = s.dna[k];
-      R::icon(c, k + "_w0", x + 14, y + 10, 26);
-      bodyText(c, sp(k).name, x + 32, y + 4, 13, "#fff", Align::Left);
-      c.fillStyle("rgba(255,255,255,0.12)"); c.fillRect(x + 32, y + 14, 110, 6);
-      c.fillStyle(d >= 50 ? "#70c060" : "#7fd0ff"); c.fillRect(x + 32, y + 14, (110 * d) / 100, 6);
-      c.fillStyle("#fff"); c.fillRect(x + 32 + 55, y + 12, 1, 10);
-      bodyText(c, std::to_string((int)std::floor(d)) + "%", x + 150, y + 10, 12, d >= 50 ? "#90e070" : "#7fd0ff", Align::Left);
-      if (d < 100 && labs && !s.exped) btn(c, x + w - 92, y - 2, 92, "$" + U::fmt(expCost(k)), [k] { runCheck(expedition(k)); }, "rgba(40,90,120,0.9)", 24);
-      y += 30;
+    for (int q = 0; q < (two ? 2 : 1); q++) {
+      const float x = x0 + q * 300;
+      float yy = y;
+      if (two) { txt(c, q ? "CARNIVORES" : "HERBIVORES", x, yy + 4, 14, GOLD, Align::Left); yy += 20; }
+      for (auto& k : cols[q]) {
+        double d = s.dna[k];
+        R::icon(c, k + "_w0", x + 14, yy + 10, 26);
+        bodyText(c, sp(k).name, x + 32, yy + 4, 13, "#fff", Align::Left);
+        c.fillStyle("rgba(255,255,255,0.12)"); c.fillRect(x + 32, yy + 14, 110, 6);
+        c.fillStyle(d >= 50 ? "#70c060" : "#7fd0ff"); c.fillRect(x + 32, yy + 14, (110 * d) / 100, 6);
+        c.fillStyle("#fff"); c.fillRect(x + 32 + 55, yy + 12, 1, 10);
+        bodyText(c, std::to_string((int)std::floor(d)) + "%", x + 150, yy + 17, 12, d >= 50 ? "#90e070" : "#7fd0ff", Align::Left);
+        if (d < 100 && labs && !s.exped) btn(c, x + w - 92, yy - 2, 92, "$" + U::fmt(expCost(k)), [k] { runCheck(expedition(k)); }, "rgba(40,90,120,0.9)", 24);
+        yy += 30;
+      }
     }
     return;
   }
@@ -521,10 +539,14 @@ static void drawPanel(Canvas& c) {
     y += 10;
     btn(c, x, y, 130, "TRANQUILIZE", [d] { if (dart(*d)) { A::sfx("dart"); if (d->state == "sleep") A::sfx("sleep"); } else A::sfx("deny"); });
     btn(c, x + 140, y, w - 140, "SELL $" + U::fmt(p.price * 0.3), [d] { sellDino(*d); A::sfx("cash"); sel = Sel(); }, "rgba(110,60,40,0.85)");
+    btn(c, x, y + 38, w, "ALMANAC", [d] { Arg a; a.back = "play"; a.run = true; a.species = d->sp; Main::setState("almanac", a); }, "rgba(40,90,120,0.9)");
   } else if (sel.guest) {
     GP g = sel.guest;
     if (g->st == "gone") { sel = Sel(); return; }
-    frame(c, 260);
+    std::string seen;
+    for (auto& k : g->seen) seen += (seen.empty() ? "" : ", ") + sp(k).name;
+    seen = "Seen: " + (seen.empty() ? std::string("no dinosaurs yet") : seen);
+    frame(c, std::max(260, 188 + 18 * lineCount(c, seen, w, 13)));
     txt(c, "GUEST", x, y, 22, GOLD, Align::Left); y += 30;
     bodyText(c, !g->thought.empty() ? "“" + g->thought + "”" : "“What a lovely day.”", x, y, 14, "#fff", Align::Left); y += 26;
     bar(c, x, y, w, g->joy, "#70c060", "Happiness"); y += 20;
@@ -532,9 +554,7 @@ static void drawPanel(Canvas& c) {
     bar(c, x, y, w, 100 - g->thirst, "#50a8e0", "Not thirsty"); y += 20;
     bar(c, x, y, w, 100 - g->bladder, "#b080d0", "Comfort"); y += 26;
     bodyText(c, "Cash $" + std::to_string((long)std::lround(g->money)) + "  ·  " + (g->st == "leave" || g->st == "wait" ? "going home" : g->st == "flee" ? "running away!" : "visiting"), x, y, 14, SOFT, Align::Left); y += 20;
-    std::string seen;
-    for (auto& k : g->seen) seen += (seen.empty() ? "" : ", ") + sp(k).name;
-    wrap(c, "Seen: " + (seen.empty() ? std::string("no dinosaurs yet") : seen), x, y, w, 18, 13, SOFT);
+    wrap(c, seen, x, y, w, 18, 13, SOFT);
   } else if (sel.b) {
     BP bb = sel.b;
     bool alive = false; for (auto& o : s.buildings) if (o == bb) alive = true;
@@ -565,16 +585,17 @@ static void drawPanel(Canvas& c) {
   } else if (sel.region >= 0) {
     if (sel.region >= (int)s.regions.size() || !s.regions[sel.region].encl) { sel = Sel(); return; }
     Region& r = s.regions[sel.region];
-    frame(c, 220);
+    std::string animals;
+    for (auto& [k, v] : r.count) animals += (animals.empty() ? "" : ", ") + std::to_string(v) + " " + sp(k).name;
+    if (animals.empty()) animals = "No animals yet – pick one in the toolbar and click inside.";
+    frame(c, std::max(220, 142 + 18 * lineCount(c, animals, w, 13)));
     txt(c, "ENCLOSURE", x, y, 22, GOLD, Align::Left); y += 30;
     bodyText(c, std::to_string(r.walk.size()) + " tiles · cover " + pct(r.forest * 100) + " · water " + std::to_string(r.water), x, y, 14, "#fff", Align::Left); y += 22;
     bodyText(c, std::string(checkMark(r.water > 0)) + " Water", x, y, 13, r.water > 0 ? "#90e070" : "#ff8070", Align::Left); y += 19;
     int mh = 0, mc = 0; for (auto& f : r.feedH) mh += f->stock; for (auto& f : r.feedC) mc += f->stock;
     bodyText(c, std::string(checkMark(!r.feedH.empty())) + " Plant feeder" + (!r.feedH.empty() ? " (" + std::to_string(mh) + " meals)" : ""), x, y, 13, !r.feedH.empty() ? "#90e070" : "#c0c0c0", Align::Left); y += 19;
     bodyText(c, std::string(checkMark(!r.feedC.empty())) + " Meat feeder" + (!r.feedC.empty() ? " (" + std::to_string(mc) + " meals)" : ""), x, y, 13, !r.feedC.empty() ? "#90e070" : "#c0c0c0", Align::Left); y += 26;
-    std::string list;
-    for (auto& [k, v] : r.count) list += (list.empty() ? "" : ", ") + std::to_string(v) + " " + sp(k).name;
-    wrap(c, !list.empty() ? list : "No animals yet – pick one in the toolbar and click inside.", x, y, w, 18, 13, SOFT);
+    wrap(c, animals, x, y, w, 18, 13, SOFT);
   }
 }
 
@@ -809,6 +830,7 @@ struct Play : State {
     pauseMenu.items = {
       {fixed("RESUME"), [this] { isPaused = false; }, nullptr, nullptr},
       {fixed("SAVE GAME"), [] { saveGame(false); }, nullptr, nullptr},
+      {fixed("ALMANAC"), [] { Arg a; a.back = "play"; Main::setState("almanac", a); }, nullptr, nullptr},
       {fixed("HOW TO PLAY"), [] { Arg a; a.back = "play"; Main::setState("controls", a); }, nullptr, nullptr},
       {fixed("OPTIONS"), [] { Arg a; a.back = "play"; Main::setState("options", a); }, nullptr, nullptr},
       {fixed("GIVE UP THIS ISLAND"), [this] { isPaused = false; S()->over = "failed"; }, nullptr, [] { return !S() || !S()->campaign; }},
@@ -816,7 +838,7 @@ struct Play : State {
     };
     pauseMenu.y = 230;
   }
-  void enter(const Arg& a) override { Main::setCursor(true); if (a.resume) { isPaused = true; return; } isPaused = false; }
+  void enter(const Arg& a) override { Main::setCursor(true); if (a.resume) { isPaused = !a.run; return; } isPaused = false; }
   void pause() { if (!isPaused) { isPaused = true; pauseMenu.sel = 0; A::sfx("menuBack"); } }
   void input(float dt) override {
     if (isPaused) { if (I::hit("pause") && t > 0) { isPaused = false; return; } menuInput(pauseMenu); return; }
@@ -873,7 +895,7 @@ struct Play : State {
     }
     if (lastMsg && lastMsg->t < 2.5) { ctx.globalAlpha(std::min(1.0, (2.5 - lastMsg->t) * 2)); bodyText(ctx, lastMsg->s, W / 2, H - BAR - 28, 20, "#ffd0a0"); ctx.globalAlpha(1); }
     tooltip(ctx);
-    if (speed == 0 && !isPaused) txt(ctx, "PAUSED", W / 2, toast ? 282 : 76, 26, GOLD);
+    if (speed == 0 && !isPaused && PW < 400) txt(ctx, "PAUSED", W / 2, toast ? 282 : 76, 26, GOLD);
     if (s.broke && !s.sandbox) bodyText(ctx, "In debt! The island closes if you are still in debt at the end of the month.", W / 2, H - BAR - 52, 17, "#ff8070");
     if (isPaused) { ctx.fillStyle("rgba(8,14,8,0.7)"); ctx.fillRect(0, 0, W, H); txt(ctx, "PAUSED", W / 2, 150, 72, GOLD); menuDraw(ctx, pauseMenu, (float)Main::clock()); }
   }
@@ -926,7 +948,7 @@ struct IslandOver : State {
                                                          {"Guests", std::to_string(s.guestsTotal) + " × 10"}, {"Months to spare", std::to_string(left) + " × 5,000"}};
     for (int n = 0; n < 5; n++) { bodyText(ctx, rows[n].first, W / 2 - 270, 286 + n * 40.f, 22, SOFT, Align::Left); bodyText(ctx, rows[n].second, W / 2 + 270, 286 + n * 40.f, 22, "#fff", Align::Right); }
     txt(ctx, "SCORE " + U::fmt((double)score), W / 2, 520, 40, GOLD);
-    if (won && L && s.level < (int)LEVELS.size() - 1) bodyText(ctx, "New on the next island: " + unlockText(s.level + 1), W / 2, 600, 17, "#a8e090");
+    if (won && L && s.level < (int)LEVELS.size() - 1) wrap(ctx, "New on the next island: " + unlockText(s.level + 1), W / 2, 590, 1000, 22, 17, "#a8e090", Align::Center);
     if (t > 1.5) bodyText(ctx, "Click to continue", W / 2, 660, 22, SOFT);
   }
 };
@@ -1077,18 +1099,20 @@ void initGame() {
   CATS = {
     {"select", "Select", "select", {}},
     {"build", "Enclosures", "fence_w", {"path", "fence_w", "fence_s", "feed_h", "feed_c", "dig", "fill"}},
-    {"dinos", "Animals", "trike", {}},
+    {"herbs", "Herbivores", "trike", {}},
+    {"carns", "Carnivores", "rex", {}},
     {"guests", "Guests", "food", {"food", "drinks", "icecream", "restaurant", "toilet", "bench", "platform", "playground", "souvenir", "museum", "petting", "adventure", "fountain", "statue"}},
     {"park", "Services", "hatchery", {"hatchery", "lab", "ranger_st", "vet"}},
     {"nature", "Nature", "palm", {"palm", "jungle", "araucaria", "fern", "bush", "rock"}},
     {"tools", "Tools", "demolish", {"demolish", "dart"}},
   };
-  for (auto& p : SPECIES) CATS[2].items.push_back(p.key);
+  for (auto& p : SPECIES) CATS[p.diet == 'c' ? 3 : 2].items.push_back(p.key);
   sbLoad();
   registerState("play", playState = new Play());
   registerState("islandover", new IslandOver());
   registerState("islands", new Islands());
   registerState("sandbox", new Sandbox());
+  initAlmanac();
 }
 // called after UI::init (the title state exists then)
 void initTitleMenu() {
@@ -1097,6 +1121,7 @@ void initTitleMenu() {
     {[] { return lastSave() == "sandbox" ? std::string("CONTINUE SANDBOX") : std::string("CONTINUE"); }, [] { if (!loadGame(lastSave())) A::sfx("deny"); }, nullptr, [] { return lastSave().empty(); }},
     {fixed("CAMPAIGN"), [] { Main::setState("islands"); }, nullptr, nullptr},
     {fixed("SANDBOX"), [] { Main::setState("sandbox"); }, nullptr, nullptr},
+    {fixed("ALMANAC"), [] { Main::setState("almanac"); }, nullptr, nullptr},
     {fixed("HOW TO PLAY"), [] { Main::setState("controls"); }, nullptr, nullptr},
     {fixed("OPTIONS"), [] { Main::setState("options"); }, nullptr, nullptr},
     {fixed("HIGHSCORES"), [] { Main::setState("highscores"); }, nullptr, nullptr},
@@ -1133,11 +1158,13 @@ void startLevel(int level, bool sandbox) {
   newGame(o);
 }
 void setSpeed(int s) { speed = s; }
-// --select dino|guest|<building type>|fence|region: select it and centre the view on it
+// --select dino|<species>|guest|<building type>|fence|region: select it and centre the view on it; panel:lab|park|staff opens a panel
 void select(const std::string& what) {
   Park& p = *S();
   sel = Sel();
+  if (what.rfind("panel:", 0) == 0) { panelMode = what.substr(6); return; }
   double ci = -1, cj = -1;
+  for (auto& d : p.dinos) if (d->sp == what) { sel.dino = d; return; }
   if (what == "dino" && !p.dinos.empty()) { sel.dino = p.dinos[0]; ci = sel.dino->x; cj = sel.dino->y; }
   else if (what == "guest" && !p.guests.empty()) { sel.guest = p.guests[0]; ci = sel.guest->x; cj = sel.guest->y; }
   else if (what == "fence") { for (size_t k = 0; k < p.fence.size(); k++) if (p.fence[k]) { sel.fence = (int)k; ci = k % Sim::N; cj = k / Sim::N; break; } }

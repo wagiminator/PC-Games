@@ -324,6 +324,7 @@ static int testMode(int argc, char** argv) {
   std::vector<Click> clicks;
   std::string song;
   std::vector<std::pair<std::string, float>> sfxAt, events;
+  Arg startArg;
   const bool musicLog = SDL_getenv("DH_MUSIC_LOG") != nullptr;
   std::vector<std::pair<std::string, std::string>> post;  // settings applied after the first second
   for (int i = 1; i < argc; i++) {
@@ -333,6 +334,7 @@ static int testMode(int argc, char** argv) {
     if (a == "--shot") out = next();
     else if (a == "--seconds") seconds = std::stod(next());
     else if (a == "--state") start = next();
+    else if (a == "--species") startArg.species = next();
     else if (a == "--level") level = std::stoi(next()) - 1;
     else if (a == "--sandbox") sandbox = true;
     else if (a == "--scene") sceneN = std::stoi(next());
@@ -369,7 +371,7 @@ static int testMode(int argc, char** argv) {
   }
   if (sceneN >= 0) DH::Test::scene(sceneN);
   else if (level >= 0 || sandbox) { DH::Test::startLevel(level, sandbox); if (start != "title" && start != "play") Main::setState(start); }
-  else Main::setState(start);
+  else Main::setState(start, startArg);
   if (hasCam) DH::Test::camera(camI, camJ, camZ);
   if (speedN >= 0) DH::Test::setSpeed(speedN);
   if (!song.empty()) A::playSong(song);
@@ -421,6 +423,7 @@ int main(int argc, char** argv) {
   std::string data = dataDir();
   if (!loadFonts(data + "/fonts")) std::fprintf(stderr, "fonts missing in %s/fonts\n", data.c_str());
   if (!DH::Gfx::load(data)) std::fprintf(stderr, "game data missing in %s\n", data.c_str());
+  if (!DH::loadAlmanac(data)) std::fprintf(stderr, "almanac missing in %s\n", data.c_str());
   DH::initGame();
   DH::UI::init();
   DH::initTitleMenu();

@@ -20,6 +20,8 @@ const float* rect(const std::string& key);
 void spr(Canvas& c, const std::string& key);
 // draw a frame into the rectangle dx dy dw dh
 void drawFrame(Canvas& c, const std::string& key, double dx, double dy, double dw, double dh);
+// a picture file, kept for a while (the paintings of the almanac)
+void picture(Canvas& c, const std::string& file, double dx, double dy, double dw, double dh);
 const BLImage& groundTex(int q);  // grass, path, sand, soil (512 px each)
 const Img& start();               // the painted picture behind the campaign and sandbox menus
 }  // namespace Gfx
@@ -30,7 +32,7 @@ void txt(Canvas& ctx, const std::string& s, float x, float y, float size, const 
 void txtGrad(Canvas& ctx, const std::string& s, float x, float y, float size, const Grad& g);
 void bodyText(Canvas& ctx, const std::string& s, float x, float y, float size, const char* color = "#fff", Align align = Align::Center);
 void panel(Canvas& ctx, float x, float y, float w, float h);
-float wrap(Canvas& ctx, const std::string& s, float x, float y, float maxW, float lh, float size, const char* col);
+float wrap(Canvas& ctx, const std::string& s, float x, float y, float maxW, float lh, float size, const char* col, Align align = Align::Left);
 bool inRect(float mx, float my, float x, float y, float w, float h);
 struct Item {
   std::function<std::string()> label;
@@ -47,6 +49,11 @@ void init();
 std::string selCol(float t);
 Menu& titleMenu();
 }  // namespace UI
+
+/* ---------- almanac.cpp ---------- */
+bool loadAlmanac(const std::string& data);
+void initAlmanac();
+bool almanacFromPlay();  // opened from the pause menu or a panel of the running park
 
 /* ---------- game.cpp ---------- */
 struct Run { long long score = 0; bool cheated = false; };

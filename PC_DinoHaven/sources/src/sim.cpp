@@ -38,15 +38,27 @@ std::vector<Species> SPECIES = {
   {"galli", "Gallimimus", 'h', 1, 2500, 45, 7, 16, {4, 8}, 0.3, 2.4, 3, 1, 0, 0, "Fast, shy runner that lives in big flocks."},
   {"trike", "Triceratops", 'h', 1, 4000, 80, 10, 26, {2, 6}, 0.15, 0.9, 9, 3, 0, 0, "Calm grazer that loves open meadows and a herd."},
   {"stego", "Stegosaurus", 'h', 1, 3500, 70, 9, 24, {2, 5}, 0.45, 0.7, 6, 3, 0, 0, "Gentle giant that likes woodland around it."},
+  {"iguano", "Iguanodon", 'h', 1, 3800, 75, 10, 22, {3, 6}, 0.35, 1.0, 7, 2, 0, 0, "Sturdy grazer with a thumb spike like a dagger."},
   {"parasaur", "Parasaurolophus", 'h', 2, 3800, 75, 10, 22, {3, 7}, 0.4, 1.0, 5, 2, 0, 0, "Sociable herbivore that calls with its hollow crest."},
   {"ankylo", "Ankylosaurus", 'h', 2, 5200, 95, 12, 24, {1, 3}, 0.3, 0.6, 15, 4, 0, 0, "Armoured tank – its tail club smashes wooden fences."},
+  {"pachy", "Pachycephalosaurus", 'h', 2, 3200, 65, 9, 16, {3, 6}, 0.45, 1.7, 6, 1, 0, 0, "Dome-headed ram – rivals settle quarrels head first."},
   {"dilo", "Dilophosaurus", 'c', 3, 5500, 105, 13, 18, {2, 4}, 0.6, 1.8, 6, 1, 48, 0, "Small crested hunter that loves dense forest."},
   {"raptor", "Velociraptor", 'c', 3, 6500, 120, 16, 16, {3, 5}, 0.5, 2.2, 7, 1, 38, 0, "Clever pack hunter. Tests every fence."},
+  {"carno", "Carnotaurus", 'c', 3, 7500, 135, 18, 22, {1, 2}, 0.25, 2.3, 10, 2, 45, 0, "Horned sprinter with tiny arms and a short temper."},
   {"mosch", "Moschops", 'h', 4, 3000, 60, 9, 16, {3, 6}, 0.25, 0.8, 8, 2, 0, 0, "Stocky Permian plant eater with a skull like a battering ram."},
   {"dimetro", "Dimetrodon", 'c', 4, 6200, 110, 15, 20, {1, 3}, 0.2, 0.9, 9, 2, 60, 0, "Sail-backed Permian predator – older than any dinosaur."},
+  {"scuto", "Scutosaurus", 'h', 4, 3600, 65, 10, 18, {2, 5}, 0.15, 0.5, 10, 3, 0, 0, "Armoured Permian reptile – a barrel on four pillars."},
+  {"estem", "Estemmenosuchus", 'h', 4, 4200, 80, 12, 20, {2, 4}, 0.35, 0.8, 10, 3, 0, 0, "Permian heavyweight with a crown of bony horns."},
+  {"gorgo", "Gorgonopsid", 'c', 4, 7000, 125, 17, 20, {1, 3}, 0.35, 1.6, 10, 2, 50, 0, "Sabre-toothed hunter that ruled the Permian world."},
   {"brachio", "Brachiosaurus", 'h', 5, 20000, 300, 30, 60, {2, 4}, 0.5, 0.6, 30, 6, 0, 0, "Gentle giant – guests see its head above the trees."},
+  {"diplo", "Diplodocus", 'h', 5, 17000, 260, 27, 60, {2, 5}, 0.3, 0.6, 24, 6, 0, 0, "Endless neck, endless tail – and it cracks like a whip."},
+  {"amarga", "Amargasaurus", 'h', 5, 9500, 160, 20, 34, {2, 5}, 0.4, 0.7, 14, 4, 0, 0, "Small long-neck with two rows of spines on its neck."},
   {"spino", "Spinosaurus", 'c', 6, 18000, 280, 31, 55, {1, 2}, 0.25, 1.2, 24, 5, 0, 1, "Huge sail-backed fish hunter – needs a lot of water."},
+  {"deino", "Deinocheirus", 'h', 6, 9800, 170, 21, 32, {1, 3}, 0.45, 0.9, 14, 3, 0, 1, "Humpbacked duckbill with giant arms – loves open water."},
+  {"allo", "Allosaurus", 'c', 6, 11500, 195, 25, 36, {1, 3}, 0.35, 1.5, 18, 4, 48, 0, "Jurassic hunter with jaws like a hatchet."},
   {"rex", "Tyrannosaurus", 'c', 7, 16000, 260, 34, 50, {1, 1}, 0.2, 1.3, 26, 5, 0, 0, "The star of every park – wants to live alone."},
+  {"theri", "Therizinosaurus", 'h', 7, 13500, 220, 27, 36, {1, 2}, 0.6, 0.8, 22, 5, 0, 0, "Gentle plant eater with the longest claws of all time."},
+  {"giga", "Giganotosaurus", 'c', 8, 21000, 310, 37, 56, {1, 2}, 0.15, 1.4, 30, 6, 0, 0, "Even longer than T. rex – the biggest hunter of the park."},
 };
 std::vector<std::string> ITEM_ORDER;
 static std::map<std::string, Item> ITEMS;
@@ -59,13 +71,13 @@ std::vector<StaffDef> STAFF = {
 // the campaign: eight islands, each unlocks new animals and buildings
 const std::vector<Level> LEVELS = {
   {0, "Isla Primera", 64, 1101, 32000, 12, "A small island to start your dream: build paths, an enclosure and hatch your first herbivores.", {{"stars", "2"}, {"species", "3"}, {"guests", "60"}, {"income", "4000"}}},
-  {1, "Fern Cove", 68, 2202, 34000, 12, "Parasaurolophus and Ankylosaurus join the park – keep them healthy with a vet.", {{"stars", "2"}, {"species", "3"}, {"guests", "80"}}},
-  {2, "Raptor Ridge", 72, 3303, 38000, 12, "The first carnivores. Steel fences and security keep the guests safe.", {{"stars", "2.5"}, {"has", "raptor"}, {"value", "70000"}}},
-  {3, "Permian Point", 76, 4404, 40000, 12, "Creatures older than the dinosaurs: Moschops and Dimetrodon.", {{"stars", "3"}, {"has", "dimetro"}, {"has", "mosch"}, {"money", "40000"}}},
-  {4, "Long Neck Lagoon", 80, 5505, 45000, 12, "Bring the giant Brachiosaurus and open a restaurant for the crowds.", {{"stars", "3.5"}, {"has", "brachio"}, {"guests", "150"}}},
-  {5, "Sail Fin Delta", 86, 6606, 50000, 12, "A delta full of water – perfect for the mighty Spinosaurus.", {{"stars", "4"}, {"has", "spino"}, {"income", "12000"}}},
-  {6, "Tyrant Peak", 92, 7707, 55000, 12, "The king arrives. Can your fences hold a Tyrannosaurus?", {{"stars", "4.5"}, {"has", "rex"}, {"species", "8"}}},
-  {7, "Dino Haven", 100, 8808, 60000, 12, "Everything you have learned, on one big island: build the perfect park.", {{"stars", "5"}, {"species", "12"}, {"guests", "250"}}},
+  {1, "Fern Cove", 68, 2202, 34000, 12, "Pachycephalosaurus, Parasaurolophus and Ankylosaurus join the park – keep them healthy with a vet.", {{"stars", "2"}, {"species", "3"}, {"guests", "80"}}},
+  {2, "Raptor Ridge", 72, 3303, 38000, 12, "The first carnivores, from Velociraptor to the horned Carnotaurus. Steel fences and security keep the guests safe.", {{"stars", "2.5"}, {"has", "raptor"}, {"value", "70000"}}},
+  {3, "Permian Point", 76, 4404, 40000, 12, "Creatures older than the dinosaurs: Moschops, Scutosaurus and Estemmenosuchus – hunted by Dimetrodon and Gorgonopsid.", {{"stars", "3"}, {"has", "dimetro"}, {"has", "mosch"}, {"money", "40000"}}},
+  {4, "Long Neck Lagoon", 80, 5505, 45000, 12, "Bring the giants Brachiosaurus and Diplodocus and open a restaurant for the crowds.", {{"stars", "3.5"}, {"has", "brachio"}, {"guests", "150"}}},
+  {5, "Sail Fin Delta", 86, 6606, 50000, 12, "A delta full of water – perfect for the mighty Spinosaurus and the strange Deinocheirus.", {{"stars", "4"}, {"has", "spino"}, {"income", "12000"}}},
+  {6, "Tyrant Peak", 92, 7707, 55000, 12, "The king arrives. Can your fences hold a Tyrannosaurus? Therizinosaurus brings claws of its own.", {{"stars", "4.5"}, {"has", "rex"}, {"species", "8"}}},
+  {7, "Dino Haven", 100, 8808, 60000, 12, "Everything you have learned, on one big island, with the gigantic Giganotosaurus: build the perfect park.", {{"stars", "5"}, {"species", "12"}, {"guests", "250"}}},
 };
 const char* DECO[7] = {nullptr, "palm", "jungle", "araucaria", "fern", "bush", "rock"};
 static const double TREE[7] = {0, 1, 1, 1, 0.6, 0.4, 0};  // cover value per decoration
@@ -321,7 +333,7 @@ Check check(const std::string& key, int ci, int cj) {
   }
   return r;
 }
-static DP addDino(const std::string& spk, double x, double y);
+DP addDino(const std::string& spk, double x, double y);
 static void demolish(int i, int j);
 Check apply(const std::string& key, int ci, int cj, bool flip) {
   Check c = check(key, ci, cj);
@@ -464,7 +476,7 @@ static void fields() {
 static const std::vector<int16_t>* field(const std::string& g) { auto it = S_.fields.find(g); return it == S_.fields.end() ? nullptr : &it->second; }
 
 /* ---------- dinosaurs ---------- */
-static DP addDino(const std::string& spk, double x, double y) {
+DP addDino(const std::string& spk, double x, double y) {
   auto d = std::make_shared<Dino>();
   d->id = S_.nextId++; d->sp = spk; d->x = x; d->y = y; d->dir = (int)(rnd() * 4); d->state = "idle"; d->t = rand2(1, 3);
   d->region = S_.region[idx(toInt(x), toInt(y))]; d->home[0] = toInt(x); d->home[1] = toInt(y); d->anim = rnd() * 10;
@@ -604,7 +616,9 @@ static void dinoThink(const DP& dp) {
 }
 static double RAD(const std::string& s) {
   static const std::map<std::string, double> R = {{"trike", 0.62}, {"stego", 0.66}, {"rex", 0.8}, {"raptor", 0.32}, {"galli", 0.38}, {"parasaur", 0.6},
-                                                 {"ankylo", 0.64}, {"dilo", 0.38}, {"mosch", 0.5}, {"dimetro", 0.55}, {"brachio", 0.95}, {"spino", 0.85}};
+                                                 {"ankylo", 0.64}, {"dilo", 0.38}, {"mosch", 0.5}, {"dimetro", 0.55}, {"brachio", 0.95}, {"spino", 0.85},
+                                                 {"iguano", 0.6}, {"pachy", 0.42}, {"carno", 0.58}, {"scuto", 0.52}, {"estem", 0.55}, {"gorgo", 0.52}, {"diplo", 0.95},
+                                                 {"amarga", 0.72}, {"deino", 0.68}, {"allo", 0.68}, {"theri", 0.66}, {"giga", 0.85}};
   return R.at(s);
 }
 static bool blocked(const Dino& d, double nx, double ny) {

@@ -43,6 +43,7 @@ struct Pick { Sim::DP dino; Sim::GP guest; };
 Pick pick(double sx, double sy);
 bool spr(Canvas& c, const std::string& key, double x, double y, double s = 1, bool flip = false, double alpha = 1, double rot = 0);
 void icon(Canvas& c, const std::string& key, double x, double y, double size);
+void shadow(Canvas& c, double x, double y, double rx, double ry, double rot);
 void tileDiamond(Canvas& c, double i, double j, double n = 1, double m = 1);
 std::string dinoKey(const Sim::Dino& d);
 // test hooks: time of the last ground build in ms and whether it was a full one

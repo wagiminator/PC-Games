@@ -3,7 +3,7 @@ DINO HAVEN is an isometric dinosaur park builder for Linux, Windows and macOS. L
 
 - A campaign of eight islands, each with its own goals and twelve months to reach them; every island brings new animals and buildings.
 - A sandbox on a large island (80, 112 or 144 tiles a side), with a choice of money and rules.
-- Twelve species, from Gallimimus to Tyrannosaurus, including two animals of the Permian. Each species has its own needs:
+- 24 species, from Gallimimus to Giganotosaurus, including five animals of the Permian. Each species has its own needs:
   - space;
   - water;
   - forest;
@@ -26,7 +26,7 @@ DINO HAVEN is an isometric dinosaur park builder for Linux, Windows and macOS. L
 - Mouse and keyboard; the menus also work with a gamepad.
 - Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440. The sea and the ground are drawn by the graphics card.
 - Lean native program:
-  - memory: about 230 MB on the first island and up to 310 MB on the huge sandbox island;
+  - memory: about 270 MB on the first island and up to 350 MB on the huge sandbox island;
   - CPU time per frame: about 5 ms at 1280×720 and 13 ms at 2560×1440;
   - no browser engine.
 
@@ -71,7 +71,7 @@ The game starts in fullscreen and remembers whether you chose fullscreen or a wi
 ![dinohaven_controls.jpg](documentation/dinohaven_controls.jpg)
 
 ## Building the Park
-The toolbar at the bottom holds the categories: Select, Enclosures (paths, fences, feeders, digging water, raising land), Animals, Guests (shops, restrooms, attractions, benches, fountains), Services (hatchery, research lab, ranger station, vet clinic), Nature (plants, rocks) and Tools (demolish, tranquilizer). The bar at the top shows the money, the guests, the rating, the date and the entry fee, and opens the panels PARK, STAFF and DNA LAB.
+The toolbar at the bottom holds the categories: Select, Enclosures (paths, fences, feeders, digging water, raising land), Herbivores, Carnivores, Guests (shops, restrooms, attractions, benches, fountains), Services (hatchery, research lab, ranger station, vet clinic), Nature (plants, rocks) and Tools (demolish, tranquilizer). The bar at the top shows the money, the guests, the rating, the date and the entry fee, and opens the panels PARK, STAFF and DNA LAB.
 
 1. Guests only walk on paths. Lay a path from the ferry gate into the island.
 2. Close a ring of fences: that is an enclosure. Wooden fences are enough for herbivores; carnivores need steel.
@@ -82,7 +82,7 @@ The toolbar at the bottom holds the categories: Select, Enclosures (paths, fence
 
 ![dinohaven_preview.jpg](documentation/dinohaven_preview.jpg)
 
-Click a dinosaur, a building or a fence to see how it is doing in the panel on the left: the needs of a dinosaur, the stock of a feeder (REFILL), the state of a fence (REPAIR), TRANQUILIZE and SELL for animals, DEMOLISH for buildings.
+Click a dinosaur, a building or a fence to see how it is doing in the panel on the right: the needs of a dinosaur, the stock of a feeder (REFILL), the state of a fence (REPAIR), TRANQUILIZE, SELL and ALMANAC for animals, DEMOLISH for buildings.
 
 ![dinohaven_panel.jpg](documentation/dinohaven_panel.jpg)
 
@@ -92,17 +92,38 @@ Click a dinosaur, a building or a fence to see how it is doing in the panel on t
 | Gallimimus | 1 | plants | $2,500 | big flocks (4–8), runs fast |
 | Triceratops | 1 | plants | $4,000 | open meadows, a herd |
 | Stegosaurus | 1 | plants | $3,500 | woodland |
+| Iguanodon | 1 | plants | $3,800 | herds of 3 to 6, a third cover |
 | Parasaurolophus | 2 | plants | $3,800 | company (3–7) |
 | Ankylosaurus | 2 | plants | $5,200 | – its tail club smashes wooden fences |
+| Pachycephalosaurus | 2 | plants | $3,200 | herds of 3 to 6, half cover |
 | Dilophosaurus | 3 | meat | $5,500 | dense forest |
 | Velociraptor | 3 | meat | $6,500 | a pack (3–5); tests every fence |
+| Carnotaurus | 3 | meat | $7,500 | open land, one or two |
 | Moschops | 4 | plants | $3,000 | a herd |
 | Dimetrodon | 4 | meat | $6,200 | – |
+| Scutosaurus | 4 | plants | $3,600 | open land, herds of 2 to 5 |
+| Estemmenosuchus | 4 | plants | $4,200 | herds of 2 to 4, a third cover |
+| Gorgonopsid | 4 | meat | $7,000 | up to three, a third cover |
 | Brachiosaurus | 5 | plants | $20,000 | – guests see its head above the trees |
+| Diplodocus | 5 | plants | $17,000 | herds of 2 to 5, a lot of space |
+| Amargasaurus | 5 | plants | $9,500 | herds of 2 to 5, some cover |
 | Spinosaurus | 6 | meat | $18,000 | a lot of water |
+| Deinocheirus | 6 | plants | $9,800 | a lot of water, some cover |
+| Allosaurus | 6 | meat | $11,500 | packs of up to 3, a third cover |
 | Tyrannosaurus | 7 | meat | $16,000 | to live alone |
+| Therizinosaurus | 7 | plants | $13,500 | one or two, a lot of cover |
+| Giganotosaurus | 8 | meat | $21,000 | open land, a lot of space, one or two |
 
 ![dinohaven_guests.jpg](documentation/dinohaven_guests.jpg)
+
+![dinohaven_species.jpg](documentation/dinohaven_species.jpg)
+
+## Almanac
+The almanac has a page for every species: a painting of the animal in its world, when and where it lived, its length, weight and food, who named it, a description with what is known today, a "did you know?" and its size next to a grown-up. It opens from the main menu, the pause menu, the DNA lab and the panel of every animal; from a panel the park goes on afterwards where it was.
+
+![dinohaven_almanac.jpg](documentation/dinohaven_almanac.jpg)
+
+Lengths and weights of extinct animals are estimates, and new finds change them. The pages give the range that recent studies name.
 
 ## Islands and Goals
 Every island must reach all its goals within twelve months (a month is ten game days, a day 20 seconds at normal speed). A park that is still in debt at the end of a month closes.
@@ -214,7 +235,7 @@ The blur of the canvas filter (`blur(r)`, a Gaussian with sigma r) is reproduced
 
 The picture is drawn at the resolution of the screen or window, up to 2560×1440 (the browser version's limit). If drawing a frame takes most of the frame's time, the resolution goes down in steps.
 
-The sprites come from the painted atlas of the browser version. Every frame is cut out once and halved step by step (a mipmap chain); a sprite is drawn from the level just above its size on the screen.
+The sprites come from the painted atlases of the browser version. Every frame is cut out once and halved step by step (a mipmap chain); a sprite is drawn from the level just above its size on the screen.
 
 Measured on a small cloud machine with two cores and no graphics card:
 - the CPU part of a frame takes about 5 ms at 1280×720 and 13 ms at 2560×1440;
@@ -257,9 +278,10 @@ The spoken lines were recorded once with the open [Kokoro](https://github.com/he
 
 ## Game Data
 The `data` folder holds:
-- the painted sprite atlas, the four ground textures and the painted title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame table of `js/sprites.js` to `gen/frames.txt`;
+- the painted sprites (two atlases), the four ground textures and the painted title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame table of `js/sprites.js` to `gen/frames.txt`;
+- the almanac: 24 paintings (`img/almanac`, JPEG) and the texts (`gen/almanac.txt`), from the same tool;
 - the scores (`music`) and the samples of the orchestra (`banks`);
-- the spoken lines (`voice`, 49 short MP3 files with `index.txt`);
+- the spoken lines (`voice`, 61 short MP3 files with `index.txt`);
 - the fonts.
 
 Fonts:
@@ -279,26 +301,27 @@ Fonts:
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 549 | window, main loop with fixed steps, adaptive resolution, the background on the graphics card, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
+| `src/main.cpp` | 552 | window, main loop with fixed steps, adaptive resolution, the background on the graphics card, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
 | `src/canvas.h` `.cpp` | 742 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
-| `src/sim.h` `.cpp` | 1738 | the simulation: data of species, buildings, staff and islands, map, dinosaurs, guests, staff, research, events, money, rating, goals, saves |
-| `src/render.h` `.cpp` | 1093 | isometric drawing: ground cache with blurred masks and textures, live water and coast, objects and figures sorted by depth, weather, time of day, effects, picking, the textures of the graphics card |
-| `src/game.h` | 68 | the run, interfaces of the modules |
-| `src/game.cpp` | 1155 | interface and theme, toolbar, panels, building and tools, camera, saves, campaign, island over, sandbox, the title menu and the play state with the pause menu |
-| `src/gfx.cpp` | 99 | painted sprites with mipmaps, ground textures, title picture |
+| `src/sim.h` `.cpp` | 1753 | the simulation: data of species, buildings, staff and islands, map, dinosaurs, guests, staff, research, events, money, rating, goals, saves |
+| `src/render.h` `.cpp` | 1095 | isometric drawing: ground cache with blurred masks and textures, live water and coast, objects and figures sorted by depth, weather, time of day, effects, picking, the textures of the graphics card |
+| `src/game.h` | 75 | the run, interfaces of the modules |
+| `src/game.cpp` | 1182 | interface and theme, toolbar, panels, building and tools, camera, saves, campaign, island over, sandbox, the title menu and the play state with the pause menu |
+| `src/almanac.cpp` | 147 | the almanac: pages with paintings, facts and the size comparison |
+| `src/gfx.cpp` | 116 | painted sprites with mipmaps, ground textures, title picture |
 | `src/screens.cpp` | 359 | options, controls, highscores, name entry, menus and text helpers |
-| `src/test.cpp` | 151 | test scenes, a script that builds a park and an autopilot for the test mode |
+| `src/test.cpp` | 172 | test scenes, a script that builds a park and an autopilot for the test mode |
 | `src/music.h` `.cpp` | 174 | what is heard and when: decks, fades, the parts of the park |
 | `src/music/` | 400 | the orchestra: scores, instruments, concert hall, conversion of the sample rate |
 | `src/synth.h` `.cpp`, `sfx.inc` | 485 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, compressor, effects |
 | `src/audio.h` `.cpp` | 204 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 217 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 76 | settings, highscores, data folder |
-| `src/states.h`, `src/prof.h` | 53 | state machine interface, section timer for the test mode |
-| `tools/export_assets.py` | 35 | converts the pictures of the browser version and writes the frame table |
+| `src/states.h`, `src/prof.h` | 54 | state machine interface, section timer for the test mode |
+| `tools/export_assets.py` | 46 | converts the pictures of the browser version and writes the frame table |
 | `tools/haven.py`, `score.py` | 283 | the score: writes the pieces of the orchestra |
-| `tools/make_voice.py` | 72 | records the spoken lines with the Kokoro speech model |
+| `tools/make_voice.py` | 91 | records the spoken lines with the Kokoro speech model |
 
 Folders in `sources`:
 - `data`: game data
@@ -363,12 +386,13 @@ dinohaven --test --sandbox --seconds 3 --shot sandbox.png
 | Option | Effect |
 |:-|:-|
 | `--state` | screen to start from (`title`, `options`, `controls`, `highscores`, `islands`, `sandbox`, …) |
+| `--species KEY` | with `--state almanac`: the page to open |
 | `--level N`, `--sandbox` | starts island N or a sandbox (size from `DH_SANDBOX_SIZE`) |
-| `--scene N` | a prepared park, built by the script of `test.cpp` |
+| `--scene N` | a prepared park, built by the script of `test.cpp` (2: every species side by side) |
 | `--auto` | an autopilot builds and runs the park |
 | `--speed N` | 0 (pause), 1, 2 or 4 |
 | `--cam I,J,Z` | the view: tile and zoom |
-| `--select`, `--tool`, `--view N`, `--daytime T`, `--storm`, `--over won\|failed`, `--center WHAT@Z` | set before the last half second: a selection, a tool, an overlay, the time of day, a storm, the end of the island, the view on a kind of object |
+| `--select`, `--tool`, `--view N`, `--daytime T`, `--storm`, `--over won\|failed`, `--center WHAT@Z` | set before the last half second: a selection (also a species, or `panel:lab`, `panel:park`, `panel:staff`), a tool, an overlay, the time of day, a storm, the end of the island, the view on a kind of object |
 | `--cheat` | the cheat is on |
 | `--seed N` | fixed random numbers, so that a run can be repeated |
 | `--press KEY@sec` | presses a key at that time (for example `Escape@3`); `--hold SEC` keeps the keys down that long |

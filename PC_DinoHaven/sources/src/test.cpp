@@ -127,7 +127,28 @@ static void buildPark() {
   plan.close();
   if (SDL_getenv("DH_PLAN_LOG")) std::printf("built: %zu buildings, %zu dinos, money %s\n", s.buildings.size(), s.dinos.size(), U::fmt(s.money).c_str());
 }
+// every species side by side in one large enclosure
+static void parade() {
+  startLevel(-1, true);
+  Park& s = *S();
+  const int c = N / 2;
+  for (int j = c - 17; j <= c + 17; j++) for (int i = c - 17; i <= c + 17; i++) {
+    const int k = idx(i, j);
+    s.terr[k] = 1; s.deco[k] = 0; s.path[k] = 0;
+    if (i == c - 17 || i == c + 17 || j == c - 17 || j == c + 17) { s.fence[k] = 2; s.fhp[k] = 320; }
+  }
+  s.dinos.clear();
+  recalc();
+  for (size_t n = 0; n < SPECIES.size(); n++) {
+    const double sx = ((int)(n % 6) - 2.5) * 205 / 32, sy = ((int)(n / 6) - 1.5) * 150 / 16;
+    auto d = addDino(SPECIES[n].key, c + 0.5 + (sx + sy) / 2, c + 0.5 + (sy - sx) / 2);
+    d->age = 9999; d->t = 99999; d->dir = 0;
+  }
+  s.stepsDone = true;
+  camera(c + 0.5, c + 0.5, 1);
+}
 void scene(int n) {
+  if (n == 2) { parade(); return; }
   startLevel(0, false);
   if (n >= 1) buildPark();
   const Entrance& e = S()->entrance;

@@ -6,7 +6,8 @@
 #include "canvas.h"
 
 // the argument of setState(name, arg)
-struct Arg { std::string back; int mark = -1; bool resume = false; };
+// resume: back to the running park, into its pause menu or (run) straight on; species: the page of the almanac
+struct Arg { std::string back; int mark = -1; bool resume = false, run = false; std::string species; };
 
 struct State {
   virtual ~State() = default;

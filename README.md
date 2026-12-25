@@ -72,7 +72,7 @@ An isometric hospital management game in the spirit of Theme Hospital: turn empt
 Downloads: [Windows installer](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-setup.exe) · [Windows portable](PC_BedsideManor/binaries/BedsideManor-1.0.0-x64-portable.zip) · [Linux](PC_BedsideManor/binaries/BedsideManor-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BedsideManor/binaries/)
 
 # [DINO HAVEN](PC_DinoHaven/)
-An isometric dinosaur park builder: lay paths from the ferry gate, close rings of fences, dig water, set up feeders and hatch dinosaurs, then keep the guests fed, entertained and safe. Twelve species from Gallimimus to Tyrannosaurus, research expeditions for their DNA, rangers, cleaners, vets and security, storms that weaken the fences and dinosaurs that break out. A campaign of eight islands with their own goals and a sandbox with your own rules. Painted isometric graphics with live water drawn by the graphics card, film music played live by a built-in orchestra, and a spoken announcer.
+An isometric dinosaur park builder: lay paths from the ferry gate, close rings of fences, dig water, set up feeders and hatch dinosaurs, then keep the guests fed, entertained and safe. 24 species from Gallimimus to Giganotosaurus with an almanac full of real facts, research expeditions for their DNA, rangers, cleaners, vets and security, storms that weaken the fences and dinosaurs that break out. A campaign of eight islands with their own goals and a sandbox with your own rules. Painted isometric graphics with live water drawn by the graphics card, film music played live by a built-in orchestra, and a spoken announcer.
 
 [![dinohaven_preview.jpg](PC_DinoHaven/documentation/dinohaven_preview.jpg)](https://wagiminator.github.io/games/dino-haven/)
 
