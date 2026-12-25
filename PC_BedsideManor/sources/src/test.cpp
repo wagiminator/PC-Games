@@ -112,6 +112,25 @@ static void ailmentShow(int first) {
   }
   R::centerOn(24, 18);
 }
+// full benches, sofas and dining corners in rows, back to back and next to each other, with people standing around them: who is drawn in front of whom?
+static void crowdShow() {
+  emptyHall(); int n = 0; const char* T[6] = {"bench", "bench", "sofa", "dinette", "bench", "bench"};
+  for (int b = 0; b < 12; b++) {
+    int bi = 6 + (b % 6) * 8, bj = 6 + (b / 6) * 10; bool turn = b >= 6;
+    for (int r = 0; r < 4; r++) for (int q = 0; q < 2; q++) {
+      const char* t = T[b % 6]; int step = t[0] == 'd' ? 3 : 1, along = q * 2 + (b % 6 == 1 ? r % 2 : 0) - (b % 6 == 5 ? r : 0), i = turn ? bi + r * step : bi + along, j = turn ? bj + along : bj + r * step;
+      if (t[0] == 'd' && r > 1) continue;
+      if (b % 6 == 4 && r % 2) { if (turn) i++; else j++; }
+      auto o = thing(t, i, j, turn);
+      for (size_t k = o->def().seats.size(); k-- > 0;) {   // the nearest seat first: the order in the list must not matter
+        double u = o->def().seats[k][0], v = o->def().seats[k][1]; auto p = figure("patient", "pat" + std::to_string(n++ * 7 % 16), turn ? i + v : i + u * 2, turn ? j + u * 2 : j + v);
+        p->pose = "sit"; p->sitting = true; p->disease = DIS_ORDER[0]; p->cured = true; p->state = "queue"; WaitAt w; w.obj = o->id; w.seat = std::to_string(o->id) + ":" + std::to_string(k); p->waitAt = w;
+      }
+    }
+    for (int k = 0; k < 5 && b % 6 < 3; k++) { auto p = figure("patient", "pat" + std::to_string(n++ * 5 % 16), turn ? bi + 4.4 - k * 0.1 : bi + 0.3 + k * 0.8, turn ? bj + 0.3 + k * 0.8 : bj + 4.4 + k * 0.1); p->disease = DIS_ORDER[0]; p->cured = true; p->state = "queue"; p->back = k % 2; }
+  }
+  R::centerOn(24, 16);
+}
 // a big hospital with every kind of room, furnished automatically, with a full crew
 static void bigHospital() {
   startLevel(6, false); S->money = 3e6; for (auto& k : level().locked) S->research.done.insert(k);
@@ -133,6 +152,7 @@ static void bigHospital() {
 void scene(int n) {
   if (n == 4) { machineShow(); return; }
   if (n == 5 || n == 6) { ailmentShow(n == 5 ? 12 : 0); return; }
+  if (n == 9) { crowdShow(); return; }
   if (n == 7) { bigHospital(); R::centerOn(S->cam.i, S->cam.j); return; }
   if (n == 8) {
     // the same hospital with pupils in the training room and hungry patients, seen while a class is running

@@ -423,12 +423,12 @@ Fonts:
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
 | `src/data.inc` | 128 | the data of objects, rooms, ailments, staff and hospitals, generated from the browser version |
 | `src/sim.h` `.cpp` | 2422 | map, walls and rooms, paths, patients, staff, queues, money, reputation, research, events, goals, saving |
-| `src/render.h` `.cpp` | 1150 | isometric drawing: the cached floor, walls and doors, furniture, people and their ailments sorted back to front, floating texts, picking, the floor texture of the graphics card |
+| `src/render.h` `.cpp` | 1159 | isometric drawing: the cached floor, walls and doors, furniture, people and their ailments sorted back to front, floating texts, picking, the floor texture of the graphics card |
 | `src/game.h` | 74 | the run, interfaces of the modules |
 | `src/game.cpp` | 1195 | theme, saving, top bar, tool bar, first steps, goals, info window, hire, staff and hospital windows, casebook, faxes, choice of the hospital, sandbox, building rooms, input, play state, title menu |
 | `src/gfx.cpp` | 138 | painted sprites of six atlas pages with mipmaps, recoloured people, floor textures, title picture, seat tables |
 | `src/screens.cpp` | 359 | options, controls, highscores, name entry, menus and text helpers |
-| `src/test.cpp` | 169 | test scenes and the building script for the test mode |
+| `src/test.cpp` | 189 | test scenes and the building script for the test mode |
 | `src/synth.h` `.cpp`, `songs.inc`, `sfx.inc` | 952 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
 | `src/audio.h` `.cpp` | 240 | miniaudio setup, the synthesizer as a node, announcements, spoken lines, volumes |
 | `src/input.h` `.cpp` | 217 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
@@ -502,7 +502,7 @@ bedsidemanor --test --level 1 --click 74,657@0.5 --click 63,580@0.8 --drag 704,2
 |:-|:-|
 | `--state` | screen to start from (`title`, `options`, `controls`, `highscores`, `intro`, `play`) |
 | `--level N`, `--sandbox` | starts hospital N (1–7) or a sandbox (size 0–5 from `BM_SANDBOX_SIZE`) |
-| `--scene N` | 1: the cottage hospital of `test.cpp` at Little Mumbling, 2: and a room under construction, 3 and 4: the machines at work, 5 and 6: people with all ailments, 7: a big hospital with every kind of room (`BM_EVENTS=1` for emergencies and other events), 8: the same with a class in the training room |
+| `--scene N` | 1: the cottage hospital of `test.cpp` at Little Mumbling, 2: and a room under construction, 3 and 4: the machines at work, 5 and 6: people with all ailments, 7: a big hospital with every kind of room (`BM_EVENTS=1` for emergencies and other events), 8: the same with a class in the training room, 9: rows of full benches, to check who is drawn in front of whom |
 | `--days D` | runs the hospital for D game days first, without drawing; every fax is answered with yes (`BM_KEEPFAX=1` stops at the first fax) |
 | `--speed N` | 0 (pause), 1, 2 or 3 |
 | `--cam I,J,Z` | the view: tile and zoom |

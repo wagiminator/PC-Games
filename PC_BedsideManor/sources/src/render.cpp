@@ -971,6 +971,8 @@ void draw(Canvas& c, double t, const Opt& opt) {
       OP o = objById(p.sitObj);
       if (o && !o->def().chair.empty()) { auto sp = spot(*o, 's'); k = tileKey(sp->x, sp->y); } else if (o) k = objKey(*o) + 0.02;
     }
+    // several people on one bench: whoever sits nearer is drawn later (between the seat, +0.01, and the front of a dining corner, +0.025)
+    if (p.pose == "sit") { auto s = seatPoint(p); if (s && s->o->def().chair.empty()) k = objKey(*s->o) + 0.02 + (s->y - objAnchor(*s->o)[1]) / z * 5e-5; }
     Ent e; e.k = k; e.kind = 2; e.p = &p; list.push_back(e);
   }
   // a single number per thing is not enough next to long furniture: whoever stands on the near side of a piece
@@ -989,11 +991,18 @@ void draw(Canvas& c, double t, const Opt& opt) {
     double lo = -1e9, hi = 1e9;
     for (auto& r : orects) {
       if (px1 < r.x0 || px0 > r.x1 || py < r.y0 || py0 > r.y1) continue;
-      if (p.x >= r.i1 || p.y >= r.j1) lo = std::max(lo, r.k + 0.01);
+      if (p.x >= r.i1 || p.y >= r.j1) lo = std::max(lo, r.k + 0.028);   // after the people who sit there, too
       else if (p.x <= r.i0 || p.y <= r.j0) hi = std::min(hi, r.k - 0.01);
     }
     if (lo > -1e9) it.k = std::max(it.k, lo);
     if (hi < 1e9 && hi > lo) it.k = std::min(it.k, hi);
+  }
+  // that must not put people who stand close together in the wrong order: from back to front, nobody before the ones behind
+  std::vector<Ent*> st; for (auto& it : list) if (it.kind == 2 && it.p->pose.empty()) st.push_back(&it);
+  std::stable_sort(st.begin(), st.end(), [](const Ent* a, const Ent* b) { return a->p->x + a->p->y < b->p->x + b->p->y; });
+  for (size_t n = 1; n < st.size(); n++) for (size_t m = 0; m < n; m++) {
+    Ent &a = *st[m], &b = *st[n]; if (a.k < b.k) continue;
+    double d = b.p->x + b.p->y - a.p->x - a.p->y; if (d < 5 && std::fabs(b.p->x - b.p->y - a.p->x + a.p->y) < 1) b.k = a.k + 1e-4;
   }
   std::stable_sort(list.begin(), list.end(), [](const Ent& a, const Ent& b) { return a.k < b.k || (a.k == b.k && a.kind < b.kind); });
   {
