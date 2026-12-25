@@ -1,19 +1,17 @@
-// DINO HAVEN (native): the browser version's Web Audio synthesizer, ported (js/audio.js and js/sound.js).
+// DINO HAVEN (native): the sound effects of the browser version, ported from Web Audio (js/audio.js and js/sound.js),
+// and the last stage of all sounds.
 //
 // Graph as in the browser:
-//   music voices -> music bus (music volume * 0.5) -> master -> compressor -> output
-//   lead voice   -> echo (delay 3/4 beat, feedback 0.33, out 0.3) -> music bus
-//   music voices -> reverb (convolver, generated noise impulse response 2.6 s) -> 0.2 -> music bus
-//   effects      -> effect bus (effect volume) -> master;  some effects -> reverb -> 0.45 -> effect bus
-// Both reverbs use the same impulse response, so they share one convolver here: its input is the sum of both sends,
-// each scaled by its bus volume (the browser scales after the reverb; the difference is the tail of a volume change).
+//   effects -> effect bus (effect volume) -> master -> compressor -> output
+//   some effects -> reverb (convolver, generated noise impulse response 2.6 s) -> 0.45 -> effect bus
+//   orchestra (music.cpp) -> music bus (music volume) -> master
 #include "synth.h"
+#include "music.h"
 #include <algorithm>
 #include <cmath>
 #include <complex>
 #include <map>
 #include <mutex>
-#include <optional>
 #include <vector>
 #include "core.h"
 
@@ -85,11 +83,10 @@ struct Voice {
   Osc osc[6];
   int nosc = 0;
   bool noise = false;
-  bool lfo = false; float lfoF = 0; Param lfoDepth; double lfoPh = 0;
   int ft = NOFILTER; Param ff; float fq = 1;
   float b0 = 0, b1 = 0, b2 = 0, a1 = 0, a2 = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
   Param g;
-  float mus = 0, dly = 0, rev = 0, sfx = 0, revS = 0;  // send gains
+  float sfx = 0, revS = 0;  // send gains
   Osc& add(int wave, float f) { Osc& o = osc[nosc++]; o.wave = wave; o.f.base = f; return o; }
 };
 static std::vector<Voice> voices;
@@ -136,13 +133,10 @@ static void coeffs(Voice& v, float f) {
 }
 
 /* ---------- buses ---------- */
-static std::vector<float> bMus, bDly, bRev, bSfx, bRevS;
-static float musicVol = 0.7f, sfxVol = 0.8f, gm = 0.35f, gs = 0.8f;
+static std::vector<float> bMusL, bMusR, bSfx, bRevS;
+static float musicVol = 0.7f, sfxVol = 0.8f, gm = 0.7f, gs = 0.8f;
 static bool muted = false;
 static float masterG = 1;
-static double delayTime = 0.35;
-static std::vector<float> dline;
-static size_t dpos = 0;
 
 /* ---------- reverb: uniformly partitioned FFT convolution (overlap-save), block B ---------- */
 namespace Rev {
@@ -315,410 +309,6 @@ static inline void process(float& l, float& r) {
   rd = (rd + 1) & PRE_MASK; wr = (wr + 1) & PRE_MASK;
 }
 }  // namespace Comp
-bool noComp = false;  // test: without the compressor
-
-/* ---------- music voices (audio.js) ---------- */
-static void env(Param& g, double t, double a, float peak, double hold, double rel, float sustain) {
-  g.set(0.0001f, t);
-  g.lin(peak, t + a);
-  g.target(sustain, t + a, (float)(hold * 0.3 + 0.01));
-  g.target(0.0001f, t + a + hold, (float)rel);
-}
-static void voiceLead(double t, float midi, double dur, const std::string& kind, float vol = 1) {
-  float f = mtof(midi);
-  Voice& v = newVoice(t, t + dur + 0.6);
-  bool soft = kind == "soft", saw = kind == "saw", koto = kind == "koto";
-  Osc& o1 = v.add(saw ? SAW : soft ? TRI : SQUARE, f);
-  Osc& o2 = v.add(soft ? SINE : SAW, f);
-  o2.det = std::pow(2.f, 9 / 1200.f);
-  v.lfo = true; v.lfoF = 5.6f;
-  v.lfoDepth.base = 0; v.lfoDepth.set(0, t); v.lfoDepth.lin(f * 0.012f, t + std::min(0.35, dur));
-  v.ft = LOWPASS; v.fq = 2;
-  v.ff.set(soft ? 1800.f : 1200.f, t);
-  v.ff.lin(soft ? 2400.f : 3800.f, t + 0.03);
-  v.ff.target(soft ? 1600.f : 2200.f, t + 0.05, 0.2f);
-  float lvl = soft ? 0.11f : saw ? 0.07f : 0.06f;
-  if (koto) {
-    o1.wave = TRI; o2.wave = SAW; o2.det = std::pow(2.f, 3 / 1200.f);
-    v.ff.set(5000, t); v.ff.exp(700, t + 0.3);  // replaces the first set value, as in Chrome
-    lvl = 0.1f * vol;
-    v.g.set(0.0001f, t); v.g.lin(lvl, t + 0.003);
-    v.g.target(0.0001f, t + 0.01, (float)std::min(0.5, dur * 0.6));
-  } else { lvl *= vol; env(v.g, t, 0.008, lvl, dur * 0.9, 0.07, lvl * 0.75f); }
-  (void)o1;
-  v.mus = 1; v.dly = 1; v.rev = 1;
-}
-static void voiceArp(double t, float midi, double dur) {
-  Voice& v = newVoice(t, t + dur);
-  v.add(SQUARE, mtof(midi));
-  v.g.set(0.028f, t); v.g.exp(0.001f, t + dur * 0.95);
-  v.mus = 1; v.rev = 1;
-}
-static void voiceBass(double t, float midi, double dur) {
-  Voice& v = newVoice(t, t + dur + 0.3);
-  v.add(SAW, mtof(midi));
-  v.add(SQUARE, mtof(midi - 12));
-  v.ft = LOWPASS; v.fq = 7;
-  v.ff.set(1500, t); v.ff.exp(260, t + 0.16);
-  v.g.set(0.0001f, t); v.g.lin(0.2f, t + 0.005);
-  v.g.target(0.0001f, t + dur * 0.7, 0.04f);
-  v.mus = 1;
-}
-static void voicePad(double t, const std::vector<float>& midis, double dur) {
-  Voice& v = newVoice(t, t + dur + 0.8);
-  v.ft = LOWPASS; v.ff.base = 900; v.fq = 0.7f;
-  v.g.set(0.0001f, t); v.g.lin(0.05f, t + dur * 0.3);
-  v.g.target(0.0001f, t + dur * 0.85, 0.15f);
-  for (float m : midis) for (float d : {-8.f, 8.f}) { Osc& o = v.add(SAW, mtof(m)); o.det = std::pow(2.f, d / 1200.f); }
-  v.mus = 1; v.rev = 1;
-}
-static void kick(double t, bool music, float vol = 0.9f) {
-  Voice& v = newVoice(t, t + 0.32);
-  Osc& o = v.add(SINE, 160);
-  o.f.set(160, t); o.f.exp(42, t + 0.12);
-  v.g.set(vol, t); v.g.exp(0.001f, t + 0.3);
-  (music ? v.mus : v.sfx) = 1;
-}
-static void snare(double t, float vol = 1) {
-  Voice& n = newVoice(t, t + 0.2);
-  n.noise = true; n.ft = BANDPASS; n.ff.base = 1900; n.fq = 0.8f;
-  n.g.set(0.32f * vol, t); n.g.exp(0.001f, t + 0.17);
-  n.mus = 1; n.rev = 1;
-  Voice& v = newVoice(t, t + 0.12);
-  Osc& o = v.add(TRI, 220);
-  o.f.set(220, t); o.f.exp(140, t + 0.08);
-  v.g.set(0.25f * vol, t); v.g.exp(0.001f, t + 0.1);
-  v.mus = 1;
-}
-static void hat(double t, bool open) {
-  double d = open ? 0.18 : 0.04;
-  Voice& v = newVoice(t, t + d + 0.02);
-  v.noise = true; v.ft = HIGHPASS; v.ff.base = 7500; v.fq = 1;
-  v.g.set(open ? 0.07f : 0.06f, t); v.g.exp(0.001f, t + d);
-  v.mus = 1;
-}
-
-/* ---------- songs (sound.js) ---------- */
-struct Drums { std::string k, s, h; };
-static const std::map<std::string, Drums> DR = {
-  {"drive", {"x...x...x...x...", "....x.......x..x", ".xx..xx..xx..xxo"}},
-  {"funk", {"x..x..x...x..x..", "....x.......x...", "xxxxxxxxxxxxxxxx"}},
-  {"calm", {"x.........x.....", "....x.......x...", "x...x...x...x..."}},
-  {"taiko", {"x..x....x.x.x...", "......x.......x.", "................"}},
-  {"epic", {"x.x.x.x.x.x.x.x.", "....x..x....x.xx", "xxxxxxxxxxxxxxxx"}},
-  {"rock", {"x.......x.x.....", "....x.......x...", "x.x.x.x.x.x.x.xo"}},
-  {"bounce", {"x.......x.......", "....x.......x...", "x.x.x.x.x.x.x.x."}},
-  {"techno", {"x...x...x...x...", "....x.......x...", "..x...x...x...x."}},
-  {"breaks", {"x.....x...x.....", "....x.......x..x", "x.xxx.xxx.xxx.xx"}},
-  {"none", {"................", "................", "................"}},
-  {"waltz", {"x...........", "....x...x...", "............"}},
-  {"march", {"x.......x.x.....", "....x.......x...", "x...x...x...x..."}},
-};
-struct PartDef { const char* chords; const char* mel; };
-struct SongDef { float bpm; const char* drums; const char* bass; int arp; bool pad; std::vector<std::string> leads; PartDef A; PartDef B = {nullptr, nullptr}; PartDef C = {nullptr, nullptr}; const char* form = nullptr; };
-#include "songs.inc"
-
-static const int NOTE[7] = {9, 11, 0, 2, 4, 5, 7};  // a b c d e f g
-static int noteToMidi(const std::string& n) {
-  if (n.size() < 2 || n[0] < 'a' || n[0] > 'g') return -1;
-  size_t i = 1;
-  int acc = 0;
-  if (n[i] == '#') { acc = 1; i++; } else if (n[i] == 'b' && i + 1 < n.size()) { acc = -1; i++; }
-  if (i >= n.size() || !std::isdigit((unsigned char)n[i])) return -1;
-  return 12 * ((n[i] - '0') + 1) + NOTE[n[0] - 'a'] + acc;
-}
-struct Chord { int pc; std::vector<int> iv; };
-static Chord parseChord(const std::string& s) {
-  int pc = NOTE[std::tolower((unsigned char)s[0]) - 'a'];
-  size_t i = 1;
-  if (i < s.size() && s[i] == '#') { pc++; i++; } else if (i < s.size() && s[i] == 'b') { pc--; i++; }
-  std::string q = s.substr(i);
-  static const std::map<std::string, std::vector<int>> QUAL = {{"", {0, 4, 7}}, {"m", {0, 3, 7}}, {"maj7", {0, 4, 7, 11}}, {"m7", {0, 3, 7, 10}},
-                                                              {"7", {0, 4, 7, 10}}, {"sus4", {0, 5, 7}}, {"dim", {0, 3, 6}}};
-  auto it = QUAL.find(q);
-  return {(pc + 12) % 12, it == QUAL.end() ? QUAL.at("") : it->second};
-}
-using Mel = std::map<int, std::pair<int, int>>;  // step -> (midi, duration in steps)
-struct Part { std::vector<Chord> chords; Mel melody; bool hasMel = false; int melLen = 1, bars = 0; };
-struct Song {
-  float bpm = 120; Drums drums, drumsAlt; std::string bass, bassAlt; int arp = 0; bool pad = false;
-  std::vector<std::string> leads, form;
-  std::map<char, Part> parts;
-  int key = 0, lo = 76, hi = 91, bar = 16;
-  std::vector<int> scale;
-};
-static std::vector<std::string> split(const char* s) {
-  std::vector<std::string> o;
-  std::string tok;
-  for (const char* p = s;; p++) {
-    if (*p == ' ' || !*p) { if (!tok.empty()) o.push_back(tok); tok.clear(); if (!*p) break; } else tok += *p;
-  }
-  return o;
-}
-static Part parsePart(const PartDef& d) {
-  Part p;
-  for (auto& c : split(d.chords)) p.chords.push_back(parseChord(c));
-  if (d.mel) {
-    p.hasMel = true;
-    int pos = 0;
-    for (auto& tok : split(d.mel)) {
-      size_t c = tok.find(':');
-      std::string n = tok.substr(0, c);
-      int dur = c == std::string::npos ? 1 : std::max(1, std::atoi(tok.c_str() + c + 1));
-      if (n != "r") p.melody[pos] = {noteToMidi(n), dur};
-      pos += dur;
-    }
-    p.melLen = pos;
-  }
-  p.bars = (int)p.chords.size();
-  return p;
-}
-static Drums busier(const Drums& d) {
-  Drums o = d;
-  if (o.k.size() == 16 && o.k[10] == '.') o.k[10] = 'x';
-  if (o.s.size() == 16 && o.s[15] == '.' && o.s[14] == '.') o.s[15] = 'x';
-  for (size_t i = 0; i < o.h.size(); i++) if (o.h[i] == '.' && i % 2 == 0) o.h[i] = 'x';
-  if (!o.h.empty()) o.h[o.h.size() - 2] = 'o';
-  return o;
-}
-static std::map<std::string, Song> prepared;
-static const Song* prepare(const std::string& name) {
-  auto it = prepared.find(name);
-  if (it != prepared.end()) return &it->second;
-  auto d = SONGS.find(name);
-  if (d == SONGS.end()) return nullptr;
-  const SongDef& def = d->second;
-  Song s;
-  s.bpm = def.bpm; s.drums = DR.at(def.drums); s.bass = def.bass; s.arp = def.arp; s.pad = def.pad; s.leads = def.leads;
-  s.parts['A'] = parsePart(def.A);
-  if (def.B.chords) s.parts['B'] = parsePart(def.B);
-  if (def.C.chords) s.parts['C'] = parsePart(def.C);
-  // songs with more than one part run through a long form; the others simply loop
-  s.form = split(def.form ? def.form : def.B.chords ? "i A B A2 h C s B2 d S A^ A2^" : "A");
-  const Chord& c0 = s.parts['A'].chords[0];
-  s.key = c0.pc;
-  s.scale = c0.iv[1] == 3 ? std::vector<int>{0, 2, 3, 5, 7, 8, 10} : std::vector<int>{0, 2, 4, 5, 7, 9, 11};
-  int lo = 127, hi = 0;
-  for (auto& [k, e] : s.parts['A'].melody) { lo = std::min(lo, e.first); hi = std::max(hi, e.first); }
-  if (hi < lo) { lo = 76; hi = 91; }
-  if (hi - lo < 14) { lo = (int)std::lround((lo + hi) / 2.0) - 7; hi = lo + 14; }
-  s.lo = lo; s.hi = hi;
-  s.drumsAlt = busier(s.drums);
-  s.bassAlt = s.bass;
-  for (size_t i = 0; i < s.bassAlt.size(); i++) if (s.bassAlt[i] == '.' && i % 4 == 2) s.bassAlt[i] = 'O';
-  return &(prepared[name] = s);
-}
-
-/* ---------- arrangement: parts, breaks, solos and a key change, so a song takes minutes to come round ---------- */
-// i intro (no tune) · A B C parts as written · A2 B2 same tune with another sound and a second voice ·
-// h quiet break · s S new tunes made up over the chords of A or B (different on every pass) · d drum break · ^ a whole tone higher
-struct Section {
-  std::string tok, lead, kind;  // lead: "mel", "gen" or "" (none)
-  const Part* part = nullptr;
-  int bars = 0, oct = 0, arp = 0, tr = 0, len = 0;
-  bool harm = false, pad = false;
-  float vol = 1;
-  Drums drums;
-  std::string bass;
-  Mel mel;
-};
-// pitch classes that fit a chord: its own tones, on weak steps also the scale tones that do not rub against them
-static std::vector<int> fits(const Song& s, const Chord& ch, bool strong) {
-  std::vector<int> tones;
-  for (int i : ch.iv) tones.push_back((ch.pc + i) % 12);
-  if (strong) return tones;
-  std::vector<int> out = tones;
-  for (int d : s.scale) {
-    int pc = (s.key + d) % 12;
-    bool rub = false;
-    for (int t : tones) if ((pc - t + 12) % 12 == 1 || (t - pc + 12) % 12 == 1) rub = true;
-    if (std::find(out.begin(), out.end(), pc) == out.end() && !rub) out.push_back(pc);
-  }
-  return out;
-}
-static int nearest(const std::vector<int>& pcs, int target, int lo, int hi, int avoid = -1000) {
-  for (int d = 0; d < 24; d++)
-    for (int m : {target + d, target - d})
-      if (m >= lo && m <= hi && std::find(pcs.begin(), pcs.end(), ((m % 12) + 12) % 12) != pcs.end() && m != avoid) return m;
-  return target;
-}
-// a new tune over the chords: four-bar phrases, the rhythm of the first bar comes back in the third, long notes at the end
-static Mel improvise(const Song& s, const Part& part, int bars) {
-  static const std::vector<std::vector<int>> RHY = {{4, 4, 4, 4}, {2, 2, 4, 4, 4}, {4, 2, 2, 8}, {6, 2, 8}, {2, 2, 2, 2, 4, 4}, {3, 3, 2, 4, 4}, {4, 4, 2, 2, 4}, {6, 2, 4, 4}, {2, 2, 4, 2, 2, 4}, {4, 4, 8}};
-  static const std::vector<std::vector<int>> ENDR = {{8, 8}, {12, 4}, {4, 4, 8}, {16}};
-  Mel mel;
-  int lo = s.lo, hi = s.hi;
-  int prev = (int)std::lround((lo + hi) / 2.0), dir = rnd() < 0.5f ? 1 : -1;
-  const std::vector<int>* motif = nullptr;
-  for (int b = 0; b < bars; b++) {
-    const Chord& ch = part.chords[b % part.chords.size()];
-    int ph = b % 4;
-    bool last = b == bars - 1;
-    const std::vector<int>* rh;
-    if (ph == 3 || last) rh = &ENDR[(size_t)(rnd() * ENDR.size()) % ENDR.size()];
-    else if (ph == 2 && motif && rnd() < 0.7f) rh = motif;
-    else rh = &RHY[(size_t)(rnd() * RHY.size()) % RHY.size()];
-    if (ph == 0) motif = rh;
-    int pos = 0;
-    for (size_t n = 0; n < rh->size(); n++) {
-      int d = (*rh)[n];
-      bool strong = pos % 8 == 0 || (pos % 4 == 0 && d >= 4);
-      if (rnd() < 0.22f) dir = -dir;
-      int target = prev + dir * (strong ? 1 + (int)(rnd() * 4) : 1 + (int)(rnd() * 2));
-      if (target > hi - 1) { dir = -1; target = prev - 2; }
-      if (target < lo + 1) { dir = 1; target = prev + 2; }
-      int m = last && n == rh->size() - 1 ? nearest({ch.pc}, prev, lo, hi) : nearest(fits(s, ch, strong), target, lo, hi, rnd() < 0.7f ? prev : -1000);
-      bool breath = n > 0 && !strong && rnd() < 0.08f;
-      if (!breath) { mel[b * 16 + pos] = {m, d}; prev = m; }
-      pos += d;
-    }
-  }
-  return mel;
-}
-static Section makeSection(const Song& s, std::string tok) {
-  int tr = !tok.empty() && tok.back() == '^' ? 2 : 0;
-  if (tr) tok.pop_back();
-  const Part& A0 = s.parts.at('A');
-  const Part& B0 = s.parts.count('B') ? s.parts.at('B') : A0;
-  const Part& C0 = s.parts.count('C') ? s.parts.at('C') : B0;
-  auto leadOf = [&](size_t i) { return s.leads[i % s.leads.size()]; };
-  auto half = [](const Part& p) { return std::max(4, p.bars / 2); };
-  static const Drums NODRUMS = {"", "", ""}, HALF = {"x.......x.......", "........x.......", "x...x...x...x..."};
-  Section sec;
-  sec.tok = tok; sec.part = &A0; sec.bars = A0.bars; sec.lead = "mel"; sec.kind = leadOf(0);
-  sec.drums = s.drums; sec.bass = s.bass; sec.arp = s.arp; sec.pad = s.pad; sec.tr = tr;
-  if (tok == "i") { sec.bars = half(A0); sec.lead = ""; }
-  else if (tok == "B") { sec.part = &B0; sec.bars = B0.bars; }
-  else if (tok == "C") { sec.part = &C0; sec.bars = C0.bars; sec.kind = leadOf(2); sec.drums = s.bar == 16 ? HALF : s.drums; sec.lead = C0.hasMel ? "mel" : "gen"; }
-  else if (tok == "A2") { sec.kind = leadOf(1); sec.harm = true; sec.drums = s.drumsAlt; }
-  else if (tok == "B2") { sec.part = &B0; sec.bars = B0.bars; sec.kind = leadOf(1); sec.harm = true; sec.drums = s.drumsAlt; }
-  else if (tok == "h") { sec.bars = half(A0); sec.drums = NODRUMS; sec.bass = "R" + std::string(s.bar - 1, '.'); sec.oct = -12; sec.vol = 0.75f; }
-  else if (tok == "s") { sec.lead = "gen"; sec.kind = leadOf(2); sec.drums = s.drumsAlt; sec.bass = s.bassAlt; }
-  else if (tok == "S") { sec.part = &B0; sec.bars = B0.bars; sec.lead = "gen"; sec.kind = leadOf(1); sec.drums = s.drumsAlt; sec.bass = s.bassAlt; }
-  else if (tok == "d") { sec.bars = 4; sec.lead = ""; sec.pad = false; sec.arp = 0; sec.drums = s.drumsAlt; sec.bass = s.bassAlt; }
-  if (sec.lead == "gen") sec.mel = improvise(s, *sec.part, sec.bars);
-  sec.len = sec.bars * s.bar;
-  return sec;
-}
-
-static const Song* song = nullptr;
-static std::string songName;
-static long step = 0, secStep = 0;
-static int secIdx = -1, cycle = 0;
-static Section sec;
-static double nextTime = 0;
-struct List { std::string key; std::vector<std::string> order; size_t i = 0; };
-static std::optional<List> list;
-
-static void scheduleStep(const Song& s, const Section& sc, long ss, long stp, double t, double sd) {
-  int BL = s.bar, st = (int)(ss % BL), bar = (int)(ss / BL);
-  const Chord& ch = sc.part->chords[bar % sc.part->chords.size()];
-  int tr = sc.tr;
-  const Drums& dr = sc.drums;
-  auto at = [&](const std::string& p) { return st < (int)p.size() ? p[st] : '.'; };
-  bool fill = ss >= sc.len - 4 && !dr.k.empty() && BL == 16;
-  if (ss == 0 && !dr.h.empty()) hat(t, true);  // a cymbal-ish opening for each section
-  if (at(dr.k) == 'x' || (fill && ss == sc.len - 4)) kick(t, true);
-  if (fill) snare(t, 0.5f + 0.17f * (float)(ss - sc.len + 4));
-  else if (at(dr.s) == 'x') snare(t);
-  if (at(dr.h) == 'x') hat(t, false);
-  else if (at(dr.h) == 'o') hat(t, true);
-  char b = at(sc.bass);
-  if (b != '.') {
-    int root = 36 + ch.pc;
-    if (root > 43) root -= 12;
-    int m = (b == 'O' ? root + 12 : b == '5' ? root + 7 : b == 'b' ? root + 6 : root) + tr;
-    voiceBass(t, (float)m, sd * 1.5);
-  }
-  if (sc.arp) {
-    std::vector<int> tones = ch.iv;
-    tones.push_back(12);
-    int per = sc.arp == 2 ? 1 : 2;
-    for (int k = 0; k < per; k++) {
-      int idx = (int)((stp * per + k) % (long)tones.size());
-      voiceArp(t + k * sd / per, (float)(60 + ch.pc + tones[idx] + (ch.pc > 6 ? -12 : 0) + tr), sd / per);
-    }
-  }
-  if (sc.pad && st == 0) {
-    std::vector<float> m;
-    for (int i = 0; i < 3; i++) m.push_back((float)(48 + ch.pc + ch.iv[i] + tr));
-    voicePad(t, m, sd * BL);
-  }
-  const std::pair<int, int>* ev = nullptr;
-  if (sc.lead == "gen") { auto it = sc.mel.find((int)ss); if (it != sc.mel.end()) ev = &it->second; }
-  else if (sc.lead == "mel" && sc.part->hasMel) { auto it = sc.part->melody.find((int)(ss % sc.part->melLen)); if (it != sc.part->melody.end()) ev = &it->second; }
-  if (ev && ev->first >= 0) {
-    voiceLead(t, (float)(ev->first + sc.oct + tr), ev->second * sd, sc.kind, sc.vol);
-    if (sc.harm) {  // a second voice a third to a sixth below, on a tone of the chord
-      for (int h = ev->first - 3; h >= ev->first - 9; h--) {
-        bool tone = false;
-        for (int i : ch.iv) if ((ch.pc + i) % 12 == h % 12) tone = true;
-        if (tone) { voiceLead(t, (float)(h + sc.oct + tr), ev->second * sd, sc.kind, 0.45f * sc.vol); break; }
-      }
-    }
-  }
-}
-static void shuffleList(std::vector<std::string>& a, const std::string& notFirst = "") {
-  for (int i = (int)a.size() - 1; i > 0; i--) { int j = (int)(rnd() * (i + 1)) % (i + 1); std::swap(a[i], a[j]); }
-  if (a.size() > 1 && a[0] == notFirst) std::swap(a[0], a[1]);
-}
-static void startSong(const std::string& name, bool keepTime = false);
-static void nextSection() {
-  const Song* s = song;
-  secIdx++;
-  if (secIdx >= (int)s->form.size()) {
-    secIdx = 0; cycle++;
-    // a playlist moves on to the next song after one pass through the form
-    if (list) {
-      List& L = *list;
-      if (++L.i >= L.order.size()) { L.i = 0; std::string last = L.order.back(); shuffleList(L.order, last); }
-      startSong(L.order[L.i], true);
-      return;
-    }
-  }
-  if (cycle > 0 && s->form[secIdx] == "i" && s->form.size() > 1) secIdx++;
-  sec = makeSection(*s, s->form[secIdx]);
-  secStep = 0;
-}
-static void startSong(const std::string& name, bool keepTime) {
-  songName = name;
-  song = prepare(name);
-  if (!song) return;
-  secIdx = -1; cycle = 0; step = 0;
-  nextSection();
-  if (!keepTime) nextTime = now + 0.1;
-  delayTime = 60.0 / song->bpm * 0.75;
-}
-static void sequence(double until) {
-  if (!song) return;
-  if (nextTime < now - 0.25) nextTime = now + 0.05;
-  while (song && nextTime < until) {
-    double sd = 60.0 / song->bpm / 4;
-    scheduleStep(*song, sec, secStep, step, nextTime, sd);
-    nextTime += sd;
-    step++;
-    if (++secStep >= sec.len) nextSection();
-  }
-}
-static void doPlaySong(const std::string& name) {
-  if (songName == name && !list) return;
-  list.reset();
-  startSong(name);
-}
-static void doPlayList(const std::string& joined, bool first) {
-  if (list && list->key == joined) return;
-  std::vector<std::string> names;
-  std::string tok;
-  for (char c : joined + ",") { if (c == ',') { if (!tok.empty()) names.push_back(tok); tok.clear(); } else tok += c; }
-  if (names.empty()) return;
-  List L;
-  L.key = joined;
-  if (first) { std::vector<std::string> rest(names.begin() + 1, names.end()); shuffleList(rest); L.order = {names[0]}; L.order.insert(L.order.end(), rest.begin(), rest.end()); }
-  else { L.order = names; shuffleList(L.order); }
-  list = L;
-  startSong(L.order[0]);
-}
-static void doStopMusic() { song = nullptr; songName.clear(); list.reset(); }
 
 #include "sfx.inc"
 
@@ -727,20 +317,14 @@ struct Cmd { int kind; std::string name; float v; };
 static std::mutex mtx;
 static std::vector<Cmd> queue, taken;
 static void post(int kind, const std::string& name = "", float v = 0) { std::lock_guard<std::mutex> l(mtx); queue.push_back({kind, name, v}); }
-void playSong(const std::string& name) { post(0, name); }
-void stopMusic() { post(1); }
-void sfx(const std::string& name) { post(2, name); }
-void jingle(const std::string& name) { post(3, name); }
-void playList(const std::string& joined, bool first) { post(7, joined, first ? 1.f : 0.f); }
-void setMusicVol(float v) { post(4, "", v); }
-void setSfxVol(float v) { post(5, "", v); }
-void setMuted(bool m) { post(6, "", m ? 1.f : 0.f); }
-double time() { return now; }
+void sfx(const std::string& name) { post(0, name); }
+void setMusicVol(float v) { post(1, "", v); }
+void setSfxVol(float v) { post(2, "", v); }
+void setMuted(bool m) { post(3, "", m ? 1.f : 0.f); }
 
 void init(int sampleRate) {
   SR = sampleRate;
   Rev::init();
-  dline.assign((size_t)(SR * 1.6), 0);
   Comp::init();
   voices.reserve(256);
 }
@@ -755,8 +339,6 @@ static void renderVoice(Voice& v, int frames, double t0) {
     if (tb <= v.t0 || ta >= v.t1) continue;
     ta = std::max(ta, v.t0);  // parameters before the start keep their default values: never interpolate from those
     float ga = v.g.at(ta), gb = v.g.at(tb);
-    float la = 0, lb = 0;
-    if (v.lfo) { la = v.lfoDepth.at(ta); lb = v.lfoDepth.at(tb); }
     if (v.ft != NOFILTER) coeffs(v, v.ff.at(ta));
     float fa[6], fb[6];
     for (int k = 0; k < v.nosc; k++) { fa[k] = v.osc[k].f.at(ta); fb[k] = v.osc[k].f.at(tb); }
@@ -764,12 +346,10 @@ static void renderVoice(Voice& v, int frames, double t0) {
       double tt = t0 + (s0 + i) * dtS;
       if (tt < v.t0 || tt >= v.t1) continue;
       float u = (float)((tt - ta) / (tb - ta));
-      float mod = 0;
-      if (v.lfo) { mod = (la + (lb - la) * u) * (float)std::sin(v.lfoPh * 2 * M_PI); v.lfoPh += v.lfoF * dtS; if (v.lfoPh >= 1) v.lfoPh -= 1; }
       float x = 0;
       for (int k = 0; k < v.nosc; k++) {
         Osc& o = v.osc[k];
-        double f = (fa[k] + (fb[k] - fa[k]) * u + mod) * o.det;
+        double f = (fa[k] + (fb[k] - fa[k]) * u) * o.det;
         double dph = std::min(0.49, std::fabs(f) * dtS);
         x += wave(o.wave, o.ph, dph);
         o.ph += f * dtS;
@@ -782,9 +362,6 @@ static void renderVoice(Voice& v, int frames, double t0) {
       }
       x *= ga + (gb - ga) * u;
       int j = s0 + i;
-      if (v.mus) bMus[j] += x * v.mus;
-      if (v.dly) bDly[j] += x * v.dly;
-      if (v.rev) bRev[j] += x * v.rev;
       if (v.sfx) bSfx[j] += x * v.sfx;
       if (v.revS) bRevS[j] += x * v.revS;
     }
@@ -798,41 +375,29 @@ void render(float* out, int frames) {
   }
   for (Cmd& c : taken) {
     switch (c.kind) {
-      case 0: doPlaySong(c.name); break;
-      case 1: doStopMusic(); break;
-      case 2: doSfx(c.name, now + 0.005); break;
-      case 3: doJingle(c.name); break;
-      case 4: musicVol = c.v; break;
-      case 5: sfxVol = c.v; break;
-      case 6: muted = c.v > 0.5f; break;
-      case 7: doPlayList(c.name, c.v > 0.5f); break;
+      case 0: doSfx(c.name, now + 0.005); break;
+      case 1: musicVol = c.v; break;
+      case 2: sfxVol = c.v; break;
+      case 3: muted = c.v > 0.5f; break;
     }
   }
   taken.clear();
   double tEnd = now + (double)frames / SR;
-  sequence(tEnd);
-  for (auto* b : {&bMus, &bDly, &bRev, &bSfx, &bRevS}) b->assign(frames, 0.f);
+  for (auto* b : {&bMusL, &bMusR, &bSfx, &bRevS}) b->assign(frames, 0.f);
+  Music::mix(bMusL.data(), bMusR.data(), frames);
   for (Voice& v : voices) renderVoice(v, frames, now);
   voices.erase(std::remove_if(voices.begin(), voices.end(), [&](const Voice& v) { return v.t1 <= tEnd; }), voices.end());
 
-  float tgm = musicVol * 0.5f, tgs = sfxVol;
-  size_t dl = dline.size();
+  float tgm = musicVol, tgs = sfxVol;
   for (int i = 0; i < frames; i++) {
     gm += (tgm - gm) * 0.002f; gs += (tgs - gs) * 0.002f;
-    // echo of the lead voice
-    size_t dsmp = (size_t)std::lround(delayTime * SR);
-    float d = dline[(dpos + dl - dsmp) % dl];
-    dline[dpos] = bDly[i] + 0.33f * d;
-    dpos = (dpos + 1) % dl;
-    float mus = bMus[i] + 0.3f * d;
     float rl, rr;
-    Rev::process(bRev[i] * 0.2f * gm + bRevS[i] * 0.45f * gs, rl, rr);
-    float dry = mus * gm + bSfx[i] * gs;
-    float l = dry + rl, r = dry + rr;
+    Rev::process(bRevS[i] * 0.45f * gs, rl, rr);
+    float l = bMusL[i] * gm + bSfx[i] * gs + rl, r = bMusR[i] * gm + bSfx[i] * gs + rr;
     // mute: setTargetAtTime(0 or 1, now, 0.02)
     masterG += ((muted ? 0.f : 1.f) - masterG) * (1 - std::exp(-1.f / (0.02f * SR)));
     l *= masterG; r *= masterG;
-    if (!noComp) Comp::process(l, r);
+    Comp::process(l, r);
     out[i * 2] = l;
     out[i * 2 + 1] = r;
   }

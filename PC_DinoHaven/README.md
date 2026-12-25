@@ -20,13 +20,13 @@ DINO HAVEN is an isometric dinosaur park builder for Linux, Windows and macOS. L
   - CONTINUE in the main menu;
   - a highscore list of the best parks.
 - Sound:
-  - synthesized music, played live by the ported synthesizer;
+  - film music played live by a built-in orchestra: a theme for the title, thirteen minutes of quiet music for the park, and dramatic music for storms and escapes;
   - many sound effects;
   - a spoken announcer ("A storm is coming!", "Your first Triceratops has hatched!").
 - Mouse and keyboard; the menus also work with a gamepad.
 - Sharp on large screens: the game is drawn at the resolution of the screen, up to 2560×1440. The sea and the ground are drawn by the graphics card.
 - Lean native program:
-  - memory: about 150 MB on the first island and up to 230 MB on the huge sandbox island;
+  - memory: about 230 MB on the first island and up to 310 MB on the huge sandbox island;
   - CPU time per frame: about 5 ms at 1280×720 and 13 ms at 2560×1440;
   - no browser engine.
 
@@ -181,7 +181,8 @@ The browser version is written for the HTML canvas and Web Audio. The native ver
 |:-|:-|:-|
 | 2D graphics | HTML canvas | [Blend2D](https://blend2d.com/) behind a small canvas-like layer (`canvas.cpp`); sea and ground as textures of the graphics card through SDL |
 | Window, keyboard, mouse, gamepads | DOM, Gamepad API | [SDL3](https://libsdl.org/) |
-| Music and effects | Web Audio synthesizer | the same synthesizer in C++ (`synth.cpp`) as a node of [miniaudio](https://miniaud.io/) |
+| Music | an orchestra in WebAssembly that plays scores with recorded notes of real instruments | the same orchestra in C++ (`music/orchestra.cpp`) |
+| Sound effects | Web Audio synthesizer | the same synthesizer in C++ (`synth.cpp`) as a node of [miniaudio](https://miniaud.io/) |
 | Speech | Web Speech API (a voice of the operating system) | recorded lines, played with miniaudio |
 | Settings, highscores | localStorage | `settings.txt` in the user's data folder |
 | Saves | localStorage | `save_campaign.txt`, `save_sandbox.txt` in the same folder |
@@ -221,28 +222,43 @@ Measured on a small cloud machine with two cores and no graphics card:
 
 Without a usable graphics card (SDL's software renderer) the CPU draws the background too, and the resolution goes down.
 
-## Sound
-The browser version has no sound files: its music and effects are built from oscillators, noise, filters and envelopes in Web Audio. `synth.cpp` reproduces this engine:
+## Music
+The music is not a set of recordings. The game contains the scores of seven pieces as text (`data/music/*.orc`, about 140 KB) and two banks with single notes of real instruments (`data/banks`, 2.5 MB). An orchestra with dynamics, crescendos and the reverberation of a concert hall plays the scores while the game runs. The browser version does the same with the same code, compiled to WebAssembly.
+
+| Piece | Length | Where |
+|:-|:-|:-|
+| `title` | 2:41, repeats | the theme in full, in the menus |
+| `park` | 13:01, repeats | thirteen quiet parts for the running park; the theme returns in other keys, as a waltz, on tiptoe and under the stars |
+| `storm` | 1:19, repeats | while a storm passes over the island |
+| `escape` | 1:19, repeats | while a dinosaur is on the loose |
+| `relief` | 0:17 | leads from a storm or an escape back to the park |
+| `won`, `lost` | once | the end of an island |
+
+`music.cpp` decides what is heard:
+- An escape breaks in at once and takes precedence over a storm.
+- A storm or an escape is heard for at least seven seconds, even if it is over quickly.
+- After it the relief follows, and then the park goes on with its next part. The game remembers the part, so a new game does not begin with the music of the last one.
+
+Each piece runs on a deck of its own, is read by a thread of its own and rendered by the sound thread. `tools/haven.py` writes the scores.
+
+## Sound Effects and Speech
+The browser version has no sound files for its effects: they are built from oscillators, noise, filters and envelopes in Web Audio. `synth.cpp` reproduces this engine:
 - **Voices:**
   - band-limited oscillators (sine, triangle, and sawtooth and square scaled like Chrome's);
   - noise;
   - biquad filters with the formulas of the Web Audio specification.
 - **Automation:** gain, frequency and filter curves with the Web Audio rules for set, linear, exponential and target events.
-- **Effects:**
-  - the generated noise reverb as an FFT convolution, with the normalization of the ConvolverNode;
-  - the echo of the lead voice;
-  - Chrome's DynamicsCompressor algorithm with the game's settings.
-- **Songs:** the sequencer plays the songs of `sound.js` with their song forms (parts and repeats), step by step: drums, bass, arpeggio, pad and lead.
+- **Reverb:** the generated noise reverb as an FFT convolution, with the normalization of the ConvolverNode.
+- **Compressor:** Chrome's DynamicsCompressor algorithm with the game's settings, for effects and music together.
 
-Compared with Chrome, recorded offline with the original code:
-- the songs match within 0.1 dB in level, and their loudness envelopes correlate at 0.99;
-- the effects match within 0.2 dB.
+Compared with Chrome, the effects match within 0.2 dB, and the title music matches within 0.1 dB.
 
 The spoken lines were recorded once with the open [Kokoro](https://github.com/hexgrad/kokoro) speech model (voice `af_heart`) with `tools/make_voice.py`. As in the browser, a new line interrupts the old one, and the voice can be switched off in the options.
 
 ## Game Data
 The `data` folder holds:
 - the painted sprite atlas, the four ground textures and the painted title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame table of `js/sprites.js` to `gen/frames.txt`;
+- the scores (`music`) and the samples of the orchestra (`banks`);
 - the spoken lines (`voice`, 49 short MP3 files with `index.txt`);
 - the fonts.
 
@@ -251,7 +267,6 @@ Fonts:
 - a few symbols (␣ ▸ ◂ ✔ ✕ ✘ ★ ☆) from DejaVu Sans Bold.
 
 ## Changes to the Browser Version
-- **Only one storm per game (bug fix).** In the browser a storm counts down below zero when it ends, and the next storm only starts when the counter is exactly zero, so there is never a second storm. The native version starts the next storm when the counter is zero or below.
 - **Start view on larger islands (bug fix).** From island 2 on, and in the sandbox, the browser limits the start view with the size of the previous island, so the view starts inland instead of at the ferry gate. The native version uses the size of the current island.
 - **Start screen and QUIT.** The game starts straight in the main menu, with the title music; the painted start screen is left out. The main menu has a QUIT entry.
 - **Files and voice.** Saves are files instead of localStorage. The announcer is a recording instead of the voice of the operating system.
@@ -264,27 +279,30 @@ Fonts:
 # Source Code
 | File | Lines | Content |
 |:-|-:|:-|
-| `src/main.cpp` | 539 | window, main loop with fixed steps, adaptive resolution, the background on the graphics card, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
+| `src/main.cpp` | 549 | window, main loop with fixed steps, adaptive resolution, the background on the graphics card, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
 | `src/canvas.h` `.cpp` | 742 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
-| `src/sim.h` `.cpp` | 1739 | the simulation: data of species, buildings, staff and islands, map, dinosaurs, guests, staff, research, events, money, rating, goals, saves |
+| `src/sim.h` `.cpp` | 1738 | the simulation: data of species, buildings, staff and islands, map, dinosaurs, guests, staff, research, events, money, rating, goals, saves |
 | `src/render.h` `.cpp` | 1093 | isometric drawing: ground cache with blurred masks and textures, live water and coast, objects and figures sorted by depth, weather, time of day, effects, picking, the textures of the graphics card |
 | `src/game.h` | 68 | the run, interfaces of the modules |
-| `src/game.cpp` | 1158 | interface and theme, toolbar, panels, building and tools, camera, saves, campaign, island over, sandbox, the title menu and the play state with the pause menu |
+| `src/game.cpp` | 1155 | interface and theme, toolbar, panels, building and tools, camera, saves, campaign, island over, sandbox, the title menu and the play state with the pause menu |
 | `src/gfx.cpp` | 99 | painted sprites with mipmaps, ground textures, title picture |
 | `src/screens.cpp` | 359 | options, controls, highscores, name entry, menus and text helpers |
-| `src/test.cpp` | 142 | test scenes, a script that builds a park and an autopilot for the test mode |
-| `src/synth.h` `.cpp`, `songs.inc`, `sfx.inc` | 942 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
-| `src/audio.h` `.cpp` | 205 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
+| `src/test.cpp` | 151 | test scenes, a script that builds a park and an autopilot for the test mode |
+| `src/music.h` `.cpp` | 174 | what is heard and when: decks, fades, the parts of the park |
+| `src/music/` | 400 | the orchestra: scores, instruments, concert hall, conversion of the sample rate |
+| `src/synth.h` `.cpp`, `sfx.inc` | 485 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, compressor, effects |
+| `src/audio.h` `.cpp` | 204 | miniaudio setup, the synthesizer as a node, spoken lines, volumes |
 | `src/input.h` `.cpp` | 217 | keyboard, mouse and gamepad with the browser's key names and the standard button layout |
 | `src/store.h` `.cpp` | 76 | settings, highscores, data folder |
 | `src/states.h`, `src/prof.h` | 53 | state machine interface, section timer for the test mode |
 | `tools/export_assets.py` | 35 | converts the pictures of the browser version and writes the frame table |
+| `tools/haven.py`, `score.py` | 283 | the score: writes the pieces of the orchestra |
 | `tools/make_voice.py` | 72 | records the spoken lines with the Kokoro speech model |
 
 Folders in `sources`:
 - `data`: game data
-- `third_party/miniaudio`
+- `third_party`: miniaudio, stb_vorbis
 - `packaging/icons`: icon drawn as SVG and framed with `frame.py`
 - `packaging/windows`: installer script, resources
 - `packaging/flatpak`: manifest, desktop entry, AppStream metadata, build script
@@ -293,7 +311,7 @@ Folders in `sources`:
 
 # Building
 ## Program
-You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio is included.
+You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio and stb_vorbis are included.
 
 **Linux** (Debian/Ubuntu; other distributions have packages with similar names):
 ```
@@ -355,13 +373,14 @@ dinohaven --test --sandbox --seconds 3 --shot sandbox.png
 | `--seed N` | fixed random numbers, so that a run can be repeated |
 | `--press KEY@sec` | presses a key at that time (for example `Escape@3`); `--hold SEC` keeps the keys down that long |
 | `--click X,Y@sec`, `--move X,Y@sec` | clicks or moves the mouse at that time |
-| `--song NAME`, `--sfx NAME@sec,...` | plays a song or effects (to record them) |
+| `--song NAME`, `--sfx NAME@sec,...` | plays a piece or effects (to record them) |
+| `--at EVENT@sec,...` | events at that time: `storm`, `loose` (a dinosaur breaks out), `caught`, `won`, `failed`, `title` |
 | `--scale S` | resolution 1280×720 times S |
 | `--prof` | prints the time of the parts of a frame |
 | `--every N` | draw only every n-th frame |
 | `--shot frame.png` | where to save the last frame |
 
-With the environment variable `DH_AUDIO_WAV=file.wav` the test run records its sound into a file. `DH_SAY_LOG=1` prints every spoken line. `DH_NOGPU=1` keeps the normal game from using the graphics card for the background.
+With the environment variable `DH_AUDIO_WAV=file.wav` the test run records its sound into a file. `DH_MUSIC_LOG=1` prints every second what the music does, `DH_SAY_LOG=1` every spoken line. `DH_NOGPU=1` keeps the normal game from using the graphics card for the background.
 
 `--window` starts the normal game in a window instead of fullscreen.
 
@@ -373,6 +392,8 @@ This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported
 
 - SDL3 and Blend2D: zlib license.
 - miniaudio: public domain / MIT No Attribution.
+- stb_vorbis: public domain / MIT.
+- Samples of the orchestra: [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) and [Versilian Community Sample Library](https://github.com/sgossner/VCSL), CC0; choir and celesta were made for this orchestra.
 - Fonts:
   - Oswald and Nunito: SIL Open Font License 1.1 (`data/fonts/OFL-Oswald.txt`, `data/fonts/OFL-Nunito.txt`).
   - DejaVu Sans Bold (symbols only): Bitstream Vera license (`data/fonts/LICENSE-DejaVu.txt`).

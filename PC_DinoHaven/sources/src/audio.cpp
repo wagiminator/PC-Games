@@ -1,6 +1,6 @@
 // DINO HAVEN (native): sound with miniaudio.
-// The synthesizer (synth.cpp) runs as a node of the miniaudio graph and plays the songs and effects live, as the
-// browser does with Web Audio. The spoken lines are recordings (tools/make_voice.py), played next to it like the
+// The synthesizer (synth.cpp) runs as a node of the miniaudio graph. It builds the effects while they play, as the
+// browser does with Web Audio, and takes in the orchestra (music.cpp). The spoken lines are recordings (tools/make_voice.py), played next to it like the
 // browser's speech output: one line at a time, a new line interrupts the old one, volume = effect volume + 0.2.
 #define MINIAUDIO_IMPLEMENTATION
 #define MA_NO_GENERATION
@@ -14,6 +14,7 @@
 #include <memory>
 #include <vector>
 #include "core.h"
+#include "music.h"
 #include "store.h"
 #include "synth.h"
 
@@ -96,10 +97,7 @@ void sfx(const std::string& name) {
   lastSfx[name] = clock;
   Synth::sfx(name);
 }
-void playSong(const std::string& name) { Synth::playSong(name); }
-void stopMusic() { Synth::stopMusic(); }
-void jingle(const std::string& name) { if (ok) Synth::jingle(name); }
-void playList(const std::string& names, bool first) { Synth::playList(names, first); }
+void playSong(const std::string& name) { Music::play(name); }
 void setMusicVol(float v) { musicVol = v; Store::set("musicVol", (double)v); Synth::setMusicVol(v); }
 void setSfxVol(float v) { sfxVol = v; Store::set("sfxVol", (double)v); Synth::setSfxVol(v); }
 bool toggleMute() {
@@ -109,11 +107,12 @@ bool toggleMute() {
   return muted;
 }
 void setVoice(bool on) { voiceOn = on; Store::setBool("voice", on); }
-void tick(float dt) { clock += dt; }
+void tick(float dt) { clock += dt; if (ok) Music::tick(clock); }
 
 /* ---------- test hook: DH_AUDIO_WAV=file.wav renders the sound of a test run into a file ---------- */
 void pump(float dt) {
   if (!ok || wavPath.empty()) return;
+  Music::sync();
   wavAcc += dt * RATE;
   ma_uint64 n = (ma_uint64)wavAcc;
   wavAcc -= n;
@@ -145,6 +144,7 @@ bool init(const std::string& dataDir) {
   rc.jobThreadCount = 1;
   if (ma_resource_manager_init(&rc, &resMgr) != MA_SUCCESS) { std::fprintf(stderr, "no audio resource manager\n"); return false; }
   Synth::init(RATE);
+  Music::init(dir, RATE);
   Synth::setMusicVol(musicVol);
   Synth::setSfxVol(sfxVol);
   ma_engine_config ec = ma_engine_config_init();
@@ -170,6 +170,7 @@ void shutdown() {
   if (!wavPath.empty()) writeWav();
   ma_engine_stop(&engine);
   ma_node_uninit(&synthNode, nullptr);
+  Music::shutdown();
   for (auto& [k, s] : clips) ma_sound_uninit(s.get());
   clips.clear();
   ma_engine_uninit(&engine);

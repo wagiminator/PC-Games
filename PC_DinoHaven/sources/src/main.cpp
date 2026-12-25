@@ -10,6 +10,7 @@
 #include <memory>
 #include <vector>
 #include "audio.h"
+#include "music.h"
 #include "game.h"
 #include "input.h"
 #include "prof.h"
@@ -295,6 +296,7 @@ void startLevel(int level, bool sandbox);
 void setSpeed(int s);
 void scene(int n);
 void camera(double i, double j, double z);
+void event(const std::string& what);
 void autopilot(float dt);
 void select(const std::string& what);
 void setTool(const std::string& k);
@@ -321,7 +323,8 @@ static int testMode(int argc, char** argv) {
   std::vector<std::pair<std::string, float>> presses;
   std::vector<Click> clicks;
   std::string song;
-  std::vector<std::pair<std::string, float>> sfxAt;
+  std::vector<std::pair<std::string, float>> sfxAt, events;
+  const bool musicLog = SDL_getenv("DH_MUSIC_LOG") != nullptr;
   std::vector<std::pair<std::string, std::string>> post;  // settings applied after the first second
   for (int i = 1; i < argc; i++) {
     std::string a = argv[i];
@@ -352,6 +355,11 @@ static int testMode(int argc, char** argv) {
       size_t p = 0, q;
       while ((q = v.find(',', p)) != std::string::npos) { std::string e = v.substr(p, q - p); size_t at = e.find('@'); if (at != std::string::npos) sfxAt.push_back({e.substr(0, at), std::stof(e.substr(at + 1))}); p = q + 1; }
     }
+    else if (a == "--at") {
+      std::string v = next() + ",";
+      size_t p = 0, q;
+      while ((q = v.find(',', p)) != std::string::npos) { std::string e = v.substr(p, q - p); size_t at = e.find('@'); if (at != std::string::npos) events.push_back({e.substr(0, at), std::stof(e.substr(at + 1))}); p = q + 1; }
+    }
     else if (a == "--click") xyAt(true);
     else if (a == "--move") xyAt(false);
     else if (a == "--scale") setRenderScale(std::stod(next()));
@@ -374,6 +382,8 @@ static int testMode(int argc, char** argv) {
       if (std::fabs(i * STEP - at - holdFor * STEP) < STEP / 2) I::keys.erase(k);
     }
     for (auto& [nm, at] : sfxAt) if (std::fabs(i * STEP - at) < STEP / 2) A::sfx(nm);
+    for (auto& [nm, at] : events) if (std::fabs(i * STEP - at) < STEP / 2) DH::Test::event(nm);
+    if (musicLog && i % 60 == 0) std::printf("  %.0f s: music %s\n", i * STEP, Music::info().c_str());
     for (auto& c : clicks)
       if (std::fabs(i * STEP - c.at) < STEP / 2) { I::mouse.x = c.x; I::mouse.y = c.y; I::mouse.moved = true; I::mouse.inside = true; I::lastDevice = "mouse"; if (c.click) { I::mouse.clicked = true; I::mouse.buttons |= 1; } }
     for (auto& c : clicks) if (c.click && std::fabs(i * STEP - c.at - 2 * STEP) < STEP / 2) I::mouse.buttons &= ~1;

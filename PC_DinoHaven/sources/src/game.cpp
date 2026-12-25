@@ -24,7 +24,6 @@ using UI::txt; using UI::bodyText; using UI::panel; using UI::wrap; using UI::Me
 static const char* GOLD = "#f2c14e";
 static const char* SOFT = "#dfe8d4";
 static const std::vector<std::string> PARK = {"park", "park2", "park3", "park4"};  // the park music, one song after another
-static const std::string PARK_LIST = "park,park2,park3,park4";
 static void speak(const std::string& s, bool force = false) { A::SayOpt o; o.force = force; A::say(s, o); }
 static bool inRect(float x, float y, float w, float h) { return UI::inRect(I::mouse.x, I::mouse.y, x, y, w, h); }
 static bool inRectP(float mx, float my, float x, float y, float w, float h) { return UI::inRect(mx, my, x, y, w, h); }
@@ -128,7 +127,6 @@ struct Toast { double t; Fin f; };
 static std::optional<Toast> toast;
 struct Msg { std::string s; double t; };
 static std::optional<Msg> lastMsg;
-static std::string music = "park";
 static int view = 0;
 struct HoverInfo { double cost; std::string why; size_t n; };
 static std::optional<HoverInfo> hoverInfo;
@@ -145,7 +143,7 @@ static void startSession(const std::string& greeting) {
   Park& s = *S();
   R::clearFx(); R::flash = 0;
   R::cam.z = 1; R::centerOn(s.camI, s.camJ);
-  tool = "select"; cat = "build"; sel = Sel(); panelMode.clear(); speed = 1; lastStars = s.stars; toast.reset(); inGame = true; music = "park"; view = 0;
+  tool = "select"; cat = "build"; sel = Sel(); panelMode.clear(); speed = 1; lastStars = s.stars; toast.reset(); inGame = true; view = 0;
   Sim::onNews = [](const std::string& text, const std::string& kind) {
     A::sfx(kind == "alarm" ? "siren" : "news");
     if (kind == "alarm" && text.find("escaped") != std::string::npos) speak("Warning! A dinosaur has escaped!", true);
@@ -168,7 +166,7 @@ static void startSession(const std::string& greeting) {
     if (S()->over.empty()) saveGame(true);  // autosave every month
   };
   Main::setState("play");
-  A::playList(PARK_LIST, false);
+  A::playSong("park");
   Main::later(0.4f, [greeting] { speak(greeting); });
 }
 
@@ -846,8 +844,7 @@ struct Play : State {
     if (s.storm > 0 && speed && U::random() < dt * 0.25) { R::flash = 1; A::sfx("thunder"); }
     bool loose = false;
     for (auto& d : s.dinos) if (d->escaped && d->state != "crate" && d->state != "sleep") loose = true;
-    std::string want = loose ? "alarm" : "park";
-    if (want != music) { music = want; if (loose) A::playSong("alarm"); else A::playList(PARK_LIST, false); }
+    A::playSong(loose ? "escape" : s.storm > 0 ? "storm" : "park");
     if (!s.over.empty()) { inGame = false; Main::setState("islandover"); }
   }
   void draw(Canvas& ctx) override {
@@ -906,7 +903,7 @@ struct IslandOver : State {
       std::remove(saveFile("campaign").c_str());
       if (won && s.level + 1 > progress()) Store::set("campaign", (double)(s.level + 1));
     }
-    A::playSong("over");
+    A::playSong(won ? "won" : "lost");
     if (won) { A::sfx("star"); speak(s.level == (int)LEVELS.size() - 1 ? "Incredible! You built the greatest dinosaur park in the world!" : "Island complete! " + LEVELS[s.level + 1].name + " is now open.", true); }
     else speak("The island had to close. Try again!", true);
   }

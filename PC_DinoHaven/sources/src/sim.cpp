@@ -1376,8 +1376,7 @@ static void newDay() {
 }
 static void newMonthEvents() {
   if (S_.demo || S_.month < 1) return;
-  // the browser version checks !S.storm, but a storm ends a little below zero, so after the first storm there would never
-  // be another one (changed in the native version)
+  // a storm ends a little below zero
   if (S_.storm <= 0 && rnd() < 0.3) { S_.storm = DAY * 1.5; news("A tropical storm hits the island! Steel fences lose power.", NAN, NAN, "warn"); if (onEvent) onEvent("storm", EventArg()); }
   if (!S_.vip && S_.month >= 2 && rnd() < 0.25) { S_.vip = DAY * 3; news("A famous travel writer visits the park for three days!", NAN, NAN, "info"); }
   if (S_.stars >= 2.5 && rnd() < 0.2) { double v = std::round(rand2(30, 80)) * 100; earn(v, "other"); news("A dinosaur fan donated $" + U::fmt(v) + " to the park!", NAN, NAN, "info"); }

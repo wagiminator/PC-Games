@@ -7,7 +7,8 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# Dependencies: SDL3 (window, input, gamepads), Blend2D (2D vector graphics), miniaudio (sound, header only).
+# Dependencies: SDL3 (window, input, gamepads), Blend2D (2D vector graphics), miniaudio (sound, header only),
+# stb_vorbis (samples of the orchestra, one file, included).
 # Installed copies are used if CMake finds them; otherwise they are fetched from GitHub and built statically.
 option(DH_FETCH_DEPS "Fetch SDL3 and Blend2D if they are not installed" ON)
 include(FetchContent)
@@ -45,12 +46,12 @@ if(NOT MINIAUDIO_DIR)
   set(MINIAUDIO_DIR ${miniaudio_SOURCE_DIR})
 endif()
 
-file(GLOB DH_SOURCES ${CMAKE_SOURCE_DIR}/src/*.cpp)
+file(GLOB DH_SOURCES ${CMAKE_SOURCE_DIR}/src/*.cpp ${CMAKE_SOURCE_DIR}/src/music/*.cpp ${CMAKE_SOURCE_DIR}/src/*.c)
 if(WIN32)
   list(APPEND DH_SOURCES ${CMAKE_SOURCE_DIR}/packaging/windows/dinohaven.rc)
 endif()
 add_executable(dinohaven WIN32 ${DH_SOURCES})
-target_include_directories(dinohaven PRIVATE ${MINIAUDIO_DIR} ${CMAKE_SOURCE_DIR}/src)
+target_include_directories(dinohaven PRIVATE ${MINIAUDIO_DIR} ${CMAKE_SOURCE_DIR}/third_party/stb ${CMAKE_SOURCE_DIR}/src)
 if(TARGET SDL3::SDL3-static)
   target_link_libraries(dinohaven PRIVATE SDL3::SDL3-static)
 else()
@@ -76,6 +77,9 @@ if(MSVC)
   target_compile_options(dinohaven PRIVATE /W3 /utf-8)
 else()
   target_compile_options(dinohaven PRIVATE -Wall -Wno-sign-compare -Wno-unused-function)
+  set_source_files_properties(${CMAKE_SOURCE_DIR}/src/vorbis.c PROPERTIES COMPILE_OPTIONS -w)
+  file(GLOB DH_MUSIC ${CMAKE_SOURCE_DIR}/src/music/*.cpp)
+  set_source_files_properties(${DH_MUSIC} PROPERTIES COMPILE_OPTIONS -Wno-misleading-indentation)
 endif()
 
 # the game data sits next to the executable

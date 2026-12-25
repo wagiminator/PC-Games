@@ -1,5 +1,5 @@
-// DINO HAVEN (native): sound (counterpart of XA.Audio in js/audio.js): the synthesizer for music and effects,
-// and the spoken lines, which the browser version speaks with the Web Speech API.
+// DINO HAVEN (native): sound (counterpart of XA.Audio in js/audio.js): the synthesizer for the effects,
+// the orchestra and the spoken lines, which the browser version speaks with the Web Speech API.
 #pragma once
 #include <string>
 
@@ -8,11 +8,9 @@ extern float musicVol, sfxVol;
 extern bool muted, voiceOn;
 bool init(const std::string& dataDir);
 void shutdown();
+// title, park, storm, escape, won, lost
 void playSong(const std::string& name);
-void stopMusic();
 void sfx(const std::string& name);
-void jingle(const std::string& name);
-void playList(const std::string& names, bool first);
 void setMusicVol(float v);
 void setSfxVol(float v);
 bool toggleMute();

@@ -133,6 +133,15 @@ void scene(int n) {
   const Entrance& e = S()->entrance;
   camera(e.si - 14, e.sj - 8, 1);
 }
+// events of the test mode (--at): storm, loose, caught, won, failed, title
+void event(const std::string& what) {
+  if (what == "title") { Main::setState("title"); return; }
+  if (!S()) return;
+  if (what == "storm") S()->storm = 14;
+  if (what == "won" || what == "failed") S()->over = what;
+  if (what == "loose" && !S()->dinos.empty()) S()->dinos[0]->escaped = true;
+  if (what == "caught") for (auto& d : S()->dinos) d->escaped = false;
+}
 // the script builds once at the start; then the park runs on its own
 void autopilot(float) {
   static bool done = false;

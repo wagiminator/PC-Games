@@ -60,5 +60,3 @@ static void doSfx(const std::string& n, double t) {
   else if (n == "secret") notes(t, {72, 79, 84, 88, 91, 96, 100}, SINE, 0.06, 0.07f, 0.4);
   else if (n == "secretOff") notes(t, {84, 79, 72, 67}, SINE, 0.07, 0.07f, 0.3);
 }
-// the browser version has no jingles
-static void doJingle(const std::string&) {}
