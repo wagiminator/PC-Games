@@ -324,8 +324,8 @@ static Mach& machStep(const Obj& o) {
 static double grip(const Mach& a) { double u = std::fmod(a.ph * 0.72, 1); return a.run * (u < 0.3 ? 0 : u < 0.42 ? (u - 0.3) / 0.12 : u < 0.8 ? 1 : u < 0.86 ? (0.86 - u) / 0.06 : 0); }
 // sunglasses for the patients: x and y from the nose, size
 static const double* eyesOf(const std::string& spr) {
-  static const double E[16][3] = {{2.5, -5, 0.29}, {-2, -3, 0.27}, {2.7, -4, 0.27}, {-1.7, -2.5, 0.28}, {2.3, -3.8, 0.27}, {1.2, -2.8, 0.25}, {0.8, -2.3, 0.2}, {1, -2.3, 0.22}, {0, -2.2, 0.22}, {0.5, -3, 0.21},
-    {1.5, -2.3, 0.23}, {0.5, -3.1, 0.22}, {0.1, -2.8, 0.24}, {0.3, -2, 0.22}, {0.3, -1.8, 0.2}, {0.3, -2.4, 0.22}}, D[3] = {1, -3, 0.24};
+  static const double E[16][3] = {{2.5, -5, 0.29}, {-1.6, -2.4, 0.22}, {2.81, -4.16, 0.28}, {-1.7, -2.5, 0.28}, {2, -3.31, 0.23}, {1.2, -2.8, 0.25}, {0.84, -2.42, 0.21}, {1.04, -2.39, 0.23}, {0, -2.11, 0.21}, {0.52, -3.09, 0.22},
+    {1.56, -2.39, 0.24}, {0.5, -3.1, 0.22}, {0.11, -3.08, 0.26}, {0.3, -2, 0.22}, {0.33, -1.96, 0.22}, {0.32, -2.57, 0.24}}, D[3] = {1, -3, 0.24};
   int n = spr.compare(0, 3, "pat") == 0 ? std::atoi(spr.c_str() + 3) : -1;
   return n >= 0 && n < 16 ? E[n] : D;
 }
@@ -404,9 +404,9 @@ static const std::map<std::string, std::array<double, 3>> MS = {{"toaster", {-62
 static bool isNew(const Obj& o) { return MS.count(o.type) > 0; }
 // the Thaw-o-Matic: how deep the patient is in the slot, in game pixels
 static double toasting(const Mach& a) { double u = std::fmod(a.ph * 0.3, 1); return a.run * (u < 0.08 ? u / 0.08 : u < 0.66 ? 1 : u < 0.72 ? 1 - (u - 0.66) / 0.06 : 0); }
-static double toastDip(const Mach& a) {
+static double toastDip(const Mach& a, double tall = 68) {   // the smallest patients do not go down as far, so that their hair still shows
   double u = std::fmod(a.ph * 0.3, 1), hop = u >= 0.72 ? std::fabs(std::sin((u - 0.72) / 0.28 * U::PI * 2)) * (1 - (u - 0.72) / 0.28) * 15 : 0;
-  return toasting(a) * 50 - a.run * hop;
+  return toasting(a) * std::min(50.0, tall - 16) - a.run * hop;
 }
 static double wobX(const Obj& o, const Mach& a) { return o.type == "washer" ? std::sin(a.ph * 38) * 0.8 * a.run : 0; }
 static double wobY(const Obj& o, const Mach& a) { return o.type == "washer" ? -std::fabs(std::sin(a.ph * 21)) * 1.6 * a.run : 0; }
@@ -793,7 +793,7 @@ static void personDraw(Canvas& c, Person& p, double t, double z, bool sel) {
     if (f1 == "topsy" && (!sp || pose == "sit" || mt == "magnet")) topsy = mt == "magnet" ? left : 1;
   }
   // the Thaw-o-Matic: down into the slot, a while of toasting, and up again with a hop
-  if (mt == "toaster" && mach->run > 0) oy += toastDip(*mach) * z;
+  if (mt == "toaster" && mach->run > 0) { const float* fr = Gfx::rect(p.spr + "_fi"); oy += toastDip(*mach, fr ? fr[3] : 68) * z; }
   if (mt == "treadmill" && mach->run > 0) oy -= std::fabs(std::sin(mach->ph * 11.8)) * 2.4 * z;
   if (mt == "magnet" && mach->run > 0) ox += std::sin(t * 45) * 0.5 * z * mach->run;
   if (dd && dd->fx == "wobble") { sx = 1 + std::sin(t * 9 + p.id) * 0.06; ox = std::sin(t * 9 + p.id) * 1.5 * z; }

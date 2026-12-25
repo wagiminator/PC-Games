@@ -44,7 +44,7 @@ static const BLImage& level(const std::vector<BLImage>& mips, const BLMatrix2D& 
 bool load(const std::string& dir) {
   std::ifstream f(dir + "/gen/frames.txt");
   if (!f) return false;
-  constexpr int PAGES = 5;
+  constexpr int PAGES = 6;
   BLImage atlas[PAGES];
   for (int n = 0; n < PAGES; n++) {
     if (atlas[n].read_from_file((dir + "/img/atlas" + std::to_string(n) + ".png").c_str()) != BL_SUCCESS) return false;

@@ -370,7 +370,7 @@ The browser version draws everything into a canvas. The native version draws the
 
 The picture is drawn at the resolution of the screen or window, up to 2560×1440 (the browser version's limit). If drawing a frame takes most of the frame's time, the resolution goes down in steps.
 
-The sprites come from the five painted atlas pages of the browser version. Every frame is cut out once and halved step by step (a mipmap chain); a sprite is drawn from the level just above its size on the screen. People sit exactly on the painted seats and lie flat on couches, with the seat and hip points of the browser version. The eleven machines are drawn in layers (body, patient, front), so that the patient sits behind the glass, in the drum or in the foam, and gears, gloves, heart and skeleton can move while the machine works. Patients who have lost their colours, turned blue, rusty or striped are recoloured copies of their pictures, made when they are first needed.
+The sprites come from the six painted atlas pages of the browser version. Every frame is cut out once and halved step by step (a mipmap chain); a sprite is drawn from the level just above its size on the screen. People sit exactly on the painted seats and lie flat on couches, with the seat and hip points of the browser version. The eleven machines are drawn in layers (body, patient, front), so that the patient sits behind the glass, in the drum or in the foam, and gears, gloves, heart and skeleton can move while the machine works. Patients who have lost their colours, turned blue, rusty or striped are recoloured copies of their pictures, made when they are first needed.
 
 Measured on a small cloud machine with two cores and no graphics card, the CPU part of a frame takes:
 - about 2 ms at 1280×720 and 4 ms at 2560×1440 for a busy cottage hospital;
@@ -396,7 +396,7 @@ The loudspeaker announcements are the MP3 recordings of the browser version. As 
 
 ## Game Data
 The `data` folder holds:
-- the five painted sprite atlas pages, the floor textures and the title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame, hip, nose and seat tables of `js/sprites.js` to `gen/frames.txt`;
+- the six painted sprite atlas pages, the floor textures and the title picture (`img`), converted from WebP to PNG by `tools/export_assets.py`, which also writes the frame, hip, nose and seat tables of `js/sprites.js` to `gen/frames.txt`;
 - the loudspeaker announcements (`pa`, 14 MP3 files);
 - the two spoken lines (`voice`, with `index.txt`);
 - the fonts.
@@ -426,7 +426,7 @@ Fonts:
 | `src/render.h` `.cpp` | 1150 | isometric drawing: the cached floor, walls and doors, furniture, people and their ailments sorted back to front, floating texts, picking, the floor texture of the graphics card |
 | `src/game.h` | 74 | the run, interfaces of the modules |
 | `src/game.cpp` | 1195 | theme, saving, top bar, tool bar, first steps, goals, info window, hire, staff and hospital windows, casebook, faxes, choice of the hospital, sandbox, building rooms, input, play state, title menu |
-| `src/gfx.cpp` | 138 | painted sprites of five atlas pages with mipmaps, recoloured people, floor textures, title picture, seat tables |
+| `src/gfx.cpp` | 138 | painted sprites of six atlas pages with mipmaps, recoloured people, floor textures, title picture, seat tables |
 | `src/screens.cpp` | 359 | options, controls, highscores, name entry, menus and text helpers |
 | `src/test.cpp` | 169 | test scenes and the building script for the test mode |
 | `src/synth.h` `.cpp`, `songs.inc`, `sfx.inc` | 952 | the Web Audio synthesizer: parameters, oscillators, filters, voices, reverb, echo, compressor, songs and effects |
