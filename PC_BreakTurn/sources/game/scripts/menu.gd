@@ -20,12 +20,15 @@ func label(t: String, sz: int, col: Color, f: Font = Hud.F2) -> Label:
 func put(c: Control, x: float, y: float) -> Control: c.position = Vector2(x, y); root.add_child(c); return c
 func button(t: String, cb: Callable, sz := 27, big := false) -> Button:
 	var b := Button.new(); b.text = t; b.alignment = HORIZONTAL_ALIGNMENT_LEFT if not big else HORIZONTAL_ALIGNMENT_CENTER; b.add_theme_font_override("font", Hud.F1); b.add_theme_font_size_override("font_size", sz)
-	for q in [["font_color", Hud.CREAM], ["font_hover_color", Color.WHITE], ["font_focus_color", Color.WHITE], ["font_pressed_color", Hud.AMBER], ["font_hover_pressed_color", Hud.AMBER]]: b.add_theme_color_override(q[0], q[1])
+	for q in [["font_color", Hud.CREAM], ["font_hover_color", Hud.CREAM], ["font_focus_color", Color.WHITE], ["font_pressed_color", Hud.AMBER], ["font_hover_pressed_color", Hud.AMBER]]: b.add_theme_color_override(q[0], q[1])
 	var e := StyleBoxFlat.new(); e.bg_color = Color(0, 0, 0, 0.0 if not big else 0.0); e.content_margin_left = 16; e.content_margin_right = 16; e.content_margin_top = 4; e.content_margin_bottom = 4
 	if big: e.bg_color = Color(0.72, 0.24, 0.14, 0.92)
 	var h := e.duplicate() as StyleBoxFlat; h.bg_color = Color(0.95, 0.72, 0.32, 0.20) if not big else Color(0.88, 0.33, 0.18, 1.0); h.border_width_left = 4; h.border_color = Hud.AMBER
-	b.add_theme_stylebox_override("normal", e); b.add_theme_stylebox_override("hover", h); b.add_theme_stylebox_override("focus", h); b.add_theme_stylebox_override("pressed", h)
-	b.pressed.connect(func() -> void: G.sfx("tick", -4); cb.call()); b.mouse_entered.connect(func() -> void: b.grab_focus()); return b
+	b.add_theme_stylebox_override("normal", e); b.add_theme_stylebox_override("hover", e); b.add_theme_stylebox_override("focus", h); b.add_theme_stylebox_override("pressed", h)
+	# One marked entry only, the one with the focus. A moving mouse takes it along; a resting one leaves it to keys and stick.
+	b.focus_entered.connect(func() -> void: b.add_theme_color_override("font_hover_color", Color.WHITE)); b.focus_exited.connect(func() -> void: b.add_theme_color_override("font_hover_color", Hud.CREAM))
+	b.gui_input.connect(func(e2: InputEvent) -> void: if e2 is InputEventMouseMotion and e2.relative != Vector2.ZERO and not b.has_focus(): b.grab_focus())
+	b.pressed.connect(func() -> void: G.sfx("tick", -4); cb.call()); return b
 func column(x: float, y: float, w: float, gap := 4) -> VBoxContainer: var v := VBoxContainer.new(); v.custom_minimum_size.x = w; v.add_theme_constant_override("separation", gap); put(v, x, y); return v
 func shade(x0: float, x1: float, a: float) -> void:      # dark band for text on a picture
 	var g := TextureRect.new(); var gr := Gradient.new(); gr.set_color(0, Color(0.02, 0.05, 0.08, a)); gr.set_color(1, Color(0.02, 0.05, 0.08, 0)); var gt := GradientTexture2D.new(); gt.gradient = gr; g.texture = gt; g.anchor_left = x0; g.anchor_right = x1; g.anchor_bottom = 1; g.stretch_mode = TextureRect.STRETCH_SCALE; g.mouse_filter = Control.MOUSE_FILTER_IGNORE; root.add_child(g)
@@ -120,6 +123,14 @@ func end_page(b: Battle) -> void:
 	var g := GridContainer.new(); g.columns = 2; g.add_theme_constant_override("h_separation", 60); g.add_theme_constant_override("v_separation", 8); put(g, 64, 234); var s := b.stats; var tm := int(b.time)
 	for r in [[T("Eigene Abschüsse", "Your kills"), str(s.kills)], [T("Trefferquote", "Accuracy"), "%d %%" % (100 * s.hits / maxi(1, s.shots))], [T("Verlorene Begleiter", "Wingmen lost"), str(s.lost)], [T("Geflogene Maschinen", "Aircraft flown"), str(s.crafts)], [T("Dauer", "Duration"), "%d:%02d" % [tm / 60, tm % 60]], [T("Schwierigkeit", "Difficulty"), levels()[G.level]]]: g.add_child(label(r[0], 25, Color(Hud.CREAM, 0.8))); g.add_child(label(r[1], 25, Hud.AMBER, Hud.F1))
 	var v := column(48, 494, 440); var f := button(T("Noch einmal", "Again"), func() -> void: G.main.start()); v.add_child(f); v.add_child(button(T("Andere Auswahl", "Change the setup"), func() -> void: G.main.to_menu(true))); v.add_child(button(T("Hauptmenü", "Main menu"), func() -> void: G.main.to_menu(false))); f.grab_focus()
+
+func refresh() -> void:      # something was switched from outside: write the page anew, the marked entry stays
+	if root == null or not page in ["title", "settings"]: return
+	var l := root.find_children("*", "Button", true, false); var n := l.find(get_viewport().gui_get_focus_owner())
+	if page == "settings": _row = maxi(n, 0); settings(back)
+	else: title_page()
+	l = root.find_children("*", "Button", true, false)
+	if n >= 0 and n < l.size(): l[n].grab_focus.call_deferred()
 
 # ---------- moving through the rows with keys and stick
 func _input(e: InputEvent) -> void:

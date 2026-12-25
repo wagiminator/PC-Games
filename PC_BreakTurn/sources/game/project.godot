@@ -22,6 +22,9 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/energy_saving/keep_screen_on=false
 
+[gui]
+common/show_focus_state_on_pointer_event=2
+
 [importer_defaults]
 texture={
 "compress/high_quality": false,

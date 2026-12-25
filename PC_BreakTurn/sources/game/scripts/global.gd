@@ -111,7 +111,7 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and absf(e.axis_value) > 0.4): pad = true
 	elif e is InputEventKey or e is InputEventMouseButton: pad = false
 	if e.is_action_pressed("fps"): show_fps = not show_fps
-	if e.is_action_pressed("full"): fullscreen = not fullscreen; window(); save_cfg()
+	if e.is_action_pressed("full"): fullscreen = not fullscreen; window(); save_cfg(); if main: main.menu.refresh()
 
 func is_gl() -> bool: return RenderingServer.get_current_rendering_method() == "gl_compatibility"
 func switch_renderer() -> void: renderer = "vk" if is_gl() else "gl"; save_cfg(); relaunch(not is_gl())
