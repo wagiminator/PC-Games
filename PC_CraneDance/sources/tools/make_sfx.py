@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CRANE DANCE: the small synthesized effects (wing flaps, chimes, menu sounds) -> data/sfx/*.mp3.
+"""CRANE DANCE: the small synthesized effects (wing flaps, chimes, menu sounds) -> data/sfx/*.ogg.
 The crane calls themselves are recordings generated with ElevenLabs Music (see README)."""
 import numpy as np, scipy.signal as sg, soundfile as sf, subprocess, os, sys
 SR = 44100
@@ -41,7 +41,7 @@ def mix(*ys):
 def save(name, y, gain=0.85):
     y = np.asarray(y, dtype=np.float64); y = y / (np.abs(y).max() + 1e-9) * gain
     w = f"/tmp/{name}.wav"; sf.write(w, y.astype(np.float32), SR)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-b:a", "96k", f"{OUT}/{name}.mp3"], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-c:a", "libvorbis", "-q:a", "4", f"{OUT}/{name}.ogg"], check=True)
 os.makedirs(OUT, exist_ok=True)
 # wing flaps: two strokes (leap, wings)
 f = np.zeros(int(0.55 * SR)); a = swoosh(0.22, 300, 1400); f[:len(a)] += a; b = swoosh(0.24, 260, 1200, 0.8); f[int(0.24 * SR):int(0.24 * SR) + len(b)] += b

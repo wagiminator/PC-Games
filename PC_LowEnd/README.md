@@ -144,7 +144,7 @@ The fourteen paintings (the rehearsal room, the stage of Lock In, the practice r
 | `gamestate.cpp`, `kit.cpp` | 209 | the frame of every game: level picker, pause, result, fretboard cursor |
 | `common.cpp` | 255 | languages, note names, stars, stages, buttons, gamepad pointer |
 | `screens.cpp`, `gfx.cpp` | 250 | text helpers, menus, paintings, effects |
-| `audio.cpp/.h` | 341 | the playback device, songs and sounds with miniaudio, clocks |
+| `audio.cpp/.h` | 369 | the playback device, songs and sounds with miniaudio, clocks |
 | `canvas.cpp/.h` | 783 | the canvas layer over Blend2D |
 | `input.cpp/.h` | 261 | keyboard, mouse, gamepads |
 | `game.h`, `core.h`, `states.h`, `store.*`, `prof.h` | 380 | shared data, helpers, states, settings |
@@ -153,7 +153,7 @@ Tools: `make_sfx.py` (sound effects), `check_glyphs.py` (characters the fonts ca
 
 # Building
 ## Program
-You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio is included.
+You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio and stb_vorbis are included.
 
 **Linux** (Debian/Ubuntu; other distributions have packages with similar names):
 ```
@@ -228,4 +228,4 @@ Environment variables: `LE_AUDIO_WAV=file.wav` records the sound of a test run i
 This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.
 (http://creativecommons.org/licenses/by-sa/3.0/)
 
-The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), the fonts Nunito and Cormorant Garamond (SIL Open Font License 1.1) and DejaVu Sans (Bitstream Vera license). The paintings were made with Higgsfield, the songs with ElevenLabs Music.
+The libraries keep their own licenses: SDL3 and Blend2D (zlib), miniaudio (public domain / MIT No Attribution), stb_vorbis (public domain / MIT), the fonts Nunito and Cormorant Garamond (SIL Open Font License 1.1) and DejaVu Sans (Bitstream Vera license). The paintings were made with Higgsfield, the songs with ElevenLabs Music.

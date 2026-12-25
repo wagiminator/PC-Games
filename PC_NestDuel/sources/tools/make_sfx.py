@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NEST DUEL: all sound effects (synthesized) -> data/sfx/*.mp3.
+"""NEST DUEL: all sound effects (synthesized) -> data/sfx/*.ogg.
 The stork clatter, the rain and the chimes are made here too."""
 import numpy as np, scipy.signal as sg, soundfile as sf, subprocess, os, sys
 SR = 44100
@@ -41,7 +41,7 @@ def mix(*ys):
 def save(name, y, gain=0.85):
     y = np.asarray(y, dtype=np.float64); y = y / (np.abs(y).max() + 1e-9) * gain
     w = f"/tmp/{name}.wav"; sf.write(w, y.astype(np.float32), SR)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-b:a", "96k", f"{OUT}/{name}.mp3"], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-c:a", "libvorbis", "-q:a", "4", f"{OUT}/{name}.ogg"], check=True)
 os.makedirs(OUT, exist_ok=True)
 # menus (as in CRANE DANCE)
 save("move", pluck(880, 0.18), 0.35)

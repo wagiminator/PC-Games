@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GEOSCOPE: the sound effects (synthesized) -> data/sfx/*.mp3. make_sfx.py [OUT_DIR]
+"""GEOSCOPE: the sound effects (synthesized) -> data/sfx/*.ogg. make_sfx.py [OUT_DIR]
 Menus: soft marimba-like plucks. Lab: scratches, clinks, fizz. Volcano: rumbles, hiss, booms. Sea: sonar pings, winch, splash."""
 import numpy as np, scipy.signal as sg, soundfile as sf, subprocess, os, sys
 SR = 44100
@@ -51,7 +51,7 @@ def paper(d, lo=900, hi=9000, swell=True, rate=260, amp=1.0):
 def save(name, y, gain=0.85):
     y = np.asarray(y, dtype=np.float64); y = y / (np.abs(y).max() + 1e-9) * gain
     w = f"/tmp/geo_{name}.wav"; sf.write(w, y.astype(np.float32), SR)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-b:a", "96k", f"{OUT}/{name}.mp3"], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-ac", "1", "-c:a", "libvorbis", "-q:a", "4", f"{OUT}/{name}.ogg"], check=True)
 os.makedirs(OUT, exist_ok=True)
 PENTA = [293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]  # D major pentatonic
 def arp(notes, gap, d=1.6, amp=1.0, f=koto):

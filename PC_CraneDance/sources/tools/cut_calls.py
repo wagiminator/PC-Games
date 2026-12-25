@@ -14,4 +14,4 @@ for k, (n, a, b) in CUTS.items():
     y[:fi] *= np.linspace(0, 1, fi); y[-fo:] *= np.linspace(1, 0, fo)
     y = y / np.abs(y).max() * 0.89
     sf.write(f"/tmp/{k}.wav", y.astype(np.float32), sr)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"/tmp/{k}.wav", "-ac", "1", "-b:a", "112k", f"{out}/{k}.mp3"], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"/tmp/{k}.wav", "-ac", "1", "-c:a", "libvorbis", "-q:a", "4", f"{out}/{k}.ogg"], check=True)

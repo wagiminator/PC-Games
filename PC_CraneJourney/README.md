@@ -113,7 +113,7 @@ The eight songs were generated with ElevenLabs Music (through Higgsfield): a tit
 | `play.cpp` | 861 | the picture of the way, steering, take-off and landing, bars, leg card, pause, the arrival |
 | `screens.cpp` | 452 | title, setting off, options, how to fly, records, names; menus and text helpers |
 | `gfx.cpp` | 284 | paintings, panoramas, sprites (tinted, turned), the flying crane, effects |
-| `audio.cpp/.h` | 294 | songs, effects and looping wind and rain with miniaudio |
+| `audio.cpp/.h` | 322 | songs, effects and looping wind and rain with miniaudio |
 | `canvas.cpp/.h` | 767 | the canvas layer over Blend2D |
 | `input.cpp/.h` | 261 | keyboard, mouse, gamepads |
 | `game.h`, `core.h`, `states.h`, `store.*`, `prof.h` | 356 | shared data, helpers, states, settings |
@@ -122,7 +122,7 @@ Tools: `prepare_art.py` (pictures), `align_fly.py` (the flying crane), `prepare_
 
 # Building
 ## Program
-You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio is included.
+You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio and stb_vorbis are included.
 
 **Linux** (Debian/Ubuntu; other distributions have packages with similar names):
 ```
@@ -195,5 +195,6 @@ This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported
 
 - SDL3 and Blend2D: zlib license.
 - miniaudio: public domain / MIT No Attribution.
+- stb_vorbis: public domain / MIT license.
 - Fonts Cormorant Garamond and Nunito: SIL Open Font License 1.1 (`data/fonts/OFL-CormorantGaramond.txt`, `data/fonts/OFL-Nunito.txt`); symbols from DejaVu Sans (`data/fonts/LICENSE-DejaVu.txt`).
 - Pictures generated with Higgsfield (Nano Banana 3), music and the wind generated with ElevenLabs Music through Higgsfield.

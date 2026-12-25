@@ -1,4 +1,4 @@
-// MOOR MEADOW: sound with miniaudio – the songs (streamed MP3) and the effects.
+// MOOR MEADOW: sound with miniaudio – the songs (Ogg Vorbis) and the effects.
 #pragma once
 #include <string>
 
@@ -8,7 +8,7 @@ extern bool muted;
 bool init(const std::string& dataDir);
 void shutdown();
 
-// songs: data/music/<name>.mp3, streamed. fade: seconds of fade-in. loop: start again at the end.
+// songs: data/music/<name>.ogg. fade: seconds of fade-in. loop: start again at the end.
 void playSong(const std::string& name, float fade = 0.4f, bool loop = false, double from = 0);
 void stopMusic(float fade = 0.6f);
 void pauseSong(bool pause);
@@ -19,7 +19,7 @@ double songTime();
 bool songEnded();
 double songLength();
 
-// effects: data/sfx/<name>.mp3; vol 0..1 on top of the effect volume, pan -1 (left) .. 1 (right)
+// effects: data/sfx/<name>.ogg; vol 0..1 on top of the effect volume, pan -1 (left) .. 1 (right)
 void sfx(const std::string& name, float vol = 1, float pan = 0, float pitch = 1);
 // a long sound in the background (the flock over the title), faded in and out
 void ambience(const std::string& name, float vol);

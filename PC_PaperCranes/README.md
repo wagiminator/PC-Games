@@ -128,7 +128,7 @@ The six songs were generated with ElevenLabs Music (through Higgsfield): koto, s
 | `screens.cpp` | 554 | title with the garlands, choosing a game, options, how to play, records, names and wish; menus, pause, text helpers |
 | `gfx.cpp` | 476 | paintings, the papers and their patterns, folded sheets, paper cranes, garlands, effects |
 | `common.cpp` | 115 | the thousand cranes, the players' controls, rewards |
-| `audio.cpp/.h` | 294 | songs, effects and looping sounds with miniaudio |
+| `audio.cpp/.h` | 322 | songs, effects and looping sounds with miniaudio |
 | `canvas.cpp/.h` | 767 | the canvas layer over Blend2D |
 | `input.cpp/.h` | 261 | keyboard, mouse, gamepads |
 | `game.h`, `core.h`, `states.h`, `store.*`, `prof.h` | 333 | shared data, helpers, states, settings |
@@ -137,7 +137,7 @@ Tools: `gen_puzzles.cpp` (the puzzles, `data/puzzles.txt`), `make_sfx.py` (sound
 
 # Building
 ## Program
-You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio is included.
+You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio and stb_vorbis are included.
 
 **Linux** (Debian/Ubuntu; other distributions have packages with similar names):
 ```
@@ -214,5 +214,6 @@ This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported
 
 - SDL3 and Blend2D: zlib license.
 - miniaudio: public domain / MIT No Attribution.
+- stb_vorbis: public domain / MIT license.
 - Fonts Cormorant Garamond and Nunito: SIL Open Font License 1.1 (`data/fonts/OFL-CormorantGaramond.txt`, `data/fonts/OFL-Nunito.txt`); symbols from DejaVu Sans (`data/fonts/LICENSE-DejaVu.txt`).
 - Pictures generated with Higgsfield (Nano Banana 3), music generated with ElevenLabs Music through Higgsfield.

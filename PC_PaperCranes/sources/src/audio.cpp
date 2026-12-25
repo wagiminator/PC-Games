@@ -1,5 +1,7 @@
 // PAPER CRANES: sound with miniaudio.
-// Songs are MP3 files streamed from disk. Effects are decoded once and played from small pools, so that the same sound can overlap itself.
+// All sounds are Ogg Vorbis files. Songs and ambience are held in memory and decoded while they play. Effects are decoded once and played from small pools, so that the same sound can overlap itself.
+#define STB_VORBIS_HEADER_ONLY
+#include "stb_vorbis.c"   // miniaudio finds it and can then read Ogg Vorbis
 #define MINIAUDIO_IMPLEMENTATION
 #define MA_NO_GENERATION
 #include "miniaudio.h"
@@ -43,6 +45,32 @@ static std::string ambName[3];
 static float ambVol[3] = {0, 0, 0};
 static const std::string none;
 
+// the file and the decoder of every song and ambience that exists; an effect has no entry here
+struct Source { ma_decoder dec; void* data = nullptr; };
+static std::map<ma_sound*, std::unique_ptr<Source>> sources;
+static bool openMusic(const std::string& path, ma_sound* s) {
+  auto src = std::make_unique<Source>();
+  size_t size = 0;
+  src->data = SDL_LoadFile(path.c_str(), &size);
+  if (!src->data) return false;
+  ma_decoder_config dc = ma_decoder_config_init_default();
+  dc.encodingFormat = ma_encoding_format_vorbis;
+  if (ma_decoder_init_memory(src->data, size, &dc, &src->dec) != MA_SUCCESS) { SDL_free(src->data); return false; }
+  if (ma_sound_init_from_data_source(&engine, &src->dec, MA_SOUND_FLAG_NO_SPATIALIZATION | MA_SOUND_FLAG_NO_PITCH, nullptr, s) != MA_SUCCESS) {
+    ma_decoder_uninit(&src->dec); SDL_free(src->data); return false;
+  }
+  sources[s] = std::move(src);
+  return true;
+}
+static void freeSound(ma_sound* s) {
+  ma_sound_uninit(s);
+  auto it = sources.find(s);
+  if (it == sources.end()) return;
+  ma_decoder_uninit(&it->second->dec);
+  SDL_free(it->second->data);
+  sources.erase(it);
+}
+
 static double rawPos() {
   if (!cur.snd) return 0;
   ma_uint64 c = 0;
@@ -57,7 +85,7 @@ static void retire(std::unique_ptr<ma_sound>& s, float fade) {
     ma_sound_stop_with_fade_in_milliseconds(s.get(), (ma_uint64)(fade * 1000));
     fading.push_back(std::move(s));
   } else {
-    ma_sound_uninit(s.get());
+    freeSound(s.get());
     s.reset();
   }
 }
@@ -70,8 +98,8 @@ void playSong(const std::string& name, float fade, bool loop, double from) {
   cur.length = 1e9;
   if (!ok) return;
   auto s = std::make_unique<ma_sound>();
-  std::string path = dir + "/music/" + name + ".mp3";
-  if (ma_sound_init_from_file(&engine, path.c_str(), MA_SOUND_FLAG_STREAM | MA_SOUND_FLAG_NO_SPATIALIZATION | MA_SOUND_FLAG_NO_PITCH, nullptr, nullptr, s.get()) != MA_SUCCESS) {
+  std::string path = dir + "/music/" + name + ".ogg";
+  if (!openMusic(path, s.get())) {
     std::fprintf(stderr, "missing song %s\n", path.c_str());
     return;
   }
@@ -112,7 +140,7 @@ static ma_sound* voice(const std::string& name) {
   if (p.bad) return nullptr;
   if (p.v.empty()) {
     auto s = std::make_unique<ma_sound>();
-    std::string path = dir + "/sfx/" + name + ".mp3";
+    std::string path = dir + "/sfx/" + name + ".ogg";
     if (ma_sound_init_from_file(&engine, path.c_str(), MA_SOUND_FLAG_DECODE | MA_SOUND_FLAG_NO_SPATIALIZATION, nullptr, nullptr, s.get()) != MA_SUCCESS) {
       std::fprintf(stderr, "missing sound %s\n", path.c_str());
       p.bad = true;
@@ -157,8 +185,8 @@ void ambience(int slot, const std::string& name, float vol) {
   ambName[slot] = name;
   if (name.empty()) return;
   a = std::make_unique<ma_sound>();
-  std::string path = dir + "/sfx/" + name + ".mp3";
-  if (ma_sound_init_from_file(&engine, path.c_str(), MA_SOUND_FLAG_STREAM | MA_SOUND_FLAG_NO_SPATIALIZATION, nullptr, nullptr, a.get()) != MA_SUCCESS) { a.reset(); return; }
+  std::string path = dir + "/sfx/" + name + ".ogg";
+  if (!openMusic(path, a.get())) { a.reset(); return; }
   ma_sound_set_looping(a.get(), MA_TRUE);
   ma_sound_set_volume(a.get(), muted ? 0 : vol * sfxVol);
   ma_sound_set_fade_in_milliseconds(a.get(), 0, 1, 1500);
@@ -182,7 +210,7 @@ void tick(float dt) {
   clock += dt;
   // free what has faded out
   for (size_t i = 0; i < fading.size();) {
-    if (!ma_sound_is_playing(fading[i].get())) { ma_sound_uninit(fading[i].get()); fading.erase(fading.begin() + i); }
+    if (!ma_sound_is_playing(fading[i].get())) { freeSound(fading[i].get()); fading.erase(fading.begin() + i); }
     else i++;
   }
   if (cur.name.empty() || cur.paused) return;
@@ -244,10 +272,10 @@ void shutdown() {
   if (!ok) return;
   if (!wavPath.empty()) writeWav();
   ma_engine_stop(&engine);
-  if (cur.snd) ma_sound_uninit(cur.snd.get());
+  if (cur.snd) freeSound(cur.snd.get());
   cur = Song();
-  for (auto& a : ambs) if (a) { ma_sound_uninit(a.get()); a.reset(); }
-  for (auto& s : fading) ma_sound_uninit(s.get());
+  for (auto& a : ambs) if (a) { freeSound(a.get()); a.reset(); }
+  for (auto& s : fading) freeSound(s.get());
   fading.clear();
   for (auto& [k, p] : pools) for (auto& s : p.v) ma_sound_uninit(s.get());
   pools.clear();

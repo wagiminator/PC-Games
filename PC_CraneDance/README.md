@@ -125,7 +125,7 @@ Measured in the test mode on a two-core cloud machine: about 1.3 ms per frame an
 ## Music and Timing
 The six songs were generated with ElevenLabs Music (through Higgsfield), each with a fixed tempo between 72 and 96 BPM and a soft pulse. `tools/analyse_music.py` finds their beats with [librosa](https://librosa.org/) (beat tracking on the percussive part) and writes them to `data/music/<song>.txt` with the strength of each beat and off-beat and the phase of the bar. The game builds the steps from these beats when a dance begins (`chart.cpp`): phrases of four bars that repeat with small changes (A A′ B A …), rhythms by level, a step between the beats only where the music has one, never the same step three times in a row, and a fixed seed per stage, level and mode.
 
-The songs are streamed from MP3. Every frame the game reads the position of the decoder and follows it smoothly with the game clock; key and button presses carry the time stamp of their event, so the timing does not depend on the frame rate.
+The songs are Ogg Vorbis files, decoded while they play. Every frame the game reads the position of the decoder and follows it smoothly with the game clock; key and button presses carry the time stamp of their event, so the timing does not depend on the frame rate.
 
 ## Sounds
 The crane calls were also generated with ElevenLabs Music: field recordings of common cranes on a quiet wetland, from which `tools/cut_calls.py` cuts six single calls, a unison call, a long duet and a flock flying over. The call step plays them in turn, the second crane slightly lower. Wing beats, the rustle of a bow, the chimes (on a pentatonic scale) and the menu sounds are synthesized by `tools/make_sfx.py`.
@@ -138,7 +138,7 @@ The crane calls were also generated with ElevenLabs Music: field recordings of c
 | `screens.cpp` | 522 | title, choosing a dance, options, how to play, records, names; menus and text helpers |
 | `gfx.cpp` | 489 | sprites, paintings, mist and weather, effects, step symbols, the crane and its poses |
 | `chart.cpp` | 149 | beats of the songs, steps of the dances |
-| `audio.cpp/.h` | 292 | songs, effects and crane calls with miniaudio |
+| `audio.cpp/.h` | 320 | songs, effects and crane calls with miniaudio |
 | `canvas.cpp/.h` | 767 | the canvas layer over Blend2D |
 | `input.cpp/.h` | 291 | keyboard, mouse, gamepads, time-stamped dance steps |
 | `game.h`, `core.h`, `states.h`, `store.*`, `prof.h` | 323 | shared data, helpers, states, settings |
@@ -147,7 +147,7 @@ Tools: `make_sfx.py` (synthesized effects), `cut_calls.py` (crane calls), `analy
 
 # Building
 ## Program
-You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio is included.
+You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio and stb_vorbis are included.
 
 **Linux** (Debian/Ubuntu; other distributions have packages with similar names):
 ```
@@ -225,5 +225,6 @@ This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported
 
 - SDL3 and Blend2D: zlib license.
 - miniaudio: public domain / MIT No Attribution.
+- stb_vorbis: public domain / MIT license.
 - Fonts Cormorant Garamond and Nunito: SIL Open Font License 1.1 (`data/fonts/OFL-CormorantGaramond.txt`, `data/fonts/OFL-Nunito.txt`); symbols from DejaVu Sans (`data/fonts/LICENSE-DejaVu.txt`).
 - Pictures generated with Higgsfield (Nano Banana 3), music and crane calls generated with ElevenLabs Music through Higgsfield.

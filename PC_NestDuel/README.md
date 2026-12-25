@@ -123,7 +123,7 @@ The four songs were generated with ElevenLabs Music (through Higgsfield): a calm
 | `play.cpp` | 703 | the match (duel and quiet nest), the pause, the results and the records |
 | `screens.cpp` | 436 | title, choosing a game, options, how to play, records, names; menus and text helpers |
 | `gfx.cpp` | 263 | paintings, tiles, sprites, effects, the stork |
-| `audio.cpp/.h` | 283 | songs and effects with miniaudio |
+| `audio.cpp/.h` | 311 | songs and effects with miniaudio |
 | `canvas.cpp/.h` | 767 | the canvas layer over Blend2D |
 | `input.cpp/.h` | 261 | keyboard, mouse, gamepads |
 | `game.h`, `core.h`, `states.h`, `store.*`, `prof.h` | 355 | shared data, helpers, states, settings |
@@ -132,7 +132,7 @@ Tools: `prepare_art.py` (pictures), `prepare_music.py` (songs), `make_sfx.py` (s
 
 # Building
 ## Program
-You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio is included.
+You need [CMake](https://cmake.org/) 3.16 or newer, a C++17 compiler and git. SDL3 and Blend2D are used if CMake finds them; otherwise they are downloaded from GitHub and built along. miniaudio and stb_vorbis are included.
 
 **Linux** (Debian/Ubuntu; other distributions have packages with similar names):
 ```
@@ -209,5 +209,6 @@ This work is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported
 
 - SDL3 and Blend2D: zlib license.
 - miniaudio: public domain / MIT No Attribution.
+- stb_vorbis: public domain / MIT license.
 - Fonts Fredoka and Nunito: SIL Open Font License 1.1 (`data/fonts/OFL-Fredoka.txt`, `data/fonts/OFL-Nunito.txt`); symbols from DejaVu Sans (`data/fonts/LICENSE-DejaVu.txt`).
 - Pictures generated with Higgsfield (Nano Banana 3), music generated with ElevenLabs Music through Higgsfield.
