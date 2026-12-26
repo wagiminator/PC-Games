@@ -8,6 +8,11 @@
 #include <unordered_map>
 #include "core.h"
 
+// Blend2D sets itself up in a static initializer of its own. Visual Studio and macOS run that one after those of the
+// game, so that global pictures, fonts and canvases would be built from an empty library and crash on first use.
+// This makes every file that includes the header start the library first (it counts the calls).
+static struct BlendFirst { BlendFirst() { bl_runtime_init(); } } blendFirst;
+
 // A bitmap with its logical size; pix marks pixel art (the game switches smoothing off to draw it, as in the original)
 struct Img {
   BLImage img;
