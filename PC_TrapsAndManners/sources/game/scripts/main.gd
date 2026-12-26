@@ -164,7 +164,7 @@ func _step(dt: float) -> void:
 	if slowmo > 0: slowmo -= dt; g = dt * 0.45
 	if state == "play" and not demo:
 		for t in party.thieves:
-			if t.brain == null:
+			if t.brain == null and (G.players == 2 or t.pid == G.hero):      # in the rehearsal the rival has no head of his own and must not listen to the player's keys
 				G.read(slot(t.pid), t.ctl)
 				if party.state == "over":
 					t.ctl.clear()

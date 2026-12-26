@@ -16,7 +16,16 @@ var _last := Vector2.ZERO
 var _stuck := 0.0
 var done_n := 0
 var mash := 0.0
-func _init(th: Thief, level: int) -> void: t = th; lv = level; trap_t = [12.0, 6.0, 4.0][lv]
+# how much slower than a perfect thief: thought between two errands, stroll, seconds before going for the unveiled treasure, eagerness for treasure and thief in flight
+var pause := 0.0
+var pace := 1.0
+var gem_lag := 0.0
+var gem_wish := 1.0
+var chase := 1.0
+var trap_gap := 7.0
+var _mused := false
+func _init(th: Thief, level: int) -> void:
+	t = th; lv = level; pause = [4.2, 0.9, 0.0][lv]; pace = [0.70, 0.90, 1.0][lv]; gem_lag = [20.0, 5.0, 0.0][lv]; gem_wish = [0.22, 0.65, 1.0][lv]; chase = [0.15, 0.60, 1.0][lv]; trap_gap = [32.0, 14.0, 7.0][lv]; trap_t = [25.0, 9.0, 4.0][lv]
 func rnd() -> float: return t.party.rng.randf()
 func think(dt: float) -> void:
 	var c := t.ctl; c.clear(); var P: Party = t.party
@@ -36,7 +45,9 @@ func think(dt: float) -> void:
 	_manners(P, c, dt)
 	if c.social or c.item: return
 	if wait > 0: wait -= dt; return
-	if job == "" or job_t > 22.0 or _stale(P): _choose(P)
+	if job == "" or job_t > 22.0 or _stale(P):
+		if pause > 0 and not _mused: _mused = true; job = ""; wait = pause * (0.5 + rnd()); return      # stands there and wonders what to do next
+		_mused = false; _choose(P)
 	_go(P, c, dt)
 func _manners(P: Party, c: Thief.Ctl, dt: float) -> void:
 	var r := t.rival(); var near := r.room == t.room and r.p.distance_to(t.p) < 1.4 and not r.st in ["out", "up", "fall", "door"]
@@ -69,10 +80,10 @@ func _choose(P: Party) -> void:
 	job_t = 0; path = PackedVector2Array(); var h = P.house; var r := t.rival(); var left = P.left(); var v := t.worth()
 	if t.gem or (v > 0 and (not t.has_room() or v >= [420, 330, 300][lv] or left < 34.0 or (rnd() < 0.12 and v > 150))): _to("bank", _nearest(func(s: House.Spot) -> bool: return s.bank)); return
 	for d in P.drops:
-		if (d.gem or t.has_room()) and h.dist(t.room, d.room) <= (6 if d.gem else 1) and (d.gem or rnd() < [0.4, 0.8, 1.0][lv]):
+		if (d.gem or t.has_room()) and h.dist(t.room, d.room) <= (6 if d.gem else 1) and rnd() < (gem_wish if d.gem else [0.4, 0.8, 1.0][lv]):
 			job = "drop"; ref = d; room = d.room; goal = d.p; return
-	if P.gem_state == "shown" and rnd() < [0.45, 0.8, 1.0][lv]: job = "gem"; room = h.gala; goal = Vector2(0.0, 0.25); return
-	if r.gem and rnd() < [0.5, 0.85, 1.0][lv]: job = "steal"; room = r.room; goal = r.p; return
+	if P.gem_state == "shown" and P.time > P.length * 0.75 + gem_lag and rnd() < gem_wish: job = "gem"; room = h.gala; goal = Vector2(0.0, 0.25); return
+	if r.gem and rnd() < chase: job = "steal"; room = r.room; goal = r.p; return
 	if r.room == t.room and r.worth() >= 200 and P.crowd(t.room) == 0 and rnd() < [0.15, 0.4, 0.7][lv]: job = "steal"; room = r.room; goal = r.p; return
 	if trap_t <= 0 and _trap_job(P): return
 	var best: House.Spot = null; var bs := -1e9
@@ -133,7 +144,7 @@ func _go(P: Party, c: Thief.Ctl, dt: float) -> void:
 	var u := (path[pi_] if pi_ < path.size() else g) - t.p; var near := t.p.distance_to(g)
 	if d and near < 0.45: u = -d.inward()
 	elif not d and near < (0.40 if job != "steal" else 1.1): _arrive(P, c); return
-	c.mv = u.normalized() if u.length() > 0.03 else Vector2.ZERO
+	c.mv = u.normalized() * pace if u.length() > 0.03 else Vector2.ZERO
 	if t.confuse > 0 and lv > 0: c.mv = -c.mv if rnd() < [0.0, 0.7, 0.93][lv] else c.mv
 	c.sneak = _wary > 0; _wary -= dt
 	if near < 1.6 and _wary <= -4.0 and rnd() < [0.0, 0.35, 0.75][lv] * dt * 1.5: _wary = 1.3
@@ -160,7 +171,7 @@ func _arrive(P: Party, c: Thief.Ctl) -> void:
 			t.dir = atan2(s.p.x - t.p.x, s.p.y - t.p.y); c.use_p = true; c.use = true
 			if s.type == "vitrine" and lv > 0: c.sneak = true; t.sneaking = true
 		"bank", "gem": c.use_p = true; c.use = true
-		"trap": c.trap = true; trap_t = [22.0, 11.0, 7.0][lv] * (0.7 + rnd() * 0.6); job = ""
+		"trap": c.trap = true; trap_t = trap_gap * (0.7 + rnd() * 0.6); job = ""
 		"steal":
 			if t.soc_t <= 0 and (P.crowd(t.room) == 0 or P.house.dark > 0.5 or rnd() < 0.02):
 				c.social = true

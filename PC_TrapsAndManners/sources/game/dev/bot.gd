@@ -205,3 +205,17 @@ func t_outpic() -> void:
 		for i in 110: P.tick(0.0333); M._frame(0.0333)
 		if q[2] == "a": await save("%s_back.png" % arg("o"))
 		for i in 60: P.tick(0.0333); M._frame(0.0333)
+
+# ---------- many evenings: how often does a player win?  --test=odds --n=20 --level=0 --me=1 --pause=1.5 --pace=0.85 --gemlag=6   --old: the rival of version 1.0.0
+func t_odds() -> void:
+	seed(int(arg("seed", "1"))); var won := 0; var tie := 0; var sc := [0, 0]; var gems := [0, 0]; var n := int(arg("n", "20")); var hits := [0, 0]; var out := [0, 0]; var lv := int(arg("level", "1"))
+	for e in n:
+		G.args.place = str(e % 4); await setup_game(); M.set_process(false); var P: Party = M.party; var T: Array = [P.thieves[G.hero], P.thieves[1 - G.hero]]; var a: Brain = T[0].brain; var b: Brain = T[1].brain; var tm := 0.0
+		_was(a, a.lv); a.pause = float(arg("pause", "0")); a.pace = float(arg("pace", "1")); a.gem_lag = float(arg("gemlag", "0"))
+		if G.args.has("old"): _was(b, lv)
+		while P.state == "play" and tm < 700: P.tick(1.0 / 30); tm += 1.0 / 30
+		won += 1 if T[0].score > T[1].score else 0; tie += 1 if T[0].score == T[1].score else 0
+		for i in 2: sc[i] += T[i].score; hits[i] += T[i].stats.hits; out[i] += T[i].stats.out
+		if P.gem_state == "safe": gems[0 if P.gem_by == T[0].pid else 1] += 1
+	print("RESULT%s level %d, me %s pause %s: won %d of %d (tie %d)  £%d : £%d  treasure %d:%d  hits %.1f:%.1f  out %.1f:%.1f" % [" OLD" if G.args.has("old") else "", lv, arg("me", "1"), arg("pause", "0"), won, n, tie, sc[0] / n, sc[1] / n, gems[0], gems[1], hits[0] / float(n), hits[1] / float(n), out[0] / float(n), out[1] / float(n)])
+func _was(b: Brain, lv: int) -> void: b.pause = 0; b.pace = 1; b.gem_lag = 0; b.gem_wish = [0.45, 0.8, 1.0][lv]; b.chase = [0.5, 0.85, 1.0][lv]; b.trap_gap = [22.0, 11.0, 7.0][lv]; b.trap_t = [12.0, 6.0, 4.0][lv]
