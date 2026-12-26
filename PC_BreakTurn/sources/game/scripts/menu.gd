@@ -73,7 +73,10 @@ func setup() -> void:
 	# ---- the chosen aircraft
 	var r := Control.new(); r.anchor_left = 1; r.anchor_right = 1; r.offset_left = -600; r.mouse_filter = Control.MOUSE_FILTER_IGNORE; root.add_child(r); var nm := label(d.name, 33, Hud.CREAM, Hud.F1); nm.position = Vector2(0, 28); nm.size = Vector2(556, 40); nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; r.add_child(nm)
 	var t := label(d.de if G.de else d.en, 20, Color(Hud.CREAM, 0.92)); t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; t.position = Vector2(56, 74); t.size = Vector2(500, 84); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; r.add_child(t)
-	var B := Bars.new(); B.list = Data.bars(d); B.extra = (T("Bewaffnung: %d Raketen", "Weapons: %d rockets") % d.rk if d.rk > 0 else "") + ((T(", Heckschütze", ", rear gunner")) if Data.meta(d.id).has("rear") else ""); B.position = Vector2(150, 548); B.size = Vector2(410, 160); r.add_child(B)
+	var B := Bars.new(); B.list = Data.bars(d); var arms := PackedStringArray()
+	if d.rk > 0: arms.append(T("%d Raketen", "%d rockets") % d.rk)
+	if Data.meta(d.id).has("rear"): arms.append(T("Heckschütze", "rear gunner"))
+	B.extra = T("Bewaffnung: ", "Weapons: ") + ", ".join(arms) if arms.size() > 0 else ""; B.position = Vector2(150, 548); B.size = Vector2(410, 160); r.add_child(B)
 
 func pause_page() -> void:
 	_new("pause", 0.62); put(label(T("Pause", "Paused"), 56, Hud.CREAM, FT), 62, 92); var v := column(48, 190, 440); var f := button(T("Weiter", "Resume"), func() -> void: G.main.unpause()); v.add_child(f); back = func() -> void: G.main.unpause()
