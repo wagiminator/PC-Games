@@ -156,7 +156,7 @@ int hsAdd(const std::string& name, long long score, int stage) {
   auto l = hsList();
   char date[16];
   std::time_t now = std::time(nullptr);
-  std::strftime(date, sizeof date, "%Y-%m-%d", std::gmtime(&now));
+  std::strftime(date, sizeof date, "%Y-%m-%d", std::localtime(&now));
   HSE e{name, score, stage, date};
   // as the browser's stable sort: the new entry goes behind equal scores
   int at = 0;

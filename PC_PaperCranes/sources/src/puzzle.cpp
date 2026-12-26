@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <fstream>
 #include <sstream>
+#include "paths.h"
 #include "audio.h"
 #include "game.h"
 #include "input.h"
@@ -21,7 +22,7 @@ static std::vector<PuzzleDef> puzzles;
 static const char* GROUP[4] = {"Plum", "Bamboo", "Pine", "Crane"};
 static void loadPuzzles() {
   puzzles.clear();
-  std::ifstream f(dataDir + "/puzzles.txt");
+  std::ifstream f(osPath(dataDir + "/puzzles.txt"));
   std::string line;
   while (std::getline(f, line)) {
     if (line.empty() || line[0] == '#') continue;

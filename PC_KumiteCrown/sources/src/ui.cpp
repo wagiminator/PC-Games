@@ -553,10 +553,10 @@ struct Help : State {
       const std::vector<std::vector<std::string>> rows = {
         {"", "PLAYER 1", "PLAYER 2", "GAMEPAD"},
         {"MOVE", "WASD / ARROWS", "ARROWS", "STICK / D-PAD"},
-        {"LIGHT PUNCH", "U  (Z)", "NUM 4  (,)", "X"},
-        {"HEAVY PUNCH", "I  (X)", "NUM 5  (.)", "Y"},
-        {"LIGHT KICK", "J  (C)", "NUM 1  (M)", "A"},
-        {"HEAVY KICK", "K  (V)", "NUM 2  (N)", "B"},
+        {"LIGHT PUNCH", "U  (" + I::label('Z') + ")", "NUM 4  (,)", "X"},
+        {"HEAVY PUNCH", "I  (" + I::label('X') + ")", "NUM 5  (.)", "Y"},
+        {"LIGHT KICK", "J  (" + I::label('C') + ")", "NUM 1  (M)", "A"},
+        {"HEAVY KICK", "K  (" + I::label('V') + ")", "NUM 2  (N)", "B"},
         {"SPECIAL 1", "O", "NUM 6  (/)", "LB / LT"},
         {"SPECIAL 2", "L", "NUM 3  (B)", "RB / RT"},
         {"PAUSE", "ESC / ENTER", "", "START"},
@@ -568,10 +568,10 @@ struct Help : State {
         Draw::text(ctx, rows[i][0], cols[0], y, 10, "#7fd8ff", Align::Left);
         for (int k = 1; k < 4; k++) Draw::text(ctx, rows[i][k], cols[k], y, 10, i ? "#fff" : "#ffd23f", Align::Left);
       }
-      const std::pair<const char*, const char*> notes[] = {
+      const std::pair<std::string, const char*> notes[] = {
         {"HOLD BACK TO BLOCK. CROUCH TO BLOCK LOW ATTACKS,", "#e8e0f0"},
         {"STAND TO BLOCK JUMP ATTACKS.", "#e8e0f0"},
-        {"ONE PLAYER: ARROWS AND Z X C V ALSO WORK.", "#e8e0f0"},
+        {std::string("ONE PLAYER: ARROWS AND ") + I::label('Z') + " " + I::label('X') + " " + I::label('C') + " " + I::label('V') + " ALSO WORK.", "#e8e0f0"},
         {"TWO PLAYERS: ONE KEYBOARD OR TWO GAMEPADS.", "#b8acd0"},
         {"F FULLSCREEN   M SOUND", "#b8acd0"},
       };

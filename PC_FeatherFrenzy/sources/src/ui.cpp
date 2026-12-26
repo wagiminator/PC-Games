@@ -47,7 +47,7 @@ static int add(const Str& id, const Str& name, int score) {
   auto l = list(id);
   char date[16];
   time_t now = time(nullptr);
-  std::strftime(date, sizeof date, "%Y-%m-%d", std::gmtime(&now));
+  std::strftime(date, sizeof date, "%Y-%m-%d", std::localtime(&now));
   // the new entry goes behind entries with the same score (a stable sort of the list with it appended)
   size_t pos = l.size();
   for (size_t k = 0; k < l.size(); k++) if (score > l[k].score) { pos = k; break; }

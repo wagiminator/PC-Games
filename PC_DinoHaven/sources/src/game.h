@@ -65,6 +65,7 @@ void logo(Canvas& ctx, float t, float y);
 std::string stageLabel();
 void onCheat(bool on);
 void titleEnter();  // the title screen opens (the game session is over)
+void windowClosed();  // the program ends: keep a running game
 void pausePlay();   // the window lost the focus
 bool paused();      // the pause menu, or options or help opened from it (the screen saver may run)
 // the pointer: as hardware cursor for the mouse, larger than the system's

@@ -31,6 +31,7 @@ void setCursor(bool visible);
 void applyCursor();  // once per frame: the system pointer shows when the state wants it and the mouse was used last
 // performance.now() / 1000
 double clock();
+extern double drawTime;  // seconds of game time since the picture before, for what moves while it is drawn
 // run fn after the given seconds (the browser version's setTimeout)
 void later(float seconds, std::function<void()> fn);
 void runTimers(float dt);

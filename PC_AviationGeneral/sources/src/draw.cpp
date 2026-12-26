@@ -347,6 +347,7 @@ bool gpuInit(SDL_Renderer* r) {
   gpu = true;
   return true;
 }
+void gpuReset() { gMapVersion = -1; }
 static SDL_Texture* texOf(const BLImage& img) {
   SDL_Texture* t = SDL_CreateTexture(gpuR, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STATIC, img.width(), img.height());
   if (!t) return nullptr;

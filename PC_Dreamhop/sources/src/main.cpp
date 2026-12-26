@@ -413,6 +413,8 @@ int main(int argc, char** argv) {
       // pause when the window loses the focus
       if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST || e.type == SDL_EVENT_WINDOW_MINIMIZED) UI::pausePlay();
       if (e.type == SDL_EVENT_RENDER_DEVICE_RESET || e.type == SDL_EVENT_RENDER_TARGETS_RESET) G::lostGraphics();
+      // the graphics card was reset: its memory is gone, so make the texture again
+      if (e.type == SDL_EVENT_RENDER_DEVICE_RESET) { frameW = frameH = 0; setRenderScale(scale_); }
       I::event(e, toLogical);
     }
     Uint64 now = SDL_GetPerformanceCounter();

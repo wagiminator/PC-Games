@@ -4,6 +4,7 @@
 // browser's speech output: one line at a time, a new line interrupts the old one, volume = effect volume + 0.2.
 #define MINIAUDIO_IMPLEMENTATION
 #define MA_NO_GENERATION
+#include "paths.h"
 #include "miniaudio.h"
 #include "audio.h"
 #include <SDL3/SDL.h>
@@ -16,6 +17,7 @@
 #include "core.h"
 #include "store.h"
 #include "synth.h"
+#include "audiofiles.h"
 
 namespace A {
 float musicVol = 0.7f, sfxVol = 0.8f;
@@ -43,7 +45,7 @@ static std::map<std::string, std::unique_ptr<ma_sound>> clips;
 static ma_sound* speaking = nullptr;
 static ma_sound* pending = nullptr;  // a line that waits for the one being spoken (interrupt: false queues in the browser)
 static void loadLines() {
-  std::ifstream f(dir + "/voice/index.txt");
+  std::ifstream f(osPath(dir + "/voice/index.txt"));
   std::string s;
   while (std::getline(f, s)) {
     if (!s.empty() && s.back() == '\r') s.pop_back();
@@ -156,6 +158,7 @@ bool init(const std::string& dataDir) {
   sfxVol = (float)Store::getNum("sfxVol", 0.8);
   voiceOn = Store::getBool("voice", true);
   ma_resource_manager_config rc = ma_resource_manager_config_init();
+  rc.pVFS = audioFiles();
   rc.decodedFormat = ma_format_s16;
   rc.decodedChannels = 0;
   rc.decodedSampleRate = 0;

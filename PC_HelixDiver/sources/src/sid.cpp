@@ -1,6 +1,7 @@
 // HELIX DIVER (native): port of js/sid.js. The voices, envelopes, wave tables, filter and saturation follow the
 // original sample by sample; the only difference is that the tune is generated while it plays (a few hundred
 // microseconds of CPU per second of music) and loops by running on from the loop row instead of jumping in a buffer.
+#include "paths.h"
 #include "sid.h"
 #include <algorithm>
 #include <cmath>
@@ -39,7 +40,7 @@ static Ev parseEv(const std::string& tok) {
   return e;
 }
 bool Bank::load(const std::string& file) {
-  std::ifstream f(file);
+  std::ifstream f(osPath(file));
   if (!f) return false;
   std::string line;
   Tune* t = nullptr;

@@ -62,6 +62,7 @@ void drawMap(Canvas& c, double x0, double y0, double x1, double y1, double px);
 // the graphics card draws the map under the CPU picture: gpu is set when a hardware renderer is there
 extern bool gpu;
 bool gpuInit(SDL_Renderer* r);
+void gpuReset();  // after a reset of the graphics card: make the textures again
 void gpuRequest(double mx, double my, double mw, double mh, double camx, double camy, double z);
 void gpuDraw(SDL_Renderer* r, const SDL_FRect& dst);
 bool gpuActive();

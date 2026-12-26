@@ -6,6 +6,7 @@
 #include <fstream>
 #include <map>
 #include <sstream>
+#include "paths.h"
 #include "game.h"
 
 namespace CD {
@@ -16,7 +17,7 @@ const Beats& beatsOf(const std::string& song) {
   auto it = cache.find(song);
   if (it != cache.end()) return it->second;
   Beats b;
-  std::ifstream f(dataDir + "/music/" + song + ".txt");
+  std::ifstream f(osPath(dataDir + "/music/" + song + ".txt"));
   std::string line;
   if (std::getline(f, line)) {
     std::istringstream in(line);

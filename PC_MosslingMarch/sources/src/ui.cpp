@@ -345,15 +345,18 @@ struct Options : State {
   void input(float) override {
     if (I::hit("back")) { A::sfx("menuBack"); leave(); return; }
     auto& m = I::mouse;
+    bool onSlider = false;
     for (auto& b : btns) {
       if (!b.custom) continue;
       bool hov = inR(m, b);
       float val = b.id == "music" ? A::musicVol : A::sfxVol;
       auto set = [&](float v) {
         v = U::clamp(std::round(v * 20) / 20, 0, 1);
+        if (std::fabs(v - val) < 0.01f) return;  // nothing new: neither sound nor saving
+        val = v;
         if (b.id == "music") A::setMusicVol(v); else { A::setSfxVol(v); A::sfx("pop"); }
       };
-      if (hov && (I::hit("left") || I::hit("right"))) set(val + (I::hit("right") ? 0.05f : -0.05f));
+      if (hov && (I::hit("left") || I::hit("right"))) { set(val + (I::hit("right") ? 0.05f : -0.05f)); onSlider = true; }
       if (m.clicked && hov) drag = b.id;
       if (drag == b.id && m.down) set((m.x - b.x) / b.w);
     }
@@ -361,7 +364,7 @@ struct Options : State {
     Btns plain;
     for (auto& b : btns) if (!b.custom) plain.push_back(b);
     UI::runButtons(plain);
-    if (::Main::state == "options") navigate(btns);
+    if (::Main::state == "options" && !onSlider) navigate(btns);  // (not when left or right has just moved a slider)
   }
   void update(float dt) override { UI::demoUpdate(dt); }
   void draw(Canvas& c) override {

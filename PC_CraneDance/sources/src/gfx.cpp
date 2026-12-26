@@ -6,6 +6,7 @@
 #include <fstream>
 #include <map>
 #include <sstream>
+#include "paths.h"
 #include "game.h"
 #include "prof.h"
 
@@ -31,7 +32,7 @@ static float sprH = 764;  // height of the standing crane in the picture files
 
 void init(const std::string& dir) {
   dataDir = dir;
-  std::ifstream f(dir + "/spr/index.txt");
+  std::ifstream f(osPath(dir + "/spr/index.txt"));
   std::string line;
   while (std::getline(f, line)) {
     std::istringstream in(line);

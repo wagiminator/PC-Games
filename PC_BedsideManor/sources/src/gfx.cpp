@@ -7,6 +7,7 @@
 #include <sstream>
 #include <array>
 #include <unordered_map>
+#include "paths.h"
 #include "game.h"
 
 namespace BM {
@@ -42,7 +43,7 @@ static const BLImage& level(const std::vector<BLImage>& mips, const BLMatrix2D& 
 }
 
 bool load(const std::string& dir) {
-  std::ifstream f(dir + "/gen/frames.txt");
+  std::ifstream f(osPath(dir + "/gen/frames.txt"));
   if (!f) return false;
   constexpr int PAGES = 6;
   BLImage atlas[PAGES];

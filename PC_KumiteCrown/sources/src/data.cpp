@@ -4,6 +4,7 @@
 #include <fstream>
 #include <list>
 #include <sstream>
+#include "paths.h"
 #include "game.h"
 #include "store.h"
 
@@ -155,7 +156,7 @@ void keepOnly(const std::vector<std::string>& names) {
 
 bool init(const std::string& dataDir) {
   dir = dataDir;
-  std::ifstream f(dir + "/gen/data.txt");
+  std::ifstream f(osPath(dir + "/gen/data.txt"));
   if (!f) { std::fprintf(stderr, "missing %s/gen/data.txt\n", dir.c_str()); return false; }
   std::string line;
   while (std::getline(f, line)) {

@@ -1,3 +1,4 @@
+#include "paths.h"
 #include "gfx.h"
 #include <cstdio>
 #include <fstream>
@@ -128,7 +129,7 @@ bool init(const std::string& dir) {
   }
   for (auto& [k, v] : deco) v.erase(std::remove_if(v.begin(), v.end(), [](const Img& i) { return !i.ok(); }), v.end());
   // sprites drawn by code in the original, exported at texture resolution, and the smoke and vignettes
-  std::ifstream idx(dir + "/gen/index.txt");
+  std::ifstream idx(osPath(dir + "/gen/index.txt"));
   std::string kind, name;
   float w, h;
   while (idx >> kind >> name >> w >> h) {

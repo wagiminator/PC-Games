@@ -10,6 +10,7 @@
 #include "core.h"
 #include "sid.h"
 #include "store.h"
+#include "audiofiles.h"
 #include <SDL3/SDL.h>
 #include <cmath>
 #include <cstdio>
@@ -256,6 +257,7 @@ bool init(const std::string& dataDir) {
   if (!bank.load(dir + "/music/tunes.txt")) std::fprintf(stderr, "no soundtrack in %s/music\n", dir.c_str());
   // effects and voices stay decoded in their own format (16 bit, mostly mono): a quarter of the memory or less
   ma_resource_manager_config rc = ma_resource_manager_config_init();
+  rc.pVFS = audioFiles();
   rc.decodedFormat = ma_format_s16;
   rc.decodedChannels = 0;
   rc.decodedSampleRate = 0;

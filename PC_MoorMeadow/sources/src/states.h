@@ -29,6 +29,7 @@ void quit();
 void setCursor(bool visible);
 // performance.now() / 1000
 double clock();
+extern double drawTime;  // seconds of game time since the picture before, for what moves while it is drawn
 // run fn after the given seconds (the browser version's setTimeout)
 void later(float seconds, std::function<void()> fn);
 void runTimers(float dt);

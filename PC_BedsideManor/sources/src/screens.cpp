@@ -118,7 +118,7 @@ static int hsAdd(const std::string& name, long long score, const std::string& st
   auto l = hsList();
   char d[16] = "";
   std::time_t now = std::time(nullptr);
-  std::strftime(d, sizeof d, "%Y-%m-%d", std::gmtime(&now));
+  std::strftime(d, sizeof d, "%Y-%m-%d", std::localtime(&now));
   l.push_back({name, score, stage, d});
   int pos = (int)l.size() - 1;
   // stable sort by score as Array.sort, keeping track of the new entry

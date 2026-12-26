@@ -250,6 +250,13 @@ struct Play : ::State {
   }
 
   /* ---------------- per frame ---------------- */
+  // has the map been moved or zoomed since the last call?
+  double seen[3] = {0, 0, 0};
+  bool viewMoved() override {
+    bool m = cam.x != seen[0] || cam.y != seen[1] || cam.z != seen[2];
+    seen[0] = cam.x; seen[1] = cam.y; seen[2] = cam.z;
+    return m;
+  }
   void input(float dt) override {
     auto& m = I::mouse;
     if (menu) { menuInput(); return; }

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "audio.h"
 #include "input.h"
+#include "states.h"
 
 namespace A = Audio;
 namespace I = Input;
@@ -826,7 +827,7 @@ static void drawPlayer(Canvas& ctx) {
   Gfx::glowAt(ctx, Rgb(160, 220, 255), p.x + 30, p.y, 70, 0.08f);
   ctx.comp(Comp::SourceOver);
   Gfx::draw(ctx, "ship", p.x, p.y, p.tilt, 1, p.hitFl > 0, alpha);
-  if (U::chance(0.4f)) Fx::bubbles(ex - 4, p.y, 1, 3);
+  if (U::chance((float)(24 * Main::drawTime))) Fx::bubbles(ex - 4, p.y, 1, 3);
   if (run.shield && (p.shield > 0 || p.shieldFl > 0)) {
     float a = 0.12f + p.shieldFl * 1.6f;
     ctx.comp(Comp::Lighter);

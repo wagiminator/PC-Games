@@ -7,6 +7,12 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
+# Visual Studio: link the C++ runtime into the program, so that it needs no "Visual C++ Redistributable"
+if(MSVC)
+  set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 # Dependencies: SDL3 (window, input, gamepads), Blend2D (2D vector graphics), miniaudio (sound, header only),
 # stb_vorbis (samples of the orchestra, one file, included).
 # Installed copies are used if CMake finds them; otherwise they are fetched from GitHub and built statically.

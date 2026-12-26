@@ -73,6 +73,7 @@ void applyCursor() {
   cursorShown = show;
   if (show) SDL_ShowCursor(); else SDL_HideCursor();
 }
+double drawTime = 0;
 double clock() { return SDL_GetTicksNS() / 1e9 - clockStart; }
 struct Timer { float t; std::function<void()> fn; };
 static std::vector<Timer> timers;
@@ -188,6 +189,7 @@ static void renderFrame() {
     canvas.restore();
   }
   canvas.end();
+  Main::drawTime = 0;
 }
 static void present() {
   BLImageData d;
@@ -222,12 +224,14 @@ static void frameInput(float dt) {
   globalKeys();
   if (cur) cur->input(dt);
 }
-static void steps(double dt) {
+// (true when at least one step ran: only then is there something new to draw)
+static bool steps(double dt) {
   acc += dt;
   int n = 0;
-  while (acc >= STEP && n < 6) { if (cur) cur->update((float)STEP); Main::runTimers((float)STEP); acc -= STEP; n++; }
+  while (acc >= STEP && n < 6) { if (cur) cur->update((float)STEP); Main::runTimers((float)STEP); Main::drawTime += STEP; acc -= STEP; n++; }
   if (n == 6) acc = 0;
   Main::setCursor(I::lastDevice == "mouse");
+  return n > 0;
 }
 
 static std::string basePath() { const char* b = SDL_GetBasePath(); return b ? b : "./"; }
@@ -417,7 +421,7 @@ int main(int argc, char** argv) {
     float hz = dm && dm->refresh_rate > 20 ? dm->refresh_rate : 60;
     float cap = (float)Store::getNum("maxFps", 0);
     if (cap >= 30 && cap < hz) { hz = cap; limiter = true; }
-    return 1.0 / std::min(hz, 240.f);
+    return 1.0 / std::min(hz, 60.f);  // the game moves in steps of 1/60 s, more pictures would only repeat
   };
   bool screenAwake = false;
   SDL_EnableScreenSaver();
@@ -433,6 +437,8 @@ int main(int argc, char** argv) {
       if ((e.type == SDL_EVENT_WINDOW_FOCUS_LOST || e.type == SDL_EVENT_WINDOW_MINIMIZED) && Main::state == "play") {
         GS::UI::pausePlay();
       }
+      // the graphics card was reset: its memory is gone, so make the texture again
+      if (e.type == SDL_EVENT_RENDER_DEVICE_RESET) { frameW = frameH = 0; setRenderScale(renderScale); }
       I::event(e, toLogical);
     }
     Uint64 now = SDL_GetPerformanceCounter();
@@ -441,13 +447,14 @@ int main(int argc, char** argv) {
     if (dt > 0.25) dt = 0.25;
     if (dt < 0) dt = 0;
     frameInput((float)dt);
-    steps(dt);
+    bool fresh = steps(dt);
     Main::applyCursor();
     // keep the screen awake everywhere except in the pause, if the option is on (gamepad input does not reset the screen saver)
     bool awake = Main::keepAwake && !GS::UI::paused();
     if (awake != screenAwake) { screenAwake = awake; if (awake) SDL_DisableScreenSaver(); else SDL_EnableScreenSaver(); }
     bool minimized = SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED;
-    if (!minimized) {
+    bool draw = !minimized && fresh;
+    if (draw) {
       Uint64 r0 = SDL_GetPerformanceCounter();
       renderFrame();
       renderAcc += (SDL_GetPerformanceCounter() - r0) / freq;
@@ -455,13 +462,14 @@ int main(int argc, char** argv) {
       present();
     }
     I::endFrame();
-    loopAcc += dt; loopN++;
+    loopAcc += dt;
+    if (draw || minimized) loopN++;
     if (loopN == 120) {
       framePeriod = period();
       if (loopAcc / loopN < framePeriod * 0.85) limiter = true;
       // automatic resolution: when drawing takes most of the frame, go down a quarter step (not below 1280x720)
       double avgRender = renderN ? renderAcc / renderN : 0;
-      if (Store::getNum("renderScale", 0) < 1 && avgRender > framePeriod * 0.7 && renderScale > 1.01) {
+      if (Store::getNum("renderScale", 0) < 1 && avgRender > std::max(framePeriod, STEP) * 0.7 && renderScale > 1.01) {
         autoCap = std::max(1.0, std::ceil(renderScale * 4 - 1.01) / 4);
         if (SDL_getenv("GS_FPS")) SDL_Log("drawing takes %.1f ms: resolution down to %.2f", avgRender * 1000, autoCap);
       }
@@ -470,7 +478,11 @@ int main(int argc, char** argv) {
       if (SDL_getenv("GS_FPS")) SDL_Log("fps %.1f limiter %d renderer %s", loopN / loopAcc, (int)limiter, SDL_GetRendererName(renderer));
       loopAcc = 0; loopN = 0;
     }
-    if (limiter || minimized) {
+    if (!draw && !minimized) {
+      // nothing new to show: wait for the next step
+      double wait = STEP - acc;
+      if (wait > 0) SDL_DelayNS((Uint64)(wait * 1e9));
+    } else if (limiter || minimized) {
       double target = minimized ? 0.05 : framePeriod;
       double spent = (SDL_GetPerformanceCounter() - frameStart) / freq;
       if (target - spent > 0.0005) SDL_DelayPrecise((Uint64)((target - spent) * 1e9));

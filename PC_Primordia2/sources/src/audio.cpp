@@ -8,6 +8,7 @@
 #include "audio.h"
 #include "store.h"
 #include "core.h"
+#include "audiofiles.h"
 #include <SDL3/SDL.h>
 #include <cmath>
 #include <cstdio>
@@ -249,6 +250,7 @@ bool init(const std::string& dataDir) {
   voiceOn = Store::getBool("voice", true);
   // effects and voices stay decoded in their own format (16 bit, mostly mono 22 kHz): a quarter of the memory or less
   ma_resource_manager_config rc = ma_resource_manager_config_init();
+  rc.pVFS = audioFiles();
   rc.decodedFormat = ma_format_s16;
   rc.decodedChannels = 0;
   rc.decodedSampleRate = 0;

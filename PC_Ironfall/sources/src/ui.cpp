@@ -156,7 +156,7 @@ static int rank(double score) { if (score <= 0) return -1; const auto l = list()
 static int add(const std::string& name, double score, int stage) {
   auto l = list();
   size_t i = 0; while (i < l.size() && l[i].score >= score) i++;
-  char date[16] = ""; const std::time_t now = std::time(nullptr); if (const std::tm* tm = std::gmtime(&now)) std::strftime(date, sizeof date, "%Y-%m-%d", tm);
+  char date[16] = ""; const std::time_t now = std::time(nullptr); if (const std::tm* tm = std::localtime(&now)) std::strftime(date, sizeof date, "%Y-%m-%d", tm);
   l.insert(l.begin() + (long)i, {name, score, stage, date});
   if (l.size() > 10) l.resize(10);
   std::string s;

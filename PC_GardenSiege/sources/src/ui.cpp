@@ -149,7 +149,7 @@ struct Title : State {
   }
   void input(float) override { runButtons(btns); }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.35f);
+    backdrop(c, (float)::Main::drawTime, 0.35f);
     float t = deco.t;
     c.save(); c.translate(W / 2, 130); c.rotate(std::sin(t * 1.2f) * 0.02f);
     D::TextOpt o; o.lw = 18; o.oc = "#1d3a0a";
@@ -188,7 +188,7 @@ struct Adventure : State {
   }
   void input(float) override { runButtons(btns); if (I::hit("back")) { A::sfx("menuBack"); setState("title"); } }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.55f);
+    backdrop(c, (float)::Main::drawTime, 0.55f);
     title(c, "Adventure", 60, 56);
     static const std::map<Str, const char*> cols = {{"day", "#6fbf3a"}, {"night", "#4a5aa8"}, {"pool", "#3aa0d8"}, {"fog", "#7a8aa0"}, {"roof", "#b05a3a"}};
     for (size_t ai = 0; ai < AREA_IDS.size(); ai++) D::text(c, AREAS[AREA_IDS[ai]].name, 136, 170 + ai * 104, 18, "#fff", Align::Right);
@@ -238,7 +238,7 @@ struct List : State {
   }
   void input(float) override { runButtons(btns); if (I::hit("back")) { A::sfx("menuBack"); setState("title"); } }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.6f);
+    backdrop(c, (float)::Main::drawTime, 0.6f);
     title(c, kind == "mini" ? "Mini-games" : kind == "puzzle" ? "Puzzles" : "Survival", 60, 56);
     for (auto& b : btns) {
       if (!b.custom) continue;
@@ -555,7 +555,7 @@ static int add(const Str& name, int flags) {
   auto l = list();
   char date[16];
   time_t now = time(nullptr);
-  std::strftime(date, sizeof date, "%Y-%m-%d", std::gmtime(&now));
+  std::strftime(date, sizeof date, "%Y-%m-%d", std::localtime(&now));
   l.push_back({name, flags, date});
   std::stable_sort(l.begin(), l.end(), [](const Entry& a, const Entry& b) { return a.flags > b.flags; });
   if (l.size() > 10) l.resize(10);
@@ -644,7 +644,7 @@ struct Almanac : State {
     if (I::hit("back")) { A::sfx("menuBack"); setState("title"); }
   }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.7f);
+    backdrop(c, (float)::Main::drawTime, 0.7f);
     D::text(c, "Almanac", W - 330, 70, 50, "#fff");
     for (auto& b : btns) {
       if (b.kind != "cell") continue;
@@ -742,7 +742,7 @@ struct Shop : State {
   }
   void update(float dt) override { if (talkT > 0) talkT -= dt; }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.55f);
+    backdrop(c, (float)::Main::drawTime, 0.55f);
     // Gus, the neighbor
     float t = deco.t;
     bool talk = talkT > 0;
@@ -807,7 +807,7 @@ struct Options : State {
   }
   void input(float) override { runButtons(btns); if (I::hit("back")) { A::sfx("menuBack"); setState("title"); } }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.65f);
+    backdrop(c, (float)::Main::drawTime, 0.65f);
     title(c, "Options", 70, 56);
     drawButtons(c, btns);
     D::text(c, "Music " + pct[0], W / 2, 158, 26, "#fff");
@@ -822,7 +822,7 @@ struct Help : State {
   void enter(const Arg&) override { btns = {backBtn("title")}; focusFirst(btns); }
   void input(float) override { runButtons(btns); if (::Main::state == "help" && (I::hit("back") || I::hit("click"))) { A::sfx("menuBack"); setState("title"); } }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.7f);
+    backdrop(c, (float)::Main::drawTime, 0.7f);
     title(c, "How to play", 60, 52);
     D::panel(c, 60, 100, 560, 520, "#f8f0d8");
     D::panel(c, 660, 100, 560, 520, "#f8f0d8");
@@ -847,7 +847,7 @@ struct Highscores : State {
   }
   void input(float) override { runButtons(btns); if (::Main::state == "highscores" && I::hit("back")) setState("list", kindArg("survival")); }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.7f);
+    backdrop(c, (float)::Main::drawTime, 0.7f);
     title(c, "Endless Survival · Best gardeners", 70, 46);
     D::panel(c, W / 2 - 330, 110, 660, 520, "#f8f0d8");
     auto l = HS::list();
@@ -906,7 +906,7 @@ struct NameEntry : State {
       for (auto& b : btns) if (inR(I::mouse, b)) { A::sfx("menuMove"); auto act = b.act; act(); break; }
   }
   void draw(Canvas& c) override {
-    backdrop(c, 1 / 60.f, 0.7f);
+    backdrop(c, (float)::Main::drawTime, 0.7f);
     title(c, "New high score!", 80, 56);
     D::text(c, std::to_string(score) + " flags survived", W / 2, 150, 30, "#ffe14a");
     D::rr(c, W / 2 - 250, 200, 500, 70, 14, "#fffbe8", D::OUT, 3);

@@ -1089,6 +1089,7 @@ bool gpuInit(SDL_Renderer* r) {
   gpu = maxTex >= 5600 + 8;
   return gpu;
 }
+void gpuReset() { for (Tex& t : tFloor) drop(t); tGen = -1; }
 void gpuDraw(SDL_Renderer* r, const SDL_FRect& dst) {
   if (!gpuFrame.active) return;
   gpuFrame.active = false;

@@ -7,6 +7,7 @@
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
+#include "paths.h"
 #include "game.h"
 
 namespace BP {
@@ -40,7 +41,7 @@ static const BLImage& level(const std::vector<BLImage>& mips, const BLMatrix2D& 
 }
 
 bool load(const std::string& dir) {
-  std::ifstream f(dir + "/gen/frames.txt");
+  std::ifstream f(osPath(dir + "/gen/frames.txt"));
   if (!f) return false;
   BLImage atlas;
   if (atlas.read_from_file((dir + "/img/atlas0.png").c_str()) != BL_SUCCESS) return false;
@@ -63,7 +64,7 @@ bool load(const std::string& dir) {
     F[name] = std::move(fr);
   }
   // the rounds: 21 rows of the left half per map, maps separated by an empty line
-  std::ifstream mf(dir + "/gen/maps.txt");
+  std::ifstream mf(osPath(dir + "/gen/maps.txt"));
   std::vector<std::string> cur;
   while (std::getline(mf, line)) {
     if (line.empty()) { if (!cur.empty()) mapRows.push_back(cur); cur.clear(); }

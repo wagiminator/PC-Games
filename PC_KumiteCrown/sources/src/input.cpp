@@ -21,6 +21,11 @@ static const KeyMap KEYMAP[2] = {
    {"Numpad6", "Slash"}, {"Numpad3", "KeyB"}, {"NumpadEnter", "Backspace"}},
 };
 
+std::string label(char us) {
+  SDL_Keycode k = SDL_GetKeyFromScancode((SDL_Scancode)(SDL_SCANCODE_A + (us - 'A')), SDL_KMOD_NONE, false);
+  return std::string(1, k >= SDLK_A && k <= SDLK_Z ? (char)('A' + (k - SDLK_A)) : us);
+}
+
 // SDL scancode -> KeyboardEvent.code
 static std::string codeOf(SDL_Scancode sc) {
   if (sc >= SDL_SCANCODE_A && sc <= SDL_SCANCODE_Z) return std::string("Key") + (char)('A' + (sc - SDL_SCANCODE_A));

@@ -2,6 +2,7 @@
 // Valves that close the vessel in rhythm, the creatures of each organ and their bosses: the Pacemaker (drives the heart
 // faster and faster), the Bellows (breathes in and out) and the Scar Weaver (spins walls of scar).
 #include "audio.h"
+#include "states.h"
 #include "world.h"
 
 namespace A = Audio;
@@ -814,7 +815,7 @@ struct Bellows : Boss {
       Gfx::draw(ctx, key, P.x, P.y, 0, 0.7f * sc);
       // a hit only lightens it a little, as on the body
       if (h.flash > 0) Gfx::draw(ctx, key, P.x, P.y, 0, 0.7f * sc, true, 0.3f);
-      if (h.dead) { if (U::random() < 0.3f) Fx::smokePuff(P.x, P.y, U::rand(-30, 30), -30, 6, 22, 0.8f); }
+      if (h.dead) { if (U::random() < (float)(18 * Main::drawTime)) Fx::smokePuff(P.x, P.y, U::rand(-30, 30), -30, 6, 22, 0.8f); }
       else if (exhale) { ctx.comp(Comp::Lighter); Gfx::glowAt(ctx, Rgb(255, 200, 220), P.x, P.y, 34, 0.35f); ctx.comp(Comp::SourceOver); }
     }
   }

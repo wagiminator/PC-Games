@@ -20,6 +20,7 @@ struct State {
 namespace Main {
 extern bool shakeOn, scanlines;
 extern std::string state;
+extern double drawTime;  // seconds since the picture before, for what is made while drawing
 void setState(const std::string& name, const StateArg& arg = {});
 State* current();
 void toggleFullscreen();

@@ -3,6 +3,7 @@
 #include <ctime>
 #include <fstream>
 #include <sstream>
+#include "paths.h"
 #include "audio.h"
 #include "game.h"
 #include "input.h"
@@ -62,7 +63,7 @@ void logo(Canvas& ctx, float, float y) {
 /* ---------- saving: one slot for the campaign, one for the sandbox (files in the data folder) ---------- */
 static std::string saveFile(const std::string& slot) { return Store::folder() + "save_" + slot + ".txt"; }
 static std::string readSave(const std::string& slot) {
-  std::ifstream f(saveFile(slot), std::ios::binary);
+  std::ifstream f(osPath(saveFile(slot)), std::ios::binary);
   if (!f) return "";
   std::stringstream ss; ss << f.rdbuf();
   return ss.str();
@@ -92,10 +93,10 @@ static bool saveGame(bool quiet) {
   std::string slot = s->sandbox ? "sandbox" : "campaign", tmp = saveFile(slot) + ".tmp";
   bool ok = false;
   {
-    std::ofstream f(tmp, std::ios::binary);
+    std::ofstream f(osPath(tmp), std::ios::binary);
     if (f) { f << serialize(); ok = (bool)f; }
   }
-  if (ok) { std::remove(saveFile(slot).c_str()); ok = std::rename(tmp.c_str(), saveFile(slot).c_str()) == 0; }
+  if (ok) ok = SDL_RenamePath(tmp.c_str(), saveFile(slot).c_str());
   if (!quiet) { if (ok) { flash("Game saved"); A::sfx("menuOk"); } else { flash("Could not save – the data folder is not writable"); A::sfx("deny"); } }
   return ok;
 }
@@ -800,7 +801,7 @@ static std::optional<R::Ghost> ghost() {
 /* ---------- the month toast ---------- */
 static void drawToast(Canvas& c) {
   if (!toast) return;
-  toast->t += 1 / 60.0;
+  toast->t += Main::drawTime;
   if (toast->t > 9) { toast.reset(); return; }
   const Fin& f = toast->f;
   double inc = f.entry + f.shops + f.rides, exp = f.build + f.upkeep + f.food + f.other + f.staff;
@@ -839,7 +840,7 @@ struct Play : State {
     pauseMenu.y = 230;
   }
   void enter(const Arg& a) override { Main::setCursor(true); if (a.resume) { isPaused = !a.run; return; } isPaused = false; }
-  void pause() { if (!isPaused) { isPaused = true; pauseMenu.sel = 0; A::sfx("menuBack"); } }
+  void pause() { drag.reset(); if (!isPaused) { isPaused = true; pauseMenu.sel = 0; A::sfx("menuBack"); } }
   void input(float dt) override {
     if (isPaused) { if (I::hit("pause") && t > 0) { isPaused = false; return; } menuInput(pauseMenu); return; }
     if (I::hit("pause")) {
@@ -922,7 +923,7 @@ struct IslandOver : State {
     score = Sim::score();
     run->score = run->cheated || cheat || s.sandbox ? 0 : score;
     if (s.campaign) {
-      std::remove(saveFile("campaign").c_str());
+      SDL_RemovePath(saveFile("campaign").c_str());
       if (won && s.level + 1 > progress()) Store::set("campaign", (double)(s.level + 1));
     }
     A::playSong(won ? "won" : "lost");
@@ -1093,6 +1094,7 @@ static std::string lastSave() {
   return !b || (a && a->saved > b->saved) ? "campaign" : "sandbox";
 }
 void titleEnter() { inGame = false; }
+void windowClosed() { if (inGame) saveGame(true); }
 
 void initGame() {
   initData();

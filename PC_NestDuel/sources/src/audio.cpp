@@ -14,6 +14,7 @@
 #include <vector>
 #include "core.h"
 #include "store.h"
+#include "audiofiles.h"
 
 namespace A {
 float musicVol = 0.75f, sfxVol = 0.8f;
@@ -245,6 +246,7 @@ bool init(const std::string& dataDir) {
   musicVol = (float)Store::getNum("musicVol", 0.75);
   sfxVol = (float)Store::getNum("sfxVol", 0.8);
   ma_resource_manager_config rc = ma_resource_manager_config_init();
+  rc.pVFS = audioFiles();
   rc.decodedFormat = ma_format_s16;
   rc.decodedChannels = 0;
   rc.decodedSampleRate = 0;

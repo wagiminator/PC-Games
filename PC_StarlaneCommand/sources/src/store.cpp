@@ -55,6 +55,10 @@ double getNum(const std::string& k, double d) {
 }
 bool getBool(const std::string& k, bool d) { auto it = kv.find(k); return it == kv.end() ? d : it->second == "true"; }
 void set(const std::string& k, const std::string& v) { kv[k] = v; save(); }
-void set(const std::string& k, double v) { std::ostringstream o; o << v; kv[k] = o.str(); save(); }
+void set(const std::string& k, double v) {
+  std::ostringstream o;
+  if (v == (double)(long long)v) o << (long long)v; else o << v;  // whole numbers in full (a stream would cut them to six digits)
+  kv[k] = o.str(); save();
+}
 void setBool(const std::string& k, bool v) { kv[k] = v ? "true" : "false"; save(); }
 }  // namespace Store

@@ -80,6 +80,12 @@ static std::string codeOf(SDL_Scancode sc) {
     default: return "";
   }
 }
+// + and - go by what is printed on the key (they lie elsewhere on German or French keyboards), the rest by its place
+static std::string codeOf(const SDL_KeyboardEvent& k) {
+  if (k.key == SDLK_PLUS) return "Equal";
+  if (k.key == SDLK_MINUS) return "Minus";
+  return codeOf(k.scancode);
+}
 
 void init() {}
 
@@ -88,7 +94,7 @@ void clearHeld() { keys.clear(); mouse.buttons = 0; mouse.down = false; }
 void event(const SDL_Event& e, void (*toLogical)(float, float, float&, float&)) {
   switch (e.type) {
     case SDL_EVENT_KEY_DOWN: {
-      std::string c = codeOf(e.key.scancode);
+      std::string c = codeOf(e.key);
       // the Control keys themselves reload; other keys with Control held are left alone
       if (((e.key.mod & SDL_KMOD_CTRL) && c.rfind("Control", 0) != 0) || (e.key.mod & (SDL_KMOD_GUI | SDL_KMOD_ALT))) return;
       if (c.empty()) return;
@@ -97,7 +103,7 @@ void event(const SDL_Event& e, void (*toLogical)(float, float, float&, float&)) 
       if (c.rfind("Arrow", 0) == 0) lastDevice = "keyboard";
       break;
     }
-    case SDL_EVENT_KEY_UP: { std::string c = codeOf(e.key.scancode); if (!c.empty()) keys.erase(c); break; }
+    case SDL_EVENT_KEY_UP: { std::string c = codeOf(e.key); if (!c.empty()) keys.erase(c); break; }
     case SDL_EVENT_TEXT_INPUT: {
       // one entry per character (UTF-8)
       const char* s = e.text.text;

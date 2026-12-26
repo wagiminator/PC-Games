@@ -10,6 +10,7 @@
 #include <map>
 #include "game.h"
 #include "prof.h"
+#include "states.h"
 
 namespace MM {
 namespace Gfx {
@@ -395,7 +396,7 @@ void terrainDraw(Canvas& ctx, const World& w, float t) {
   ctx.c.reset_transform();
   ctx.c.blit_image(BLPointI(ox, oy), front.img);
   if (fadeT >= 0 && !back.img.is_empty()) {
-    fadeT += 1 / 60.f;
+    fadeT += (float)Main::drawTime;
     float a = U::clamp(fadeT / 1.6f, 0, 1);
     ctx.c.set_global_alpha(a * a * (3 - 2 * a));
     ctx.c.blit_image(BLPointI(ox, oy), back.img);

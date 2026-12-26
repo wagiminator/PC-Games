@@ -6,6 +6,7 @@
 #include <fstream>
 #include <map>
 #include <sstream>
+#include "paths.h"
 #include "game.h"
 #include "prof.h"
 
@@ -24,7 +25,7 @@ static void readImg(Img& im, const std::string& path, float w, float h) {
 }
 void init(const std::string& dir) {
   dataDir = dir;
-  std::ifstream f(dir + "/spr/index.txt");
+  std::ifstream f(osPath(dir + "/spr/index.txt"));
   std::string line;
   while (std::getline(f, line)) {
     std::istringstream in(line);

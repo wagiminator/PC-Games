@@ -15,6 +15,7 @@
 #include <system_error>
 #include "game.h"
 #include "prof.h"
+#include "states.h"
 
 namespace DH {
 namespace R {
@@ -999,7 +1000,7 @@ void draw(Canvas& c, double t, const Opt& opt) {
   if (!waterTiles.empty()) {
     while (sparks.size() < 70) sparks.push_back({waterTiles[(size_t)(rnd() * waterTiles.size())], rnd(), rnd(), -rnd() * 3, rand2(1.2, 2.4)});
     for (auto& sk : sparks) {
-      sk.t += 1 / 60.0;
+      sk.t += Main::drawTime;
       if (sk.t > sk.d) { sk.k = waterTiles[(size_t)(rnd() * waterTiles.size())]; sk.t = 0; sk.u = rnd(); sk.v = rnd(); }
       if (sk.t < 0) continue;
       double a = std::sin((sk.t / sk.d) * U::PI) * 0.5;
@@ -1110,7 +1111,7 @@ void draw(Canvas& c, double t, const Opt& opt) {
   }
   // floating texts and puffs
   for (auto& f : fx) {
-    f.t += 1 / 60.0;
+    f.t += Main::drawTime;
     auto [x, y0] = toScreen(f.i, f.j);
     double a = std::max(0.0, 1 - f.t / f.d);
     if (f.kind == "txt") {
@@ -1148,7 +1149,7 @@ void weather(Canvas& c, double) {
     for (auto& r : rain) { r.y += r.v / 60; r.x -= r.v / 240; if (r.y > H) { r.y = -20; r.x = rnd() * (W + 200); } c.moveTo(r.x, r.y); c.lineTo(r.x - r.l / 4, r.y + r.l); }
     c.stroke();
   }
-  if (flash > 0) { c.fillStyle(rgba(235, 240, 255, (float)(flash * 0.55))); c.fillRect(0, 0, W, H); flash = std::max(0.0, flash - 0.08); }
+  if (flash > 0) { c.fillStyle(rgba(235, 240, 255, (float)(flash * 0.55))); c.fillRect(0, 0, W, H); flash = std::max(0.0, flash - 4.8 * Main::drawTime); }
 }
 void text(double i, double j, const std::string& s, const std::string& col, double h) { Fx f; f.kind = "txt"; f.i = i; f.j = j; f.s = s; f.col = col; f.h = h; f.d = 1.4; fx.push_back(f); }
 void puff(double i, double j) { for (int n = 0; n < 4; n++) { Fx f; f.kind = "puff"; f.i = i + rand2(-0.3, 0.3); f.j = j + rand2(-0.3, 0.3); f.vx = rand2(-1, 1); f.d = 0.7; fx.push_back(f); } }
@@ -1222,6 +1223,11 @@ bool gpuInit(SDL_Renderer* r) {
 }
 // does the ground cache fit into a texture? (else the CPU draws it, the GPU only the water)
 bool gpuGround() { return gpu && gpuR && gcW > 0 && gcW <= maxTex && gcH <= maxTex; }
+void gpuReset() {
+  for (Tex* t : {&tWater, &tGlow, &tFoamA, &tFoamB, &tWet, &tShim, &tGc[0], &tGc[1], &tGc[2]}) drop(*t);
+  fineClear();
+  waterDirty = true; gcOk = false;  // the ground is built anew
+}
 void gpuDraw(SDL_Renderer* r, const SDL_FRect& dst) {
   if (!gpuFrame.active) return;
   gpuFrame.active = false;

@@ -7,6 +7,7 @@
 #include <map>
 #include <sstream>
 #include <vector>
+#include "paths.h"
 #include "audio.h"
 #include "game.h"
 #include "input.h"
@@ -27,7 +28,7 @@ static bool openFromPlay = false;
 
 bool loadAlmanac(const std::string& data) {
   dir = data;
-  std::ifstream f(data + "/gen/almanac.txt");
+  std::ifstream f(osPath(data + "/gen/almanac.txt"));
   std::string line;
   while (std::getline(f, line)) {
     if (!line.empty() && line.back() == '\r') line.pop_back();

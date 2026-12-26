@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
+#include "paths.h"
 #include "game.h"
 
 namespace DD {
@@ -53,7 +54,7 @@ static BLImage scaledCopy(const BLImage& src, int w, int h) {
 }
 
 bool load(const std::string& dir) {
-  std::ifstream f(dir + "/gen/frames.txt");
+  std::ifstream f(osPath(dir + "/gen/frames.txt"));
   if (!f) return false;
   BLImage atlas;
   if (atlas.read_from_file((dir + "/img/atlas0.png").c_str()) != BL_SUCCESS) return false;

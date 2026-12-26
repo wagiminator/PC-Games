@@ -257,9 +257,13 @@ int main(int argc, char** argv) {
   renderer = SDL_CreateRenderer(window, nullptr);
   if (!renderer) { std::fprintf(stderr, "renderer: %s\n", SDL_GetError()); return 1; }
   SDL_SetRenderVSync(renderer, 1);
-  frameTex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, W, H);
-  SDL_SetTextureBlendMode(frameTex, SDL_BLENDMODE_NONE);
-  SDL_SetTextureScaleMode(frameTex, SDL_SCALEMODE_NEAREST);  // hard pixels
+  auto makeTexture = [] {
+    if (frameTex) SDL_DestroyTexture(frameTex);
+    frameTex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, W, H);
+    SDL_SetTextureBlendMode(frameTex, SDL_BLENDMODE_NONE);
+    SDL_SetTextureScaleMode(frameTex, SDL_SCALEMODE_NEAREST);  // hard pixels
+  };
+  makeTexture();
   {
     // window icon (the Faenza-style game icon); Blend2D keeps premultiplied pixels, SDL wants straight alpha
     BLImage icon;
@@ -292,7 +296,7 @@ int main(int argc, char** argv) {
     float hz = dm && dm->refresh_rate > 20 ? dm->refresh_rate : 60;
     float cap = (float)Store::getNum("maxFps", 0);
     if (cap >= 30 && cap < hz) { hz = cap; limiter = true; }
-    return 1.0 / std::min(hz, 240.f);
+    return 1.0 / std::min(hz, 60.f);  // the game moves in steps of 1/60 s, more pictures would only repeat
   };
   bool screenAwake = false;
   SDL_EnableScreenSaver();
@@ -304,6 +308,7 @@ int main(int argc, char** argv) {
     while (SDL_PollEvent(&e)) {
       if (e.type == SDL_EVENT_QUIT) running = false;
       if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST || e.type == SDL_EVENT_WINDOW_MINIMIZED) UI::pauseFight();
+      if (e.type == SDL_EVENT_RENDER_DEVICE_RESET) makeTexture();  // the graphics card was reset and its memory is gone
       I::event(e, toLogical);
     }
     Uint64 now = SDL_GetPerformanceCounter();
@@ -319,15 +324,21 @@ int main(int argc, char** argv) {
     bool awake = !UI::fightPaused();
     if (awake != screenAwake) { screenAwake = awake; if (awake) SDL_DisableScreenSaver(); else SDL_EnableScreenSaver(); }
     bool minimized = SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED;
-    if (!minimized) { renderFrame(); present(); }
-    loopAcc += dt; loopN++;
+    bool draw = !minimized && n > 0;  // only a new step gives something new to draw
+    if (draw) { renderFrame(); present(); }
+    loopAcc += dt;
+    if (draw || minimized) loopN++;
     if (loopN == 120) {
       framePeriod = period();
       if (loopAcc / loopN < framePeriod * 0.85) limiter = true;
       if (SDL_getenv("KC_FPS")) SDL_Log("fps %.1f limiter %d renderer %s", loopN / loopAcc, (int)limiter, SDL_GetRendererName(renderer));
       loopAcc = 0; loopN = 0;
     }
-    if (limiter || minimized) {
+    if (!draw && !minimized) {
+      // nothing new to show: wait for the next step
+      double wait = STEP - acc;
+      if (wait > 0) SDL_DelayNS((Uint64)(wait * 1e9));
+    } else if (limiter || minimized) {
       double target = minimized ? 0.05 : framePeriod;
       double spent = (SDL_GetPerformanceCounter() - frameStart) / freq;
       if (target - spent > 0.0005) SDL_DelayPrecise((Uint64)((target - spent) * 1e9));

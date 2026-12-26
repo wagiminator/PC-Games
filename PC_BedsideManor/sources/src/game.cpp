@@ -3,6 +3,7 @@
 #include <fstream>
 #include <set>
 #include <sstream>
+#include "paths.h"
 #include "audio.h"
 #include "game.h"
 #include "input.h"
@@ -67,21 +68,21 @@ void logo(Canvas& ctx, float t, float y) {
 /* ---------- saving: one save file in the data folder (the browser version keeps it in localStorage) ---------- */
 static std::string saveFile() { return Store::folder() + "save.txt"; }
 static std::string readSave() {
-  std::ifstream f(saveFile(), std::ios::binary);
+  std::ifstream f(osPath(saveFile()), std::ios::binary);
   if (!f) return "";
   std::stringstream ss; ss << f.rdbuf();
   return ss.str();
 }
-static bool hasSave() { std::ifstream f(saveFile()); return (bool)f; }
+static bool hasSave() { std::ifstream f(osPath(saveFile())); return (bool)f; }
 static void toast(const std::string& s);
 static void saveGame(bool quiet) {
   std::string tmp = saveFile() + ".tmp";
   bool ok = false;
-  { std::ofstream f(tmp, std::ios::binary); if (f) { f << serialize(); ok = (bool)f; } }
-  if (ok) { std::remove(saveFile().c_str()); ok = std::rename(tmp.c_str(), saveFile().c_str()) == 0; }
+  { std::ofstream f(osPath(tmp), std::ios::binary); if (f) { f << serialize(); ok = (bool)f; } }
+  if (ok) ok = SDL_RenamePath(tmp.c_str(), saveFile().c_str());
   if (!quiet) toast(ok ? "Game saved" : "Could not save");
 }
-static void dropSave() { std::remove(saveFile().c_str()); }
+static void dropSave() { SDL_RemovePath(saveFile().c_str()); }
 static bool loadGame() {
   std::string d = readSave();
   if (d.empty() || !Sim::load(d)) return false;
@@ -245,7 +246,7 @@ static void drawBar(Canvas& c) {
   if (tool && tool->kind == "sell") hint = "Click furniture you bought to sell it for half its price · rooms are sold in their window";
   bodyText(c, hint, 10, H - 24, 16, SOFT, Align::Left, 680);
   // the latest messages
-  for (auto& m : tick) m.t += 1 / 60.0;
+  for (auto& m : tick) m.t += Main::drawTime;
   tick.erase(std::remove_if(tick.begin(), tick.end(), [](const Tick& m) { return m.t >= 14; }), tick.end());
   size_t from = tick.size() > 2 ? tick.size() - 2 : 0;
   for (size_t n = from; n < tick.size(); n++) {
@@ -565,7 +566,7 @@ static void goTitle() { modal.reset(); Main::setState("title"); }
 /* ---------- big windows: hire, staff list, hospital ---------- */
 static void drawModal(Canvas& c) {
   if (!modal) return;
-  modal->t += 1 / 60.0;
+  modal->t += Main::drawTime;
   c.fillStyle("rgba(10,18,28,0.45)"); c.fillRect(0, 0, W, H);
   auto close = [&](float x, float y) { btn(c, x, y, 30, "✕", [] { modal.reset(); }, "rgba(255,255,255,0.16)", 28); };
   const std::string kind = modal->kind;
@@ -1071,7 +1072,7 @@ struct Play : State {
     if (!a.resume) centre();
     A::playList(WARD, false); Main::setCursor(true);
   }
-  void pause() { if (!modal) modal = Modal{"menu"}; }
+  void pause() { drag.reset(); if (!modal) modal = Modal{"menu"}; }
   void input(float dt) override { playInput(dt); }
   void update(float dt) override {
     t += dt;
@@ -1115,6 +1116,10 @@ struct Intro : State {
   void draw(Canvas&) override {}
 };
 void titleEnter() {}
+void windowClosed() {
+  bool playing = (Main::state == "play" || UI::fromPlay()) && !(modal && (modal->kind == "newgame" || modal->kind == "sandbox"));  // (not while a new hospital is being chosen)
+  if (playing && S && !S->won && !S->lost) saveGame(true);
+}
 
 void initGame() {
   initData();

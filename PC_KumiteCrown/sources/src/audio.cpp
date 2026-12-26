@@ -14,6 +14,7 @@
 #include "core.h"
 #include "game.h"
 #include "store.h"
+#include "audiofiles.h"
 
 namespace Audio {
 bool muted = false;
@@ -149,6 +150,7 @@ bool init(const std::string& dataDir) {
   muted = Store::getBool("muted", false);
   // effects and voices stay decoded in their own format (16 bit, mono, 22-44 kHz)
   ma_resource_manager_config rc = ma_resource_manager_config_init();
+  rc.pVFS = audioFiles();
   rc.decodedFormat = ma_format_s16;
   rc.decodedChannels = 0;
   rc.decodedSampleRate = 0;

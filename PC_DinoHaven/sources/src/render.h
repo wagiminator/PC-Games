@@ -55,6 +55,7 @@ void rebuildGround();
 // the last draw() left out, under the CPU picture
 extern bool gpu;
 bool gpuInit(SDL_Renderer* r);
+void gpuReset();  // after a reset of the graphics card: make the textures again
 void gpuDraw(SDL_Renderer* r, const SDL_FRect& dst);
 bool gpuActive();
 }  // namespace R

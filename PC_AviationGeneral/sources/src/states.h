@@ -20,6 +20,7 @@ struct State {
   virtual void input(float) {}
   virtual void update(float) {}
   virtual void draw(Canvas&) = 0;
+  virtual bool viewMoved() { return false; }  // moved between two steps: worth a picture of its own on fast screens
   virtual bool paused() const { return false; }  // the pause menu is open (the screen saver may run)
 };
 void registerState(const std::string& name, State* s);

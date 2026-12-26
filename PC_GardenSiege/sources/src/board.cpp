@@ -1534,7 +1534,7 @@ static void drawPlant(Canvas& c, Plant& p) {
   c.translate(p.x + ox, p.y + oy - lift + (water && p.layer == Layer::Base ? 6 : 0));
   float s = geo->scale;
   c.scale(s, s);
-  if (p.chewed > 0) { p.chewed -= 1 / 60.f; c.translate(U::rand(-1.5f, 1.5f), 0); }
+  if (p.chewed > 0) { p.chewed -= (float)::Main::drawTime; c.translate(U::rand(-1.5f, 1.5f), 0); }
   if (!water && p.layer != Layer::Extra) D::shadow(c, 0, -2, 30, 0.18f);
   p.def->draw(c, p);
   if (p.ladder) Gfx::drawItem(c, "ladder", 26, -50, 0.8f);
@@ -1749,7 +1749,7 @@ void drawHud(Canvas& c) {
   }
   if (spec.whack && !tool) {
     float k = malletT > 0 ? malletT / 0.25f : 0;
-    if (malletT > 0) malletT -= 1 / 60.f;
+    if (malletT > 0) malletT -= (float)::Main::drawTime;
     c.save(); c.translate(m.x + 30, m.y - 20); c.rotate(-0.4f + k * 0.9f);
     D::rr(c, -5, -10, 10, 70, 4, "#a0632c", D::OUT, 2.5f); D::rr(c, -26, -34, 52, 30, 8, "#c8432c", D::OUT, 3);
     c.restore();

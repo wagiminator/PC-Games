@@ -35,6 +35,7 @@ static SDL_FRect dst{0, 0, W, H};
 namespace Main {
 bool shakeOn = true, scanlines = false;
 std::string state = "boot";
+double drawTime = 1 / 60.0;
 void setState(const std::string& name, const StateArg& arg) {
   std::string n = name;
   auto& m = stateMap();
@@ -355,6 +356,8 @@ int main(int argc, char** argv) {
     while (SDL_PollEvent(&e)) {
       if (e.type == SDL_EVENT_QUIT) running = false;
       if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST || e.type == SDL_EVENT_WINDOW_MINIMIZED) { if (Main::state == "play") pausePlay(); }
+      // the graphics card was reset: its memory is gone, so make the texture again
+      if (e.type == SDL_EVENT_RENDER_DEVICE_RESET) { frameW = frameH = 0; setRenderScale(renderScale); }
       I::event(e, toLogical);
     }
     Uint64 now = SDL_GetPerformanceCounter();
@@ -381,6 +384,7 @@ int main(int argc, char** argv) {
     bool minimized = SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED;
     if (!minimized) {
       Uint64 r0 = SDL_GetPerformanceCounter();
+      Main::drawTime = dt;
       renderFrame();
       renderAcc += (SDL_GetPerformanceCounter() - r0) / freq;
       renderN++;

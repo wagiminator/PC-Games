@@ -30,6 +30,8 @@ void poll();
 void endFrame();
 void clearHeld();
 bool key(const std::string& code);
+// what is printed on the key that a US keyboard has as this letter (Z is Y on a German one); they count by their place
+std::string label(char usLetter);
 // menus: either player drives them; "up", "down", "left", "right" with key repeat, or empty
 std::string menuDir(float dt);
 std::string menuDirFor(int n, float dt);

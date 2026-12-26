@@ -341,6 +341,8 @@ int main(int argc, char** argv) {
     while (SDL_PollEvent(&e)) {
       if (e.type == SDL_EVENT_QUIT) running = false;
       if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST || e.type == SDL_EVENT_WINDOW_MINIMIZED) { if (Main::state == "play") pausePlay(); }
+      // the graphics card was reset: its memory is gone, so make the texture again
+      if (e.type == SDL_EVENT_RENDER_DEVICE_RESET) { frameW = frameH = 0; setRenderScale(renderScale); }
       I::event(e, toLogical);
     }
     Uint64 now = SDL_GetPerformanceCounter();

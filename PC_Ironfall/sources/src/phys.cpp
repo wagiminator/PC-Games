@@ -1,3 +1,4 @@
+#include "paths.h"
 #include "phys.h"
 #include <array>
 #include <cstdio>
@@ -39,7 +40,7 @@ struct MapDef {
 };
 static std::vector<MapDef> MAPS;
 bool Levels::load(const std::string& file) {
-  std::ifstream f(file);
+  std::ifstream f(osPath(file));
   if (!f) return false;
   std::string line;
   while (std::getline(f, line)) {

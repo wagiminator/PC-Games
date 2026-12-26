@@ -7,6 +7,7 @@
 #include <sstream>
 #include <array>
 #include <unordered_map>
+#include "paths.h"
 #include "game.h"
 #include "states.h"
 
@@ -42,7 +43,7 @@ static const BLImage& level(const std::vector<BLImage>& mips, const BLMatrix2D& 
 }
 
 bool load(const Str& dir) {
-  std::ifstream f(dir + "/gen/frames.txt");
+  std::ifstream f(osPath(dir + "/gen/frames.txt"));
   if (!f) return false;
   BLImage atlas;
   if (atlas.read_from_file((dir + "/img/atlas0.png").c_str()) != BL_SUCCESS) return false;
