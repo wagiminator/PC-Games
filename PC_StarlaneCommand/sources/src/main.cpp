@@ -198,8 +198,6 @@ static void present() {
   SDL_UpdateTexture(frameTex, nullptr, d.pixel_data, (int)d.stride);
   int ow, oh;
   SDL_GetCurrentRenderOutputSize(renderer, &ow, &oh);
-  // the next frame at the resolution of the output (changes take effect from the next frame)
-  setRenderScale(wantedScale(ow, oh));
   float s = std::min((float)ow / W, (float)oh / H);
   float vw = std::round(W * s), vh = std::round(H * s);
   dst = {std::round((ow - vw) / 2), std::round((oh - vh) / 2), vw, vh};
@@ -208,6 +206,8 @@ static void present() {
   SDL_RenderTexture(renderer, frameTex, nullptr, &dst);
   SDL_RenderPresent(renderer);
   updateCursor();
+  // the next frame at the resolution of the output; not before this one is shown, since a new size needs a new, empty texture
+  setRenderScale(wantedScale(ow, oh));
 }
 
 static void globalKeys() {

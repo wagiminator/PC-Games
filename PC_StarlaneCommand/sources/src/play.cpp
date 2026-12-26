@@ -241,7 +241,7 @@ static const G::Sys* sysAt(G::Sim& s, double x, double y) {
 /* ================= the play state ================= */
 struct Toast { Str text, col; double t = 0, life; };
 struct Play : State {
-  bool paused = false, targeting = false, half = false, menu = false;
+  bool paused = false, wasPaused = false, targeting = false, half = false, menu = false;
   int speed = 0, sel = -1, hover = -1;
   bool selTypes[3] = {true, true, true};
   struct Drag { int from; double x, y; bool moved; };
@@ -261,7 +261,7 @@ struct Play : State {
     sim = G::start(arg.def);
     AI::init(*sim);
     G::on = [this](const Str& type, const G::Ev& d) { onEvent(type, d); };
-    paused = false; speed = 0; sel = -1; targeting = false; drag.reset();
+    paused = false; speed = 0; sel = -1; hover = -1; targeting = false; drag.reset();
     toasts.clear(); menu = false; endT = 0; alerts.clear(); t = 0; half = false;
     for (bool& b : selTypes) b = true;
     A::playSong(arg.def->song.empty() ? "ops1" : arg.def->song);
@@ -274,7 +274,12 @@ struct Play : State {
     A::SayOpt so; so.gap = 0;
     A::say("Operation " + arg.def->name + ". Commence.", so);
   }
-  void pause() { if (!paused && !menu) { menu = true; paused = true; buildMenu(); } }
+  void pause() {
+    // a drag that is still going on ends here: it must not send fleets when the player clicks "Resume"
+    drag.reset(); hover = -1;
+    // (also when the game is already paused with the pause key: Esc then goes back to that pause, "Resume" plays on)
+    if (!menu) { menu = true; wasPaused = paused; paused = true; buildMenu(); }
+  }
   void toast(const Str& text, const Str& col = C::text, double life = 4) {
     toasts.push_back({text, col, 0, life});
     if (toasts.size() > 5) toasts.erase(toasts.begin());
@@ -378,7 +383,9 @@ struct Play : State {
         yy += 52;
       }
       Units my = G::unitsAt(sid, me);
-      if (!mine && sys.type != "ruin" && my.S > 0) {
+      bool razeGoal = false;  // a captured target of the raze operation
+      if (mine && s.goal.type == "raze") for (auto& k : s.goal.sys) if (k == sys.k) razeGoal = true;
+      if ((!mine || razeGoal) && sys.type != "ruin" && my.S > 0) {
         bool on = sys.raze[me];
         Str name = sys.name;
         Btn b = mk("raze", PX + 14, yy, 284, 40, [this, sid, on, name] {
@@ -457,7 +464,7 @@ struct Play : State {
     G::s = sim.get();
     G::Sim& s = *sim;
     if (menu) {
-      if (I::hit("menu") || I::hit("back")) { menu = false; paused = false; A::sfx("menuBack"); return; }
+      if (I::hit("menu") || I::hit("back")) { menu = false; paused = wasPaused; A::sfx("menuBack"); return; }
       UI::runButtons(menuBtns);
       return;
     }
@@ -491,7 +498,8 @@ struct Play : State {
         if (I::lastDevice != "mouse") { m.x = (float)nx->x; m.y = (float)nx->y; }
       }
     }
-    // gamepad / keyboard: arrow keys hop between systems near the cursor direction
+    // gamepad / keyboard: arrow keys hop between systems near the cursor direction, and to the panel on the right
+    bool hopped = false;
     if (I::lastDevice != "mouse") {
       const char* names[4] = {"up", "down", "left", "right"};
       const int DIR[4][2] = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
@@ -506,13 +514,27 @@ struct Play : State {
           double sc = along + std::fabs(vx * dy + vy * dx) * 2;
           if (sc < bs) { bs = sc; best = &x; }
         }
-        if (best) { m.x = (float)best->x; m.y = (float)best->y; A::sfx("menuMove"); }
+        if (best) { m.x = (float)best->x; m.y = (float)best->y; A::sfx("menuMove"); hopped = true; }
+        else if (d == 3 && !btns.empty()) {
+          const Btn* nb = nullptr;
+          for (auto& b : btns) if (!b.disabled && (!nb || std::fabs(b.y + b.h / 2 - m.y) < std::fabs(nb->y + nb->h / 2 - m.y))) nb = &b;
+          if (nb) { m.x = nb->x + nb->w / 2; m.y = nb->y + nb->h / 2; A::sfx("menuMove"); hopped = true; }
+        }
       }
     }
     // panel buttons
     if (m.x >= PX - 8) {
-      if (m.clicked) UI::runButtons(btns);
-      drag.reset();
+      drag.reset(); hover = -1;
+      if (hopped) return;
+      const float ox = m.x, oy = m.y;
+      const bool left = I::lastDevice != "mouse" && I::hit("left");
+      UI::runButtons(btns);
+      if (left && m.x == ox && m.y == oy) {
+        // left of the panel: back to the selected system
+        const G::Sys* to = sel >= 0 ? &s.sys[sel] : nullptr;
+        if (!to) for (auto& x : s.sys) if (!to || x.x > to->x) to = &x;
+        if (to) { m.x = (float)to->x; m.y = (float)to->y; A::sfx("menuMove"); }
+      }
       return;
     }
     const G::Sys* over = View::sysAt(s, m.x, m.y);
@@ -668,11 +690,15 @@ struct Play : State {
         else line = "No defences";
         D::text(c, line, PX + 16, y, 15, C::dim);
         y += 20;
+        // the ships of all rivals together, so that the line stays inside the panel
         Str txt;
-        for (auto& f : s.fleets) if (f.at == sys.id && f.o != me) {
-          Str tn = TYPE_NAME(f.t);
+        for (char ty : {'B', 'S', 'I'}) {
+          int n = 0;
+          for (auto& f : s.fleets) if (f.at == sys.id && f.o != me && f.t == ty) n += f.n;
+          if (!n) continue;
+          Str tn = TYPE_NAME(ty);
           for (auto& ch : tn) ch = (char)std::tolower((unsigned char)ch);
-          txt += (txt.empty() ? "" : ", ") + std::to_string(f.n) + " " + tn;
+          txt += (txt.empty() ? "" : ", ") + std::to_string(n) + " " + tn;
         }
         if (!txt.empty()) D::text(c, "Hostile: " + txt, PX + 16, y, 15, C::warn);
       } else D::text(c, "Nothing remains here.", PX + 16, y, 16, C::dim);

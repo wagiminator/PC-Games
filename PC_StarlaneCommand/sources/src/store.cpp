@@ -1,7 +1,6 @@
 #include "store.h"
-#include <cstdio>
+#include <SDL3/SDL.h>
 #include <string>
-#include <fstream>
 #include <map>
 #include <sstream>
 
@@ -24,20 +23,21 @@ static std::string unesc(const std::string& s) {
 }
 static void save() {
   if (file.empty()) return;
-  std::string tmp = file + ".tmp";
-  {
-    std::ofstream f(tmp, std::ios::binary);
-    if (!f) return;
-    for (auto& [k, v] : kv) f << k << '=' << esc(v) << '\n';
-  }
-  std::remove(file.c_str());
-  std::rename(tmp.c_str(), file.c_str());
+  // SDL takes the path as UTF-8 on every system; the C library of Windows would not find a user folder like "Jörg".
+  // The new file takes the place of the old one in one step.
+  std::string tmp = file + ".tmp", out;
+  for (auto& [k, v] : kv) out += k + '=' + esc(v) + '\n';
+  if (!SDL_SaveFile(tmp.c_str(), out.data(), out.size())) return;
+  SDL_RenamePath(tmp.c_str(), file.c_str());
 }
 
 void init(const std::string& folder) {
   dir = folder;
   file = folder + "settings.txt";
-  std::ifstream f(file, std::ios::binary);
+  size_t size = 0;
+  char* data = (char*)SDL_LoadFile(file.c_str(), &size);
+  std::istringstream f(data ? std::string(data, size) : std::string());
+  SDL_free(data);
   std::string line;
   while (std::getline(f, line)) {
     if (!line.empty() && line.back() == '\r') line.pop_back();

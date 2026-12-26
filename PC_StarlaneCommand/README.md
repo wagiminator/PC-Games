@@ -65,7 +65,7 @@ In the menus:
 - `Enter` or `A` confirms; `Esc`, `Backspace` or `B` goes back.
 - You can always point and click.
 
-With keyboard or gamepad, the pointer jumps from system to system on the map and from button to button in the menus.
+With keyboard or gamepad, the pointer jumps from system to system on the map and from button to button in the menus. Right of the last system it moves on to the command panel, and left of the panel it returns to the selected system.
 
 The game starts in fullscreen and remembers whether you chose fullscreen or a window. The main menu has a QUIT entry.
 
@@ -179,6 +179,11 @@ The spoken reports were recorded once with the open Kokoro speech model (voice a
   - **Options from the pause menu.** In the browser, they replace the operation being played with the battle that runs behind the menus: after "Back", the player watches four computer commanders. Here the menu battle has a simulation of its own.
   - **Keyboard in the options.** In the browser, the focus moves twice per key press there, so that every other entry is skipped. Here it moves once.
   - **Fleet arrivals.** When two fleets of the same kind arrived in the same step, the second one could join the first after it had already merged into a fleet waiting there, and its ships were lost. Such a fleet is skipped here.
+  - **Fleets sent by mistake.** Opening the pause menu while dragging kept the drag, and the click on "Resume" could send the fleets to whatever system lay under it. Opening the menu ends the drag here.
+  - **Menu during a pause.** After pausing with the pause key, the pause menu did not open.
+  - **Scorched Earth.** A target that was captured could no longer be razed, so that the objective was out of reach. The new owner can raze it now, and invasion fleets wait while your siege fleets raze a system.
+  - **The Gauntlet.** The briefing called the two enemies allies, but they fight each other. Shipyards that somebody razes no longer block the objective.
+  - **Results.** `Esc`, `Backspace` or `B` leaves the screen.
 
 ![starlanecommand_icon.png](documentation/starlanecommand_icon.png)
 
@@ -189,16 +194,16 @@ The spoken reports were recorded once with the open Kokoro speech model (voice a
 | `src/canvas.h` `.cpp` | 863 | canvas-like 2D layer on Blend2D: paths, dashes, gradients, filled text with Chrome's baselines, letter spacing and glow, fallback symbols |
 | `src/core.h` | 49 | helpers: random numbers, Math.hypot as V8 computes it |
 | `src/game.h` | 222 | the interfaces of the game modules |
-| `src/game.cpp` | 564 | the simulation of `game.js` |
+| `src/game.cpp` | 570 | the simulation of `game.js` |
 | `src/ai.cpp` | 204 | the computer commanders of `ai.js` |
 | `src/maps.cpp`, `src/missions.inc` | 345 | the operations and the map generator of `maps.js` |
 | `src/jssort.h` | 270 | Array.prototype.sort as Chrome sorts |
-| `src/draw.cpp` | 271 | the look of the tactical display, icons, fleets, widgets, the pointer (`draw.js`) |
-| `src/play.cpp` | 753 | the tactical map: drawing the sector, orders, the command panel, the pause menu, events and reports (`play.js`) |
-| `src/ui.cpp` | 564 | title, campaign, briefing, skirmish, results, options and help (`ui.js`) |
+| `src/draw.cpp` | 272 | the look of the tactical display, icons, fleets, widgets, the pointer (`draw.js`) |
+| `src/play.cpp` | 779 | the tactical map: drawing the sector, orders, the command panel, the pause menu, events and reports (`play.js`) |
+| `src/ui.cpp` | 571 | title, campaign, briefing, skirmish, results, options and help (`ui.js`) |
 | `src/synth.h` `.cpp` | 823 | the synthesizer, songs and effects of `audio.js` |
-| `src/audio.h` `.cpp` | 223 | sound output with miniaudio, the spoken reports |
-| `src/input.h` `.cpp` | 223 | keyboard, mouse and gamepad with the browser's key names, the standard button layout and the gamepad pointer |
+| `src/audio.h` `.cpp` | 234 | sound output with miniaudio, the spoken reports |
+| `src/input.h` `.cpp` | 232 | keyboard, mouse and gamepad with the browser's key names, the standard button layout and the gamepad pointer |
 | `src/store.h` `.cpp` | 76 | settings, data folder |
 | `src/states.h`, `src/prof.h` | 58 | state machine, section timer for the test mode |
 | `tools/make_voice.py` | 60 | records the spoken reports |

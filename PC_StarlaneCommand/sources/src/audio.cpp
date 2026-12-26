@@ -9,9 +9,9 @@
 #include <SDL3/SDL.h>
 #include <cmath>
 #include <cstdio>
-#include <fstream>
 #include <map>
 #include <memory>
+#include <sstream>
 #include <vector>
 #include "core.h"
 #include "store.h"
@@ -40,10 +40,14 @@ static ma_node_vtable synthVtable = {synthProcess, nullptr, 0, 1, MA_NODE_FLAG_C
 struct Line { std::string file; float pitch, rate; };
 static std::multimap<std::string, Line> lines;
 static std::map<std::string, std::unique_ptr<ma_sound>> clips;
+static std::vector<void*> files;  // the files behind the clips
 static ma_sound* speaking = nullptr;
 static ma_sound* pending = nullptr;  // a line that waits for the one being spoken (interrupt: false queues in the browser)
 static void loadLines() {
-  std::ifstream f(dir + "/voice/index.txt");
+  size_t size = 0;
+  char* data = (char*)SDL_LoadFile((dir + "/voice/index.txt").c_str(), &size);
+  std::istringstream f(data ? std::string(data, size) : std::string());
+  SDL_free(data);
   std::string s;
   while (std::getline(f, s)) {
     if (!s.empty() && s.back() == '\r') s.pop_back();
@@ -57,6 +61,11 @@ static ma_sound* clipOf(const std::string& file) {
   if (it != clips.end()) return it->second.get();
   auto s = std::make_unique<ma_sound>();
   std::string path = dir + "/voice/" + file;
+  // (read through SDL, which finds folders with special characters on Windows too, and handed to miniaudio by name)
+  size_t size = 0;
+  void* data = SDL_LoadFile(path.c_str(), &size);
+  if (data && ma_resource_manager_register_encoded_data(&resMgr, path.c_str(), data, size) == MA_SUCCESS) files.push_back(data);
+  else SDL_free(data);
   if (ma_sound_init_from_file(&engine, path.c_str(), MA_SOUND_FLAG_DECODE | MA_SOUND_FLAG_NO_SPATIALIZATION | MA_SOUND_FLAG_NO_PITCH, nullptr, nullptr, s.get()) != MA_SUCCESS) {
     std::fprintf(stderr, "missing line %s\n", path.c_str());
     return nullptr;
@@ -191,6 +200,8 @@ void shutdown() {
   clips.clear();
   ma_engine_uninit(&engine);
   ma_resource_manager_uninit(&resMgr);
+  for (void* p : files) SDL_free(p);
+  files.clear();
   ok = false;
 }
 }  // namespace A

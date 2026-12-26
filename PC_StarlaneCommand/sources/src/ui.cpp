@@ -355,7 +355,10 @@ struct Results : State {
     if (unlocked) Main::later(0.6f, [] { A::sfx("capture"); });
     focusFirst(btns);
   }
-  void input(double) override { UI::runButtons(btns); }
+  void input(double) override {
+    if (I::hit("back")) { A::sfx("menuBack"); setState(sk ? "title" : "missions"); return; }
+    UI::runButtons(btns);
+  }
   void draw(Canvas& c) override {
     D::background(c, 0);
     const G::Stats& st = s->stats;
@@ -420,15 +423,18 @@ struct Options : State {
   void input(double) override {
     if (I::hit("back")) { A::sfx("menuBack"); leave(); return; }
     auto& m = I::mouse;
+    bool onSlider = false;
     for (auto& b : btns) {
       if (!b.custom) continue;
       bool hov = inR(m, b);
       double val = b.id == "music" ? A::musicVol : A::sfxVol;
       auto set = [&](double v) {
         v = U::clamp(std::round(v * 20) / 20, 0, 1);
+        if (std::fabs(v - val) < 0.01) return;  // nothing new: neither sound nor saving
+        val = v;
         if (b.id == "music") A::setMusicVol((float)v); else { A::setSfxVol((float)v); A::sfx("tap"); }
       };
-      if (hov && (I::hit("left") || I::hit("right"))) set(val + (I::hit("right") ? 0.05 : -0.05));
+      if (hov && (I::hit("left") || I::hit("right"))) { set(val + (I::hit("right") ? 0.05 : -0.05)); onSlider = true; }
       if (m.clicked && hov) dragId = b.id;
       if (dragId == b.id && m.down) set((m.x - b.x) / b.w);
     }
@@ -437,7 +443,8 @@ struct Options : State {
     for (auto& b : btns) if (!b.custom) plain.push_back(b);
     // the browser moves the focus twice per key press here (once over the buttons, once over buttons and sliders), so
     // that every other entry is skipped; here it moves once over all of them
-    UI::navigate(btns);
+    // (not when left or right has just moved a slider)
+    if (!onSlider) UI::navigate(btns);
     auto& mm = I::mouse;
     if (mm.clicked) for (auto& b : plain) if (inR(mm, b)) { if (b.disabled) A::sfx("deny"); else { A::sfx(b.back ? "menuBack" : "menuOk"); if (b.act) b.act(); } return; }
   }
@@ -458,10 +465,10 @@ struct Page { const char* title; const char* text; const char* demo; };
 static const Page PAGES[] = {
   {"The sector", "Systems are linked by starlanes. Fleets and supply only travel along lanes.\n\nShipyards build ships. Mining colonies send supply to the nearest shipyard you can reach through your own systems. Repair docks mend your ships. Outposts are stepping stones.\n\nEvery system has a garrison – the ring inside its border. It recovers while no enemy is in orbit.", "sys"},
   {"Three kinds of fleets", "Battle fleets (stripe at the tip) destroy other fleets.\n\nSiege fleets (stripe across the middle) break shields and battle stations, and can raze a system for good.\n\nInvasion fleets (stripe at the base) fight the garrison. When it is gone and no defences or enemy ships are left, they land and the system is yours.", "fleet"},
-  {"Orders", "Drag from a system with your fleets to any other system – the route is shown before you let go. Or select a system, press Send and pick the target. Right click sends the selection too.\n\nTap a fleet type in the panel to leave it behind. ½ sends half of each fleet.\n\nOrders are final: a fleet only stops where it was sent – or where enemy ships or a station block the lane.", "order"},
+  {"Orders", "Drag from a system with your fleets to any other system – the route is shown before you let go. Or select a system, press Send and pick the target. Right click sends the selection too.\n\nClick a fleet type in the panel to leave it behind. ½ sends half of each fleet.\n\nOrders are final: a fleet only stops where it was sent – or where enemy ships or a station block the lane.", "order"},
   {"Supply and defences", "Your supply sits at the top of the panel. Each shipyard builds the fleet type you choose as long as supply lasts, and adds a little supply on its own.\n\nShields absorb fire and recharge. Battle stations shoot at enemy fleets and stop fleets from passing.\n\nEnemy fleets in a system seize every convoy that passes through it.", "def"},
   // the browser version names touch here; the native build has none, and names the keys it adds
-  {"Controls", "Mouse: click to select, drag to send, right click sends the selection.\nKeyboard: Space pause, + and − change speed, S send, H half, Tab next fleet, arrows move between systems, Enter selects, Esc menu, F fullscreen, M mute.\nGamepad: stick moves the cursor, A selects, X sends, Y next fleet, LB and RB change speed, LT or RT half, Back pauses, Start opens the menu.", nullptr},
+  {"Controls", "Mouse: click to select, drag to send, right click sends the selection.\nKeyboard: Space pause, + and − change speed, S send, H half, Tab next fleet, arrows move between systems and to the panel, Enter selects, Esc menu, F fullscreen, M mute.\nGamepad: stick moves the cursor, A selects, X sends, Y next fleet, LB and RB change speed, LT or RT half, Back pauses, Start opens the menu.", nullptr},
 };
 static const int NPAGES = 5;
 static void drawHelpDemo(Canvas& c, const Str& kind, double x, double y, double t) {
@@ -519,7 +526,7 @@ struct Help : State {
   void leave() { helpFromPlay = false; if (back == "play") setState("play"); else setState(back); }
   void input(double) override {
     if (I::hit("back")) { A::sfx("menuBack"); leave(); return; }
-    if (I::hit("right") && page < NPAGES - 1 && I::lastDevice == "keyboard") { page++; build(); }
+    if (I::hit("right") && page < NPAGES - 1 && I::lastDevice == "keyboard") { page++; build(); return; }
     UI::runButtons(btns);
   }
   void update(double dt) override { t += dt; }
@@ -548,7 +555,7 @@ bool UI::paused() {
 
 void UI::init() {
   initMissions();
-  lastSkirmish.players = (int)Store::getNum("skirmish.players", 2);
+  lastSkirmish.players = (int)U::clamp(Store::getNum("skirmish.players", 2), 2, 4);
   lastSkirmish.size = Store::getStr("skirmish.size", "medium");
   lastSkirmish.level = Store::getStr("skirmish.level", "normal");
   lastSkirmish.seed = Store::getNum("skirmish.seed", 1);

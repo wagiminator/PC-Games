@@ -14,7 +14,7 @@
   {
     auto m = std::make_shared<MapDef>();
     m->id = "supply-lines"; m->name = "Supply Lines"; m->song = "ops1";
-    m->brief = "Mining colonies ship supply along your lanes to the nearest shipyard. Supply builds ships and defences.\nPirates have fortified two mines with battle stations. Siege fleets (stripe in the middle) tear down stations and shields.\nDeliver 40 supply to your shipyards.";
+    m->brief = "Mining colonies ship supply along your lanes to the nearest shipyard. Supply builds ships and defences.\nPirates have fortified three mines with battle stations. Siege fleets (stripe in the middle) tear down stations and shields.\nDeliver 40 supply to your shipyards.";
     m->hint = "Siege fleets break stations. Invade the mines and keep the lanes open.";
     m->players = 1;
     m->bank = {4}; m->bankSet = true;
@@ -83,7 +83,7 @@
   {
     auto m = std::make_shared<MapDef>();
     m->id = "gauntlet"; m->name = "The Gauntlet"; m->song = "ops2";
-    m->brief = "The Hegemony and the Violet Covenant have joined forces. Their shipyards, Hadar and Merak, lie at the end of a long run of fortified systems.\nCapture both shipyards. Keep Altair, your capital.";
+    m->brief = "The Hegemony and the Violet Covenant are fighting over the far end of this sector. Their shipyards, Hadar and Merak, lie behind a long run of fortified systems.\nCapture both shipyards. Keep Altair, your capital.";
     m->hint = "Stations stop fleets passing through. Bring siege to break them.";
     m->players = 3;
     m->ai = {"normal", "easy"};

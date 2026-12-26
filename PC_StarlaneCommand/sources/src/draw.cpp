@@ -197,6 +197,7 @@ void button(Canvas& c, const Btn& b, bool hover, BtnOpt o) {
   if (b.icon) {
     double iw = size * 1.1;
     double lw = !b.label.empty() ? measure(c, b.label, size, 700) : 0;
+    for (char ch : b.label) if ((ch & 0xC0) != 0x80) lw += t.spacing;  // the letter spacing counts too, or the icon touches the text
     double ix = !b.label.empty() ? tx - (lw + iw + 6) / 2 + iw / 2 : tx;
     b.icon(c, ix, b.y + b.h / 2, size * 0.5, dis ? C::faint : hover || on ? Str("#fff") : col);
     tx = ix + iw / 2 + 6 + lw / 2;

@@ -326,7 +326,7 @@ static void economy(double dt) {
     if (!besieged && sys.station.on && sys.station.hp < RL::STATION_HP) sys.station.hp = std::min(RL::STATION_HP, sys.station.hp + 0.5 * dt);
     if (sys.strct < RL::STRUCT) {
       bool siege = false;
-      for (auto& f : s->fleets) if (f.at == sys.id && f.t == 'S' && f.o != o) { siege = true; break; }
+      for (auto& f : s->fleets) if (f.at == sys.id && f.t == 'S' && (f.o != o || sys.raze[f.o])) { siege = true; break; }
       if (!siege) sys.strct = std::min(RL::STRUCT, sys.strct + 2 * dt);
     }
     if (o < 0) continue;
@@ -388,6 +388,8 @@ static void combat(double dt) {
       std::vector<Fleet*> foes;
       for (Fleet* g : here) if (g->o != f->o) foes.push_back(g);
       bool sysHostile = sys.owner != f->o;
+      // a target of the raze operation that has been captured can still be razed by its new owner
+      if (!sysHostile && f->t == 'S' && sys.raze[f->o]) { razeDmg[f->o] += D.raze * u * dt; hasRaze[f->o] = true; any = true; }
       if (!foes.empty() && D.fleet) {
         double tot = 0;
         for (Fleet* g : foes) tot += g->hp;
@@ -456,15 +458,17 @@ static void combat(double dt) {
     // invasion: no troops, no defences and no other fleets left
     if (sys.troops <= 0.001 && !defended(sys) && sys.type != "ruin") {
       int inv = -1;
-      bool one = true;
+      bool one = true, razing = false;
       int owner0 = -2;
       for (size_t i = 0; i < s->fleets.size(); i++) {
         const Fleet& f = s->fleets[i];
         if (f.at != sys.id) continue;
         if (owner0 == -2) owner0 = f.o; else if (f.o != owner0) one = false;
         if (inv < 0 && f.t == 'I' && f.o != sys.owner) inv = (int)i;
+        if (f.t == 'S' && sys.raze[f.o] && !s->players[f.o].ai) razing = true;
       }
-      if (inv >= 0 && one) capture(sys, inv);
+      // the player's invaders wait in orbit while his siege fleets raze the system
+      if (inv >= 0 && one && !razing) capture(sys, inv);
     }
   }
 }
@@ -504,9 +508,11 @@ bool alive(int o) {
   for (auto& f : s->fleets) if (f.o == o) return true;
   return false;
 }
+// a target of a capture operation: taken, or gone for good because somebody razed it
+static bool taken(const Sys& x) { return x.owner == 0 || x.type == "ruin"; }
 Progress progress() {
   const Goal& g = s->goal;
-  auto own = [](const Str& k) { return sysByKey(k).owner == 0; };
+  auto own = [](const Str& k) { return taken(sysByKey(k)); };
   char b[160];
   if (g.type == "ownAll") {
     int all = 0, n = 0;
@@ -537,7 +543,7 @@ static void checkEnd(double dt) {
   bool won = false;
   if (g.type == "ownAll") { won = true; for (auto& x : s->sys) if (!(x.type == "ruin" || x.owner == 0)) won = false; }
   else if (g.type == "collect") won = s->stats.delivered >= g.n;
-  else if (g.type == "capture") { won = true; for (auto& k : g.sys) if (sysByKey(k).owner != 0) won = false; }
+  else if (g.type == "capture") { won = true; for (auto& k : g.sys) if (!taken(sysByKey(k))) won = false; }
   else if (g.type == "raze") { won = true; for (auto& k : g.sys) if (sysByKey(k).type != "ruin") won = false; }
   else if (g.type == "hold") { if (sysByKey(g.sys[0]).owner == 0) s->holdT += dt; won = s->holdT >= g.time; }
   else { won = true; for (auto& p : s->players) if (p.id != 0 && p.alive) won = false; }
