@@ -1,0 +1,13 @@
+# libmain.so for arm64. make -f Makefile.arm64 S=<sources> O=<object folder> CXX=... CC=... D=<folder with SDL3 and Blend2D>
+SRC=$(wildcard $(S)/src/*.cpp $(S)/src/music/*.cpp)
+CSRC=$(wildcard $(S)/src/*.c)
+OBJ=$(patsubst $(S)/src/%.cpp,$(O)/%.o,$(SRC)) $(patsubst $(S)/src/%.c,$(O)/%.o,$(CSRC))
+F=-O2 -fPIC -DNDEBUG -DBL_STATIC -DMA_NO_OPENSL -DMA_NO_ENCODING -I$(S)/src -I$(S)/third_party/miniaudio -I$(S)/third_party/stb -isystem $(D)/include
+$(O)/libmain.so: $(OBJ)
+	$(CXX) $(LF) -shared -o $@ -Wl,-soname,libmain.so $(OBJ) $(D)/lib/libSDL3.a $(D)/lib/libblend2d.a -landroid -llog -lEGL -lGLESv2 -ldl -lm -Wl,-z,defs -Wl,-z,max-page-size=16384 -Wl,--gc-sections -s
+$(O)/%.o: $(S)/src/%.cpp $(wildcard $(S)/src/*.h $(S)/src/music/*.h)
+	@mkdir -p $(dir $@)
+	$(CXX) -std=c++17 $(F) -Wall -Wno-sign-compare -Wno-unused-function -c $< -o $@
+$(O)/%.o: $(S)/src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(F) -w -c $< -o $@

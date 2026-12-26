@@ -1,0 +1,347 @@
+# the notebook: scene | Portuguese | German | hint
+lucia | oi | hallo |
+lucia | bom dia | guten Morgen | bis zum Mittag
+lucia | Tudo bem? | Alles gut? | auch als Antwort: Tudo bem!
+lucia | obrigado / obrigada | danke | sagt ein Mann / sagt eine Frau
+lucia | prazer | freut mich |
+lucia | eu sou | ich bin | dauerhaft: Name, Herkunft, Beruf
+lucia | você é | du bist |
+lucia | falar | sprechen | eu falo, você fala
+lucia | um pouquinho | ein kleines bisschen | -inho verkleinert
+lucia | português | Portugiesisch |
+lucia | a amiga | die Freundin | o amigo: der Freund
+lucia | até mais | bis später |
+lucia | tchau | tschüss |
+ivo | por favor | bitte | wenn du um etwas bittest
+ivo | eu queria | ich hätte gern |
+ivo | Me vê …? | Gibst du mir …? | an der Theke
+ivo | o cafezinho | der kleine Kaffee |
+ivo | o pão de queijo | das Käsebällchen | Mehrzahl: pães de queijo
+ivo | com | mit |
+ivo | sem | ohne |
+ivo | o açúcar | der Zucker |
+ivo | mais | mehr, noch |
+ivo | só isso | das ist alles |
+ivo | Quanto é? | Was macht das? |
+ivo | doze | zwölf |
+ivo | a ajuda | die Hilfe |
+ivo | Topo! | Bin dabei! | von topar, mitmachen
+bia | Beleza! | Alles klar! | locker
+bia | Você é de onde? | Woher kommst du? |
+bia | da Alemanha | aus Deutschland | de + a = da
+bia | hoje | heute |
+bia | ontem | gestern |
+bia | eu cheguei | ich bin angekommen |
+bia | desculpa | Entschuldigung |
+bia | não entendi | ich habe nicht verstanden |
+bia | devagar | langsam |
+bia | quando | wann |
+bia | o carro | das Auto |
+bia | pronto | fertig |
+bia | o cachorro | der Hund |
+bia | Vem cá! | Komm her! |
+cafe | boa tarde | guten Tag | ab Mittag
+cafe | boa noite | guten Abend, gute Nacht |
+cafe | com licença | darf ich? | beim Eintreten oder Vorbeigehen
+cafe | Você quer …? | Möchtest du …? | Antwort: Quero!
+cafe | o pedaço | das Stück | um pedacinho: ein Stückchen
+cafe | a delícia | die Köstlichkeit | Tá uma delícia!
+cafe | satisfeito / satisfeita | satt, zufrieden |
+cafe | ótimo | großartig |
+cafe | quem | wer |
+cafe | ele mora em | er wohnt in |
+cafe | a página | die Seite |
+cafe | a receita | das Rezept |
+cafe | Boa viagem! | Gute Reise! |
+padaria | a água | das Wasser |
+padaria | o suco de laranja | der Orangensaft |
+padaria | o café com leite | der Milchkaffee |
+padaria | o pão francês | das Brötchen | Mehrzahl: pães franceses
+padaria | a fatia | die Scheibe, das Stück |
+padaria | o bolo | der Kuchen |
+padaria | a coxinha | die Hähnchenkrokette |
+padaria | o misto quente | der Schinken-Käse-Toast |
+padaria | o queijo | der Käse |
+padaria | um / uma | ein, eins | männlich / weiblich
+padaria | dois / duas | zwei | männlich / weiblich
+padaria | três | drei |
+padaria | quatro | vier |
+padaria | cinco | fünf |
+padaria | seis | sechs |
+padaria | pra viagem | zum Mitnehmen |
+# --- stations 2 to 8 (new words only at the end: saved games of the first version count the entries)
+chico | a senhora / o senhor | Sie | höfliche Anrede
+chico | posso ajudar? | kann ich helfen? |
+chico | depende | kommt darauf an |
+chico | o ano | das Jahr | Quantos anos você tem?
+chico | eu tenho | ich habe | auch beim Alter: tenho trinta anos
+chico | vinte | zwanzig |
+chico | trinta | dreißig |
+chico | cem | hundert | ab 101: cento e um
+chico | o telefone | das Telefon |
+chico | meia | sechs | nur bei Nummern
+chico | a cidade | die Stadt |
+chico | o coração | das Herz |
+chico | a feira | der Wochenmarkt |
+chico | combinado | abgemacht |
+yumi | o sabor | der Geschmack, die Sorte |
+yumi | qual / quais | welcher / welche |
+yumi | a carne | das Fleisch |
+yumi | o palmito | das Palmherz |
+yumi | a pimenta | der Chili |
+yumi | o dinheiro | das Geld |
+yumi | o real / os reais | der Real / die Reais |
+yumi | Quanto custa? | Was kostet das? |
+yumi | o caldo de cana | der Zuckerrohrsaft |
+yumi | gostoso | lecker |
+yumi | a avó / o avô | die Großmutter / der Großvater |
+yumi | sempre | immer |
+yumi | o número | die Zahl, die Nummer |
+yumi | claro | klar, natürlich |
+banca | Que horas são? | Wie spät ist es? |
+banca | e meia | halb | São sete e meia: halb acht
+banca | a noite | die Nacht, der Abend |
+banca | o mês / os meses | der Monat / die Monate |
+banca | a história | die Geschichte |
+banca | sinto muito | es tut mir leid |
+banca | que bom | wie schön |
+banca | pegar | nehmen, holen |
+banca | próximo / próxima | nächster / nächste |
+banca | se cuida | pass auf dich auf |
+zahlen | duzentos | zweihundert |
+zahlen | trezentos | dreihundert |
+zahlen | quinhentos | fünfhundert |
+zahlen | mil | tausend |
+zahlen | quarenta | vierzig |
+zahlen | cinquenta | fünfzig |
+zahlen | sessenta | sechzig |
+zahlen | setenta | siebzig |
+zahlen | oitenta | achtzig |
+zahlen | noventa | neunzig |
+zahlen | da manhã | morgens |
+zahlen | da tarde | nachmittags |
+cida | a família | die Familie |
+cida | o filho / a filha | der Sohn / die Tochter |
+cida | o irmão / a irmã | der Bruder / die Schwester |
+cida | os pais | die Eltern |
+cida | o neto / a neta | der Enkel / die Enkelin |
+cida | a mulher | die Frau |
+cida | velho / velha | alt |
+cida | perto | nah |
+cida | longe | weit weg |
+cida | a casa | das Haus |
+cida | a vaca | die Kuh |
+cida | chamar | rufen, heißen |
+tiao | gostar de | mögen | immer mit „de“
+tiao | forte | stark, kräftig |
+tiao | macio / macia | weich |
+tiao | novo / nova | neu, jung |
+tiao | o dia | der Tag | männlich, trotz -a
+tiao | o leite | die Milch |
+tiao | levantar | aufstehen, heben |
+tiao | trabalhar | arbeiten |
+tiao | o domingo | der Sonntag |
+tiao | também | auch |
+tiao | eu adoro | ich liebe, mag sehr |
+fogao | cuidado | Vorsicht |
+fogao | quente | heiß, warm |
+fogao | a fome | der Hunger | Tô com fome!
+fogao | o cheiro | der Duft, der Geruch |
+fogao | o fim de semana | das Wochenende |
+fogao | ficar | bleiben, werden |
+fogao | que pena | wie schade |
+fogao | a saudade | die Sehnsucht |
+fogao | perguntar | fragen |
+fogao | Volta sempre! | Komm immer wieder! |
+kueche | o ovo | das Ei |
+kueche | a manteiga | die Butter |
+kueche | o sal | das Salz |
+kueche | a colher | der Löffel |
+kueche | a faca | das Messer |
+kueche | a tigela | die Schüssel |
+kueche | a panela | der Topf |
+kueche | primeiro | zuerst |
+kueche | depois | danach |
+rafa | onde fica | wo ist | bei Orten
+rafa | à direita | rechts, nach rechts |
+rafa | à esquerda | links, nach links |
+rafa | reto | geradeaus |
+rafa | a rua | die Straße |
+rafa | a praia | der Strand |
+rafa | o ônibus | der Bus |
+rafa | a pé | zu Fuß |
+rafa | o minuto | die Minute |
+rafa | amanhã | morgen |
+rafa | a estação | der Bahnhof, die Jahreszeit |
+rafa | a esquina | die Straßenecke |
+rafa | ali | dort |
+neide | a cor | die Farbe |
+neide | azul | blau |
+neide | verde | grün |
+neide | a fantasia | das Kostüm |
+neide | o chapéu | der Hut |
+neide | lindo / linda | wunderschön |
+neide | melhor | besser |
+neide | o carnaval | der Karneval |
+neide | sair | weggehen, hinausgehen |
+neide | agora | jetzt |
+neide | buscar | holen |
+neide | o caminho | der Weg |
+feijao | o sábado | der Samstag |
+feijao | por que? | warum? |
+feijao | porque | weil |
+feijao | a laranja | die Orange |
+feijao | dançar | tanzen |
+feijao | aprender | lernen |
+feijao | ainda não | noch nicht |
+feijao | cansado / cansada | müde |
+feijao | levar | mitnehmen, bringen |
+feijao | um abraço | eine Umarmung | auch als Gruß
+wege | virar | abbiegen |
+wege | primeiro / primeira | erster / erste |
+wege | segundo / segunda | zweiter / zweite |
+wege | terceiro / terceira | dritter / dritte |
+wege | a loja | der Laden |
+wege | o lado | die Seite |
+juca | o calor | die Hitze |
+juca | o cavalo | das Pferd |
+juca | grande | groß |
+juca | marrom | braun |
+juca | branco / branca | weiß |
+juca | a árvore | der Baum |
+juca | atrás de | hinter |
+juca | o olho | das Auge |
+juca | gelado / gelada | eiskalt |
+juca | o barco | das Boot |
+juca | conhecer | kennen, kennenlernen |
+juca | Pode ser! | Warum nicht!, Gern! |
+marina | a onça | der Jaguar |
+marina | o jacaré | der Kaiman |
+marina | o rio | der Fluss |
+marina | perigoso / perigosa | gefährlich |
+marina | maior | größer |
+marina | menos | weniger |
+marina | comprido / comprida | lang |
+marina | tirar uma foto | ein Foto machen |
+marina | precisar de | brauchen |
+marina | cada | jeder, jede |
+marina | socorro | Hilfe! |
+fazenda | o garfo | die Gabel |
+fazenda | a sopa | die Suppe |
+fazenda | o milho | der Mais |
+fazenda | chover | regnen |
+fazenda | bravo / brava | wütend, sauer |
+fazenda | engraçado / engraçada | lustig |
+fazenda | triste | traurig |
+fazenda | a comida | das Essen |
+safari | o animal | das Tier |
+safari | o macaco | der Affe |
+safari | a cobra | die Schlange |
+safari | pequeno / pequena | klein |
+safari | preto / preta | schwarz |
+safari | a perna | das Bein |
+safari | o nariz | die Nase |
+safari | a boca | der Mund, das Maul |
+jacira | eu comi | ich habe gegessen |
+jacira | nunca | nie |
+jacira | já | schon |
+jacira | frio / fria | kalt |
+jacira | a mãe | die Mutter |
+jacira | começar | anfangen |
+jacira | dormir | schlafen |
+jacira | outro / outra | anderer / andere |
+jacira | o vizinho / a vizinha | der Nachbar / die Nachbarin |
+tonho | jogar | spielen | ein Spiel, Capoeira
+tonho | tocar | spielen | ein Instrument
+tonho | a luta | der Kampf |
+tonho | rápido | schnell |
+tonho | cair | fallen |
+tonho | de novo | noch einmal |
+tonho | não foi nada | nichts passiert |
+tonho | cadê …? | wo ist …? |
+tonho | o sapato | der Schuh |
+tonho | a praça | der Platz |
+tonho | há trinta anos | vor dreißig Jahren |
+mar | o peixe | der Fisch |
+mar | o mar | das Meer |
+mar | o marido | der Ehemann |
+mar | o bairro | das Stadtviertel |
+mar | esquecer | vergessen |
+mar | a amizade | die Freundschaft |
+mar | deixar | lassen, hinterlassen |
+mar | o nó | der Knoten |
+trommeln | eu fui | ich war, ich ging | von ser und ir
+trommeln | eu tive | ich hatte | von ter
+trommeln | eu fiz | ich machte | von fazer
+trommeln | eu vim | ich kam | von vir
+trommeln | eu vi | ich sah | von ver
+trommeln | a gente | wir | wörtlich: die Leute
+ju | feliz | glücklich |
+ju | o aniversário | der Geburtstag |
+ju | parabéns | herzlichen Glückwunsch |
+ju | a festa | das Fest |
+ju | chegar | ankommen |
+ju | trazer | bringen, mitbringen |
+ju | o gelo | das Eis | gefrorenes Wasser
+ju | calma | ganz ruhig |
+ju | vai dar certo | es wird klappen |
+ju | todo mundo | alle |
+severino | O que aconteceu? | Was ist passiert? |
+severino | escrever | schreiben |
+severino | ler | lesen |
+severino | a palavra | das Wort |
+severino | difícil | schwierig |
+severino | o céu | der Himmel |
+severino | nenhum / nenhuma | kein einziger / keine einzige |
+severino | coitado | der Arme |
+severino | tentar | versuchen |
+festa | chorar | weinen |
+festa | estar | sein | gerade, vorübergehend
+festa | animado / animada | gut gelaunt |
+festa | o medo | die Angst |
+festa | a terra | die Erde, die Heimat |
+festa | o lugar | der Ort, der Platz |
+festa | até a próxima | bis zum nächsten Mal |
+cordel | a rima | der Reim |
+cordel | o verso | der Vers |
+cordel | a lua | der Mond |
+cordel | a estrela | der Stern |
+cordel | o vento | der Wind |
+cordel | a cama | das Bett |
+iara | eu vou | ich gehe, ich werde |
+iara | a viagem | die Reise |
+iara | a rede | die Hängematte, das Netz |
+iara | a corda | das Seil |
+iara | a fruta | die Frucht, das Obst |
+iara | a paciência | die Geduld |
+iara | provar | probieren |
+iara | a farinha | das Mehl |
+iara | subir | einsteigen, hinaufgehen |
+taina | livre | frei |
+taina | a professora / o professor | die Lehrerin / der Lehrer |
+taina | voltar | zurückkehren |
+taina | a língua | die Sprache, die Zunge |
+taina | Como se diz …? | Wie sagt man …? |
+taina | a escola | die Schule |
+taina | lembrar | sich erinnern |
+taina | a ideia | die Idee |
+taina | a preguiça | die Faulheit | auch: das Faultier
+encontro | escuro / escura | dunkel |
+encontro | juntos | zusammen |
+encontro | nada | nichts |
+encontro | último / última | letzter / letzte |
+encontro | sou eu | das bin ich |
+encontro | o melhor | das Beste |
+encontro | encontrar | treffen, finden |
+encontro | visitar | besuchen |
+encontro | o mundo | die Welt |
+woche | a segunda-feira | der Montag |
+woche | a terça-feira | der Dienstag |
+woche | a quarta-feira | der Mittwoch |
+woche | a quinta-feira | der Donnerstag |
+woche | a sexta-feira | der Freitag |
+woche | a semana | die Woche |
+woche | de manhã | morgens, am Morgen |
+woche | à tarde | am Nachmittag |
+woche | à noite | abends, am Abend |
+woche | depois de amanhã | übermorgen |

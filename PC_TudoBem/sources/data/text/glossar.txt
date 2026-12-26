@@ -1,0 +1,1000 @@
+# every word that is spoken: word | German (shown when a word is tapped) | basic form, if it is another one
+amazonas | Amazonas (Fluss und Bundesstaat)
+a | die; nach
+abaixa | geh runter, duck dich | abaixar
+aberta | offen (weiblich) | aberto
+abertas | offene (weiblich) | aberto
+abraça | umarmt | abraçar
+abraço | Umarmung
+abre | öffnet, öffne | abrir
+abrem | sie öffnen, ihr öffnet | abrir
+abrimos | wir öffnen | abrir
+abro | ich öffne | abrir
+acaba | endet | acabar
+acabou | ist alle, ist vorbei | acabar
+acarajé | Acarajé (frittiertes Bohnenbällchen)
+achar | finden; glauben
+acho | ich glaube (achar) | achar
+achou | hat gefunden | achar
+aconteceu | ist passiert | acontecer
+acorda | wacht auf, weckt | acordar
+acreditar | glauben
+acredito | ich glaube | acreditar
+açaí | Açaí (Palmfrucht)
+açúcar | Zucker
+adora | liebt, mag sehr | adorar
+adorar | lieben, sehr mögen
+adorei | ich fand es herrlich | adorar
+adoro | ich liebe, mag sehr | adorar
+agora | jetzt
+agosto | August
+ah | ach
+ai | ach, oje
+ainda | noch
+aí | da, dort (E aí? = Na?)
+ajuda | Hilfe
+ajudar | helfen
+ajudo | ich helfe | ajudar
+alegria | Freude
+alemanha | Deutschland
+alemã | Deutsche
+alguém | jemand
+alguma | irgendeine
+ali | dort
+almoçar | zu Mittag essen
+alternador | Lichtmaschine
+alto | hoch
+amanhã | morgen
+amiga | Freundin
+amigo | Freund
+amigos | Freunde | amigo
+amizade | Freundschaft
+amor | Liebe
+anda | geht, läuft | andar
+andam | sie gehen | andar
+animada | gut gelaunt (weiblich) | animado
+animado | gut gelaunt (männlich)
+aniversário | Geburtstag
+anjo | Engel
+ano | Jahr
+anos | Jahre
+anota | schreibt auf | anotar
+anta | Tapir
+antes | vorher, davor
+ao | an den, zum (a + o)
+apagou | erlosch | apagar
+aprende | lernt | aprender
+aprendemos | wir lernen, wir lernten | aprender
+aprender | lernen
+aprenderam | sie lernten | aprender
+aprendeu | hat gelernt | aprender
+aprendi | ich habe gelernt | aprender
+aquele | jener, der dort
+aqui | hier
+arara-azul | Hyazinthara
+areia | Sand
+ariranha | Riesenotter
+as | die (weiblich, Mehrzahl)
+asas | Flügel | asa
+assim | so
+ateliê | Werkstatt, Atelier
+atenção | Aufmerksamkeit
+até | bis
+atrás | hinten, dahinter
+aula | Unterricht
+avó | Großmutter
+avô | Großvater
+axé | Axé (Lebenskraft, Gruß in Bahia)
+azul | blau
+à | zur, nach (a + a)
+às | um (Uhrzeit); zu den (a + as)
+água | Wasser
+águas | Wasser (Mehrzahl) | água
+árvore | Baum
+bairro | Stadtviertel
+baixo | leise; niedrig
+banana | Banane
+baniwa | Baniwa (Sprache und Volk)
+barco | Boot, Schiff
+bastante | reichlich, genug
+bão | gut („bom“ in Minas) | bom
+bebe | trinkt | beber
+bebem | sie trinken | beber
+bebemos | wir trinken, wir tranken | beber
+bebo | ich trinke | beber
+beijo | Kuss
+beira | Ufer, Rand
+beleza | Schönheit; alles klar
+bem | gut; sehr
+berimbau | Berimbau (Musikbogen)
+bia | Bia (Name)
+bico | Schnabel
+bisneta | Urenkelin
+boa | gut (weiblich) | bom
+boca | Mund, Maul
+bode | Ziegenbock
+bolo | Kuchen
+bom | gut (männlich)
+bonde | Straßenbahn
+bonita | schön, hübsch (weiblich) | bonito
+bonito | schön, hübsch (männlich)
+bora | los, auf geht’s (kurz für vamos embora)
+botos | Flussdelfine | boto
+branca | weiß (weiblich) | branco
+branco | weiß (männlich)
+brava | sauer, wütend (weiblich) | bravo
+brigadeiro | Brigadeiro (Schokoladenkugel)
+brilhou | leuchtete | brilhar
+brincadeira | Scherz, Spaß
+buraco | Loch
+burro | Esel
+buscar | holen, suchen
+cabe | passt hinein | caber
+cabelo | Haar, Haare
+cabra | Ziege
+cachorro | Hund
+caça | jagt | caçar
+cada | jeder, jede
+caderno | Heft
+cadê | wo ist
+cafezinho | kleiner Kaffee
+cafezinhos | kleine Kaffees | cafezinho
+café | Kaffee
+cafés | Kaffees | café
+cai | fällt | cair
+caiu | fiel, ist gefallen | cair
+caí | ich bin gefallen | cair
+caímos | wir fielen | cair
+caíram | sie fielen | cair
+caldo | Saft, Brühe
+calma | Ruhe; ruhig!
+calor | Hitze
+cama | Bett
+caminho | Weg
+cana | Zuckerrohr
+canção | Lied
+cansada | müde (weiblich) | cansado
+cansado | müde (männlich)
+canta | singt | cantar
+cantam | sie singen | cantar
+cantando | singend | cantar
+cantar | singen
+capim | Gras
+capivara | Wasserschwein
+capoeira | Capoeira (Kampftanz)
+caramba | Wahnsinn!, Mensch!
+carburador | Vergaser
+carinho | Zärtlichkeit
+carnaval | Karneval
+carne | Fleisch
+carro | Auto
+carta | Brief
+cartola | Cartola (Bananendessert; Zylinder)
+casa | Haus, Zuhause
+castanha | Nuss, Paranuss
+causa | Grund (por causa de: wegen)
+cavalo | Pferd
+cá | hier, hierher
+cedo | früh
+cem | hundert
+cento | hundert (vor weiteren Zahlen)
+certeza | Sicherheit (com certeza: bestimmt)
+certo | richtig, sicher
+céu | Himmel
+chama | nennt (se chama: heißt) | chamar
+chapéu | Hut
+chão | Boden
+chega | kommt an | chegar
+chegamos | wir sind angekommen | chegar
+chegar | ankommen
+chegaram | sie kamen an | chegar
+chegou | bist/ist angekommen | chegar
+cheguei | ich bin angekommen | chegar
+cheia | Hochwasser; voll (weiblich)
+cheiro | Duft, Geruch
+chico | Chico (Kurzform von Francisco)
+chifres | Hörner, Geweih | chifre
+chimarrão | Chimarrão (heißer Mate)
+chora | weint; weine | chorar
+chorei | ich habe geweint | chorar
+chover | regnen
+choveu | es regnete | chover
+cida | Cida (Kurzform von Aparecida)
+cidade | Stadt
+cima | oben (lá em cima: dort oben)
+cinco | fünf
+cinquenta | fünfzig
+claro | klar
+coco | Kokosnuss
+coincidência | Zufall
+coisa | Sache, Ding
+coitadinho | armes Kerlchen
+coitado | arm, bedauernswert
+cola | Kleber
+colchão | Matratze
+colher | Löffel
+coloca | stell, leg, gib hinein | colocar
+colocar | stellen, legen, hineingeben
+colocava | tat immer hinein | colocar
+com | mit
+combinado | abgemacht
+come | iss; isst | comer
+comecei | ich habe angefangen | começar
+começa | fängt an | começar
+começou | hat angefangen | começar
+comem | sie essen | comer
+comemos | wir essen, wir aßen | comer
+comer | essen
+comeram | sie aßen | comer
+comeu | hat gegessen | comer
+comi | ich habe gegessen | comer
+comida | Essen
+comigo | mit mir
+como | wie; ich esse
+compra | kauf; kauft | comprar
+comprar | kaufen
+comprida | lang (weiblich) | comprido
+compridas | lange (weiblich) | comprido
+compridíssima | sehr, sehr lang (weiblich) | comprido
+comprido | lang (männlich)
+comprou | hat gekauft | comprar
+conhece | kennt | conhecer
+conheci | ich habe kennengelernt | conhecer
+consertei | ich habe repariert | consertar
+conta | Rechnung
+contente | zufrieden
+continua | geht weiter | continuar
+convida | lade ein; lädt ein | convidar
+cor | Farbe
+coração | Herz
+coragem | Mut
+cordas | Seile | corda
+cordão | Schnur
+cordel | Cordel (Heft mit Versen)
+corre | rennt | correr
+correia | Riemen
+correndo | rennend | correr
+corta | schneide; schneidet | cortar
+cortar | schneiden
+costurava | nähte | costurar
+coxinha | Hähnchenkrokette
+coxinhas | Hähnchenkroketten
+cozinha | Küche
+cozinhar | kochen
+cuca | Streuselkuchen
+cuida | pass auf | cuidar
+cuidado | Vorsicht
+curral | Stall, Pferch
+custa | kostet | custar
+da | von der, aus (de + a)
+dancei | ich habe getanzt | dançar
+dança | Tanz; tanzt | dançar
+dançam | sie tanzen | dançar
+dançamos | wir tanzen, wir tanzten | dançar
+dançar | tanzen
+dançaram | sie tanzten | dançar
+dançava | tanzte | dançar
+danço | ich tanze | dançar
+dançou | hat getanzt | dançar
+daqui | von hier (de + aqui)
+dar | geben
+dá | gibt, ergibt | dar
+de | von, aus
+deitada | liegend (weiblich) | deitado
+deixa | hinterlässt, lässt | deixar
+deixar | lassen, zulassen
+deixou | hat dagelassen | deixar
+dela | ihr, von ihr (de + ela)
+dele | sein, von ihm (de + ele)
+delícia | Köstlichkeit
+demais | sehr, unglaublich; zu viel
+dendê | Palmöl
+dentes | Zähne | dente
+depende | kommt darauf an | depender
+depois | danach, später
+der | gibt (nach se: wenn … gibt) | dar
+derrete | schmilz; schmilzt | derreter
+descansa | ruht sich aus | descansar
+descansar | sich ausruhen
+desculpa | Entschuldigung
+desfile | Umzug
+desse | von diesem (de + esse)
+deu | hat gegeben, hat ergeben | dar
+deus | Gott
+devagar | langsam
+dez | zehn
+dezenove | neunzehn
+dezesseis | sechzehn
+dezessete | siebzehn
+dezoito | achtzehn
+dia | Tag
+dias | Tage | dia
+diferentes | verschiedene | diferente
+difícil | schwer, schwierig
+digestão | Verdauung
+dinheiro | Geld, Bargeld
+direita | rechts (à direita)
+direito | rechter, rechts
+disse | sagte, hat gesagt | dizer
+diz | sagt | dizer
+dizer | sagen
+do | vom, aus (de + o)
+doce | Süßspeise; süß
+docinho | schön süß
+dois | zwei (männlich)
+domingo | Sonntag
+dominó | Domino
+dona | Frau (vor dem Vornamen)
+dormir | schlafen
+dormiu | schlief, hat geschlafen | dormir
+doze | zwölf
+duas | zwei (weiblich)
+durmo | ich schlafe | dormir
+duzentos | zweihundert
+e | und
+eita | huch
+ela | sie
+elas | sie (mehrere, weiblich) | ela
+ele | er
+eles | sie (mehrere) | ele
+em | in
+embaixo | unten
+embora | weg (ir embora: weggehen)
+encontra | triffst, trifft, findet | encontrar
+encontrar | treffen, finden
+engano | Irrtum
+engraçado | lustig, komisch
+enorme | riesig
+ensina | bringst du bei, lehrt | ensinar
+ensinou | hat unterrichtet | ensinar
+então | also, dann
+entende | versteht | entender
+entendeu | hat verstanden | entender
+entendi | ich habe verstanden | entender
+entendo | ich verstehe | entender
+entra | komm rein | entrar
+entrar | hereinkommen
+entupido | verstopft
+era | war | ser
+eram | waren | ser
+errados | falsche | errado
+escola | Schule
+esconde | versteckt | esconder
+escrever | schreiben
+escrevo | ich schreibe | escrever
+escureceu | wurde dunkel | escurecer
+escuro | dunkel
+escuta | hör zu | escutar
+espalha | verbreitet | espalhar
+espera | warte | esperar
+esperar | warten
+esqueci | ich habe vergessen | esquecer
+esquenta | erhitz, wärm auf | esquentar
+esquerda | links (à esquerda)
+esquerdo | linker, links
+esquina | Straßenecke
+essa | diese | esse
+esse | dieser
+estação | Bahnhof; Jahreszeit
+estações | Jahreszeiten; Bahnhöfe | estação
+estar | sein (gerade), sich befinden
+está | ist, bist (gerade) | estar
+esteve | war (gerade) | estar
+estive | ich war (gerade) | estar
+estivemos | wir waren (gerade) | estar
+estiveram | sie waren (gerade) | estar
+estou | ich bin (gerade) | estar
+estrada | Straße, Landstraße
+estrela | Stern
+estrelas | Sterne | estrela
+eu | ich
+é | ist, bist | ser
+faca | Messer
+faço | ich mache | fazer
+fala | sprichst, spricht | falar
+falam | sie sprechen | falar
+falamos | wir sprechen, wir sprachen | falar
+falar | sprechen
+falaram | sie sprachen | falar
+falei | ich habe gesprochen | falar
+falo | ich spreche | falar
+falou | gesprochen; hier: tschau! | falar
+falta | fehlt | faltar
+família | Familie
+fantasia | Kostüm
+farinha | Mehl, Maniokmehl
+farofa | Farofa (geröstetes Maniokmehl)
+farol | Leuchtturm; Ampel
+fatia | Scheibe, Stück
+fatias | Scheiben, Stücke
+favor | Gefallen (por favor: bitte)
+faz | mach, macht | fazer
+fazer | machen
+fazia | machte (früher) | fazer
+feijoada | Feijoada (Bohneneintopf)
+feira | Wochenmarkt
+feliz | glücklich
+festa | Fest, Party
+fez | hat gemacht | fazer
+fé | Glaube, Vertrauen
+fica | bleib, bleibt | ficar
+fico | ich bleibe | ficar
+ficou | blieb; wurde | ficar
+filho | Sohn
+filhos | Kinder, Söhne | filho
+filme | Film
+fim | Ende
+fitinha | Bändchen | fita
+fiz | ich habe gemacht | fazer
+fizemos | wir haben gemacht | fazer
+fizeram | sie haben gemacht | fazer
+fofo | süß, flauschig
+foi | war; ist gegangen | ser, ir
+folhas | Blätter | folha
+fome | Hunger
+fomos | wir waren; wir gingen | ser, ir
+foram | sie waren; sie gingen | ser, ir
+formigas | Ameisen | formiga
+forte | stark, kräftig
+foto | Foto
+fotos | Fotos | foto
+franceses | französische
+francês | französisch
+frente | Vorderseite (na frente: vor)
+frio | kalt; Kälte
+fruta | Obst, Frucht
+frutas | Früchte | fruta
+fugiu | lief weg | fugir
+fui | ich war; ich ging | ser, ir
+galo | Hahn
+garfo | Gabel
+gato | Katze, Kater
+gelada | eiskalt (weiblich) | gelado
+gelado | eiskalt (männlich)
+gelo | Eis (gefrorenes Wasser)
+gente | Leute (a gente: wir)
+gerais | allgemeine (Minas Gerais: Bundesstaat) | geral
+gira | dreh dich | girar
+gosta | magst, mag | gostar
+gostava | mochte | gostar
+gostei | es hat mir gefallen | gostar
+gosto | ich mag | gostar
+gostoso | lecker
+gostou | hat gefallen | gostar
+grande | groß
+granola | Knuspermüsli
+guarda | behält, bewahrt | guardar
+há | vor (há três dias: vor drei Tagen) | haver
+hilde | Hilde
+história | Geschichte
+hoje | heute
+homem | Mann
+hora | Stunde; Uhr
+horas | Stunden; Uhr | hora
+hum | hm
+ideia | Idee
+igual | gleich, genau wie
+igualzinho | ganz genauso
+inspiração | Inspiration
+inteira | ganze (weiblich) | inteiro
+inteiro | ganz (männlich)
+ir | gehen, fahren
+irmã | Schwester
+irmão | Bruder
+irmãos | Geschwister, Brüder | irmão
+irmãs | Schwestern | irmã
+isso | das
+ivo | Ivo (Name)
+jabuti | Landschildkröte
+jacaré | Kaiman
+jacarés | Kaimane | jacaré
+jacira | Jacira (Name)
+jamais | niemals
+janeiro | Januar (Rio de Janeiro: Stadt)
+japão | Japan
+já | schon
+joga | spielt | jogar
+jogar | spielen (Spiele, Capoeira)
+jogo | Spiel; ich spiele | jogar
+joguei | ich habe gespielt | jogar
+ju | Ju (Kurzform von Juliana)
+juca | Juca (Name)
+juntos | zusammen | junto
+kuekatu | (Nheengatu) kuekatu reté: vielen Dank
+lado | Seite
+laranja | Orange
+largo | breit
+lava | wasch, spül | lavar
+lavar | waschen
+lá | dort, dorthin
+lápis | Bleistift
+legal | toll, cool
+leite | Milch
+lembra | erinnert sich | lembrar
+lembro | ich erinnere mich | lembrar
+leva | nimm mit; dauert | levar
+levanta | steh auf | levantar
+levanto | ich stehe auf | levantar
+levar | mitnehmen, hinbringen
+levo | ich bringe mit | levar
+levou | nahm mit | levar
+lê | liest; lies | ler
+lhe | dir, Ihnen
+licença | Erlaubnis
+limão | Limette, Zitrone
+linda | wunderschön (weiblich) | lindo
+lindo | wunderschön (männlich)
+livre | frei
+língua | Zunge; Sprache
+lobisomem | Werwolf
+logo | bald
+loja | Laden, Geschäft
+longe | weit weg
+lua | Mond
+lugar | Ort, Platz
+luta | Kampf
+lúcia | Lúcia (Name)
+macaco | Affe
+macio | weich
+maior | größer; größte | grande
+mais | mehr, noch
+mal | schlecht
+mala | Koffer
+manaus | Manaus (Stadt)
+mancha | Fleck
+manchas | Flecken | mancha
+manhã | Morgen
+manteiga | Butter
+mar | Meer
+marido | Ehemann
+marina | Marina (Name)
+marrom | braun
+mas | aber
+mãe | Mutter
+mão | Hand
+mãos | Hände | mão
+me | mir, mich
+medo | Angst
+meia | halb; sechs (bei Nummern) | meio
+meio | halb; Hälfte
+meio-dia | Mittag, zwölf Uhr
+melhor | beste, besser
+menino | Junge
+menor | kleiner; kleinste | pequeno
+menos | weniger
+mesa | Tisch
+meses | Monate | mês
+mesmo | wirklich; selbst
+mestre | Meister
+meu | mein
+mexe | rühr um | mexer
+mil | tausend
+milho | Mais
+mim | mich, mir
+minas | Minas (Bundesstaat; Bergwerke)
+minha | meine | meu
+minutos | Minuten | minuto
+misto | gemischt; Schinken-Käse-Toast
+mistura | misch | misturar
+misturar | mischen
+moqueca | Moqueca (Fischtopf)
+mora | wohnt | morar
+moram | sie wohnen | morar
+morde | beißt | morder
+morena | Dunkelhaarige
+morrendo | sterbend | morrer
+morreu | ist gestorben | morrer
+mosquito | Mücke
+mostra | zeig | mostrar
+mudou | hat sich geändert | mudar
+muita | viel (weiblich) | muito
+muito | sehr, viel
+muitos | viele (männlich) | muito
+mulher | Frau
+mundo | Welt (todo mundo: alle)
+música | Musik, Lied
+na | in der, zur (em + a)
+nada | nichts
+nadar | schwimmen
+namorados | ein Paar, Liebespaar | namorado
+namoravam | sie waren zusammen | namorar
+nariz | Nase
+nas | in den, auf den (em + as)
+não | nein, nicht
+negro | schwarz (Rio Negro: Fluss)
+neide | Neide (Name)
+nem | nicht einmal, und nicht
+nenhum | kein einziger
+nervosa | nervös (weiblich) | nervoso
+nesse | in diesem (em + esse)
+netos | Enkel | neto
+né | nicht wahr?
+nheengatu | Nheengatu (Sprache)
+ninguém | niemand
+ninho | Nest
+no | im, am (em + o)
+noite | Nacht, Abend
+nome | Name
+norte | Norden
+nossa | wow! (wörtlich: unsere)
+nova | neu (weiblich) | novo
+nove | neun
+novecentos | neunhundert
+noventa | neunzig
+novinho | wie neu
+novo | neu; jung (de novo: noch mal)
+nó | Knoten
+num | in einem (em + um)
+nunca | nie
+números | Zahlen | número
+o | der; das
+obrigada | danke (sagt eine Frau)
+obrigado | danke (sagt ein Mann)
+oi | hallo
+oitenta | achtzig
+oito | acht
+oitocentos | achthundert
+olha | schau, hör mal | olhar
+olhando | schauend | olhar
+olhar | schauen, ansehen
+olho | Auge
+olhou | schaute | olhar
+onça | Jaguar
+onças | Jaguare | onça
+onde | wo
+ontem | gestern
+onze | elf
+opa | hoppla
+os | die (männlich, Mehrzahl)
+ou | oder
+outro | anderer
+ovos | Eier | ovo
+oxente | na so was! (Nordosten)
+ótimo | großartig
+ônibus | Bus
+paciência | Geduld
+padaria | Bäckerei
+pague | vergelte, bezahle | pagar
+pais | Eltern
+palavra | Wort
+palavras | Wörter | palavra
+palmito | Palmherzen
+panela | Topf
+pantanal | Pantanal (Feuchtgebiet)
+para | für, nach
+parabéns | herzlichen Glückwunsch
+parado | reglos, still
+paraguaia | paraguayisch (weiblich) | paraguaio
+parar | anhalten
+parece | sieht aus wie, scheint | parecer
+parente | Verwandter
+parintins | Parintins (Stadt)
+parou | hielt an | parar
+parte | geht fort; Teil | partir
+passar | verbringen; vorbeigehen
+passava | kam immer vorbei | passar
+pastel | Pastel (frittierte Teigtasche)
+paulo | Paulo (São Paulo: Stadt)
+página | Seite
+pássaro | Vogel
+pães | Brote, Brötchen | pão
+pão | Brot
+pedacinho | Stückchen
+pedaço | Stück
+pedi | ich habe bestellt | pedir
+pedido | Wunsch, Bitte
+pediu | hat gebeten | pedir
+pega | nimm | pegar
+pegar | nehmen
+pegou | hat genommen | pegar
+peito | Brust, Herz
+peixe | Fisch
+pela | für die, durch die (por + a)
+pelo | Fell; für den (por + o)
+pena | schade (que pena!)
+pendurada | aufgehängt (weiblich) | pendurado
+pensou | dachte | pensar
+pequena | klein (weiblich) | pequeno
+perco | ich verliere | perder
+perde | verliert; verliere | perder
+perdeu | hat verloren | perder
+perdida | verloren, verirrt (weiblich) | perdido
+perdido | verloren, verirrt (männlich)
+pergunta | frag | perguntar
+perigosa | gefährlich (weiblich) | perigoso
+perigosas | gefährliche (weiblich) | perigoso
+perigoso | gefährlich (männlich)
+pernambuco | Pernambuco (Bundesstaat)
+pernas | Beine | perna
+pertinho | ganz nah | perto
+perto | nah, in der Nähe
+pesada | schwer (weiblich) | pesado
+pescador | Fischer
+pescar | angeln, fischen
+pesquisa | Forschung
+pé | Fuß
+pimenta | Chili
+pisa | tritt | pisar
+pix | Pix (Bezahlen per Handy)
+pizza | Pizza
+plano | Plan
+plumas | Federn | pluma
+pode | kannst, kann | poder
+podia | könnte, konnte | poder
+pois | denn (pois não?: ja bitte?)
+polvilho | Maniokstärke
+por | für, durch
+porão | Keller
+porque | weil
+porquinho | Schweinchen | porco
+português | Portugiesisch
+posso | ich kann, ich darf | poder
+pouco | wenig (um pouco: ein bisschen)
+pouquinho | kleines bisschen
+põe | setz auf, leg hinein | pôr
+pra | für (kurz für para)
+praça | Platz
+praia | Strand
+prazer | freut mich
+precisa | braucht | precisar
+preciso | ich brauche | precisar
+preguiça | Faulheit; Faultier
+presta | (presta atenção: pass auf) | prestar
+pretas | schwarze (weiblich) | preto
+preto | schwarz
+primeira | erste | primeiro
+primeiro | zuerst; erster
+pro | für den, zum (para + o)
+problema | Problem
+procura | such; sucht | procurar
+professora | Lehrerin
+proibida | verboten (weiblich) | proibido
+pronto | fertig
+protetor | Schutz (protetor solar: Sonnencreme)
+prova | probier | provar
+provar | probieren
+provou | hast probiert | provar
+próprio | eigener
+próxima | nächste | próximo
+pula | springt | pular
+quais | welche (mehrere) | qual
+qual | welcher, welche
+quando | wann
+quanto | wie viel
+quantos | wie viele | quanto
+quarenta | vierzig
+quarta | Mittwoch; vierte
+quarta-feira | Mittwoch
+quase | fast
+quatorze | vierzehn
+quatro | vier
+quatrocentos | vierhundert
+que | was; was für ein; dass
+quebra | schlag auf, zerbrich | quebrar
+queijo | Käse
+quem | wer
+quente | heiß, warm
+quer | möchtest, möchte | querer
+querer | wollen
+queria | hätte gern | querer
+querida | meine Liebe
+querido | mein Lieber
+quero | ich möchte | querer
+quinhentos | fünfhundert
+quinta | Donnerstag; fünfte
+quinze | fünfzehn
+quis | wollte | querer
+rabo | Schwanz
+rafa | Rafa (Kurzform von Rafael)
+rainha | Königin
+rato | Ratte, Maus
+rápido | schnell
+reais | Real (Mehrzahl) | real
+receita | Rezept
+rede | Hängematte; Netz
+relógio | Uhr
+repelente | Mückenschutz
+requeijão | Streichkäse
+reté | (Nheengatu) sehr
+reto | geradeaus
+rima | Reim; reimt sich | rimar
+rimas | Reime | rima
+rio | Fluss
+roda | Kreis; Rad
+rosto | Gesicht
+roupa | Kleidung, Wäsche
+rua | Straße
+sabe | weiß, kann | saber
+saber | wissen, können
+sabores | Geschmacksrichtungen, Sorten | sabor
+sai | geh weg | sair
+sair | weggehen, hinausgehen
+saiu | ging hinaus, fuhr los | sair
+sal | Salz
+salvador | Salvador (Stadt)
+salve | sei gegrüßt
+samba | Samba; tanz Samba
+sambar | Samba tanzen
+santarém | Santarém (Stadt)
+sapato | Schuh
+sapo | Frosch, Kröte
+sapos | Frösche | sapo
+satisfeita | satt, zufrieden (weiblich)
+satisfeito | satt, zufrieden (männlich)
+saudade | Sehnsucht
+sábado | Samstag
+são | sind; heilig (São Paulo) | ser
+se | sich
+seca | Trockenzeit; trocken (weiblich)
+segue | geh weiter | seguir
+segunda | zweite; Montag | segundo
+segura | halt fest | segurar
+sei | ich weiß | saber
+seis | sechs
+seiscentos | sechshundert
+seja | sei es | ser
+sem | ohne
+semana | Woche
+sempre | immer
+senhor | Herr (o senhor: Sie)
+senhora | Dame, Frau
+senta | setz dich | sentar
+sentir | fühlen
+ser | sein (dauerhaft)
+sertão | Sertão (trockenes Hinterland)
+sessenta | sechzig
+sete | sieben
+setecentos | siebenhundert
+setenta | siebzig
+seu | dein; Herr (vor dem Vornamen)
+seus | deine (mehrere) | seu
+severino | Severino (Name)
+sexta | Freitag; sechste
+sério | im Ernst; ernst
+sétima | siebte | sétimo
+significa | bedeutet | significar
+sim | ja
+sino | Glocke
+sinto | ich fühle (sinto muito: es tut mir leid) | sentir
+sobe | steig auf | subir
+sobrinha-neta | Großnichte
+sobrinho-neto | Großneffe
+socorro | Hilfe!
+sol | Sonne
+solar | Sonnen-
+solimões | Solimões (Fluss)
+sombrinha | kleiner Schirm
+sopa | Suppe
+soprou | wehte | soprar
+sorte | Glück
+sou | ich bin | ser
+sozinha | allein (weiblich) | sozinho
+sozinho | allein (männlich)
+só | nur
+strudel | Strudel
+strudels | Strudel (Mehrzahl)
+sua | deine | seu
+subir | hinaufsteigen
+subiu | stieg hinauf | subir
+suco | Saft
+sucuri | Anakonda
+sumiu | ist verschwunden | sumir
+tainá | Tainá (Name)
+tamanduá | Ameisenbär
+também | auch
+tambor | Trommel
+tanto | so sehr, so viel
+tarde | Nachmittag
+tava | war (kurz für estava) | estar
+tá | ist, bist (kurz für está) | estar
+tão | so
+tchau | tschüss
+te | dir, dich
+teimoso | stur
+telefone | Telefon
+televisão | Fernseher, Fernsehen
+tem | hat; es gibt | ter
+tempo | Zeit; Wetter
+tenho | ich habe | ter
+tentar | versuchen
+ter | haben
+terceira | dritte | terceiro
+terça | Dienstag
+tereré | Tereré (kalter Mate)
+terminando | dabei, fertig zu machen | terminar
+terra | Erde, Heimat
+testa | Stirn
+teu | dein
+teve | hatte | ter
+tia | Tante
+tião | Tião (Kurzform von Sebastião)
+tigela | Schüssel
+tio | Onkel
+tirar | herausziehen (tirar foto: Foto machen)
+tiro | ich ziehe heraus (tiro o leite: ich melke) | tirar
+tive | ich hatte | ter
+tivemos | wir hatten | ter
+tiver | hat (nach se: wenn … hat) | ter
+tiveram | sie hatten | ter
+toca | spielt (ein Instrument) | tocar
+tocam | sie spielen (ein Instrument) | tocar
+tocamos | wir spielen, wir spielten | tocar
+tocar | spielen (ein Instrument), berühren
+toco | ich spiele (ein Instrument) | tocar
+toda | jede, ganze (weiblich) | todo
+todas | alle (weiblich) | todo
+todo | jeder, ganz
+toma | nimm | tomar
+tomava | trank, nahm | tomar
+tonho | Tonho (Kurzform von Antônio)
+topa | machst du mit? | topar
+topo | ich mache mit | topar
+tô | ich bin (kurz für estou) | estar
+trabalha | arbeitet | trabalhar
+trabalhar | arbeiten
+trabalho | Arbeit
+traz | bring | trazer
+treze | dreizehn
+trezentos | dreihundert
+três | drei
+trinta | dreißig
+triste | traurig
+troquei | ich habe gewechselt | trocar
+tucano | Tukan
+tudo | alles
+tuiuiú | Jabiru (großer Storch)
+tukano | Tukano (Sprache und Volk)
+uai | nanu, na so was (Minas)
+ué | hä?, nanu
+um | ein
+uma | eine
+uns | etwa; einige | um
+última | letzte | último
+vaca | Kuh
+vacas | Kühe | vaca
+vai | geh; gehst, geht | ir
+valeu | danke! (locker) | valer
+vamos | wir gehen; los! | ir
+vassoura | Besen
+veado | Hirsch
+veio | kam, ist gekommen | vir
+velho | alt
+vem | komm | vir
+vento | Wind
+ver | sehen
+verbo | Verb
+verdade | Wahrheit
+verde | grün
+verso | Vers
+vezes | Male | vez
+vê | sieh; gib (me vê) | ver
+vi | ich habe gesehen | ver
+viagem | Reise
+viaja | reist | viajar
+vida | Leben
+vidro | Glas
+viemos | wir kamen | vir
+vieram | sie kamen | vir
+vim | ich kam | vir
+vimos | wir sahen | ver
+vinte | zwanzig
+vir | kommen
+vira | bieg ab | virar
+viram | sie sahen | ver
+virou | wurde zu | virar
+visitar | besuchen
+viu | hast gesehen; „ja?“ | ver
+viver | leben
+vizinha | Nachbarin
+vizinho | Nachbar
+voa | fliegt | voar
+você | du
+vocês | ihr
+volta | komm zurück | voltar
+voltando | auf dem Rückweg | voltar
+voltar | zurückkehren
+voltou | kam zurück | voltar
+vontade | Wille, Lust (à vontade: nach Belieben)
+vou | ich gehe, ich werde | ir
+yumi | Yumi (Name)
+zero | null

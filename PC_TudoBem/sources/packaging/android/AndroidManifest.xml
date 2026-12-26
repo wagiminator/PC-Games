@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TUDO BEM? for Android tablets. No permissions: no network, no access to files or devices. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.wagiminator.tudobem"
+    android:versionCode="2"
+    android:versionName="1.0.0"
+    android:installLocation="auto">
+
+    <!-- Android 8.1 (sound through AAudio) and newer -->
+    <uses-sdk android:minSdkVersion="27" android:targetSdkVersion="34" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <supports-screens android:smallScreens="false" android:normalScreens="true" android:largeScreens="true" android:xlargeScreens="true" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:isGame="true"
+        android:allowBackup="true"
+        android:hasCode="true"
+        android:extractNativeLibs="true"
+        android:hardwareAccelerated="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name="io.github.wagiminator.tudobem.TudoBemActivity"
+            android:label="@string/app_name"
+            android:exported="true"
+            android:alwaysRetainTaskState="true"
+            android:launchMode="singleInstance"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="mcc|mnc|layoutDirection|locale|fontScale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation|touchscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

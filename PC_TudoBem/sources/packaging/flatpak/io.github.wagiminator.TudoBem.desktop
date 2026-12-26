@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Tudo bem?
+GenericName=Portuguese learning game
+GenericName[de]=Lernspiel für brasilianisches Portugiesisch
+Comment=Learn Brazilian Portuguese on a journey through Brazil (in German)
+Comment[de]=Brasilianisches Portugiesisch lernen auf einer Reise durch Brasilien
+Exec=tudobem
+Icon=io.github.wagiminator.TudoBem
+Terminal=false
+Categories=Game;Education;Languages;
+Keywords=portuguese;brazil;language;learning;vocabulary;Portugiesisch;Brasilien;Sprache;lernen;Vokabeln;
+StartupWMClass=tudobem

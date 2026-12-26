@@ -1,0 +1,22 @@
+# Mestre Tonho's drums. level title | note ; verb level | infinitive | German | eu | você ele ela a_gente | nós | eles vocês
+level Heute | Gegenwart: eu falo, você fala
+level Gestern | Vergangenheit: eu falei, você falou
+level Eigensinnige Verben | Vergangenheit von ser, ter, fazer und Freunden
+verb 1 | falar | sprechen | falo | fala | falamos | falam
+verb 1 | dançar | tanzen | danço | dança | dançamos | dançam
+verb 1 | tocar | spielen (ein Instrument) | toco | toca | tocamos | tocam
+verb 1 | comer | essen | como | come | comemos | comem
+verb 1 | beber | trinken | bebo | bebe | bebemos | bebem
+verb 1 | abrir | öffnen | abro | abre | abrimos | abrem
+verb 2 | falar | sprechen | falei | falou | falamos | falaram
+verb 2 | dançar | tanzen | dancei | dançou | dançamos | dançaram
+verb 2 | chegar | ankommen | cheguei | chegou | chegamos | chegaram
+verb 2 | comer | essen | comi | comeu | comemos | comeram
+verb 2 | aprender | lernen | aprendi | aprendeu | aprendemos | aprenderam
+verb 2 | cair | fallen | caí | caiu | caímos | caíram
+verb 3 | ser, ir | sein, gehen | fui | foi | fomos | foram
+verb 3 | ter | haben | tive | teve | tivemos | tiveram
+verb 3 | fazer | machen | fiz | fez | fizemos | fizeram
+verb 3 | estar | sein (gerade) | estive | esteve | estivemos | estiveram
+verb 3 | ver | sehen | vi | viu | vimos | viram
+verb 3 | vir | kommen | vim | veio | viemos | vieram

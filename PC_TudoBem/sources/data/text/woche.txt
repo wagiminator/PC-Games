@@ -1,0 +1,29 @@
+# Tainá's week on the boat. plan level | Portuguese | German | day 0 Monday .. 6 Sunday | part 0 morning, 1 afternoon, 2 evening, - none | short German note for the calendar
+# level 3: today is Wednesday
+level Die Tage | Montag bis Sonntag
+level Morgens, mittags, abends | Tage und Tageszeiten
+level Es kommt anders | Verschoben, übermorgen, am Tag danach
+plan 1 | Na segunda a gente vai pescar. | Am Montag gehen wir angeln. | 0 | - | angeln
+plan 1 | Na terça eu vou lavar roupa. | Am Dienstag werde ich Wäsche waschen. | 1 | - | Wäsche
+plan 1 | Na quarta vamos jogar dominó. | Am Mittwoch spielen wir Domino. | 2 | - | Domino
+plan 1 | Na quinta o barco vai parar em Santarém. | Am Donnerstag wird das Schiff in Santarém halten. | 3 | - | Santarém
+plan 1 | Na sexta a gente vai comer peixe. | Am Freitag werden wir Fisch essen. | 4 | - | Fisch
+plan 1 | No sábado vai ter música. | Am Samstag wird es Musik geben. | 5 | - | Musik
+plan 1 | No domingo eu vou descansar. | Am Sonntag werde ich mich ausruhen. | 6 | - | ausruhen
+plan 1 | Na quinta você vai cozinhar! | Am Donnerstag wirst du kochen! | 3 | - | kochen
+plan 2 | Na segunda de manhã a gente vai ver os botos. | Am Montagmorgen werden wir die Flussdelfine sehen. | 0 | 0 | Delfine
+plan 2 | Na terça à noite vamos cantar. | Am Dienstagabend werden wir singen. | 1 | 2 | singen
+plan 2 | Na quarta à tarde eu vou dar aula. | Am Mittwochnachmittag werde ich Unterricht geben. | 2 | 1 | Unterricht
+plan 2 | Na sexta de manhã vamos comprar frutas. | Am Freitagmorgen werden wir Obst kaufen. | 4 | 0 | Obst
+plan 2 | No sábado à noite tem festa no barco! | Am Samstagabend ist Fest auf dem Schiff! | 5 | 2 | Fest
+plan 2 | No domingo à tarde vou escrever uma carta. | Am Sonntagnachmittag werde ich einen Brief schreiben. | 6 | 1 | Brief
+plan 2 | Na quinta à noite a gente vai olhar as estrelas. | Am Donnerstagabend werden wir Sterne schauen. | 3 | 2 | Sterne
+plan 2 | Na quinta de manhã vai chover muito. | Am Donnerstagmorgen wird es viel regnen. | 3 | 0 | Regen
+plan 3 | Hoje é quarta. Amanhã à tarde a gente vai nadar. | Heute ist Mittwoch. Morgen Nachmittag gehen wir schwimmen. | 3 | 1 | schwimmen
+plan 3 | Hoje é quarta. Depois de amanhã de manhã vamos chegar em Parintins. | Heute ist Mittwoch. Übermorgen früh kommen wir in Parintins an. | 4 | 0 | Parintins
+plan 3 | A aula não é na segunda à tarde, é na terça à tarde. | Der Unterricht ist nicht am Montagnachmittag, sondern am Dienstagnachmittag. | 1 | 1 | Unterricht
+plan 3 | A festa era na sexta à noite, mas mudou pra sábado à noite. | Das Fest war am Freitagabend, aber es wurde auf Samstagabend verlegt. | 5 | 2 | Fest
+plan 3 | No sábado de manhã eu não posso. No domingo de manhã, sim! | Am Samstagmorgen kann ich nicht. Am Sonntagmorgen schon! | 6 | 0 | Frühstück
+plan 3 | Um dia depois da terça, à noite, tem filme. | Einen Tag nach Dienstag, am Abend, gibt es einen Film. | 2 | 2 | Film
+plan 3 | Um dia antes do sábado, à tarde, vou cortar o cabelo. | Einen Tag vor Samstag, am Nachmittag, lasse ich mir die Haare schneiden. | 4 | 1 | Haare schneiden
+plan 3 | Na segunda não, porque eu trabalho. Pode ser no domingo à tarde? | Nicht am Montag, da arbeite ich. Geht es am Sonntagnachmittag? | 6 | 1 | Treffen

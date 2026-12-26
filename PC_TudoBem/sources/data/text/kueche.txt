@@ -1,0 +1,41 @@
+# Dona Cida's kitchen. thing id | with article | German ; task level | Portuguese | German | things in the order in which they have to be touched
+thing ovo | os ovos | Eier
+thing leite | o leite | Milch
+thing polvilho | o polvilho | Maniokstärke
+thing queijo | o queijo | Käse
+thing manteiga | a manteiga | Butter
+thing sal | o sal | Salz
+thing acucar | o açúcar | Zucker
+thing cafe | o café | Kaffee
+thing colher | a colher | Löffel
+thing faca | a faca | Messer
+thing tigela | a tigela | Schüssel
+thing panela | a panela | Topf
+task 1 | Pega a colher, por favor! | Nimm bitte den Löffel! | colher
+task 1 | Me dá o sal! | Gib mir das Salz! | sal
+task 1 | Cadê a manteiga? | Wo ist die Butter? | manteiga
+task 1 | Eu preciso da tigela. | Ich brauche die Schüssel. | tigela
+task 1 | Traz os ovos! | Bring die Eier! | ovo
+task 1 | Abre o leite, por favor. | Mach bitte die Milch auf. | leite
+task 1 | Cuidado com a faca! | Vorsicht mit dem Messer! | faca
+task 1 | Onde está o polvilho? | Wo ist die Maniokstärke? | polvilho
+task 1 | Lava a panela, por favor. | Spül bitte den Topf. | panela
+task 1 | Corta o queijo! | Schneide den Käse! | queijo
+task 2 | Coloca o leite na panela. | Gib die Milch in den Topf. | leite panela
+task 2 | Quebra os ovos na tigela. | Schlag die Eier in die Schüssel. | ovo tigela
+task 2 | Corta o queijo com a faca. | Schneide den Käse mit dem Messer. | queijo faca
+task 2 | Mistura o polvilho com o sal. | Misch die Maniokstärke mit dem Salz. | polvilho sal
+task 2 | Mexe o café com a colher. | Rühr den Kaffee mit dem Löffel um. | cafe colher
+task 2 | Derrete a manteiga na panela. | Schmilz die Butter im Topf. | manteiga panela
+task 2 | Coloca açúcar no café. | Gib Zucker in den Kaffee. | acucar cafe
+task 2 | Põe o polvilho na tigela. | Gib die Maniokstärke in die Schüssel. | polvilho tigela
+task 2 | Pega a colher e o açúcar. | Nimm den Löffel und den Zucker. | colher acucar
+task 3 | Primeiro os ovos, depois o leite e, no fim, o queijo. | Zuerst die Eier, dann die Milch und am Ende den Käse. | ovo leite queijo
+task 3 | Antes de colocar o leite, coloca o sal. | Bevor du die Milch dazugibst, gib das Salz dazu. | sal leite
+task 3 | Não quero açúcar, quero sal e manteiga. | Ich will keinen Zucker, ich will Salz und Butter. | sal manteiga
+task 3 | Pega a tigela, coloca o polvilho e mexe com a colher. | Nimm die Schüssel, gib die Maniokstärke hinein und rühr mit dem Löffel. | tigela polvilho colher
+task 3 | Depois do queijo, a manteiga. Mas antes, os ovos! | Nach dem Käse die Butter. Aber davor die Eier! | ovo queijo manteiga
+task 3 | Esquenta o leite na panela e faz o café. | Erhitz die Milch im Topf und mach den Kaffee. | leite panela cafe
+task 3 | Não, a faca não! Me dá a colher e a tigela. | Nein, nicht das Messer! Gib mir den Löffel und die Schüssel. | colher tigela
+task 3 | Antes do café, lava a colher e a panela. | Vor dem Kaffee spül den Löffel und den Topf. | colher panela cafe
+task 3 | Tudo menos o sal: açúcar, manteiga e ovos. | Alles außer dem Salz: Zucker, Butter und Eier. | acucar manteiga ovo

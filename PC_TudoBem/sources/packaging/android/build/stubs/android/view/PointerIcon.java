@@ -1,0 +1,1 @@
+package android.view; public final class PointerIcon { public static PointerIcon getSystemIcon(android.content.Context c, int t) { return null; } public static PointerIcon create(android.graphics.Bitmap b, float x, float y) { return null; } }

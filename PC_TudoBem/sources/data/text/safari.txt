@@ -1,0 +1,39 @@
+# Marina's animals. animal id | name | German ; clue level | animal | Portuguese | German
+animal onca | a onça | Jaguar
+animal jacare | o jacaré | Kaiman
+animal capivara | a capivara | Wasserschwein
+animal arara | a arara-azul | Hyazinthara
+animal tuiuiu | o tuiuiú | Jabiru
+animal tamandua | o tamanduá | Ameisenbär
+animal anta | a anta | Tapir
+animal sucuri | a sucuri | Anakonda
+animal ariranha | a ariranha | Riesenotter
+animal veado | o veado | Sumpfhirsch
+animal macaco | o macaco | Affe
+animal tucano | o tucano | Tukan
+clue 1 | arara | É um pássaro grande e azul. | Es ist ein großer, blauer Vogel.
+clue 1 | onca | É um gato muito grande, com manchas pretas. | Es ist eine sehr große Katze mit schwarzen Flecken.
+clue 1 | sucuri | É muito comprida e não tem pernas. | Sie ist sehr lang und hat keine Beine.
+clue 1 | tucano | Ele é preto, com um bico enorme e laranja. | Er ist schwarz, mit einem riesigen orangefarbenen Schnabel.
+clue 1 | jacare | Ele é verde e tem muitos dentes. | Er ist grün und hat viele Zähne.
+clue 1 | tuiuiu | Ele é branco e tem pernas compridas. | Er ist weiß und hat lange Beine.
+clue 1 | macaco | Ele tem duas mãos e um rabo comprido. | Er hat zwei Hände und einen langen Schwanz.
+clue 1 | veado | Ele é marrom e tem chifres. | Er ist braun und hat ein Geweih.
+clue 2 | tamandua | Ele come formigas e não tem dentes. | Er frisst Ameisen und hat keine Zähne.
+clue 2 | capivara | Ela come capim e adora nadar com a família. | Sie frisst Gras und schwimmt gern mit der Familie.
+clue 2 | ariranha | Ela nada muito bem e come peixe. | Sie schwimmt sehr gut und frisst Fisch.
+clue 2 | arara | Ela voa e mora num buraco na árvore. | Sie fliegt und wohnt in einem Loch im Baum.
+clue 2 | macaco | Ele pula de árvore em árvore. | Er springt von Baum zu Baum.
+clue 2 | jacare | Ele fica parado no sol com a boca aberta. | Er liegt reglos in der Sonne, mit offenem Maul.
+clue 2 | onca | Ela caça de noite e nada muito bem. | Sie jagt nachts und schwimmt sehr gut.
+clue 2 | anta | Ela é pesada, tem um nariz comprido e come folhas. | Sie ist schwer, hat eine lange Nase und frisst Blätter.
+clue 2 | tuiuiu | Ele faz um ninho enorme lá no alto. | Er baut ein riesiges Nest hoch oben.
+clue 3 | anta | É maior do que a capivara, mas não é perigosa. | Sie ist größer als das Wasserschwein, aber nicht gefährlich.
+clue 3 | tucano | O bico dele é quase maior do que ele! | Sein Schnabel ist fast größer als er selbst!
+clue 3 | sucuri | Ela não morde: ela abraça. E que abraço! | Sie beißt nicht: Sie umarmt. Und was für eine Umarmung!
+clue 3 | tamandua | O rabo parece uma vassoura, e a língua é compridíssima. | Der Schwanz sieht aus wie ein Besen, und die Zunge ist ellenlang.
+clue 3 | capivara | Parece um porquinho, mas é parente do rato. | Es sieht aus wie ein Schweinchen, ist aber mit der Ratte verwandt.
+clue 3 | ariranha | É menor do que a onça, mas até o jacaré tem medo dela. | Sie ist kleiner als der Jaguar, aber sogar der Kaiman hat Angst vor ihr.
+clue 3 | tuiuiu | De asas abertas, ele é mais largo do que um carro! | Mit offenen Flügeln ist er breiter als ein Auto!
+clue 3 | veado | Ele corre mais rápido do que a onça, se tiver sorte. | Er rennt schneller als der Jaguar, wenn er Glück hat.
+clue 3 | onca | Todo mundo quer ver, mas ninguém quer encontrar! | Alle wollen sie sehen, aber niemand will ihr begegnen!

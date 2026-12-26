@@ -1,0 +1,168 @@
+# Station 5: Pantanal
+station 5 | Pantanal | pantanal | safari | Fotosafari | pao_quentinho | Mach Fotos für Marina. Sie beschreibt dir die Tiere.
+person juca | Seu Juca | 0
+person marina | Marina | 2
+names Seu_Juca Hilde Marina
+
+scene juca | Am Steg | pantanal | juca | Beschreiben, wie etwas aussieht
+view 0.24 0.6 2.0
+call Am Steg steht Seu Juca. Er sucht etwas.
+intro Das Land ist flach wie ein Teller, und auf dem Teller steht Wasser. Ein Mann mit breitem Strohhut lehnt am Geländer des Stegs und fächelt sich Luft zu. Irgendwo platscht etwas Großes.
+say smile | Boa tarde! Que calor, né? | Guten Tag! Was für eine Hitze, nicht wahr?
+build Stimm ihm zu: Es ist wirklich sehr heiß!
+ok 3 | Nossa, que calor! | Oh ja, was für eine Hitze! | smile | Übers Wetter zu stöhnen, verbindet auch in Brasilien.
+ok 3 | Tá muito quente! | Es ist sehr heiß! | smile | Hitze als Hauptwort heißt „calor“, heiß als Eigenschaft „quente“.
+ok 2 | Que calor! | Was für eine Hitze! | smile | Passt! Mit „Nossa!“ davor seufzt es sich noch schöner.
+extra frio
+wrong frio | „Frio“ heißt „kalt“. Schön wär’s!
+hear talk | Aqui só tem duas estações: a cheia e a seca. | Hier gibt es nur zwei Jahreszeiten: das Hochwasser und die Trockenzeit.
+ask Was erzählt Seu Juca?
+yes Es gibt nur zwei Jahreszeiten
+no Es gibt nur zwei Bahnhöfe
+no Es regnet zwei Tage im Jahr
+tip Das Pantanal | Eines der größten Feuchtgebiete der Erde. In der Regenzeit steigen die Flüsse, und weite Teile der Ebene stehen monatelang unter Wasser. „Estação“ heißt übrigens Jahreszeit und Bahnhof.
+say puzzled | Você viu o meu cavalo? Ele sumiu! | Hast du mein Pferd gesehen? Es ist weg!
+build Frag, wie es aussieht.
+ok 3 | Como ele é? | Wie sieht es aus? | smile | „Como ele é?“ fragt nach dem Aussehen, „Como ele está?“ danach, wie es ihm geht.
+ok 3 | Como é o seu cavalo? | Wie sieht dein Pferd aus? | smile | =
+extra está quem
+wrong está | „Como ele está?“ hieße: Wie geht es ihm? Nach dem Aussehen fragst du mit „é“.
+wrong quem | „Quem“ heißt „wer“. „Wie“ ist „como“.
+hear talk | Ele é grande e marrom, com uma mancha branca na testa. | Es ist groß und braun, mit einem weißen Fleck auf der Stirn.
+ask Welches Pferd suchst du?
+yes Groß, braun, weißer Fleck auf der Stirn
+no Klein, braun, weiße Füße
+no Groß, weiß, brauner Fleck auf der Stirn
+build Da ist es! Sag, dass es dort hinter dem Baum steht.
+ok 3 | Ele tá ali, atrás da árvore! | Es ist dort, hinter dem Baum! | laugh | Wo etwas gerade ist, sagt „estar“, kurz „tá“. Aussehen und Wesen sagt „ser“.
+ok 3 | Tá ali, atrás da árvore! | Es ist dort, hinter dem Baum! | laugh | =
+ok 2 | Atrás da árvore! | Hinter dem Baum! | laugh | Richtig! Mit „tá ali“ zeigst du auch noch hin.
+extra é do
+wrong é | Wo etwas gerade ist, sagt „tá“: ele tá ali.
+wrong do | „Árvore“ ist weiblich: atrás da árvore.
+say laugh | Achou! Você tem olho de onça! | Gefunden! Du hast Augen wie ein Jaguar!
+hear smile | Quer tereré? É como o chimarrão, mas com água bem gelada. | Möchtest du Tereré? Das ist wie Chimarrão, aber mit eiskaltem Wasser.
+ask Was bietet er dir an?
+yes Mate mit eiskaltem Wasser
+no Mate mit heißem Wasser
+no Einen Becher Eiswürfel
+choose Er hält dir ein Kuhhorn mit Trinkröhrchen hin.
+opt 3 | Quero, sim! | Ja, gern! | laugh | Du weißt ja: mit dem Verb antworten. Danke sagt man in der Runde erst, wenn man genug hat. || Então toma! Tá bem gelado! | Dann nimm! Es ist eiskalt!
+opt 2 | Pode ser! | Warum nicht! | smile | „Pode ser“ ist ein gemütliches „von mir aus gern“. || Então toma! | Dann nimm!
+opt 1 | {Obrigado|Obrigada}. | Danke. | puzzled | Achtung: In der Mate-Runde heißt ein bloßes Danke: Ich habe genug. || Já chega? | Schon genug?
+say smile | A Marina tá lá no barco. Ela conhece as onças pelo nome! | Marina ist drüben im Boot. Sie kennt die Jaguare mit Namen!
+stickers tuiuiu
+
+scene marina | Leise im Boot | pantanal | marina | Vergleichen und staunen
+needs juca
+view 0.74 0.62 2.0
+call Marina wartet im Boot. Steig leise ein!
+intro Das Boot gleitet ohne Motor am Ufer entlang. Marina ist Biologin, trägt ein Fernglas um den Hals und legt den Finger an die Lippen.
+say talk | Fala baixo! | Sprich leise!
+build Flüstere: Was hast du gesehen?
+ok 3 | O que você viu? | Was hast du gesehen? | smile | „Vi“ heißt „ich habe gesehen“, „viu“ „du hast gesehen“.
+ok 2 | O que foi? | Was ist los? | smile | Passt! Genauer wäre „O que você viu?“
+extra vi quem
+wrong vi | „Vi“ heißt „ich habe gesehen“. Du fragst nach ihr: „você viu“.
+wrong quem | „Quem“ heißt „wer“. „Was“ ist „o que“.
+hear talk | Uma onça! Ela tá deitada na beira do rio. | Ein Jaguar! Er liegt am Flussufer.
+ask Was macht der Jaguar?
+yes Er liegt am Ufer
+no Er schwimmt im Fluss
+no Er klettert auf einen Baum
+build Sag, dass er wunderschön ist.
+ok 3 | Nossa, ela é linda! | Wow, er ist wunderschön! | laugh | „A onça“ ist immer weiblich, auch wenn es ein Kater ist. „Linda“ ist noch mehr als „bonita“.
+ok 3 | Que linda! | Wie wunderschön! | laugh | =
+ok 2 | Ela é linda! | Er ist wunderschön! | smile | Richtig! „Nossa“ davor macht das Staunen hörbar.
+extra lindo ele
+wrong lindo | „A onça“ ist weiblich, also „linda“.
+wrong ele | „A onça“ ist weiblich, also „ela“.
+hear talk | Cada onça tem manchas diferentes. Assim eu sei quem é quem. | Jeder Jaguar hat andere Flecken. So weiß ich, wer wer ist.
+ask Woran erkennt Marina die Tiere?
+yes An den Flecken
+no An der Stimme
+no An der Größe
+build Frag, ob sie gefährlich sind.
+ok 3 | Elas são perigosas? | Sind sie gefährlich? | smile | Mehrere weibliche Wesen: „elas“, und auch die Eigenschaft bekommt -as.
+ok 2 | É perigoso? | Ist das gefährlich? | smile | Auch eine gute Frage! Nach den Jaguaren: „Elas são perigosas?“
+extra ela perigosa
+wrong ela | Du fragst nach mehreren: „elas“.
+wrong perigosa | Bei mehreren: „perigosas“.
+hear laugh | Menos do que o mosquito! | Weniger als die Mücke!
+ask Was findet sie gefährlicher als Jaguare?
+yes Mücken
+no Kaimane
+no Riesenschlangen
+tip Vergleiche | „Mais … do que“ heißt „mehr als“, „menos … do que“ „weniger als“. Vier Wörter gehen eigene Wege: „maior“, größer, „menor“, kleiner, „melhor“, besser, und „pior“, schlechter.
+hear talk | O jacaré é maior do que a capivara, mas a sucuri é a mais comprida. | Der Kaiman ist größer als das Wasserschwein, aber die Anakonda ist die längste.
+ask Welches Tier ist am längsten?
+yes Die Anakonda, a sucuri
+no Der Kaiman, o jacaré
+no Das Wasserschwein, a capivara
+build Frag, ob du ein Foto machen darfst.
+ok 3 | Posso tirar uma foto? | Darf ich ein Foto machen? | smile | Fotos „zieht“ man heraus: „tirar uma foto“.
+ok 2 | Posso fazer uma foto? | Darf ich ein Foto machen? | smile | Man versteht dich! Üblich ist „tirar uma foto“.
+extra pode um
+wrong pode | „Pode“ heißt „du darfst“. Von dir selbst sagst du „posso“.
+wrong um | „Foto“ ist weiblich, trotz des O: uma foto.
+say smile | Pode! Eu preciso de fotos pra minha pesquisa. Você me ajuda? | Darfst du! Ich brauche Fotos für meine Forschung. Hilfst du mir?
+choose Was sagst du?
+opt 3 | Ajudo, sim! | Ja, ich helfe! | laugh | „Você me ajuda?“ – „Ajudo, sim!“ Das Verb wandert von -a zu -o. || Que bom! Então escuta! | Schön! Dann hör gut zu!
+opt 2 | Claro! | Klar! | smile | Immer gut! Mit dem Verb: „Ajudo, sim!“ || Que bom! | Schön!
+opt 1 | Socorro! | Hilfe! | laugh | Das ruft man, wenn man selbst gerettet werden möchte. || Calma! A onça tá longe! | Ruhig! Der Jaguar ist weit weg!
+stickers onca arara
+unlock safari
+
+scene fazenda | Suppe mit Gabel | pantanal | juca | Vermuten, und was gleich passiert
+evening
+needs juca marina safari
+view 0.4 0.66 1.7
+call Seu Juca hat Suppe gekocht. Bring Appetit mit!
+intro Der Himmel wird erst orange, dann violett. Vor dem Haus auf Stelzen brennt ein Feuer. Seu Juca deckt den Tisch, und etwas daran kommt dir merkwürdig vor.
+say smile | Hoje tem sopa! Pega um garfo! | Heute gibt es Suppe! Nimm dir eine Gabel!
+build Wundere dich: Suppe mit Gabel?
+ok 3 | Ué, sopa com garfo? | Nanu, Suppe mit Gabel? | laugh | „Ué?“ ist das kleine Wort für große Verwunderung.
+ok 3 | Sopa com garfo? | Suppe mit Gabel? | laugh | Allein die Betonung macht daraus eine Frage.
+extra colher sem
+wrong colher | „Colher“ ist der Löffel. Er hat dir eine Gabel angeboten: „garfo“.
+wrong sem | „Sem“ heißt „ohne“. „Mit“ ist „com“.
+hear laugh | É sopa paraguaia! É um bolo de milho com queijo! | Das ist paraguayische Suppe! Es ist ein Maiskuchen mit Käse!
+ask Was ist eine „sopa paraguaia“?
+yes Ein herzhafter Maiskuchen
+no Eine Suppe mit Maisnudeln
+no Eine kalte Käsesuppe
+build Du hast probiert. Sag, dass es besser als Suppe ist.
+ok 3 | É melhor do_que sopa! | Das ist besser als Suppe! | laugh | „Melhor“ heißt schon „besser“, ein „mais“ braucht es nicht.
+ok 2 | É melhor! | Das ist besser! | smile | Besser als was? „É melhor do que sopa!“
+extra mais bom
+wrong mais | „Melhor“ heißt schon „besser“, ohne „mais“.
+wrong bom | Gesteigert wird aus „bom“ „melhor“.
+hear talk | Escuta os sapos! Quando eles cantam assim, vai chover. | Hör mal, die Frösche! Wenn sie so singen, wird es regnen.
+ask Was kündigen die Frösche an?
+yes Dass es regnen wird
+no Dass ein Jaguar kommt
+no Dass es heiß bleibt
+tip Vai chover | „Ir“, gehen, und ein Verb dahinter ergeben die Zukunft: „vou comer“, ich werde essen, „vai chover“, es wird regnen, „a gente vai dançar“, wir werden tanzen.
+build Frag, ob es Hilde hier gefallen hat.
+ok 3 | A Hilde gostava daqui? | Hat es Hilde hier gefallen? | smile | „Gostava“ erzählt von einem Gefühl, das lange anhielt. „Daqui“ ist „de“ und „aqui“.
+ok 2 | Ela gostava daqui? | Hat es ihr hier gefallen? | smile | Richtig! Mit dem Namen ist gleich klar, wen du meinst.
+extra gosta
+wrong gosta | „Gosta“ gilt für heute. Früher heißt „gostava“.
+hear laugh | Gostava tanto que ficou brava quando eu consertei o carro! | So sehr, dass sie sauer war, als ich das Auto repariert habe!
+ask Warum war Hilde sauer?
+yes Weil der Bus wieder fuhr
+no Weil der Bus kaputt war
+no Weil es geregnet hat
+choose Was sagst du dazu?
+opt 3 | Que engraçado! | Wie lustig! | laugh | „Engraçado“ heißt „lustig“ und manchmal auch „komisch“. || Eu consertei bem devagar! | Ich habe ganz langsam repariert!
+opt 2 | Eu entendo a Hilde. | Ich verstehe Hilde. | smile | Wer einmal hier saß, versteht sie. || Todo mundo entende! | Das versteht jeder!
+opt 1 | Que triste! | Wie traurig! | puzzled | Traurig ist daran wenig, er grinst doch. || Triste? Que nada! | Traurig? Ach was!
+say smile | Essa é a quinta página. A próxima está em Salvador, com a Dona Jacira. | Das ist die fünfte Seite. Die nächste ist in Salvador, bei Dona Jacira.
+build Bedank dich für das Essen.
+ok 3 | {Obrigado|Obrigada} pela comida, Seu_Juca! | Danke für das Essen, Seu Juca! | laugh | „Por“ und „a“ verschmelzen zu „pela“, „por“ und „o“ zu „pelo“.
+ok 3 | {Obrigado|Obrigada} pela comida! | Danke für das Essen! | laugh | =
+extra pelo
+wrong pelo | „Comida“ ist weiblich, also „pela“.
+say laugh | Boa viagem! E cuidado com os jacarés! | Gute Reise! Und Vorsicht mit den Kaimanen!
+stickers tamandua
+recipe sopa

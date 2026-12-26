@@ -1,0 +1,28 @@
+# pairs of words that sound alike: level | word | German | word | German | what to listen for
+level Offen oder geschlossen? | Betonung und offene Vokale
+level Durch die Nase | nasale Laute
+level Zunge und Zäpfchen | lh, nh, r und rr
+pair 1 | avó | Großmutter | avô | Großvater | Bei „avó“ ist das O offen wie in „Gott“, bei „avô“ geschlossen wie in „Boot“.
+pair 1 | coco | Kokosnuss | cocô | Kacke | Alles hängt an der Betonung: CÓco oder coCÔ. Beim Bestellen lieber genau hinhören!
+pair 1 | bebe | (er, sie) trinkt | bebê | Baby | Betont ist einmal die erste, einmal die zweite Silbe.
+pair 1 | pais | Eltern | país | Land | „Pais“ hat eine Silbe, „país“ hat zwei: pa-ÍS.
+pair 1 | ele | er | ela | sie | Vor allem das erste E: bei „ele“ geschlossen, bei „ela“ offen.
+pair 1 | sábia | weise | sabiá | Drossel (Vogel) | SÁbia oder sabiÁ: Die Betonung wandert vom Anfang ans Ende.
+pair 1 | esta | diese | está | (er, sie, es) ist | ESta oder esTÁ. Der Akzent zeigt die betonte Silbe.
+pair 1 | para | für, nach | Pará | Bundesstaat im Norden | PAra oder paRÁ: wieder nur die Betonung.
+pair 2 | pão | Brot | pau | Stock, Holz | „Pão“ geht durch die Nase. Wer „pau“ bestellt, erntet Gekicher.
+pair 2 | mão | Hand | mau | schlecht, böse | „Mão“ klingt nasal, „mau“ wie „Mau-Mau“.
+pair 2 | lã | Wolle | lá | dort | Die Tilde (~) schickt den Laut durch die Nase.
+pair 2 | são | (sie) sind | sal | Salz | Das L am Silbenende klingt wie ein U: „sal“ wie „sau“. Nur „são“ ist nasal.
+pair 2 | vim | ich kam | vi | ich sah | Das M am Ende spricht man nicht als M. Es macht nur das I nasal.
+pair 2 | mundo | Welt | mudo | stumm | Das N in „mundo“ färbt das U nasal.
+pair 2 | manta | Decke | mata | Wald | Das N in „manta“ färbt das A nasal.
+pair 2 | cinto | Gürtel | cito | ich zitiere | Das N in „cinto“ färbt das I nasal.
+pair 3 | caro | teuer | carro | Auto | Ein R zwischen Vokalen ist ein kurzer Zungenschlag, „rr“ klingt wie ein H.
+pair 3 | vela | Kerze | velha | alt (weiblich) | „Lh“ klingt wie „lj“ in „Familie“.
+pair 3 | fila | Warteschlange | filha | Tochter | „Lh“ klingt wie „lj“ in „Familie“.
+pair 3 | sono | Müdigkeit | sonho | Traum | „Nh“ klingt wie „nj“ in „Champagner“.
+pair 3 | mala | Koffer | malha | Strickware | „Lh“ klingt wie „lj“ in „Familie“.
+pair 3 | tia | Tante | dia | Tag | Vor I wird T zu „tsch“ und D zu „dsch“: „tschía“ und „dschía“.
+pair 3 | rua | Straße | lua | Mond | Das R am Wortanfang klingt wie ein H: „húa“.
+pair 3 | era | (er, sie, es) war | erra | (er, sie) irrt sich | Ein R ist ein kurzer Zungenschlag, „rr“ klingt wie ein H.

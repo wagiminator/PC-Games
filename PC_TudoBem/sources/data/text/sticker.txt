@@ -1,0 +1,62 @@
+# id | title | German text | where to find it
+sticker casa | Enxaimel | Fachwerk heißt in Brasilien „enxaimel“. In Pomerode stehen über 200 solcher Häuser, mehr als irgendwo sonst außerhalb Europas. Anders als in Deutschland blieben die Ziegel oft unverputzt.
+sticker araucaria | Araukarie | Der Schirmbaum des Südens bildete einst riesige Wälder. Heute sind nur noch etwa drei Prozent der alten Bestände übrig, und die Art ist vom Aussterben bedroht. Ihre Samen, die „pinhões“, kocht man im Winter.
+sticker gralha | Gralha-azul | Der Azurblaurabe vergräbt Araukariensamen als Vorrat und vergisst einen Teil davon. So pflanzt er neue Bäume. Im Nachbarstaat Paraná ist er der offizielle Wappenvogel.
+sticker mate | Chimarrão | Mate mit heißem Wasser, ohne Zucker, aus einem Kürbisgefäß. Die Guarani und Kaingang tranken ihn lange vor den Europäern. Alle in der Runde trinken aus demselben Röhrchen, und „obrigado“ heißt hier: Danke, ich habe genug.
+sticker caramelo | Vira-lata caramelo | Der karamellfarbene Mischling ist überall: auf der Straße, auf T-Shirts und in tausend Witzbildern. Der Staat São Paulo hat ihn 2026 sogar per Gesetz zum Kulturgut erklärt.
+sticker capivara | Capivara | Das größte Nagetier der Welt wird über 50 Kilo schwer und schwimmt ausgezeichnet. Wasserschweine leben in Gruppen und grasen oft mitten in der Stadt am Flussufer.
+sticker navio | Das Schiff von 1828 | Ende 1828 kamen die ersten deutschen Familien in Santa Catarina an. 1829 gründeten sie São Pedro de Alcântara. 1850 folgte die Kolonie Blumenau, mit nur 17 Siedlern.
+sticker livro | Verbotene Sprache | Von 1938 an drängte die Regierung Vargas die Einwanderersprachen zurück. Deutsche Schulen mussten schließen, und im Zweiten Weltkrieg war Deutsch in der Öffentlichkeit verboten. Viele Familien sprachen es nur noch flüsternd.
+sticker cesto | Die Laklãnõ-Xokleng | Das Tal war nie leer: Hier leben die Laklãnõ-Xokleng. Während der Besiedlung wurden viele von ihnen von bezahlten Jägern ermordet und die Überlebenden vertrieben. Bis heute kämpfen sie um ihr Land bei Ibirama.
+sticker acordeao | Akkordeon | Im Süden heißt es „gaita“, anderswo „sanfona“. Es kam mit italienischen und deutschen Einwanderern und gehört heute zu jedem Dorffest.
+sticker colibri | Beija-flor | Der Kolibri heißt „Blumenküsser“. Er schlägt so schnell mit den Flügeln, dass er in der Luft stehen kann. Früher war er auf dem Ein-Real-Schein zu sehen.
+sticker cerveja | Oktoberfest | Seit 1984 feiert Blumenau sein eigenes Oktoberfest mit Hunderttausenden Gästen. Fassbier heißt in Brasilien „chope“, vom deutschen „Schoppen“.
+# São Paulo
+sticker cafe | Kaffee | Mit Kaffee wurde São Paulo reich. Brasilien ist seit über 150 Jahren der größte Kaffeeproduzent der Welt: Etwa jede dritte Bohne wächst hier. Auf den Plantagen schufteten erst versklavte Menschen, später Einwanderer aus Italien und Japan.
+sticker pastel | Pastel de feira | Knusprige Teigtasche mit Füllung, das Pflichtprogramm auf dem Wochenmarkt. Berühmt gemacht haben sie Einwanderer aus Japan, vermutlich nach chinesischem Vorbild. Dazu trinkt man frisch gepressten Zuckerrohrsaft.
+sticker lanterna | Liberdade | Am 18. Juni 1908 legte die Kasato Maru mit den ersten 781 japanischen Einwanderern in Santos an. Heute leben in Brasilien mehr Menschen japanischer Herkunft als in jedem anderen Land außerhalb Japans.
+sticker brigadeiro | Brigadeiro | Kondensmilch, Kakao, Butter, Streusel: Ohne Brigadeiro kein Kindergeburtstag. Der Name geht wohl auf den Brigadegeneral Eduardo Gomes zurück, der 1945 Präsident werden wollte. Die Wahl verlor er, die Kugel gewann.
+sticker futebol | Futebol | 1894 kam Charles Miller vom Studium in England nach São Paulo zurück, mit zwei Bällen und einem Regelbuch im Koffer. Brasilien ist das einzige Land, das bei jeder Weltmeisterschaft dabei war.
+sticker grafite | Graffiti | Ganze Hauswände werden in São Paulo zu Gemälden. „Grafite“ heißt die bunte Wandkunst. Die kantigen Schriftzüge, die bis hinauf an die höchsten Dächer klettern, heißen „pixo“ und sind weit umstrittener.
+# Minas Gerais
+sticker fogao | Der Holzherd | Der „fogão a lenha“ ist das Wohnzimmer von Minas. Hier köcheln Bohnen, hier trocknet die Wäsche, hier wird geredet. Kaffee steht den ganzen Tag bereit, und niemand geht, ohne etwas gegessen zu haben.
+sticker queijo | Queijo Minas | Käse aus Rohmilch, wie ihn die Bauern seit drei Jahrhunderten machen. Seit Dezember 2024 gehört das Handwerk zum immateriellen Kulturerbe der UNESCO, als erstes Lebensmittel aus Brasilien.
+sticker lobo | Lobo-guará | Der Mähnenwolf ist weder Wolf noch Fuchs. Er läuft auf Stelzenbeinen durchs hohe Gras und frisst am liebsten Früchte. Seit 2020 schmückt er den 200-Real-Schein.
+sticker ouro | Ouro Preto | Das „schwarze Gold“ gab der Stadt den Namen: Goldkörner mit dunkler Kruste. Im 18. Jahrhundert war sie eine der reichsten Städte Amerikas. Aus den Stollen geholt haben das Gold versklavte Afrikaner.
+sticker profeta | Aleijadinho | Der Bildhauer Antônio Francisco Lisboa, Sohn einer Sklavin, verlor durch eine Krankheit Finger und arbeitete trotzdem weiter. Seine zwölf Propheten aus Speckstein in Congonhas sind Weltkulturerbe.
+sticker jabuticaba | Jabuticaba | Diese Früchte wachsen direkt am Stamm, als hätte jemand den Baum mit schwarzen Perlen beklebt. Man isst sie frisch, denn nach ein paar Tagen gären sie. Daraus wird dann Likör.
+# Rio
+sticker bonde | Bonde de Santa Teresa | Seit 1896 rattert die elektrische Straßenbahn über die Bögen eines alten Aquädukts den Hügel hinauf. Nach einem schweren Unfall 2011 stand sie jahrelang still. Heute fährt sie wieder.
+sticker mico | Mico-leão-dourado | Vom Goldenen Löwenäffchen gab es in den 1970er-Jahren nur noch etwa 200 Tiere. Nach fünfzig Jahren Schutz zählte man 2023 rund 4800. Es lebt nur im Küstenwald des Bundesstaats Rio.
+sticker tambor | Samba | Samba entstand in den Häusern schwarzer Familien am Hafen von Rio, viele waren aus Bahia gekommen. Anfangs verfolgte die Polizei die Musiker. „Pelo Telefone“, registriert 1916, gilt als erste Samba-Aufnahme.
+sticker feijoada | Feijoada | Schwarze Bohnen mit Fleisch, dazu Reis, Grünkohl, Farofa und Orange. Oft heißt es, versklavte Menschen hätten sie aus Resten erfunden. Historiker bezweifeln das: Ähnliche Eintöpfe kannte man schon in Portugal.
+sticker teleferico | Zuckerhut-Seilbahn | Seit 1912 schwebt eine Seilbahn auf den Pão de Açúcar. Der Granitfelsen ist knapp 400 Meter hoch. Den Namen hat er wohl von den kegelförmigen Zuckerhüten, in denen Zucker verschifft wurde.
+sticker corrente | Cais do Valongo | An diesem Kai kamen zwischen 1811 und 1831 schätzungsweise 900.000 versklavte Menschen aus Afrika an. Später wurde er zugeschüttet. 2011 kam er bei Bauarbeiten ans Licht, seit 2017 ist er Welterbe.
+# Pantanal
+sticker onca | Onça-pintada | Der Jaguar ist die größte Katze Amerikas, und nirgends sieht man ihn so oft wie im Pantanal. Er schwimmt gern und jagt sogar Kaimane. Jedes Tier hat ein eigenes Fleckenmuster.
+sticker arara | Arara-azul | Um 1990 lebten im Pantanal nur noch rund 1500 Hyazintharas. Die Biologin Neiva Guedes begann, Nisthöhlen zu schützen und Kästen aufzuhängen. Heute sind es wieder um die 6000.
+sticker tuiuiu | Tuiuiú | Der Wahrzeichen-Storch des Pantanals steht so hoch wie ein Schulkind und spannt die Flügel fast drei Meter weit. Seine Nester sind so stabil, dass Sittiche im Untergeschoss einziehen.
+sticker tamandua | Tamanduá-bandeira | Der Große Ameisenbär hat keine Zähne, aber eine bis zu 60 Zentimeter lange Zunge. Am Tag schlürft er Tausende Ameisen und Termiten. Zum Schlafen deckt er sich mit seinem buschigen Schwanz zu.
+sticker jacare | Jacaré | Millionen Brillenkaimane leben im Pantanal. In der Trockenzeit drängen sie sich zu Hunderten an den letzten Wasserlöchern. Für Menschen interessieren sie sich kaum, für Piranhas sehr.
+sticker anta | Anta | Der Flachlandtapir ist das größte Landsäugetier Südamerikas und heißt „Gärtner des Waldes“: Er verteilt die Samen der Früchte, die er frisst. Ausgerechnet „anta“ ist in Brasilien ein Schimpfwort für Dummköpfe.
+# Bahia
+sticker acaraje | Acarajé | Teig aus Augenbohnen, in Palmöl frittiert. Das Rezept kam mit versklavten Menschen aus Westafrika, das Wort aus dem Yoruba. Der Beruf der Baianas, die es in Weiß gekleidet verkaufen, ist geschütztes Kulturerbe.
+sticker berimbau | Capoeira | Entwickelt von versklavten Afrikanern und ihren Nachkommen. Ab 1890 stand Capoeira unter Strafe, erst in den 1930er-Jahren änderte sich das, auch durch Mestre Bimba aus Salvador. Seit 2014 ist die Roda UNESCO-Kulturerbe.
+sticker fita | Fita do Bonfim | Die ersten Bändchen, bezeugt seit 1809, waren genau 47 Zentimeter lang: so lang wie der rechte Arm der Christusfigur in der Kirche Bonfim. Getragen hat man sie damals um den Hals.
+sticker trio | Trio elétrico | Im Karneval 1950 fuhren Dodô und Osmar in einem alten Ford mit Lautsprechern durch Salvador. Heute sind daraus haushohe Bühnen auf Lastwagen geworden, und Hunderttausende tanzen hinterher.
+sticker males | Der Aufstand der Malês | Im Januar 1835 erhoben sich in Salvador rund 600 versklavte und freie Afrikaner, viele von ihnen Muslime. Manche konnten Arabisch lesen und schreiben. Der Aufstand scheiterte, aber er erschütterte das ganze Kaiserreich.
+sticker coco | Água de coco | Eisgekühltes Kokoswasser aus der grünen Nuss gehört zum Strand wie der Sand. Die Palme selbst ist keine Einheimische: Portugiesische Schiffe brachten sie im 16. Jahrhundert mit.
+# Pernambuco
+sticker sombrinha | Frevo | Der Tanz mit dem kleinen Schirm entstand um 1900 in Recife. Die Schritte kommen von Capoeira-Kämpfern, die vor den Blaskapellen herliefen. Seit 2012 gehört Frevo zum UNESCO-Kulturerbe.
+sticker boneco | Die Riesen von Olinda | Im Karneval ziehen drei Meter große Puppen durch die Gassen. Der berühmteste ist der „Homem da Meia-Noite“: Seit den 1930er-Jahren eröffnet er um Mitternacht den Karneval, mit Frack und Goldzahn.
+sticker folheto | Cordel | Verse und Holzschnitte in kleinen Heften, verkauft an der Schnur auf dem Markt. Lange waren sie im Nordosten Zeitung, Roman und Satire zugleich. Seit 2018 sind sie nationales Kulturerbe.
+sticker mandacaru | Mandacaru | Der Säulenkaktus steht für den Sertão, das trockene Hinterland. Blüht er, so sagt man, kommt bald Regen. In harten Dürrejahren brennt man ihm die Stacheln ab und füttert damit das Vieh.
+sticker fogueira | São João | Im Juni feiert der Nordosten mit Lagerfeuer, Maisgerichten und Forró. In Caruaru dauert das Fest den ganzen Monat. Für viele ist São João wichtiger als der Karneval.
+sticker sinagoga | Kahal Zur Israel | Von 1630 bis 1654 herrschten in Recife die Niederländer. In dieser Zeit entstand hier die erste Synagoge Amerikas. Als die Portugiesen zurückkehrten, flohen die Gemeindemitglieder, einige bis nach New York.
+# Amazon
+sticker acai | Açaí | Die Beere der Kohlpalme wächst in über 20 Metern Höhe, geerntet wird barfuß kletternd. In Belém isst man sie als herzhaften Brei zu Fisch und Maniokmehl. Mit Müsli und Banane kennt sie erst der Süden.
+sticker boto | Boto-cor-de-rosa | Der rosa Flussdelfin wird mit dem Alter immer rosiger. Die Sage erzählt, dass er nachts als schöner Mann mit Hut auf Feste geht. Der Hut verdeckt das Blasloch.
+sticker remo | 295 Sprachen | So viele indigene Sprachen zählte die Volkszählung 2022, gesprochen von 391 Völkern. In São Gabriel da Cachoeira am Rio Negro sind Nheengatu, Tukano und Baniwa neben Portugiesisch sogar Amtssprachen.
+sticker castanha | Castanha-do-pará | Der Paranussbaum wird bis zu 50 Meter hoch und viele Hundert Jahre alt. Die harte Kapsel knackt fast nur das Aguti, ein Nagetier. Es vergräbt die Nüsse, vergisst einige, und so wächst der Wald nach.
+sticker borracha | Der Kautschukboom | Um 1900 machte Gummi Manaus so reich, dass es 1896 ein eigenes Opernhaus bekam. Den Preis zahlten Zapfer in Schuldknechtschaft und viele indigene Völker. Dann wuchs Kautschuk billiger in Asien, und der Reichtum war dahin.
+sticker vitoria | Vitória-régia | Die Blätter der Riesenseerose werden bis zu zweieinhalb Meter breit und tragen ein Kind. Die Blüte öffnet sich nur zwei Nächte lang: in der ersten weiß, in der zweiten rosa.

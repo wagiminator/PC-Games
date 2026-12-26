@@ -1,0 +1,180 @@
+# Station 4: Rio de Janeiro
+station 4 | Rio de Janeiro | rio | wege | Der Weg zum Laden | estrada_aberta | Hol Kleber für Dona Neide. Hör dir den Weg gut an!
+person rafa | Rafa | 1
+person neide | Dona Neide | 0
+names Dona_Neide Rafa Hilde Juca
+
+scene rafa | An der Haltestelle | rio | rafa | Nach dem Weg fragen, sich verabreden
+view 0.5 0.6 2.0
+call Frag den Straßenbahnfahrer nach Dona Neide.
+intro Santa Teresa, hoch über Rio. Eine gelbe Straßenbahn quietscht um die Kurve und hält genau vor dir. Der Fahrer lehnt sich heraus und schiebt die Sonnenbrille hoch.
+say smile | E aí, beleza? Tá {perdido|perdida}? | Na, alles klar? Hast du dich verlaufen?
+build Frag, wo die Werkstatt von Dona Neide ist.
+ok 3 | Onde fica o ateliê da Dona_Neide? | Wo ist die Werkstatt von Dona Neide? | smile | „Onde fica …?“ fragt nach Orten, die sich nicht bewegen: Straßen, Häuser, Städte.
+ok 3 | Oi! Onde fica o ateliê da Dona_Neide? | Hallo! Wo ist die Werkstatt von Dona Neide? | smile | =
+ok 2 | Onde é o ateliê da Dona_Neide? | Wo ist die Werkstatt von Dona Neide? | smile | Geht auch! Am häufigsten hört man „Onde fica …?“
+extra quando do
+wrong quando | „Quando“ heißt „wann“. „Wo“ ist „onde“.
+wrong do | Bei einer Frau heißt es „da“: da Dona Neide.
+hear talk | É pertinho! Segue reto e vira à esquerda na segunda rua. | Das ist ganz nah! Geh geradeaus und bieg in der zweiten Straße links ab.
+ask Wie kommst du hin?
+yes Geradeaus, dann die zweite links
+no Geradeaus, dann die zweite rechts
+no Geradeaus, dann die erste links
+tip Links und rechts | „À esquerda“ ist links, „à direita“ rechts, „reto“ geradeaus. „Na esquina“ heißt „an der Ecke“. Und „pertinho“ ist die Verkleinerung von „perto“: ganz nah. Vorsicht, das kann in Brasilien trotzdem dauern.
+build Frag zur Sicherheit nach: geradeaus und dann links?
+ok 3 | Reto e depois à_esquerda? | Geradeaus und dann links? | smile | Nachfragen ist nie peinlich. „Depois“ heißt „danach, dann“.
+ok 2 | Reto e à_esquerda? | Geradeaus und links? | smile | Verstanden! Mit „depois“ wird die Reihenfolge klar.
+extra à_direita antes
+wrong à_direita | „À direita“ ist rechts.
+wrong antes | „Antes“ heißt „vorher“. „Danach“ ist „depois“.
+say laugh | Isso aí! Ou você vai de bonde comigo! | Genau! Oder du fährst mit mir Straßenbahn!
+choose Fährst du mit?
+opt 3 | Bora! | Los geht’s! | laugh | „Bora!“ kommt von „vamos embora“ und bringt jede Runde in Bewegung. || Bora! Sobe aí! | Los! Steig auf!
+opt 3 | Vamos! | Gehen wir! | laugh | „Vamos“ heißt „wir gehen“ und „auf geht’s!“ || Sobe aí! | Steig auf!
+opt 1 | Vou a pé. | Ich gehe zu Fuß. | puzzled | „A pé“ heißt zu Fuß. Bei 35 Grad bergauf … || A pé? Nesse calor? | Zu Fuß? Bei dieser Hitze?
+hear talk | Olha à direita, o Pão de Açúcar! E lá embaixo, a praia! | Schau rechts, der Zuckerhut! Und da unten der Strand!
+ask Was siehst du unten?
+yes Den Strand
+no Den Zuckerhut
+no Den Hafen
+build Frag, ob der Strand weit von hier ist.
+ok 3 | A praia fica longe daqui? | Ist der Strand weit von hier? | smile | „Daqui“ ist „de“ und „aqui“ in einem Wort: von hier.
+ok 3 | A praia é longe? | Ist der Strand weit? | smile | =
+ok 2 | É longe? | Ist es weit? | smile | Kurz und verständlich! Ganz: „A praia fica longe daqui?“
+extra o perto
+wrong perto | „Perto“ heißt „nah“. „Weit“ ist „longe“.
+hear talk | Uns quarenta minutos de ônibus. A gente podia ir amanhã! | Etwa vierzig Minuten mit dem Bus. Wir könnten morgen hinfahren!
+ask Was schlägt Rafa vor?
+yes Morgen zusammen zum Strand zu fahren
+no Heute zu Fuß zum Strand zu gehen
+no Morgen auf den Zuckerhut zu fahren
+build Sag zu und frag, um wie viel Uhr.
+ok 3 | Topo! A_que_horas? | Bin dabei! Um wie viel Uhr? | laugh | „Que horas são?“ fragt, wie spät es ist. „A que horas?“ fragt, wann etwas anfängt.
+ok 3 | Vamos! A_que_horas? | Gern! Um wie viel Uhr? | laugh | =
+ok 2 | Topo! | Bin dabei! | smile | Prima! Jetzt fehlt nur noch die Uhrzeit: „A que horas?“
+extra quantos
+wrong quantos | „Quantos“ heißt „wie viele“. Nach der Uhrzeit fragst du mit „A que horas?“
+hear smile | Às nove, na frente da estação! | Um neun, vor dem Bahnhof!
+ask Wann und wo trefft ihr euch?
+yes Um neun vor dem Bahnhof
+no Um neun am Strand
+no Um zehn vor dem Bahnhof
+say laugh | Chegamos! O ateliê é ali, na esquina. | Wir sind da! Die Werkstatt ist dort an der Ecke.
+choose Verabschiede dich von Rafa. Ihr seht euch morgen.
+opt 3 | Valeu, Rafa! Até amanhã! | Danke, Rafa! Bis morgen! | laugh | „Valeu“ ist das lockere Danke unter Freunden. || Até amanhã! Leva protetor solar! | Bis morgen! Nimm Sonnencreme mit!
+opt 2 | Tchau! | Tschüss! | smile | Geht! Schöner ist „até amanhã“, bis morgen. || Tchau, até amanhã! | Tschüss, bis morgen!
+opt 1 | Boa noite! | Gute Nacht! | puzzled | Es ist noch hell! „Boa noite“ sagt man erst, wenn es dunkel ist. || Boa noite? É meio-dia! | Gute Nacht? Es ist Mittag!
+stickers bonde mico
+
+scene neide | Zwischen den Federn | atelie | neide | Farben, und was gerade passiert
+needs rafa
+call Besuch Dona Neide in ihrer Samba-Werkstatt.
+intro Stoffballen bis unter die Decke, Schüsseln voller Glitzersteine, überall Federn. Zwischen zwei Nähmaschinen steht eine Frau mit Stecknadeln am Kragen und nickt dir zu.
+say talk | Pode entrar, mas não pisa nas plumas! | Komm rein, aber tritt nicht auf die Federn!
+build Zu spät. Entschuldige dich!
+ok 3 | Opa, desculpa! | Hoppla, Entschuldigung! | laugh | „Opa!“ ist hier kein Großvater, sondern „hoppla“.
+ok 3 | Desculpa, Dona_Neide! | Entschuldigung, Dona Neide! | laugh | „Desculpa“ für kleine Missgeschicke, „sinto muito“ für echtes Leid.
+ok 2 | Desculpa! | Entschuldigung! | smile | Richtig! Mit „Opa!“ davor klingt es wie von hier.
+extra parabéns
+wrong parabéns | „Parabéns“ heißt „herzlichen Glückwunsch“. Dafür gibt es keinen Grund.
+hear talk | Segura isso aqui! Eu tô terminando a fantasia da rainha. | Halt das mal! Ich mache gerade das Kostüm der Königin fertig.
+ask Was macht Dona Neide gerade?
+yes Sie macht ein Kostüm fertig
+no Sie träumt von einer Königin
+no Sie verkauft Federn
+tip Fantasia | Vorsicht, Doppelgänger: „Fantasia“ ist im Karneval das Kostüm. Und „tô terminando“ zeigt, was gerade passiert: „estar“ und ein Verb auf -ndo. „Tô comendo“, ich esse gerade.
+say talk | Que cor fica melhor, azul ou verde? | Welche Farbe passt besser, Blau oder Grün?
+build Sag, dass Blau schöner ist.
+ok 3 | O azul é mais bonito. | Das Blau ist schöner. | smile | Steigern ist leicht: „bonito“, schön, „mais bonito“, schöner.
+ok 3 | O azul fica melhor. | Das Blau passt besser. | smile | „Melhor“ heißt „besser“, ganz ohne „mais“.
+ok 2 | Azul! | Blau! | smile | Entschieden! Als Satz: „O azul é mais bonito.“
+extra bonita a
+wrong bonita | „O azul“ ist männlich, also „bonito“.
+wrong a | Farben sind als Hauptwort männlich: o azul.
+hear laugh | Também acho! Põe esse chapéu. Ficou lindo em você! | Finde ich auch! Setz diesen Hut auf. Der steht dir wunderbar!
+ask Was sagt sie über den Hut?
+yes Er steht dir wunderbar
+no Er ist dir zu groß
+no Er gehört der Königin
+build Frag, wann der Umzug ist.
+ok 3 | Quando é o desfile? | Wann ist der Umzug? | smile | „Desfile“ ist der große Umzug der Sambaschulen.
+ok 3 | Que_dia é o desfile? | An welchem Tag ist der Umzug? | smile | =
+extra onde quem
+wrong onde | „Onde“ heißt „wo“. „Wann“ ist „quando“.
+wrong quem | „Quem“ heißt „wer“. „Wann“ ist „quando“.
+hear talk | No carnaval! A gente trabalha o ano inteiro pra uma noite só. | Im Karneval! Wir arbeiten das ganze Jahr für eine einzige Nacht.
+ask Wie lange arbeitet sie an den Kostümen?
+yes Das ganze Jahr
+no Einen Monat
+no Eine Nacht
+tip Sambaschulen | Eine „escola de samba“ ist keine Tanzschule, sondern ein Verein, oft das Herz eines ganzen Viertels. Tausende Leute nähen, bauen, trommeln und singen das Jahr über für gut eine Stunde Umzug.
+say puzzled | Ai, a cola acabou! E eu não posso sair agora. | Ach, der Kleber ist alle! Und ich kann jetzt nicht weg.
+build Biete an, welchen zu holen.
+ok 3 | Eu vou buscar! | Ich gehe ihn holen! | laugh | „Vou“ und ein Verb: ich werde, ich gehe gleich. Fertig ist die Zukunft.
+ok 3 | Eu posso buscar! | Ich kann ihn holen! | laugh | =
+ok 2 | Eu vou! | Ich gehe! | smile | Sehr lieb! Genauer: „Eu vou buscar!“
+extra vai
+wrong vai | „Vai“ heißt „er oder sie geht“. Von dir selbst sagst du „vou“.
+say laugh | Você é um anjo! Escuta bem o caminho! | Du bist ein Engel! Hör dir den Weg gut an!
+stickers tambor
+unlock wege
+
+scene feijao | Samstag ist Feijoada-Tag | atelie | neide | Warum? Darum! Und was früher war
+needs rafa neide wege
+call Dona Neide hat den Tisch gedeckt. Lass sie nicht warten!
+intro Die Nähmaschinen schweigen. Auf dem Zuschneidetisch dampft ein schwarzer Topf, daneben stehen Reis, Orangenscheiben und eine Schüssel mit etwas, das genauso heißt wie dein Hund.
+hear laugh | Hoje é sábado, e sábado é dia de feijoada! | Heute ist Samstag, und Samstag ist Feijoada-Tag!
+ask Was gibt es heute?
+yes Feijoada, denn es ist Samstag
+no Feijoada, denn es ist Sonntag
+no Heute wird gefastet
+build Frag, warum da Orange dabei ist.
+ok 3 | Por_que tem laranja? | Warum ist da Orange dabei? | smile | In der Frage schreibt man „por que“ getrennt, in der Antwort „porque“ zusammen.
+ok 2 | Por_que laranja? | Warum Orange? | smile | Verstanden! Mit „tem“ wird ein ganzer Satz daraus.
+extra porque quem
+wrong porque | „Porque“ heißt „weil“ und beginnt die Antwort. „Warum“ ist „por que“.
+wrong quem | „Quem“ heißt „wer“.
+hear talk | Porque ajuda a digestão. E porque é gostoso! | Weil es bei der Verdauung hilft. Und weil es lecker ist!
+ask Wozu ist die Orange gut?
+yes Sie hilft bei der Verdauung
+no Sie macht das Essen schärfer
+no Sie ist nur Schmuck
+build Frag, was Hilde hier gemacht hat.
+ok 3 | O que a Hilde fazia aqui? | Was hat Hilde hier gemacht? | smile | „Fazia“ erzählt, was jemand früher regelmäßig tat.
+ok 2 | O que ela fazia aqui? | Was hat sie hier gemacht? | smile | Richtig! Mit dem Namen ist gleich klar, wen du meinst.
+extra faz quem
+wrong faz | „Faz“ gilt für heute. Früher heißt „fazia“.
+wrong quem | „Quem“ heißt „wer“. „Was“ ist „o que“.
+hear laugh | Ela costurava mal, mas dançava muito bem! | Sie nähte schlecht, aber sie tanzte sehr gut!
+ask Was konnte Hilde gut?
+yes Tanzen
+no Nähen
+no Singen
+say talk | E você, sabe sambar? | Und du, kannst du Samba tanzen?
+build Sag: noch nicht, aber du willst es lernen.
+ok 3 | Ainda não, mas quero aprender! | Noch nicht, aber ich will es lernen! | laugh | „Ainda não“ heißt „noch nicht“. Das klingt viel besser als ein bloßes Nein.
+ok 3 | Não, mas quero aprender! | Nein, aber ich will es lernen! | laugh | =
+ok 2 | Ainda não! | Noch nicht! | smile | Ehrlich! Mit „mas quero aprender“ hast du sofort eine Lehrerin.
+extra já quer
+wrong já | „Já“ heißt „schon“. „Noch nicht“ ist „ainda não“.
+wrong quer | „Quer“ gehört zu você. Von dir selbst sagst du „quero“.
+choose Dona Neide dreht das Radio auf. Was sagst du?
+opt 3 | Me ensina? | Bringst du es mir bei? | laugh | „Me“ steht in Brasilien gern ganz vorn: me ensina, me ajuda, me dá. || Primeiro o pé direito! | Zuerst der rechte Fuß!
+opt 3 | Vamos dançar! | Lass uns tanzen! | laugh | „Vamos“ und ein Verb: Lass uns …! || Assim que eu gosto! | So mag ich das!
+opt 1 | Tô {cansado|cansada}. | Ich bin müde. | puzzled | Verständlich nach dem Aufstieg, aber hier zählt das nicht. || Depois do carnaval você descansa! | Nach dem Karneval kannst du dich ausruhen!
+say smile | Essa é a quarta página: a minha feijoada. | Das ist die vierte Seite: meine Feijoada.
+hear talk | A próxima está no Pantanal, com o Juca. Leva repelente! | Die nächste ist im Pantanal, bei Juca. Nimm Mückenschutz mit!
+ask Was sollst du mitnehmen?
+yes Mückenschutz
+no Einen Regenschirm
+no Ein Kostüm
+build Verabschiede dich mit einer Umarmung.
+ok 3 | Um abraço, Dona_Neide! | Eine Umarmung, Dona Neide! | laugh | „Um abraço“ und „um beijo“ schreibt man auch unter Nachrichten an Freunde.
+ok 3 | Um beijo, Dona_Neide! | Ein Küsschen, Dona Neide! | laugh | =
+ok 2 | Tchau, Dona_Neide! | Tschüss, Dona Neide! | smile | In Ordnung! Herzlicher ist „Um abraço!“
+extra uma
+wrong uma | „Abraço“ und „beijo“ sind männlich: um abraço.
+say laugh | Vai com Deus! E samba no pé! | Geh mit Gott! Und immer schön Samba in den Füßen!
+stickers feijoada teleferico
+recipe feijoada

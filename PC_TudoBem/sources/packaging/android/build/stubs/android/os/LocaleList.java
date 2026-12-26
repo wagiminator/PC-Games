@@ -1,0 +1,1 @@
+package android.os; public final class LocaleList { public static LocaleList getAdjustedDefault() { return null; } public int size() { return 0; } public java.util.Locale get(int i) { return null; } }

@@ -1,0 +1,130 @@
+# Hilde's eight recipes. recipe id | title | what it is | who had it | the word on the back
+# zutat Portuguese | German ; schritt German ; hilde her remark
+
+recipe cuca | Cuca de banana | Bananen-Streuselkuchen, für ein Blech | Dona Lúcia | O
+zutat farinha de trigo | 500 g Weizenmehl
+zutat fermento seco | 1 Päckchen Trockenhefe (7 g)
+zutat açúcar | 80 g Zucker
+zutat leite morno | 200 ml lauwarme Milch
+zutat ovos | 2 Eier
+zutat manteiga | 80 g weiche Butter
+zutat sal | 1 Prise Salz
+zutat bananas maduras | 6 reife Bananen
+zutat farofa: farinha | Streusel: 200 g Mehl
+zutat açúcar e canela | 150 g Zucker, 1 TL Zimt
+zutat manteiga fria | 125 g kalte Butter
+schritt Hefe und einen Löffel Zucker in der Milch auflösen, zehn Minuten stehen lassen.
+schritt Mit Mehl, Zucker, Eiern, Butter und Salz zu einem weichen Teig kneten, zugedeckt eine Stunde gehen lassen.
+schritt Den Teig auf ein gefettetes Blech drücken und mit Bananenscheiben belegen.
+schritt Mehl, Zucker, Zimt und Butter zu Streuseln reiben und darüberstreuen.
+schritt Noch einmal 20 Minuten gehen lassen, dann bei 180 °C etwa 35 Minuten goldbraun backen.
+hilde Nicht vergessen: Kuchen isst man nie allein.
+
+recipe brigadeiro | Brigadeiro | Schokoladenkugeln, etwa 25 Stück | Seu Chico | melhor
+zutat leite condensado | 1 Dose gezuckerte Kondensmilch (400 g)
+zutat cacau em pó | 3 EL Backkakao
+zutat manteiga | 1 EL Butter
+zutat sal | 1 Prise Salz
+zutat granulado | 100 g Schokostreusel
+zutat forminhas | 25 kleine Papierförmchen
+schritt Kondensmilch, Kakao, Butter und Salz in einem Topf verrühren.
+schritt Bei kleiner Hitze etwa zehn Minuten rühren, immer weiter rühren, bis sich die Masse vom Topfboden löst.
+schritt Auf einen gebutterten Teller streichen und ganz abkühlen lassen.
+schritt Mit gebutterten Händen Kugeln rollen, so groß wie Kirschen.
+schritt In den Streuseln wälzen und in die Förmchen setzen.
+hilde Chico isst elf Stück und behauptet, es waren drei.
+
+recipe pao | Pão de queijo | Käsebällchen, etwa 30 Stück, ohne Weizen | Dona Cida | da
+zutat polvilho | 500 g Maniok- oder Tapiokastärke
+zutat leite | 250 ml Milch
+zutat óleo | 100 ml Sonnenblumenöl
+zutat sal | 1 TL Salz
+zutat ovos | 2 Eier
+zutat queijo curado | 150 g Parmesan, gerieben
+zutat queijo fresco | 100 g milder Käse, gerieben
+schritt Milch, Öl und Salz aufkochen, heiß über die Stärke gießen und mit dem Löffel verrühren. Abkühlen lassen.
+schritt Erst die Eier einarbeiten, dann den Käse. Der Teig darf kleben.
+schritt Mit geölten Händen Kugeln formen, so groß wie Walnüsse.
+schritt Mit Abstand auf ein Blech setzen. Sie brauchen Platz, genau wie Tião.
+schritt Bei 190 °C etwa 25 Minuten backen, bis sie goldgelb sind. Warm essen!
+hilde Wer nur eins nimmt, war noch nie in Minas.
+
+recipe feijoada | Feijoada | Bohneneintopf für sechs Leute oder zwei Tänzer | Dona Neide | viagem
+zutat feijão preto | 500 g schwarze Bohnen, getrocknet
+zutat costela defumada | 400 g geräucherte Rippchen
+zutat linguiça | 300 g geräucherte Wurst
+zutat bacon | 150 g Speck
+zutat cebola | 1 große Zwiebel
+zutat alho | 4 Knoblauchzehen
+zutat louro | 2 Lorbeerblätter
+zutat arroz e couve | dazu Reis und Grünkohl
+zutat laranja | und 2 Orangen in Scheiben
+schritt Die Bohnen über Nacht in viel Wasser einweichen. Das Wasser wegschütten.
+schritt Mit frischem Wasser, Rippchen und Lorbeer aufkochen und etwa anderthalb Stunden köcheln, bis alles weich ist.
+schritt Speck, Zwiebel und Knoblauch anbraten. Eine Kelle Bohnen darin zerdrücken, das macht die Brühe sämig.
+schritt Alles mit der Wurst in den Topf geben, noch 30 Minuten köcheln, erst dann salzen.
+schritt Mit Reis, Grünkohl, Farofa und Orangen servieren.
+hilde Danach tanzt niemand mehr. Neide schon.
+
+recipe sopa | Sopa paraguaia | Maiskuchen mit Käse, für eine Form | Seu Juca | é
+zutat fubá | 300 g feines Maismehl
+zutat leite | 350 ml Milch
+zutat ovos | 3 Eier
+zutat queijo | 250 g Käse, gewürfelt
+zutat cebolas | 2 Zwiebeln
+zutat manteiga | 100 g Butter
+zutat fermento em pó | 2 TL Backpulver
+zutat sal | 1 TL Salz
+schritt Die Zwiebeln in Ringe schneiden und in der Butter weich dünsten, nicht bräunen.
+schritt Die Milch dazugeben, einmal warm werden lassen, dann abkühlen.
+schritt Eier schaumig schlagen, Maismehl, Backpulver, Salz und die Zwiebelmilch einrühren.
+schritt Den Käse unterheben, alles in eine gefettete Form füllen.
+schritt Bei 180 °C etwa 40 Minuten backen. Mit der Gabel essen.
+hilde Ich habe einen Löffel mitgebracht. Juca lacht heute noch.
+
+recipe moqueca | Moqueca baiana | Fischtopf für vier | Dona Jacira | quem
+zutat peixe | 800 g fester weißer Fisch
+zutat limão | Saft von 1 Limette
+zutat alho | 3 Knoblauchzehen
+zutat cebolas | 2 Zwiebeln
+zutat tomates | 3 Tomaten
+zutat pimentões | 2 Paprika, rot und gelb
+zutat leite de coco | 400 ml Kokosmilch
+zutat azeite de dendê | 3 EL rotes Palmöl
+zutat coentro | 1 Bund Koriander
+zutat pimenta | Chili, so viel du dich traust
+schritt Den Fisch in große Stücke schneiden, mit Limette, Knoblauch und Salz 20 Minuten ziehen lassen.
+schritt Zwiebeln, Tomaten und Paprika in Ringe schneiden. Die Hälfte in einen breiten Topf schichten.
+schritt Den Fisch darauflegen, mit dem übrigen Gemüse und halbem Koriander bedecken.
+schritt Die Kokosmilch angießen und zugedeckt 15 bis 20 Minuten leise köcheln. Nicht rühren, nur rütteln!
+schritt Dendê, Chili und den Rest Koriander darübergeben. Mit Reis servieren.
+hilde Dieses Gericht hat Jacira durch das schlimmste Jahr gebracht. Und mich auch.
+
+recipe cartola | Cartola | Warme Bananen mit Käse und Zimt, für vier | Seu Severino | você
+zutat bananas maduras | 4 sehr reife Bananen
+zutat manteiga | 2 EL Butter
+zutat queijo coalho | 4 dicke Scheiben Grillkäse
+zutat açúcar | 2 EL Zucker
+zutat canela | 1 TL Zimt
+schritt Die Bananen längs halbieren und in der Butter von beiden Seiten goldbraun braten.
+schritt Auf vier Teller legen.
+schritt In derselben Pfanne den Käse braten, bis er außen braun und innen weich ist.
+schritt Je eine Scheibe Käse auf die Bananen legen.
+schritt Zucker und Zimt mischen, dick darüberstreuen und sofort essen.
+hilde „Cartola“ heißt Zylinder. Die Banane trägt eben Hut.
+
+recipe castanha | Bolo de castanha | Paranusskuchen, für eine runde Form | Capitã Iara | encontra
+zutat castanhas-do-pará | 200 g Paranüsse, gemahlen
+zutat farinha de trigo | 150 g Weizenmehl
+zutat açúcar | 180 g Zucker
+zutat ovos | 4 Eier
+zutat manteiga | 120 g weiche Butter
+zutat leite de coco | 100 ml Kokosmilch
+zutat fermento em pó | 2 TL Backpulver
+zutat sal | 1 Prise Salz
+schritt Butter und Zucker cremig rühren, die Eier einzeln dazugeben.
+schritt Nüsse, Mehl, Backpulver und Salz mischen und mit der Kokosmilch unterrühren.
+schritt In eine gefettete Form füllen und ein paar ganze Nüsse darauflegen.
+schritt Bei 175 °C etwa 45 Minuten backen. Bleibt am Holzstäbchen nichts kleben, ist er fertig.
+schritt In der Form abkühlen lassen, sonst bricht er. Das gilt auch für Kapitäninnen.
+hilde Wenn du das liest, hast du alle gefunden. Schreib ihnen!

@@ -1,0 +1,23 @@
+# Seu Severino's verses; the last word of the last line is missing. level title | note
+# verse level | line / line / line / line | the right word | wrong words | German
+level Bauernhof | Kurze Verse mit einfachen Reimen
+level Meer und Mond | Hör auf den Klang der letzten Silbe
+level Saudade | Hier reimt sich fast alles, aber nur eins passt
+verse 1 | O galo canta bem cedo, / acorda todo o sertão. / Quem gosta mesmo da cama / esconde o galo no | porão | jardim telhado | Der Hahn kräht in aller Frühe und weckt den ganzen Sertão. Wer sein Bett wirklich liebt, versteckt den Hahn im Keller.
+verse 1 | A vaca perdeu o sino, / o sino caiu no chão. / Agora ela canta sozinha / a música do | sertão | rio mato | Die Kuh hat ihre Glocke verloren, die Glocke fiel zu Boden. Jetzt singt sie ganz allein das Lied des Sertão.
+verse 1 | Meu burro é muito teimoso, / não anda, não quer trabalhar. / Mas quando vê a comida, / começa logo a | cantar | dormir correr | Mein Esel ist sehr stur, er geht nicht, er will nicht arbeiten. Doch wenn er das Futter sieht, fängt er sofort an zu singen.
+verse 1 | O gato subiu na mesa, / comeu o meu requeijão. / Depois pediu com carinho / um pouquinho mais de | pão | leite queijo | Die Katze stieg auf den Tisch und fraß meinen Streichkäse. Dann bat sie zärtlich um ein bisschen mehr Brot.
+verse 1 | Choveu a noite inteira, / a rua virou um rio. / O sapo ficou contente, / o gato ficou com | frio | medo fome | Es regnete die ganze Nacht, die Straße wurde zum Fluss. Der Frosch war zufrieden, der Katze war kalt.
+verse 1 | A cabra fugiu de casa / com medo do lobisomem. / Quem viu a cabra correndo / pensou que era um | homem | menino cavalo | Die Ziege lief von zu Hause fort, aus Angst vor dem Werwolf. Wer die Ziege rennen sah, hielt sie für einen Mann.
+verse 2 | A lua olhou pro mar / e viu o seu próprio rosto. / Achou o mundo tão lindo / que ficou lá até | agosto | julho amanhã | Der Mond schaute aufs Meer und sah sein eigenes Gesicht. Er fand die Welt so schön, dass er bis August blieb.
+verse 2 | O barco saiu bem cedo, / o vento soprou do norte. / Pescador não tem relógio, / só tem coragem e | sorte | rede tempo | Das Boot fuhr sehr früh hinaus, der Wind wehte von Norden. Ein Fischer hat keine Uhr, er hat nur Mut und Glück.
+verse 2 | Pedi um beijo à morena, / ela me disse que não. / Pedi então uma dança, / e ela me deu a | mão | flor vez | Ich bat die Dunkelhaarige um einen Kuss, sie sagte mir Nein. Da bat ich um einen Tanz, und sie gab mir die Hand.
+verse 2 | O peixe falou pra rede: / “Hoje eu não vou te encontrar!” / A rede ficou tão triste / que quis voltar pro | mar | rio barco | Der Fisch sprach zum Netz: „Heute werde ich dich nicht treffen!“ Das Netz wurde so traurig, dass es zurück ins Meer wollte.
+verse 2 | A estrela caiu na areia, / brilhou e depois apagou. / Um menino fez um pedido, / e a estrela logo | voltou | sumiu dormiu | Der Stern fiel in den Sand, leuchtete und erlosch. Ein Junge wünschte sich etwas, und der Stern kam gleich zurück.
+verse 2 | Farol, me mostra o caminho, / que a noite já escureceu. / Quem vai sozinho no barco / é um velho amigo | meu | nosso bom | Leuchtturm, zeig mir den Weg, denn die Nacht ist schon dunkel. Wer dort allein im Boot fährt, ist ein alter Freund von mir.
+verse 3 | Quem parte leva uma mala, / quem fica guarda a verdade: / na mala cabe a roupa, / no peito cabe a | saudade | cidade camisa | Wer geht, nimmt einen Koffer mit, wer bleibt, behält die Wahrheit: In den Koffer passt die Kleidung, ins Herz passt die Sehnsucht.
+verse 3 | Aprendi a dizer obrigado, / aprendi a dizer bom dia. / Quem fala com o coração / espalha a maior | alegria | tristeza viagem | Ich lernte, Danke zu sagen, ich lernte, Guten Morgen zu sagen. Wer mit dem Herzen spricht, verbreitet die größte Freude.
+verse 3 | A Hilde chegou cantando, / ninguém entendeu a canção. / Mas todo mundo dançava, / porque era do | coração | vizinho Brasil | Hilde kam singend an, niemand verstand das Lied. Aber alle tanzten, denn es kam von Herzen.
+verse 3 | O tempo não tem estrada, / o tempo não tem lugar. / Amigo que é de verdade / a gente sabe | esperar | vender perder | Die Zeit hat keine Straße, die Zeit hat keinen Ort. Auf einen wahren Freund wissen wir zu warten.
+verse 3 | Jabuti é devagar, / mas nunca parou no caminho. / Quem anda com os amigos / jamais viaja | sozinho | correndo cansado | Jabuti ist langsam, doch blieb nie auf dem Weg stehen. Wer mit Freunden unterwegs ist, reist niemals allein.
+verse 3 | Se a vida te der limão, / não chora nem perde a cor. / Põe água, gelo e açúcar / e convida o teu | amor | vizinho patrão | Wenn dir das Leben Zitronen gibt, weine nicht und werde nicht blass. Nimm Wasser, Eis und Zucker und lade deine Liebe ein.

@@ -1,0 +1,56 @@
+# goods: id | one | with article and number | several | gender | price in reais | German
+ware cafezinho | cafezinho | cafezinhos | m | 4 | kleiner Kaffee
+ware leite | café com leite | cafés com leite | m | 7 | Milchkaffee
+ware agua | água | águas | f | 3 | Wasser
+ware suco | suco de laranja | sucos de laranja | m | 8 | Orangensaft
+ware pao | pão francês | pães franceses | m | 1 | Brötchen
+ware queijinho | pão de queijo | pães de queijo | m | 4 | Käsebällchen
+ware cuca | fatia de cuca | fatias de cuca | f | 6 | Stück Cuca
+ware strudel | strudel | strudels | m | 7 | Strudel
+ware bolo | fatia de bolo | fatias de bolo | f | 6 | Stück Karottenkuchen
+ware coxinha | coxinha | coxinhas | f | 5 | Hähnchenkrokette
+ware misto | misto quente | mistos quentes | m | 9 | Schinken-Käse-Toast
+ware queijo | fatia de queijo | fatias de queijo | f | 2 | Scheibe Käse
+# orders: level | customer | goods with numbers | Portuguese | German | question afterwards: the sum
+order 1 | bauer | cafezinho 1 | Bom dia! Um cafezinho, por favor. | Guten Morgen! Einen kleinen Kaffee, bitte.
+order 1 | junge | coxinha 1 | Oi! Me vê uma coxinha? | Hallo! Gibst du mir eine Coxinha?
+order 1 | mutter | agua 1 | Uma água, por favor. | Ein Wasser, bitte.
+order 1 | postbote | queijinho 1 | Bom dia! Eu queria um pão de queijo, por favor. | Guten Morgen! Ich hätte gern ein Käsebällchen, bitte.
+order 1 | nachbarin | cuca 1 | Oi, {querido|querida}! Me vê uma fatia de cuca. | Hallo, {mein Lieber|meine Liebe}! Gib mir ein Stück Cuca.
+order 1 | surfer | suco 1 | E aí! Um suco de laranja, por favor. | Na! Einen Orangensaft, bitte.
+order 1 | mutter | leite 1 | Eu queria um café com leite. | Ich hätte gern einen Milchkaffee.
+order 1 | junge | bolo 1 | Tem bolo? Eu quero uma fatia! | Gibt es Kuchen? Ich möchte ein Stück!
+order 1 | postbote | misto 1 | Um misto quente, por favor. | Einen Schinken-Käse-Toast, bitte.
+order 1 | bauer | strudel 1 | Me vê um strudel, faz favor. | Gib mir einen Strudel, sei so gut.
+order 2 | nachbarin | pao 4 | Bom dia! Quatro pães franceses, por favor. | Guten Morgen! Vier Brötchen, bitte.
+order 2 | surfer | coxinha 2, suco 1 | Duas coxinhas e um suco de laranja. | Zwei Coxinhas und einen Orangensaft.
+order 2 | mutter | queijinho 3, agua 1 | Três pães de queijo e uma água, por favor. | Drei Käsebällchen und ein Wasser, bitte.
+order 2 | bauer | cafezinho 2, strudel 2 | Dois cafezinhos e dois strudels. | Zwei kleine Kaffee und zwei Strudel.
+order 2 | postbote | leite 1, misto 1 | Um café com leite e um misto quente, por favor. | Einen Milchkaffee und einen Schinken-Käse-Toast, bitte.
+order 2 | junge | bolo 2 | Duas fatias de bolo! Uma pra mim e uma pra minha irmã. | Zwei Stück Kuchen! Eins für mich und eins für meine Schwester.
+order 2 | nachbarin | cuca 2, queijo 3 | Me vê duas fatias de cuca e três fatias de queijo. | Gib mir zwei Stück Cuca und drei Scheiben Käse.
+order 2 | surfer | agua 5 | Cinco águas, por favor. Tá quente hoje! | Fünf Wasser, bitte. Es ist heiß heute!
+order 2 | mutter | cuca 1, leite 2 | Eu queria uma fatia de cuca e dois cafés com leite. | Ich hätte gern ein Stück Cuca und zwei Milchkaffee.
+order 2 | bauer | pao 5, queijo 1 | Cinco pães franceses e uma fatia de queijo. | Fünf Brötchen und eine Scheibe Käse.
+order 3 | postbote | cafezinho 1, queijinho 2 | Um cafezinho sem açúcar e dois pães de queijo. Quanto é? | Einen kleinen Kaffee ohne Zucker und zwei Käsebällchen. Was macht das?
+order 3 | nachbarin | pao 3, cuca 1, agua 1 | Três pães franceses, uma fatia de cuca e uma água. Quanto dá? | Drei Brötchen, ein Stück Cuca und ein Wasser. Was macht das zusammen?
+order 3 | surfer | misto 1, suco 1 | Um misto quente sem queijo... brincadeira! Com queijo! E um suco. Quanto é? | Einen Schinken-Käse-Toast ohne Käse … Scherz! Mit! Und einen Saft.
+order 3 | mutter | leite 1, bolo 1, agua 1 | Um café com leite, uma fatia de bolo e uma água pra viagem. Quanto é? | Einen Milchkaffee, ein Stück Kuchen und ein Wasser zum Mitnehmen. Was macht das?
+order 3 | junge | coxinha 2 | Duas águas... não, espera! Duas coxinhas! Quanto custa? | Zwei Wasser … nein, warte! Zwei Coxinhas! Was kostet das?
+order 3 | bauer | cafezinho 2, strudel 1 | Um strudel e dois cafezinhos, um com açúcar e um sem. Quanto é? | Einen Strudel und zwei kleine Kaffee, einen mit Zucker und einen ohne. Was macht das?
+order 3 | postbote | queijo 4, pao 6 | Seis pães franceses e quatro fatias de queijo. Quanto dá tudo? | Sechs Brötchen und vier Scheiben Käse. Was macht alles zusammen?
+order 3 | nachbarin | cuca 3, leite 1 | Três fatias de cuca. Ah, e mais um café com leite! Quanto é? | Drei Stück Cuca. Ach, und noch einen Milchkaffee! Was macht das?
+order 3 | mutter | suco 1, queijinho 1, misto 1 | Um suco de laranja, um pão de queijo e um misto quente. Quanto é? | Einen Orangensaft, ein Käsebällchen und einen Schinken-Käse-Toast. Was macht das?
+order 3 | surfer | agua 2, coxinha 1, bolo 1 | Duas águas, uma coxinha e uma fatia de bolo. Quanto dá? | Zwei Wasser, eine Coxinha und ein Stück Kuchen. Was macht das?
+danke bauer | Deus lhe pague! | Vergelt’s Gott!
+danke junge | Valeu! | Danke!
+danke mutter | Obrigada! Bom trabalho! | Danke! Frohes Schaffen!
+danke postbote | Obrigado! Até amanhã! | Danke! Bis morgen!
+danke nachbarin | Muito obrigada, viu? | Vielen Dank, ja?
+danke surfer | Valeu, falou! | Danke, tschau!
+falsch bauer | Não foi isso, não. | Das war es nicht, nein.
+falsch junge | Ué, não é isso! | Hä, das ist es nicht!
+falsch mutter | Desculpa, não foi isso que eu pedi. | Entschuldigung, das habe ich nicht bestellt.
+falsch postbote | Acho que tem um engano. | Ich glaube, da ist ein Irrtum.
+falsch nachbarin | Ai, não foi isso que eu pedi! | Ach, das habe ich nicht bestellt!
+falsch surfer | Opa, não era isso, não! | Hoppla, das war es nicht!

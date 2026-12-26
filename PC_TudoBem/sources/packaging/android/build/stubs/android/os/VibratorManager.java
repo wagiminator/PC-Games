@@ -1,0 +1,1 @@
+package android.os; public abstract class VibratorManager { public abstract int[] getVibratorIds(); public abstract Vibrator getVibrator(int id); public abstract void cancel(); public abstract void vibrate(CombinedVibration e); }

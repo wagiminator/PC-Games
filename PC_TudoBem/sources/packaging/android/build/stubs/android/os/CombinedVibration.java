@@ -1,0 +1,1 @@
+package android.os; public abstract class CombinedVibration { public static ParallelCombination startParallel() { return null; } public static final class ParallelCombination { public ParallelCombination addVibrator(int id, VibrationEffect e) { return this; } public CombinedVibration combine() { return null; } } }
