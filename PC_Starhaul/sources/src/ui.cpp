@@ -17,7 +17,8 @@ namespace I = Input;
 using Fn = std::function<void()>;
 static const Family LG = Family::Logo;
 static const Align AL = Align::Left, AC = Align::Center, AR = Align::Right;
-static bool inRect(double x, double y, double w, double h) { return I::mouse.inside && I::mouse.x >= x && I::mouse.x <= x + w && I::mouse.y >= y && I::mouse.y <= y + h; }
+// is the pointer in this rectangle? Not while keyboard or gamepad are used: a mouse left lying somewhere would mark a second entry
+static bool inRect(double x, double y, double w, double h) { return I::lastDevice == "mouse" && I::mouse.inside && I::mouse.x >= x && I::mouse.x <= x + w && I::mouse.y >= y && I::mouse.y <= y + h; }
 static int shipTech(const std::string& id) { static const std::map<std::string, int> T = {{"wren", 1}, {"kestrel", 3}, {"mule", 4}, {"falcon", 7}, {"atlas", 8}, {"vanguard", 10}, {"seraph", 12}}; auto i = T.find(id); return i == T.end() ? 99 : i->second; }
 static std::string num(double v) { char s[32]; std::snprintf(s, sizeof s, "%g", v); return s; }
 static std::string upper(std::string s) { for (char& c : s) c = (char)std::toupper((unsigned char)c); return s; }

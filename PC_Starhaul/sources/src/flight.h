@@ -30,7 +30,7 @@ struct Ent {
   Quat& quat() { return mesh->q; }
   double speed = 0, shields = 0, energy = 0, eMax = 0, r = 0, t = 0, cool = 0, skill = 0, life = 0, flash = 0, retarget = 0, spawnT = 6, breakT = 0;
   enum { Cruise, Attack, Break, Flee } state = Cruise;
-  int missiles = 0, qty = 1;
+  int missiles = 0, qty = 1, dock = 0;  // dock: a trader waits beside the lane of the station (0), flies to the lane (1), glides into the slot (2)
   bool hostile = false, ecm = false, alive = true, goStation = false, hasDest = false;
   Who target, aggro, owner;
   Euler turn;
@@ -85,6 +85,8 @@ class Flight {
   void toggleDockComputer();
   void startHyper(bool galactic);
   double threat() const;
+  int maxFoes() const;  // enemies at the same time
+  int foes() const;
 
  private:
   double encT = 0, launchFx = 0, arriveFx = 0, shotT = 0, calmT = 0, since = 0, moodT = 0;
@@ -97,6 +99,7 @@ class Flight {
   Vec3 camBase;
 
   int pirateGroup(const System& s);
+  void dockTrader(const EntP& e, double dt);
   void updateMood(double dt);
   void removeEnt(const EntP& e);
   void autopilot(double dt);

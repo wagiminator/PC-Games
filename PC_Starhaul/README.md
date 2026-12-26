@@ -6,7 +6,7 @@ STARHAUL is a 3D space trading and combat game for Linux, Windows and macOS in t
 - **Trading:** 17 commodities. Prices and stock depend on the economy and change on every visit. Three of them are illegal.
 - **Seven ships to buy**, from the Wren Courier to the Seraph Explorer, with trade-in of your old one.
 - **Equipment:** pulse, beam, military and mining lasers for front and rear, homing missiles, E.C.M., a larger cargo bay, fuel scoops, an escape pod, an energy bomb, a docking computer and more.
-- **Others out there:** pirates, traders, police, bounty hunters and an alien race. Pirates come more often and in larger groups as your rating grows.
+- **Others out there:** pirates, traders, police, bounty hunters and an alien race. As a beginner you meet pirates one at a time and without missiles; they come more often and in larger groups as your rating grows and your ship gets better.
 - **Flight:** docking by hand into the spinning slot or by computer, a jump drive inside the system, hyperspace with the occasional misjump.
 - **Career:** a combat rating from *Harmless* to *LEGEND*, a legal status with fines and bounties, automatic saving when you dock and one backup save.
 - **Music:** 45 minutes of orchestral music in eleven pieces that follow the flight, played live by a built-in orchestra. The music of the stations and of the open space takes more than 15 minutes each until it repeats.

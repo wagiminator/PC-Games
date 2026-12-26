@@ -76,7 +76,24 @@ void Flight::begin(const std::string& how) {
 }
 // How dangerous space is for this commander: low for a beginner, rising with the combat rating and the flight time
 // (0.3 .. 1). Anarchies stay rougher than safe systems.
-double Flight::threat() const { const Commander& c = G::cmdr; return U::clamp(0.3 + c.killPts / 60 + c.time / 5400, 0.3, 1); }
+// How dangerous space is for this commander, 0.15 to 1: it grows with the kills, with a better ship, lasers and shields,
+// and only a little with the time played
+double Flight::threat() const {
+  const Commander& c = G::cmdr;
+  const ShipDef& d = shipDef();
+  double gear = ((d.shields + d.energy) / 160 - 1) * 0.5;  // the first ship, a Kestrel, has 160
+  if (c.laserF == "beam") gear += 0.2; else if (c.laserF == "military") gear += 0.45;
+  if (c.equip.shield) gear += 0.15;
+  if (c.equip.energy) gear += 0.15;
+  return U::clamp(0.15 + c.killPts / 60 + std::max(0.0, gear) * 0.6 + c.time / 18000, 0.15, 1);
+}
+// one enemy at a time for a beginner, five for a veteran
+int Flight::maxFoes() const { return 1 + (int)std::floor((threat() - 0.15) / 0.85 * 4 + 0.25); }
+int Flight::foes() const {
+  int n = 0;
+  for (auto& e : ents) if (e->alive && (e->role == "pirate" || e->role == "hunter" || e->role == "alien")) n++;
+  return n;
+}
 int Flight::pirateGroup(const System& s) {
   int most = s.gov <= 1 ? 4 : 2;
   return U::randi(1, std::max(1, (int)std::floor(most * threat() + 0.5)));
@@ -153,6 +170,7 @@ std::vector<EntP> Flight::encounter(const std::string& kind, const Vec3& center,
   int ships = 0;
   for (auto& e : ents) if (isShip(e)) ships++;
   if (ships > 14 && kind != "aliens") return out;
+  if (kind == "pirates" || kind == "hunters") n = std::min(n, maxFoes() - foes());
   const Vec3 pl = w.player.pos;
   Quat face;
   for (int i = 0; i < n; i++) {
@@ -161,13 +179,14 @@ std::vector<EntP> Flight::encounter(const std::string& kind, const Vec3& center,
     EntP e;
     SpawnOpt o;
     if (kind == "pirates") {
-      std::string t = U::random() < 0.3 ? "raptor" : "jackal";
       double th = threat();
+      std::string t = U::random() < 0.3 * std::min(1.0, th * 1.5) ? "raptor" : "jackal";
       bool hasCargo = !G::cmdr.cargo.v.empty();
       bool aggressive = sys().gov <= 1 || U::random() < (hasCargo ? 0.35 + 0.55 * th : 0.6 * th);
       o.quat = &face; o.role = "pirate"; o.hostile = aggressive; if (aggressive) o.target = Who::Player;
-      o.skill = U::rand(0.25, 0.6) + std::min(0.35, G::cmdr.killPts / 600);
+      o.skill = U::rand(0.25, 0.6) * (0.7 + 0.3 * th) + std::min(0.35, G::cmdr.killPts / 600);
       e = spawn(t, at, o);
+      if (th < 0.3) e->missiles = 0;  // a single hit costs a beginner half of what the ship can take
       e->ecm = t == "raptor" && U::random() < 0.4;
     } else if (kind == "traders") {
       std::string t = pick({"kestrel", "mule", "atlas", "wren", "mule"});
@@ -611,8 +630,11 @@ void Flight::updateEnts(double dt) {
     } else if (e->role == "missile") missileAI(e, dt);
     else shipAI(e, dt);
     e->mesh->thrust = 0.25 + 0.75 * U::clamp(e->speed / e->def->speed, 0, 1);
-    // despawn far away things
-    if (e->pos().distanceTo(w.player.pos) > 60000 && !deadOn) removeEnt(e);
+    // things far away are taken out, but not while they can be seen
+    if (!deadOn) {
+      Vec3 to = e->pos() - w.player.pos; double d = to.length();
+      if (d > 60000 && (d > 150000 || w.cameraWorld().fwd().dot(to) < d * 0.4)) removeEnt(e);
+    }
   }
   for (auto& e : ents) if (!e->alive) letGo(*e);
   ents.erase(std::remove_if(ents.begin(), ents.end(), [](const EntP& e) { return !e->alive; }), ents.end());
@@ -651,6 +673,7 @@ void Flight::shipAI(const EntP& e, double dt) {
     wantDir = (e->pos() - from).normalized(); want = true; wantSpeed = e->def->speed;
     if (e->t > 12) e->state = Ent::Cruise;
   } else if (T.ok) {
+    e->dock = 0;
     Vec3 to = T.pos - e->pos();
     double d = to.length();
     want = true;
@@ -680,9 +703,18 @@ void Flight::shipAI(const EntP& e, double dt) {
     Vec3 st = w.S.station.pos;
     want = true;
     if (e->role == "trader" && e->goStation) {
-      Vec3 ap = st.addScaled(w.S.stationAxis, 2500);
-      wantDir = (ap - e->pos()).normalized(); wantSpeed = e->def->speed * 0.7;
-      if (e->pos().distanceTo(ap) < 600) { removeEnt(e); return; }
+      if (e->dock == 2) { dockTrader(e, dt); return; }
+      // to a point beside the lane of the slot, then onto the lane; the player goes first
+      const Vec3& ax = w.S.stationAxis;
+      Vec3 side = ax.cross(UPV).normalized(), wait = st.addScaled(ax, 2800).addScaled(side, 700), lane = st.addScaled(ax, 1500);
+      Vec3 rel = w.player.pos - st; double along = rel.dot(ax);
+      bool busy = along > 0 && along < 4000 && (rel - ax * along).length() < 400;
+      if (e->dock == 0 && e->pos().distanceTo(wait) < 500 && !busy) e->dock = 1;
+      Vec3 goal = e->dock ? lane : wait;
+      double d = e->pos().distanceTo(goal);
+      wantDir = (goal - e->pos()).normalized(); wantSpeed = std::min(e->def->speed * 0.7, 30 + d * 0.25);
+      if (e->dock == 0 && d < 500) wantSpeed = 0;
+      if (e->dock == 1 && d < 200) e->dock = 2;
     } else if (e->role == "police" || e->role == "hunter" || e->role == "pirate") {
       if (!e->hasDest || e->pos().distanceTo(e->dest) < 800) { e->hasDest = true; e->dest = (e->role == "police" ? st.addScaled(w.S.stationAxis, 4000) : e->pos()) + rv(6000); }
       wantDir = (e->dest - e->pos()).normalized();
@@ -691,6 +723,19 @@ void Flight::shipAI(const EntP& e, double dt) {
   if (want) steer(e, wantDir, dt);
   e->speed += (wantSpeed - e->speed) * std::min(1.0, dt * 1.5);
   e->pos() = e->pos().addScaled(e->mesh->fwd(), e->speed * dt);
+}
+// the last stretch of a trader: in line with the slot, rolling with the station, until the ship is inside
+void Flight::dockTrader(const EntP& e, double dt) {
+  const Pose& st = w.S.station;
+  Vec3 L = st.toLocal(e->pos()), P = st.toLocal(w.player.pos);
+  bool blocked = P.z > 200 && P.z < L.z && U::hypot(P.x, P.y) < 250;
+  e->quat() = e->quat().rotateTowards(st.q, 1.2 * dt);
+  bool straight = e->quat().angleTo(st.q) < 0.1 && U::hypot(L.x, L.y) < 12;
+  e->speed += ((blocked ? 0.0 : straight ? 150.0 : 25.0) - e->speed) * std::min(1.0, dt * 1.5);
+  L.x *= 1 - std::min(1.0, dt * 0.9); L.y *= 1 - std::min(1.0, dt * 0.9);
+  L.z -= e->speed * dt;
+  e->pos() = st.toWorld(L);
+  if (L.z < 292 - e->def->size) removeEnt(e);  // behind the face of the hub
 }
 void Flight::steer(const EntP& e, const Vec3& dir, double dt) { e->quat() = e->quat().rotateTowards(Quat::lookAt(Vec3(), dir, UPV), e->def->pitch * (0.8 + e->skill * 0.6) * dt); }
 void Flight::npcShoot(const EntP& e, const Aim& T, double ang, double d) {
@@ -854,7 +899,7 @@ void Flight::spawner(double dt) {
   if (nearSt) { if (r < 0.5) encounter("traders", ahead, U::randi(1, 2)); else if (r < 0.75) encounter("police", ahead, 1); else if (G::cmdr.legal >= 50) encounter("hunters", ahead, 1); }
   else {
     double pir = (0.12 + (7 - s.gov) * 0.06) * (0.4 + 0.6 * threat());
-    if (r < pir) { encounter("pirates", ahead, pirateGroup(s)); if (p.jump) msg("Interdiction! Hostile ships nearby", "#ff6060"); }
+    if (r < pir) { if (!encounter("pirates", ahead, pirateGroup(s)).empty() && p.jump) msg("Interdiction! Hostile ships nearby", "#ff6060"); }
     else if (r < pir + 0.25) encounter("traders", ahead, U::randi(1, 2));
     else if (r < pir + 0.4) encounter("rocks", ahead, U::randi(3, 6));
     else if (r < pir + 0.45 && G::cmdr.legal >= 50) encounter("hunters", ahead, U::randi(1, 2));
@@ -886,7 +931,7 @@ void Flight::doHyper() {
   c.legal = std::max(0.0, std::floor(c.legal * 0.9) - (c.legal < 50 ? 2 : 0));
   std::string key = std::to_string(c.gi) + ":" + std::to_string(c.si);
   if (std::find(c.visited.begin(), c.visited.end(), key) == c.visited.end()) { c.visited.push_back(key); addScore(25); }
-  misjump = !h.galactic && U::random() < 0.025;
+  misjump = !h.galactic && U::random() < 0.025 && threat() >= 0.5;  // (the aliens there are too much for a beginner)
   mode = "jump";
   jumpT = 0; jumpReady = false;
   clearEnts();

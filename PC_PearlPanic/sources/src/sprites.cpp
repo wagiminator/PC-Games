@@ -1,5 +1,6 @@
 // PEARL PANIC (native): everything that is drawn (js/sprites.js) – the underwater worlds, the grooves, the pearls,
 // Puff the pufferfish, the giant clam, coins and power icons.
+#include <array>
 #include "game.h"
 
 namespace PP {
