@@ -312,6 +312,7 @@ void center(const std::string& what, double z);
 // --cheat, --press KEY@seconds, --click X,Y@seconds, --move X,Y@seconds, --seconds N, --every N, --shot file.png, --prof,
 // --seed N, --scale K
 static int testMode(int argc, char** argv) {
+  DH::R::fineAll = true;
   setRenderScale(1);
   std::string out = "shot.png", start = "title";
   double seconds = 2;

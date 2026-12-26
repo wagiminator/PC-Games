@@ -2,13 +2,17 @@
 // The ground is cached in one big picture, built from blurred and re-sharpened tile masks filled with the four ground
 // textures, exactly as the browser version does it with canvas filters; after a change only the neighbourhood of the
 // changed tiles is built again. Two smaller copies of the cache (half and quarter size) keep the textures calm when
-// the view is zoomed out, as Chrome's high-quality image scaling does.
+// the view is zoomed out, as Chrome's high-quality image scaling does. Close up, where that picture would be stretched,
+// the visible part of the ground is drawn in pieces at the resolution of the screen.
 #include "render.h"
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstring>
+#include <future>
+#include <map>
+#include <system_error>
 #include "game.h"
 #include "prof.h"
 
@@ -21,11 +25,12 @@ int viewMode = 0;
 int hitK = -1;
 double gateOff[2] = {0, 0.2};
 double profMs = 0;
+bool fineAll = false;
 bool profFull = false;
 
 static const double TW = 64, TH = 32;
-static double CS = 1.25;  // scale of the cached ground (smaller on big maps, so the cache stays a sensible size)
-static const double LO = 0.25;
+static double CS = 1.25;  // scale of the cached ground (half of it on big maps); close up the fine pieces take over
+static double LO = 0.25;  // the masks have one pixel per 3.2 game pixels, whatever the scale of the cache
 static const int PAD = 12;  // low-res pixels around the rectangle, so blur and scaling see the neighbourhood
 static int NR = 48;         // the map size the caches were built for
 
@@ -135,6 +140,8 @@ static int tgtX = 0, tgtY = 0;
 static bool gcOnGpu = false;
 static void uploadPiece(const BLImage& piece, int x, int y);
 static void gpuGroundTextures();
+static void fineClear();
+static void fineStale(double x0, double y0, double x1, double y1);
 bool gpuGround();
 static int gcW = 0, gcH = 0;
 static bool gcOk = false;
@@ -196,9 +203,9 @@ static std::vector<uint8_t> smoothMask(const Test& test, double blur, double ram
   }
   return m;
 }
-// the ground textures: four 512 px squares, mapped onto the iso grid (texture pixels per tile: 128, the path 170)
+// the ground textures: four 512 px squares, mapped onto the iso grid (texture pixels per tile: 128, the path a third of 512)
 static BLPattern pattern(int q, const Rc& rc) {
-  double k = q == 1 ? 170 : 128;
+  double k = q == 1 ? 512 / 3.0 : 128;
   BLMatrix2D m(CS * 32 / k, CS * 16 / k, -CS * 32 / k, CS * 16 / k, NR * 32 * CS - rc.x, -rc.y);
   return BLPattern(texImg[q], BL_EXTEND_MODE_REPEAT, m);
 }
@@ -265,14 +272,15 @@ static void terrainLayers(const Park& S, const Rc& rc) {
   layer([&](int k) { return S.terr[k] != 0; }, 2, css("#d8c48c"), 2.2, 0.05, 3.2, rc);
   layer([&](int k) { return S.terr[k] == 1 || S.terr[k] == 3; }, 0, css("#5f9a3c"), 2.4, 0.0, 2.2, rc);
   layer([&](int k) { return S.terr[k] == 3; }, 3, css("#4a3a22"), 2.6, -0.05, 1.6, rc);
-  BLContext g(*tgt);
-  g.translate(-tgtX, -tgtY);
-  g.clip_to_rect(BLRect(rc.x, rc.y, rc.w, rc.h));
-  BLGradient sh(BLLinearGradientValues(0, 0, gcW, gcH));
+}
+// the light over the island goes on last; k: scale of the picture, x and y: where it starts
+static void light(BLImage& img, double k, double x, double y, const BLRectI& r) {
+  BLContext g(img);
+  BLGradient sh(BLLinearGradientValues(-x, -y, gcW / CS * k - x, gcH / CS * k - y));
   sh.add_stop(0, css("rgba(255,240,200,0.08)")); sh.add_stop(1, css("rgba(0,20,40,0.10)"));
   g.set_comp_op(BL_COMP_OP_SRC_ATOP);
   g.set_fill_style(sh);
-  g.fill_rect(BLRect(rc.x, rc.y, rc.w, rc.h));
+  g.fill_rect(r);
   g.end();
 }
 // the smaller copies of the cache (half and quarter size) for a changed rectangle
@@ -422,13 +430,266 @@ static void makeShimmer() {
   x.end();
 }
 
+/* ---------- the ground close up ---------- */
+// Where the cached ground would be stretched, pieces of about 512 px in the sharpness of the screen are laid over it.
+// They are worked out pixel by pixel from the same masks and the same four textures. Grass, forest floor and paths do
+// not fade into each other there: the brightness of the grass decides, blade by blade, who is on top.
+static const double LW = 3.2;                  // game pixels per mask pixel
+static const int LEVELS[4] = {4, 6, 9, 13};    // screen pixels per mask pixel: 1.25, 1.875, 2.81 and 4.06 per game pixel
+static const int GUT = 2;                      // spare pixels around a piece
+struct FMask { bool (*test)(const Park& S, int k); double grow, blur; float k, h; int tex; int col[3]; float a; };  // steepness of the edge, influence of the grass
+static const FMask MASKS[6] = {
+    {[](const Park& S, int k) { return S.terr[k] != 0; }, 0.05, 2.2, 4.5f, 0, 2, {}, 1},
+    {[](const Park& S, int k) { return S.terr[k] == 1 || S.terr[k] == 3; }, 0, 2.4, 5, 0.9f, 0, {}, 1},
+    {[](const Park& S, int k) { return S.terr[k] == 3; }, -0.05, 2.6, 3.2f, -0.9f, 3, {}, 1},
+    {[](const Park& S, int k) { return S.terr[k] && (S.occ[k] || S.fence[k]); }, 0.05, 1, 1, 0, -1, {60, 45, 25}, 0.22f},
+    {[](const Park& S, int k) { return S.path[k] && S.terr[k]; }, 0.16, 1, 1.2f, 0, -1, {70, 50, 30}, 0.5f},
+    {[](const Park& S, int k) { return S.path[k] && S.terr[k]; }, 0.04, 0.7, 2.8f, -0.75f, 1, {}, 1}};
+// a piece: number a, b in its level; the picture is in memory or, with the ground on the graphics card, a texture
+struct Piece { int a = 0, b = 0; bool stale = false, empty = false; long used = 0; BLImage img; SDL_Texture* t = nullptr; };
+struct Fine { int lv = -1, n = 0; std::map<int, Piece> map; };
+static Fine fine, fineOld;  // fineOld: the level shown before, while a new one fills up
+static long fineFrame = 0;
+
+// the four textures as they lie on the ground: each repeats in a rectangle of 256 x 128 game pixels (the path 192 x 96)
+struct FTex { int w = 0, h = 0; std::vector<uint32_t> d; };
+struct FTexSet { FTex t[4]; std::vector<float> blade; };  // blade: how far a blade of grass stands out, -1 .. 1
+static FTexSet texSets[4];
+static std::future<void> texJobs[4];
+static void makeTex(int lv);
+static const FTexSet& texOf(int lv) {
+  if (texJobs[lv].valid()) texJobs[lv].get();
+  if (!texSets[lv].t[0].w) makeTex(lv);
+  return texSets[lv];
+}
+// all levels in the background, started with the first ground, so that the first zoom does not wait for them
+static void texStart() {
+  static bool done = false;
+  if (done) return;
+  done = true;
+  try { for (int lv = 0; lv < 4; lv++) texJobs[lv] = std::async(std::launch::async, makeTex, lv); } catch (const std::system_error&) {}
+}
+static void makeTex(int lv) {
+  FTexSet& T = texSets[lv];
+  const double s = LEVELS[lv] / LW;
+  const int AA = lv == 0 ? 3 : 2, AX = lv < 2 ? AA : 1;  // samples per pixel, down and across (the ground is squashed in height)
+  for (int q = 0; q < 4; q++) {
+    FTex& o = T.t[q];
+    int n = q == 1 ? 3 : 4;
+    double k = 512.0 / n;
+    o.w = (int)std::lround(64 * n * s); o.h = (int)std::lround(32 * n * s);
+    o.d.resize((size_t)o.w * o.h);
+    BLImageData d;
+    texImg[q].get_data(&d);
+    auto at = [&](int x, int y) { return ((const uint32_t*)((const uint8_t*)d.pixel_data + (size_t)(y & 511) * d.stride))[x & 511]; };
+    for (int y = 0; y < o.h; y++) for (int x = 0; x < o.w; x++) {
+      float c[3] = {0, 0, 0};
+      for (int v = 0; v < AA; v++) for (int u = 0; u < AX; u++) {
+        double wx = (x + (u + 0.5) / AX) / s, wy = (y + (v + 0.5) / AA) / s;
+        double tx = (wx / 32 + wy / 16) / 2 * k - 0.5 + 1024, ty = (wy / 16 - wx / 32) / 2 * k - 0.5 + 1024;
+        int ix = (int)tx, iy = (int)ty;
+        float fx = (float)(tx - ix), fy = (float)(ty - iy);
+        uint32_t p[4] = {at(ix, iy), at(ix + 1, iy), at(ix, iy + 1), at(ix + 1, iy + 1)};
+        float w[4] = {(1 - fx) * (1 - fy), fx * (1 - fy), (1 - fx) * fy, fx * fy};
+        for (int e = 0; e < 4; e++) { c[0] += (p[e] >> 16 & 255) * w[e]; c[1] += (p[e] >> 8 & 255) * w[e]; c[2] += (p[e] & 255) * w[e]; }
+      }
+      uint32_t r[3];
+      for (int e = 0; e < 3; e++) r[e] = (uint32_t)std::min(255.f, c[e] / (AA * AX) + 0.5f);
+      o.d[(size_t)y * o.w + x] = r[0] << 16 | r[1] << 8 | r[2];
+    }
+  }
+  const FTex& G = T.t[0];
+  T.blade.resize(G.d.size());
+  double m = 0, v = 0;
+  for (size_t q = 0; q < G.d.size(); q++) { T.blade[q] = (G.d[q] >> 16 & 255) * 0.35f + (G.d[q] >> 8 & 255) * 0.65f; m += T.blade[q]; }
+  m /= G.d.size();
+  for (float b : T.blade) v += (b - m) * (b - m);
+  v = 1.8 * std::sqrt(v / G.d.size());
+  if (v <= 0) v = 1;
+  for (float& b : T.blade) b = (float)std::max(-1.0, std::min(1.0, (b - m) / v));
+}
+// a mask for n x n mask pixels from x0, y0 (two more on every side): 0 = nothing here, 1 = everywhere, 2 = see v
+struct FMaskOut { int kind = 0; std::vector<float> v; };
+static FMaskOut fineMask(const Park& S, const FMask& M, int x0, int y0, int n) {
+  FMaskOut o;
+  const int P = 11, w = n + 2 * P, X0 = x0 - P, Y0 = y0 - P;
+  const double hw = 32 * (1 + M.grow) / LW, hh = 16 * (1 + M.grow) / LW;
+  int u0 = (int)std::floor(X0 * LW / 32 - NR) - 1, u1 = (int)std::ceil((X0 + w) * LW / 32 - NR) + 1, v0 = (int)std::floor(Y0 * LW / 16) - 2, v1 = (int)std::ceil((Y0 + w) * LW / 16) + 1;
+  BLPath p;
+  bool holes = false;
+  for (int v = v0; v <= v1; v++) for (int u = u0; u <= u1; u++) {
+    if ((u + v) & 1) continue;
+    int i = (u + v) / 2, j = (v - u) / 2;
+    if (u + v < 0 || v - u < 0 || i >= NR || j >= NR || !M.test(S, j * NR + i)) { holes = true; continue; }
+    double cx = (u + NR) * 32 / LW - X0, cy = (v + 1) * 16 / LW - Y0;
+    p.move_to(cx, cy - hh); p.line_to(cx + hw, cy); p.line_to(cx, cy + hh); p.line_to(cx - hw, cy); p.close();
+  }
+  if (p.is_empty()) return o;
+  if (!holes) { o.kind = 1; return o; }
+  BLImage lo(w, w, BL_FORMAT_PRGB32);
+  { BLContext g(lo); g.clear_all(); g.set_fill_style(BLRgba32(0xFFFFFFFF)); g.fill_path(p); g.end(); }
+  std::vector<uint8_t> a = alphaOf(lo);
+  blurAlpha(a, w, w, M.blur);
+  o.v.resize((size_t)(n + 4) * (n + 4));
+  int mn = 255, mx = 0;
+  for (int y = 0; y < n + 4; y++) for (int x = 0; x < n + 4; x++) {
+    int e = a[(size_t)(y + P - 2) * w + x + P - 2];
+    o.v[(size_t)y * (n + 4) + x] = e / 255.f;
+    mn = std::min(mn, e); mx = std::max(mx, e);
+  }
+  o.kind = mx < 2 ? 0 : mn > 253 ? 1 : 2;
+  return o;
+}
+static void fineDrop(Piece& p) { if (p.t) SDL_DestroyTexture(p.t); p.t = nullptr; p.img.reset(); }
+static void fineClear() {
+  for (Fine* f : {&fine, &fineOld}) { for (auto& [k, p] : f->map) fineDrop(p); f->map.clear(); f->lv = -1; }
+}
+static void fineStale(double x0, double y0, double x1, double y1) {
+  for (Fine* f : {&fine, &fineOld}) {
+    double g = f->n * LW;
+    for (auto& [k, p] : f->map) if ((p.a + 1) * g > x0 && p.a * g < x1 && (p.b + 1) * g > y0 && p.b * g < y1) p.stale = true;
+  }
+}
+static void fineTexture(Piece& p);
+static void finePiece(const Park& S, int lv, int n, int a, int b, Piece& p) {
+  const int m = LEVELS[lv], w = m * n + 2 * GUT, X0 = a * m * n - GUT, Y0 = b * m * n - GUT, W4 = n + 6;
+  const FTexSet& T = texOf(lv);
+  FMaskOut mk[6];
+  for (int L = 0; L < 6; L++) { mk[L] = fineMask(S, MASKS[L], a * n - 1, b * n - 1, n + 2); if (!L && !mk[0].kind) break; }
+  p.a = a; p.b = b; p.stale = false; p.empty = mk[0].kind == 0;
+  if (p.empty) { fineDrop(p); return; }
+  std::vector<float> o((size_t)w * w * 4, 0.f);
+  const int ox = 10 * NR * m;  // the textures start at the top corner of the map
+  auto mod = [](int v, int k) { return ((v % k) + k) % k; };
+  float wt[16][3];
+  for (int q = 0; q < m; q++) { float f = (q + 0.5f) / m - 0.5f; wt[q][0] = 0.5f * (0.5f - f) * (0.5f - f); wt[q][1] = 0.75f - f * f; wt[q][2] = 0.5f * (0.5f + f) * (0.5f + f); }
+  float A[16 * 16];
+  const FTex& GT = T.t[0];
+  for (int by = -1; by <= n; by++) for (int bx = -1; bx <= n; bx++) {
+    int qx = bx * m + GUT, qy = by * m + GUT, px0 = std::max(0, qx), px1 = std::min(w, qx + m), py0 = std::max(0, qy), py1 = std::min(w, qy + m), at = (by + 3) * W4 + bx + 3;
+    for (int L = 0; L < 6; L++) {
+      const FMask& M = MASKS[L];
+      if (mk[L].kind == 0) continue;
+      bool all = mk[L].kind == 1;
+      if (!all) {
+        const float* v = mk[L].v.data() + at;
+        float lo = 1, hi = 0, h = std::fabs(M.h);
+        for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float e = v[y * W4 + x]; lo = std::min(lo, e); hi = std::max(hi, e); }
+        if ((hi - 0.5f) * M.k + 0.5f + h <= 0) continue;
+        all = (lo - 0.5f) * M.k + 0.5f - h >= 1;
+        if (!all) for (int y = 0; y < m; y++) {
+          float R3[3];
+          for (int x = 0; x < 3; x++) R3[x] = v[x - 1 - W4] * wt[y][0] + v[x - 1] * wt[y][1] + v[x - 1 + W4] * wt[y][2];
+          for (int x = 0; x < m; x++) A[y * m + x] = (R3[0] * wt[x][0] + R3[1] * wt[x][1] + R3[2] * wt[x][2] - 0.5f) * M.k + 0.5f;
+        }
+      }
+      const FTex* t = M.tex < 0 ? nullptr : &T.t[M.tex];
+      for (int y = py0; y < py1; y++) {
+        const uint32_t* tr = t ? &t->d[(size_t)mod(Y0 + y, t->h) * t->w] : nullptr;
+        const float* gr = &T.blade[(size_t)mod(Y0 + y, GT.h) * GT.w];
+        int tx = t ? mod(X0 + px0 - ox, t->w) : 0, gx = mod(X0 + px0 - ox, GT.w);
+        float* e = &o[((size_t)y * w + px0) * 4];
+        for (int x = px0; x < px1; x++, e += 4) {
+          float f = all ? 1.f : std::min(1.f, std::max(0.f, A[(y - qy) * m + x - qx] + M.h * gr[gx]));
+          if (t) {
+            uint32_t c = tr[tx];
+            if (L == 0) { e[0] = c >> 16 & 255; e[1] = c >> 8 & 255; e[2] = c & 255; e[3] = f; }
+            else if (f > 0) { e[0] += ((c >> 16 & 255) - e[0]) * f; e[1] += ((c >> 8 & 255) - e[1]) * f; e[2] += ((c & 255) - e[2]) * f; }
+            if (++tx == t->w) tx = 0;
+          } else { f *= M.a; for (int q = 0; q < 3; q++) e[q] += (M.col[q] - e[q]) * f; }
+          if (++gx == GT.w) gx = 0;
+        }
+      }
+    }
+  }
+  if (p.img.width() != w) p.img.create(w, w, BL_FORMAT_PRGB32);
+  BLImageData d;
+  p.img.make_mutable(&d);
+  for (int y = 0; y < w; y++) {
+    uint32_t* row = (uint32_t*)((uint8_t*)d.pixel_data + (size_t)y * d.stride);
+    const float* e = &o[(size_t)y * w * 4];
+    for (int x = 0; x < w; x++, e += 4) { float f = e[3]; row[x] = (uint32_t)(f * 255 + 0.5f) << 24 | (uint32_t)(e[0] * f + 0.5f) << 16 | (uint32_t)(e[1] * f + 0.5f) << 8 | (uint32_t)(e[2] * f + 0.5f); }
+  }
+  light(p.img, m / LW, X0, Y0, BLRectI(0, 0, w, w));
+  if (gcOnGpu) { fineTexture(p); p.img.reset(); }
+}
+// the pieces in the picture of sw x sh pixels, where the map starts at X, Y with need pixels per game pixel; put draws
+// the part sx, sy, sw, sh of a piece onto whole pixels of the screen, so there are no seams
+using Put = std::function<void(Piece&, double sx, double sy, double s, int x0, int y0, int x1, int y1)>;
+static void fineGround(const Park& S, double X, double Y, double need, double sw, double sh, const Put& put) {
+  fineFrame++;
+  if (need <= CS * 1.06) { fineClear(); return; }
+  int lv = 0;
+  while (lv < 3 && LEVELS[lv] / LW < need * 0.94) lv++;
+  if (fine.lv != lv) {
+    std::swap(fine, fineOld);
+    if (fine.lv != lv) { for (auto& [k, p] : fine.map) fineDrop(p); fine.map.clear(); fine.lv = lv; fine.n = (int)std::lround(512.0 / LEVELS[lv]); }
+  }
+  struct View { double g; int a0, a1, b0, b1; };
+  auto view = [&](const Fine& F, double pad) {
+    double g = F.n * LW * need;
+    return View{g, std::max(0, (int)std::floor(-X / g - pad)), std::min((int)std::ceil(NR * 64 / LW / F.n) - 1, (int)std::floor((sw - X) / g + pad)),
+                std::max(0, (int)std::floor(-Y / g - pad)), std::min((int)std::ceil((NR * 32 + 8) / LW / F.n) - 1, (int)std::floor((sh - Y) / g + pad))};
+  };
+  const View v = view(fine, 0);
+  struct Todo { double d; int a, b; };
+  std::vector<Todo> todo;
+  int gaps = 0;
+  for (int b = v.b0; b <= v.b1; b++) for (int a = v.a0; a <= v.a1; a++) {
+    auto it = fine.map.find(b * 4096 + a);
+    bool have = it != fine.map.end();
+    if (have && !it->second.stale) continue;
+    if (!have) gaps++;
+    todo.push_back({(have ? -1e6 : 0) + std::hypot(a + 0.5 + (X - sw / 2) / v.g, b + 0.5 + (Y - sh / 2) / v.g), a, b});
+  }
+  if (todo.empty()) {  // nothing to do: get a neighbour ready
+    const View u = view(fine, 0.6);
+    for (int b = u.b0; b <= u.b1 && todo.empty(); b++) for (int a = u.a0; a <= u.a1 && todo.empty(); a++) {
+      auto it = fine.map.find(b * 4096 + a);
+      if (it == fine.map.end() || it->second.stale) todo.push_back({1, a, b});
+    }
+  }
+  std::sort(todo.begin(), todo.end(), [](const Todo& p, const Todo& q) { return p.d < q.d; });
+  auto T0 = std::chrono::steady_clock::now();
+  for (const Todo& q : todo) {
+    auto it = fine.map.find(q.b * 4096 + q.a);
+    if (it == fine.map.end()) gaps--;
+    finePiece(S, lv, fine.n, q.a, q.b, fine.map[q.b * 4096 + q.a]);
+    if (!fineAll && std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - T0).count() > 5) break;
+  }
+  if (gaps <= 0 && fineOld.lv >= 0) { for (auto& [k, p] : fineOld.map) fineDrop(p); fineOld.map.clear(); fineOld.lv = -1; }
+  for (Fine* F : {&fineOld, &fine}) {
+    if (F->lv < 0) continue;
+    const View u = F == &fine ? v : view(*F, 0);
+    const int m = LEVELS[F->lv];
+    const double q = m / LW / need;
+    for (int b = u.b0; b <= u.b1; b++) for (int a = u.a0; a <= u.a1; a++) {
+      auto it = F->map.find(b * 4096 + a);
+      if (it == F->map.end()) continue;
+      Piece& p = it->second;
+      p.used = fineFrame;
+      if (p.empty) continue;
+      int x0 = (int)std::lround(X + a * u.g), y0 = (int)std::lround(Y + b * u.g), x1 = (int)std::lround(X + (a + 1) * u.g), y1 = (int)std::lround(Y + (b + 1) * u.g);
+      put(p, (x0 - X) * q - a * F->n * m + GUT, (y0 - Y) * q - b * F->n * m + GUT, q, x0, y0, x1, y1);
+    }
+  }
+  size_t keep = (size_t)std::max(24, (v.a1 - v.a0 + 1) * (v.b1 - v.b0 + 1) * 2);
+  while (fine.map.size() > keep) {
+    auto old = std::min_element(fine.map.begin(), fine.map.end(), [](const auto& p, const auto& q) { return p.second.used < q.second.used; });
+    if (old->second.used == fineFrame) break;
+    fineDrop(old->second); fine.map.erase(old);
+  }
+}
+
 static void buildGround() {
   Park& S = *Sim::S();
   auto T0 = std::chrono::steady_clock::now();
   if (gcOk && NR != Sim::N) { gcOk = false; snap.valid = false; wl.w = 0; }
   if (!gcOk) {
     NR = Sim::N;
-    CS = std::min({1.25, 8192 / (NR * TW), std::sqrt(24e6 / (NR * TW * NR * TH))});  // at most 8192 px wide and 24 megapixels
+    CS = NR <= 86 ? 1.25 : 0.625;  // at most 7000 px wide and 24 megapixels
+    LO = 0.3125 / CS;
+    fineClear();
     gcW = (int)std::ceil(NR * TW * CS / 4) * 4; gcH = (int)std::ceil((NR * TH + 8) * CS / 4) * 4;
     // with the ground on the graphics card the pieces go straight into its textures: no copy in memory here
     gcOnGpu = gpuGround();
@@ -442,6 +703,7 @@ static void buildGround() {
     gcOk = true;
   }
   if (texImg[0].is_empty()) for (int q = 0; q < 4; q++) texImg[q] = Gfx::groundTex(q);
+  texStart();
   // what changed since the last build?
   bool full = !snap.valid || snap.seed != S.seed;
   int NN = NR * NR;
@@ -481,10 +743,12 @@ static void buildGround() {
       layer([&](int k) { return S.terr[k] && (S.occ[k] || S.fence[k]); }, -1, css("rgba(60,45,25,0.22)"), 1, 0.05, 1, pc);
       layer([&](int k) { return S.path[k] && S.terr[k]; }, -1, css("rgba(70,50,30,0.5)"), 1, 0.16, 1.2, pc);
       layer([&](int k) { return S.path[k] && S.terr[k]; }, 1, css("#b08c5c"), 0.7, 0.04, 2, pc);
+      light(*tgt, CS, tgtX, tgtY, BLRectI(pc.x - tgtX, pc.y - tgtY, pc.w, pc.h));
       if (gcOnGpu) uploadPiece(piece, pc.x, pc.y);
     }
     tgt = &gc; tgtX = tgtY = 0;
     if (!gcOnGpu) updateMips(*rc);
+    if (full) fineClear(); else fineStale(rc->x / CS, rc->y / CS, (rc->x + rc->w) / CS, (rc->y + rc->h) / CS);
   }
   profMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - T0).count();
   profFull = full;
@@ -751,6 +1015,19 @@ void draw(Canvas& c, double t, const Opt& opt) {
     double ratio = z * c.scale() / CS;
     const BLImage& g = ratio < 0.3 ? gcMip[1] : ratio < 0.6 ? gcMip[0] : gc;
     blit(c, g, gx, oy, gw, gh);
+    {
+      PROF("r.fine");
+      const double k = c.scale();
+      fineGround(S, gx * k, oy * k, z * k, W * k, H * k, [&](Piece& p, double sx, double sy, double s, int x0, int y0, int x1, int y1) {
+        x0 = std::max(x0, -16); y0 = std::max(y0, -16);
+        (void)sx; (void)sy;
+        // picture pixel = (screen pixel - start of the map) * s - start of the piece + spare pixels
+        const double e = 1 / (s * k), px = gx + (p.a * (p.img.width() - 2 * GUT) - GUT) * e, py = oy + (p.b * (p.img.width() - 2 * GUT) - GUT) * e;
+        BLPattern pat(p.img, BL_EXTEND_MODE_PAD, BLMatrix2D(e, 0, 0, e, px, py));
+        c.c.set_pattern_quality(BL_PATTERN_QUALITY_BILINEAR);
+        c.fillStyle(pat); c.fillRect(x0 / k, y0 / k, (x1 - x0) / k, (y1 - y0) / k);
+      });
+    }
     if (wl.w) {
       double lcw = gcW * LO, lch = gcH * LO;
       c.globalAlpha(0.14 + 0.3 * std::max(0.0, std::sin(wave - 0.7))); blit(c, wl.wet, gx, oy, gw * wl.w / lcw, gh * wl.h / lch); c.globalAlpha(1);
@@ -1006,11 +1283,21 @@ void gpuDraw(SDL_Renderer* r, const SDL_FRect& dst) {
     SDL_FRect gr{X(gx), Y(oy), (float)(gw * k), (float)(gh * k)};
     alpha(g, 1);
     SDL_RenderTexture(r, g.t, nullptr, &gr);
+    fineGround(*Sim::S(), gx * k, oy * k, z * k, dst.w, dst.h, [&](Piece& p, double sx, double sy, double s, int x0, int y0, int x1, int y1) {
+      SDL_FRect a{(float)sx, (float)sy, (float)((x1 - x0) * s), (float)((y1 - y0) * s)}, b{dst.x + x0, dst.y + y0, (float)(x1 - x0), (float)(y1 - y0)};
+      if (p.t) SDL_RenderTexture(r, p.t, &a, &b);
+    });
     if (tWet.t) { alpha(tWet, 0.14 + 0.3 * std::max(0.0, std::sin(f.wave - 0.7))); SDL_RenderTexture(r, tWet.t, nullptr, &lowRect); }
   }
   SDL_SetRenderClipRect(r, nullptr);
 }
 bool gpuActive() { return gpuFrame.active; }
+static void fineTexture(Piece& p) {
+  Tex t{p.t, p.t ? p.t->w : 0, p.t ? p.t->h : 0};
+  ensure(t, p.img.width(), p.img.height());
+  upload(t, p.img, BLRectI(0, 0, -1, -1));
+  p.t = t.t;
+}
 // the three levels of the ground cache as textures (cleared), before a full build streams its pieces into them
 static void gpuGroundTextures() {
   int w = gcW, h = gcH;

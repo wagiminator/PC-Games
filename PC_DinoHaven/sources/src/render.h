@@ -49,6 +49,7 @@ std::string dinoKey(const Sim::Dino& d);
 // test hooks: time of the last ground build in ms and whether it was a full one
 extern double profMs;
 extern bool profFull;
+extern bool fineAll;  // draw all pieces of the ground close up at once (test mode), not a few per frame
 void rebuildGround();
 // the background on the graphics card (main.cpp): gpu is set when a hardware renderer is there; gpuDraw draws what
 // the last draw() left out, under the CPU picture
