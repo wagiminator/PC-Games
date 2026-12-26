@@ -74,7 +74,7 @@ struct Radio : State {
     // two cards on the windscreen
     float sx = shake > 0 ? std::sin(shake * 60) * 7 * shake : 0;
     paper(ctx, 330, 14, 620, 52, nullptr, 5, 2.8f);
-    plain(ctx, ph == HEARING ? "Welches Wort hast du gehört?" : picked == which ? "Richtig gehört!" : "Es war das andere Wort.", W / 2, 41, 23, ph == SOLVED && picked == which ? LEAF : ph == SOLVED ? RED : INK, Align::Center, 800);
+    plain(ctx, ph == HEARING ? tr("Welches Wort hast du gehört?", "Which word did you hear?") : picked == which ? tr("Richtig gehört!", "You heard right!") : tr("Es war das andere Wort.", "It was the other word."), W / 2, 41, 23, ph == SOLVED && picked == which ? LEAF : ph == SOLVED ? RED : INK, Align::Center, 800);
     for (int side = 0; side < 2; side++) {
       int k = side ^ (int)swapSides; float x = side ? 660 : 140, y = 92, w = 480, h = 196;
       region(30 + k, x, y, w, h, true);
@@ -88,25 +88,25 @@ struct Radio : State {
       if (sol) speakerIcon(ctx, x + w - 36, y + 34, 26, SOFT, false);
     }
     if (ph == HEARING) {
-      button(ctx, 10, 440, 308, 230, 66, "   Noch mal", NORMAL, true, 22); speakerIcon(ctx, 474, 342, 26, CREAM, talk);
-      button(ctx, 11, 686, 308, 180, 66, "Langsam", QUIET, true, 22);
+      button(ctx, 10, 440, 308, 230, 66, tr("   Noch mal", "   Again"), NORMAL, true, 22); speakerIcon(ctx, 474, 342, 26, CREAM, talk);
+      button(ctx, 11, 686, 308, 180, 66, tr("Langsam", "Slowly"), QUIET, true, 22);
     } else {
       paper(ctx, 140, 306, 800, 92, nullptr, 6, 3);
       box(ctx, p->note, 162, 312, 756, 80, 21, INK, Align::Left, 700, true);
-      button(ctx, 12, 960, 316, 180, 72, "WEITER", PRIMARY, true, 24);
+      button(ctx, 12, 960, 316, 180, 72, tr("WEITER", "NEXT"), PRIMARY, true, 24);
     }
     Gfx::picture(ctx, Gfx::image(ph == SOLVED && picked == which ? "fig/dog_jump.png" : "fig/dog_listen.png"), 1130, 716, 230, 250, 1, 1);
     for (int i = 0; i < TURNS; i++) { float x = 1246 - (TURNS - 1 - i) * 27.f; ctx.beginPath(); ctx.arc(x, 42, 10, 0, U::TAU); ctx.fillStyle(i < turn ? OCHRE : i == turn ? RED : CREAM); ctx.fill(); ctx.strokeStyle(INK); ctx.lineWidth(2.3); ctx.stroke(); }
     backButton(ctx);
     paper(ctx, 92, 16, 150, 50, nullptr, 4, 2.5f);
-    plain(ctx, "Richtig: " + std::to_string(right), 167, 42, 18, INK, Align::Center, 800);
+    plain(ctx, tr("Richtig: ", "Correct: ") + std::to_string(right), 167, 42, 18, INK, Align::Center, 800);
     Gfx::fxDraw(ctx);
     cursor(ctx);
   }
   void drawPick(Canvas& ctx) {
     paper(ctx, 190, 70, 900, 600, nullptr, 9);
-    title(ctx, "Das Radio im Bus", W / 2, 126, 42, RED);
-    plain(ctx, "Hildes Radio knistert, aber wer gut hinhört, versteht jedes Wort.", W / 2, 176, 21, INK, Align::Center, 700, 840);
+    title(ctx, tr("Das Radio im Bus", "The Radio in the Bus"), W / 2, 126, 42, RED);
+    plain(ctx, tr("Hildes Radio knistert, aber wer gut hinhört, versteht jedes Wort.", "Hilde’s radio crackles, but if you listen closely, you will catch every word."), W / 2, 176, 21, INK, Align::Center, 700, 840);
     for (int i = 0; i < 3 && i < (int)Content::earLevels.size(); i++) {
       float y = 214 + i * 146;
       button(ctx, 20 + i, 230, y, 820, 128, "", QUIET);
@@ -120,15 +120,15 @@ struct Radio : State {
   void drawOver(Canvas& ctx) {
     paper(ctx, 240, 80, 800, 580, nullptr, 9);
     title(ctx, stars_ == 3 ? "Que ouvido!" : stars_ == 2 ? "Muito bem!" : "Continue assim!", W / 2, 142, 46, RED);
-    plain(ctx, std::string(stars_ == 3 ? "Was für ein Gehör! " : "") + std::to_string(right) + " von " + std::to_string(TURNS) + " Wörtern erkannt.", W / 2, 196, 22, INK, Align::Center, 700);
+    plain(ctx, std::string(stars_ == 3 ? tr("Was für ein Gehör! ", "What an ear! ") : "") + std::to_string(right) + tr(" von ", " of ") + std::to_string(TURNS) + tr(" Wörtern erkannt.", " words recognized."), W / 2, 196, 22, INK, Align::Center, 700);
     stars(ctx, W / 2, 262, 36 * std::min(1.f, t * 3) + 1, stars_);
     if (!prizes.empty()) {
-      plain(ctx, "Neu in deinem Stickeralbum", W / 2, 330, 20, SOFT, Align::Center, 800);
+      plain(ctx, tr("Neu in deinem Stickeralbum", "New in your sticker album"), W / 2, 330, 20, SOFT, Align::Center, 800);
       for (size_t i = 0; i < prizes.size(); i++) { float x = W / 2 + (i - (prizes.size() - 1) / 2.f) * 240; Gfx::sticker(ctx, prizes[i], x, 420, 200, 140); if (auto* s = Content::sticker(prizes[i])) plain(ctx, s->title, x, 508, 19, INK, Align::Center, 800); }
-    } else box(ctx, stars_ == 3 ? "Farofa wedelt anerkennend." : "Sprich die beiden Wörter laut nach. Wer den Unterschied im Mund spürt, hört ihn auch.", 300, 340, 680, 120, 22, INK, Align::Center, 700, true);
-    button(ctx, 2, lv < 2 ? 280 : 410, 560, 220, 66, "INS DORF", QUIET, true, 21);
-    button(ctx, 3, lv < 2 ? 520 : 650, 560, 220, 66, "NOCH MAL", lv < 2 ? NORMAL : PRIMARY, true, 21);
-    if (lv < 2) button(ctx, 1, 760, 560, 240, 66, "NÄCHSTE STUFE", PRIMARY, true, 21);
+    } else box(ctx, stars_ == 3 ? tr("Farofa wedelt anerkennend.", "Farofa wags his tail approvingly.") : tr("Sprich die beiden Wörter laut nach. Wer den Unterschied im Mund spürt, hört ihn auch.", "Repeat both words out loud. If you can feel the difference in your mouth, you can hear it too."), 300, 340, 680, 120, 22, INK, Align::Center, 700, true);
+    button(ctx, 2, lv < 2 ? 280 : 410, 560, 220, 66, tr("INS DORF", "TO THE VILLAGE"), QUIET, true, 21);
+    button(ctx, 3, lv < 2 ? 520 : 650, 560, 220, 66, tr("NOCH MAL", "PLAY AGAIN"), lv < 2 ? NORMAL : PRIMARY, true, 21);
+    if (lv < 2) button(ctx, 1, 760, 560, 240, 66, tr("NÄCHSTE STUFE", "NEXT LEVEL"), PRIMARY, true, 21);
     Gfx::fxDraw(ctx);
     cursor(ctx);
   }

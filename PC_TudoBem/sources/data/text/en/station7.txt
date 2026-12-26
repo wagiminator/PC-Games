@@ -1,0 +1,182 @@
+# Station 7: Pernambuco
+station 7 | Pernambuco | olinda | cordel | The Missing Rhyme | pao_quentinho | Help Seu Severino find his rhymes.
+person ju | Ju | 0
+person severino | Seu Severino | 2
+names Seu_Severino Hilde Ju Amazonas Iara
+
+scene ju | On the Steep Street | olinda | ju | Invite someone, and say yes
+view 0.26 0.62 2.0
+call Someone is dancing with an umbrella in the street.
+intro Olinda climbs up the hill from the sea, and its streets are as steep as ladders. A young woman with a tiny colorful umbrella leaps, lands in a squat and leaps again. Almost right into you.
+say laugh | Eita! Cuidado com a sombrinha! | Oops! Careful with the umbrella!
+hear smile | Eu tô tão feliz! Hoje é o meu aniversário! | I’m so happy! Today is my birthday!
+ask Why is Ju so happy?
+yes It is her birthday
+no She has won the lottery
+no It is Carnival
+build Congratulate her!
+ok 3 | Parabéns! Feliz aniversário! | Congratulations! Happy birthday! | laugh | “Parabéns” fits any success. For birthdays people sing “Parabéns pra você”.
+ok 3 | Parabéns! | Congratulations! | laugh | =
+ok 2 | Feliz aniversário! | Happy birthday! | smile | Nice! More often people just call out “Parabéns!”
+extra natal desculpa
+wrong natal | “Feliz Natal” means “Merry Christmas”.
+wrong desculpa | You don’t have to apologize. She was the one with the umbrella!
+hear talk | Vou dar uma festa hoje à noite. Quer vir? | I’m having a party tonight. Do you want to come?
+ask What is Ju saying?
+yes She is inviting you to her party
+no She is going to bed early tonight
+no She needs a new umbrella
+build Say yes with enthusiasm.
+ok 3 | Quero, sim! | Yes, I’d love to! | laugh | The verb answers “Quer vir?”: “Quero!”
+ok 3 | Com_certeza! | Definitely! | laugh | “Com certeza”, literally “with certainty”, is the strongest yes.
+ok 2 | Quero! | I’d love to! | smile | Great! With “sim” after it, it sounds even warmer.
+extra quer talvez
+wrong quer | “Quer” goes with você. About yourself you say “quero”.
+wrong talvez | “Talvez” means “maybe”. Hosts don’t like to hear that at all.
+hear laugh | A festa começa às oito, então todo mundo chega às nove! | The party starts at eight, so everyone will come at nine!
+ask When will the guests come?
+yes At nine
+no At eight
+no At seven
+tip On time? | For a private invitation, people like to come half an hour or an hour later. Anyone who rings the bell on the dot will catch the hosts in the shower. For doctors, work and buses this does not apply, of course.
+build Ask what you should bring.
+ok 3 | O que eu levo? | What should I bring? | smile | “Levar” is to take something there, “trazer” is to bring something here. You are going to her place, so it is “levar”.
+ok 3 | Posso levar alguma_coisa? | Can I bring something? | smile | =
+extra trago quem
+wrong trago | “Trago” means “I bring here”. You are taking something there: “levo”.
+wrong quem | “Quem” means “who”. “What” is “o que”.
+hear smile | Traz gelo! Sempre falta gelo! | Bring ice! There’s never enough ice!
+ask What should you bring?
+yes Ice for the drinks
+no Chocolate ice cream
+no Drinks
+say puzzled | Mas eu tô nervosa. Vou dançar na frente de todo mundo! | But I’m nervous. I’m going to dance in front of everybody!
+build Encourage her: it will work out!
+ok 3 | Calma, vai dar certo! | Relax, it’ll work out! | laugh | “Vai dar certo” may be the most Brazilian sentence of all: it will all turn out fine.
+ok 3 | Vai dar certo! | It’ll work out! | laugh | =
+ok 2 | Calma! | Relax! | smile | Kindly meant! With “vai dar certo” it also gives her courage.
+extra errado vou
+wrong errado | “Dar errado” would mean that it goes wrong!
+wrong vou | “Vou” means “I’m going to”. It will work out: “vai dar certo”.
+say smile | Ai, que amor! Fala com o meu avô, o Severino. Ele tá triste. | Oh, how sweet! Talk to my grandfather Severino. He’s sad.
+stickers sombrinha
+
+scene severino | In the Print Shop | oficina | severino | Comfort someone, and talk about feelings
+needs ju
+call Seu Severino is sitting sadly in his print shop.
+intro It smells of ink and wood. Dozens of little booklets hang on strings like laundry on a line. At the table sits an old man in a leather hat, in front of an empty sheet of paper.
+say puzzled | Ai, meu Deus! A rima sumiu! | Oh, dear God! The rhyme is gone!
+build Ask what happened.
+ok 3 | O que aconteceu? | What happened? | smile | “Aconteceu” means “it happened”. Also good: “O que foi?”
+ok 3 | O que foi? | What’s wrong? | smile | =
+extra quem quando
+wrong quem | “Quem” means “who”. “What” is “o que”.
+wrong quando | “Quando” means “when”. “What” is “o que”.
+hear talk | Há três dias eu não escrevo nenhum verso! | I haven’t written a single verse in three days!
+ask What is his problem?
+yes He has had no ideas for three days
+no He has sold three verses
+no He has been hungry for three days
+build Comfort him: he shouldn’t be sad.
+ok 3 | Não fica triste, Seu_Severino! | Don’t be sad, Seu Severino! | smile | “Ficar” means “to stay” and also “to become”: “ficar triste”, to get sad.
+ok 3 | Não fica triste! | Don’t be sad! | smile | =
+ok 2 | Calma, Seu_Severino! | Take it easy, Seu Severino! | smile | Nice! “Não fica triste!” is more comforting.
+extra feliz fico
+wrong feliz | “Feliz” means “happy”. He is welcome to be that!
+wrong fico | “Fico” means “I become”. To him you say “fica”.
+hear talk | Cordel é história em verso, pendurada num cordão. Por isso o nome! | Cordel is a story in verse that hangs on a string. Hence the name!
+ask Where does the name cordel come from?
+yes From the string it hangs on
+no From its inventor, Seu Cordel
+no From the cord on his hat
+tip Woodcuts | The covers of the cordel booklets are cut in wood and printed: thick lines, few colors, lots of imagination. Look around you: the world you are traveling through looks just like that.
+build Ask him to read something to you.
+ok 3 | O senhor lê um pra mim? | Will you read one to me? | laugh | “Pra mim” means both “for me” and “to me”.
+ok 3 | Lê um pra mim, por_favor? | Will you read one to me, please? | laugh | =
+extra leio você
+wrong leio | “Leio” means “I read”. You are asking him: “lê”.
+wrong você | “Pra você” would be “for you”. “For me” is “pra mim”.
+say talk | O bode comeu meu chapéu, a cabra levou meu colchão. Eu durmo olhando pro céu, mas não perco a inspiração! | The billy goat ate up my hat, the nanny goat took my mattress away. I sleep with a view of the sky, but my ideas never run dry!
+choose What do you say?
+opt 3 | Que engraçado! Mais um! | How funny! Another one! | laugh | “Mais um!” makes poets and musicians happy. || Ah, você gosta de verso! | Ah, you like verses!
+opt 3 | Que lindo! | How beautiful! | laugh | “Lindo” also works for poems. || Ah, que bom que você gostou! | Oh, how nice that you like it!
+opt 1 | Coitado do bode! | The poor goat! | puzzled | “Coitado de …” means “poor …”. But who is the poor one here? || Do bode? E o meu chapéu? | The goat? And what about my hat?
+hear talk | Mas a palavra mais difícil é saudade. O que rima com saudade? | But the hardest word is “saudade”. What rhymes with “saudade”?
+ask Which word is he looking for?
+yes A rhyme for “saudade”
+no A rhyme for “cidade”
+no A translation of “saudade”
+tip Saudade | Longing for a person, for a place, for a time. It hurts a little and is beautiful all the same. On January 30, Brazil even celebrates the Day of Saudade.
+build Say that you are homesick.
+ok 3 | Tô com saudade de casa. | I miss home. | smile | Saudade “is with you”, like hunger: “tô com saudade”.
+ok 3 | Eu tenho saudade de casa. | I miss home. | smile | =
+extra sou da
+wrong sou | Saudade is a feeling of right now: “tô com saudade”.
+wrong da | Home has no article: “de casa”. Just like English “at home”.
+say smile | Que bonito! Me ajuda a achar as rimas? | How nice! Will you help me find the rhymes?
+choose Will you help him?
+opt 3 | Ajudo, sim! | Yes, I’ll help! | laugh | With the verb, of course. || Então pega o lápis! | Then take the pencil!
+opt 2 | Vou tentar! | I’ll try! | smile | “Tentar” means “to try”. Modest and kind. || Então pega o lápis! | Then take the pencil!
+opt 1 | Que difícil! | How hard! | puzzled | True. But he is asking whether you will help. || Difícil é viver sem verso! | What’s hard is living without verses!
+stickers folheto mandacaru
+unlock cordel
+
+scene festa | At Nine, So at Ten | olinda | severino | Celebrate, invite, say goodbye
+evening
+needs ju severino cordel
+view 0.56 0.64 1.7
+call The party is starting! Ju and Seu Severino are waiting.
+intro It is nine, and you are still one of the first. Then the street fills up with lights, cake and people. Ju dances until the cobblestones shake. Seu Severino wipes his eyes.
+hear laugh | A Ju dançou tão bem que eu chorei! | Ju danced so well that I cried!
+ask Why did he cry?
+yes Because Ju danced so well
+no Because Ju fell down
+no Because he can’t dance
+build Say that you are very happy to be here.
+ok 3 | Tô muito feliz de estar aqui! | I’m very happy to be here! | laugh | Feelings of right now take “estar”: “tô feliz”, “tô triste”, “tô {cansado|cansada}”.
+ok 2 | Tô muito feliz! | I’m very happy! | smile | It shows! In full: “… de estar aqui!”
+extra sou triste
+wrong sou | For a feeling of right now you need “tô”.
+wrong triste | “Triste” means “sad”.
+hear talk | Tá {cansado|cansada}? A festa só acaba de manhã! | Are you tired? The party doesn’t end until morning!
+ask How long does the party go on?
+yes Until the morning
+no Until midnight
+no It is nearly over
+choose Are you tired?
+opt 3 | Que nada! Tô {animado|animada}! | Not at all! I’m full of energy! | laugh | “Animado” means “lively, in high spirits”. It also means “animated”, as in a cartoon: “desenho animado”. || Então dança comigo! | Then dance with me!
+opt 2 | Um pouco, mas eu fico! | A little, but I’m staying! | smile | Brave! “Eu fico”, I’m staying. || Muito bem! | Very good!
+opt 1 | Vou dormir. | I’m going to bed. | puzzled | At half past ten? Nobody here will understand that. || Dormir? Agora? | To bed? Now?
+build Invite him: he should come to the Amazon with you!
+ok 3 | Vem comigo pro Amazonas! | Come to the Amazon with me! | laugh | “With me” is a word of its own: “comigo”.
+ok 3 | O senhor quer vir comigo? | Would you like to come with me? | laugh | =
+ok 2 | Vem comigo! | Come with me! | smile | Nice! Where to? “Pro Amazonas!”
+extra com mim
+wrong com | “With me” is said in one word: “comigo”.
+wrong mim | “With me” is said in one word: “comigo”.
+hear laugh | Eu? Eu tenho medo de barco! | Me? I’m afraid of boats!
+ask Why isn’t he coming along?
+yes He is afraid of boats
+no He has no money
+no He has to work
+say smile | Toma a sétima página: cartola, o doce da minha terra. | Take the seventh page: cartola, the dessert of my homeland.
+build Ask him if he misses Hilde.
+ok 3 | O senhor tem saudade da Hilde? | Do you miss Hilde? | smile | For this word alone, the trip has been worth it.
+ok 3 | O senhor tem saudade dela? | Do you miss her? | smile | “De” and “ela” melt into “dela”.
+extra do dele
+wrong do | For a woman it is “da”: da Hilde.
+wrong dele | “Dele” means “of him”. “Of her” is “dela”.
+hear smile | Todo dia. Mas quem deixa saudade nunca vai embora. | Every day. But whoever leaves saudade behind never leaves completely.
+ask What does Seu Severino mean?
+yes Hilde is still here in their thoughts
+no Hilde is coming back next week
+no Hilde never went away
+build Say goodbye: until next time!
+ok 3 | Até a próxima, Seu_Severino! | Until next time, Seu Severino! | laugh | “Até a próxima” says: we will meet again, that’s for sure.
+ok 3 | Até a próxima! | Until next time! | laugh | =
+ok 2 | Tchau, Seu_Severino! | Bye, Seu Severino! | smile | Good! “Até a próxima” promises that you will meet again.
+extra ontem
+wrong ontem | “Ontem” is yesterday. You are looking ahead!
+say laugh | Vai com calma e vai com fé: quem viaja devagar, seja de barco ou a pé, sempre chega em bom lugar! | Go with calm and good faith: whoever travels at an easy pace, by boat or on foot, always reaches a good place!
+stickers fogueira
+recipe cartola

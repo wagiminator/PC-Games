@@ -11,15 +11,15 @@ using namespace UI;
 struct Feast : State {
   float t = 0; int page = 0, talking = -1; std::string line;
   // who stands where, and what they call out (sentences they have said before)
-  struct Guest { const char* who; float x, y, h; const char* pt; const char* de; };
+  struct Guest { const char* who; float x, y, h; const char* pt; const char* de; const char* en; };
   static const std::vector<Guest>& guests() {
     static const std::vector<Guest> G = {
-      {"lucia", 96, 432, 164, "Oi! Bom dia!", "Hallo! Guten Morgen!"}, {"ivo", 232, 432, 164, "Mais alguma coisa?", "Darf es noch etwas sein?"},
-      {"chico", 370, 432, 160, "Que bom que você veio! Que horas são?", "Schön, dass du da bist! Wie spät ist es?"}, {"cida", 506, 432, 160, "Tá com fome?", "Hast du Hunger?"},
-      {"neide", 644, 432, 160, "Também acho! Põe esse chapéu. Ficou lindo em você!", "Finde ich auch! Setz diesen Hut auf. Steht dir großartig!"}, {"juca", 786, 432, 164, "Boa viagem! E cuidado com os jacarés!", "Gute Reise! Und Vorsicht vor den Kaimanen!"},
-      {"jacira", 926, 432, 160, "Axé, meu bem!", "Axé, mein Schatz!"}, {"severino", 1066, 432, 164, "Muito bem!", "Sehr gut!"}, {"iara", 1198, 432, 160, "Claro que eu vou! Todo mundo vai!", "Klar komme ich! Alle kommen!"},
-      {"bia", 150, 596, 170, "E aí, beleza?", "Na, alles klar?"}, {"yumi", 306, 604, 168, "Oi! O que vai querer hoje?", "Hallo! Was darf es heute sein?"}, {"tiao", 462, 596, 170, "Opa! Tudo bão?", "Hoppla! Alles gut?"},
-      {"rafa", 792, 596, 170, "Bora! Sobe aí!", "Los geht’s! Steig ein!"}, {"marina", 938, 604, 168, "Fala baixo!", "Sprich leise!"}, {"tonho", 1080, 596, 172, "Entra na roda! Abaixa! Levanta! Gira!", "Komm in die Roda! Runter! Hoch! Dreh dich!"}, {"taina", 1210, 604, 168, "Então vamos lá!", "Dann los!"}, {"ju", 632, 604, 172, "Eu tô tão feliz! Hoje é o meu aniversário!", "Ich bin so glücklich! Heute habe ich Geburtstag!"}};
+      {"lucia", 96, 432, 164, "Oi! Bom dia!", "Hallo! Guten Morgen!", "Hi! Good morning!"}, {"ivo", 232, 432, 164, "Mais alguma coisa?", "Darf es noch etwas sein?", "Anything else?"},
+      {"chico", 370, 432, 160, "Que bom que você veio! Que horas são?", "Schön, dass du da bist! Wie spät ist es?", "I’m glad you came! What time is it?"}, {"cida", 506, 432, 160, "Tá com fome?", "Hast du Hunger?", "Are you hungry?"},
+      {"neide", 644, 432, 160, "Também acho! Põe esse chapéu. Ficou lindo em você!", "Finde ich auch! Setz diesen Hut auf. Steht dir großartig!", "I think so too! Put on this hat. It looks wonderful on you!"}, {"juca", 786, 432, 164, "Boa viagem! E cuidado com os jacarés!", "Gute Reise! Und Vorsicht vor den Kaimanen!", "Have a good trip! And watch out for the caimans!"},
+      {"jacira", 926, 432, 160, "Axé, meu bem!", "Axé, mein Schatz!", "Axé, my dear!"}, {"severino", 1066, 432, 164, "Muito bem!", "Sehr gut!", "Very good!"}, {"iara", 1198, 432, 160, "Claro que eu vou! Todo mundo vai!", "Klar komme ich! Alle kommen!", "Of course I’ll come! Everybody will come!"},
+      {"bia", 150, 596, 170, "E aí, beleza?", "Na, alles klar?", "Hey, what’s up?"}, {"yumi", 306, 604, 168, "Oi! O que vai querer hoje?", "Hallo! Was darf es heute sein?", "Hi! What would you like today?"}, {"tiao", 462, 596, 170, "Opa! Tudo bão?", "Hoppla! Alles gut?", "Whoa! All good?"},
+      {"rafa", 792, 596, 170, "Bora! Sobe aí!", "Los geht’s! Steig ein!", "Let’s go! Hop on!"}, {"marina", 938, 604, 168, "Fala baixo!", "Sprich leise!", "Keep your voice down!"}, {"tonho", 1080, 596, 172, "Entra na roda! Abaixa! Levanta! Gira!", "Komm in die Roda! Runter! Hoch! Dreh dich!", "Get into the circle! Down! Up! Turn!"}, {"taina", 1210, 604, 168, "Então vamos lá!", "Dann los!", "Let’s do it then!"}, {"ju", 632, 604, 172, "Eu tô tão feliz! Hoje é o meu aniversário!", "Ich bin so glücklich! Heute habe ich Geburtstag!", "I’m so happy! Today is my birthday!"}};
     return G;
   }
   void enter(const Arg&) override { page = 0; t = 0; talking = -1; A::hush(); A::music("estrada_aberta", 1); Gfx::fxClear(); }
@@ -69,28 +69,28 @@ struct Feast : State {
     if (page == 0) {
       title(ctx, "Que festa!", W / 2, 44, 46, OCHRE);
       paper(ctx, 150, 618, 830, 88, nullptr, 7);
-      if (talking >= 0) { auto& g = guests()[talking]; plain(ctx, Content::nameOf(g.who) + ": " + g.pt, 565, 648, 24, INK, Align::Center, 800, 800); plain(ctx, g.de, 565, 682, 18, SOFT, Align::Center, 700, 800); }
-      else box(ctx, "Alle sind gekommen. Der Platz ist voll, Farofa springt von einem zum anderen, und auf dem Tisch stehen acht Gerichte aus einem Heft. Tippe deine Gäste an!", 170, 622, 790, 80, 20, INK, Align::Center, 700, true);
-      button(ctx, 1, 1000, 628, 250, 70, "WEITER", PRIMARY, true, 25);
+      if (talking >= 0) { auto& g = guests()[talking]; plain(ctx, Content::nameOf(g.who) + ": " + g.pt, 565, 648, 24, INK, Align::Center, 800, 800); plain(ctx, tr(g.de, g.en), 565, 682, 18, SOFT, Align::Center, 700, 800); }
+      else box(ctx, tr("Alle sind gekommen. Der Platz ist voll, Farofa springt von einem zum anderen, und auf dem Tisch stehen acht Gerichte aus einem Heft. Tippe deine Gäste an!", "Everyone has come. The square is full, Farofa leaps from one guest to the next, and on the table stand eight dishes from one notebook. Tap your guests!"), 170, 622, 790, 80, 20, INK, Align::Center, 700, true);
+      button(ctx, 1, 1000, 628, 250, 70, tr("WEITER", "NEXT"), PRIMARY, true, 25);
     } else if (page == 1) {
       paper(ctx, 140, 200, 1000, 330, nullptr, 10);
-      plain(ctx, "Acht Seiten, acht Wörter:", W / 2, 244, 24, SOFT, Align::Center, 800);
+      plain(ctx, tr("Acht Seiten, acht Wörter:", "Eight pages, eight words:"), W / 2, 244, 24, SOFT, Align::Center, 800);
       float x = 640 - 420, w = 0; std::vector<float> ws; ctx.font(700, 37, Family::Display);
       for (auto& r : Content::recipes) { float q = (float)ctx.measureText(r.word); ws.push_back(q); w += q + 16; }
       x = W / 2 - (w - 16) / 2;
       for (int i = 0; i < 8; i++) { float k = U::clamp((t - 0.2f - i * 0.28f) * 4, 0, 1); if (k > 0) title(ctx, Content::recipes[i].word, x, 324 + (1 - k) * 30, 37, RED, Align::Left); x += ws[i] + 16; }
-      plain(ctx, "Das Beste an der Reise ist, wem du begegnest.", W / 2, 392, 25, INK, Align::Center, 800, 860);
+      plain(ctx, tr("Das Beste an der Reise ist, wem du begegnest.", "The best thing about the journey is who you meet."), W / 2, 392, 25, INK, Align::Center, 800, 860);
       button(ctx, 2, 440, 440, 180, 62, "", QUIET); speakerIcon(ctx, 530, 471, 34, INK, A::speaking());
-      button(ctx, 1, 660, 440, 220, 62, "WEITER", PRIMARY, true, 24);
+      button(ctx, 1, 660, 440, 220, 62, tr("WEITER", "NEXT"), PRIMARY, true, 24);
     } else {
       ctx.fillStyle("rgba(34,24,16,0.45)"); ctx.fillRect(0, 0, W, H);
       paper(ctx, 210, 40, 860, 646, nullptr, 10);
-      title(ctx, "Der letzte Brief", W / 2, 94, 38, RED);
+      title(ctx, tr("Der letzte Brief", "The Last Letter"), W / 2, 94, 38, RED);
       int h = 0, hs = 0, st = 0, w = 0; for (auto& s : Content::scenes) { h += Progress::hearts(s.id); hs += 3; } for (auto& s : Content::stickers) st += Progress::hasSticker(s.id); w = (int)Vocab::cards().size();
-      box(ctx, "Mein liebes Kind,\nacht Seiten, acht Wörter. Jetzt kennst du mein ganzes Geheimnis. Die Rezepte sind gut, aber verschenkt habe ich sie nur, damit dir überall jemand die Tür aufmacht.\nDu hast Verben verwechselt und trotzdem jeden verstanden. So habe ich es auch gemacht, vierzig Jahre lang. Niemand hat je gesagt: „Komm wieder, wenn du keine Fehler mehr machst.“ Alle haben gesagt: „Entra, a casa é sua!“\nDer Bus gehört dir, die Freunde auch. Und das Heft hat hinten noch leere Seiten.\nDeine Tante Hilde", 262, 130, 756, 380, 23.5f, INK, Align::Left, 600);
+      box(ctx, tr("Mein liebes Kind,\nacht Seiten, acht Wörter. Jetzt kennst du mein ganzes Geheimnis. Die Rezepte sind gut, aber verschenkt habe ich sie nur, damit dir überall jemand die Tür aufmacht.\nDu hast Verben verwechselt und trotzdem jeden verstanden. So habe ich es auch gemacht, vierzig Jahre lang. Niemand hat je gesagt: „Komm wieder, wenn du keine Fehler mehr machst.“ Alle haben gesagt: „Entra, a casa é sua!“\nDer Bus gehört dir, die Freunde auch. Und das Heft hat hinten noch leere Seiten.\nDeine Tante Hilde", "My dear child,\neight pages, eight words. Now you know my whole secret. The recipes are good, but I only gave them away so that someone would open the door for you wherever you went.\nYou mixed up your verbs and understood everyone all the same. That is how I did it too, for forty years. Nobody ever said: “Come back when you don’t make mistakes anymore.” They all said: “Entra, a casa é sua!”\nThe bus is yours, and so are the friends. And there are still empty pages at the back of the notebook.\nYour Aunt Hilde"), 262, 130, 756, 380, 23.5f, INK, Align::Left, 600);
       shape(ctx, 262, 526, 756, 62, "rgba(226,160,52,0.28)", INK, 2);
-      plain(ctx, std::to_string(h) + " von " + std::to_string(hs) + " Herzen  ·  " + std::to_string(st) + " von " + std::to_string(Content::stickers.size()) + " Stickern  ·  " + std::to_string(w) + " Wörter im Heft", W / 2, 558, 21, INK, Align::Center, 800, 730);
-      button(ctx, 1, 500, 604, 280, 66, "ZUR KARTE", PRIMARY, true, 24);
+      plain(ctx, std::to_string(h) + tr(" von ", " of ") + std::to_string(hs) + tr(" Herzen  ·  ", " hearts  ·  ") + std::to_string(st) + tr(" von ", " of ") + std::to_string(Content::stickers.size()) + tr(" Stickern  ·  ", " stickers  ·  ") + std::to_string(w) + tr(" Wörter im Heft", " words in the notebook"), W / 2, 558, 21, INK, Align::Center, 800, 730);
+      button(ctx, 1, 500, 604, 280, 66, tr("ZUR KARTE", "TO THE MAP"), PRIMARY, true, 24);
     }
     backButton(ctx);
     cursor(ctx);

@@ -4,6 +4,10 @@
 #include <vector>
 
 namespace TB {
+// the language of the explanations: German or English; the texts are in data/text and data/text/en
+bool en();
+void setEnglish(bool on);     // reads the texts again: only between two screens
+inline const char* tr(const char* de, const char* english) { return en() ? english : de; }
 // the player says "obrigado" or "obrigada": {masculine|feminine} in any text
 bool fem();
 void setFem(bool f);
@@ -45,7 +49,7 @@ struct Word { std::string scene, pt, de, hint; int index = 0; };
 struct Gloss { std::string de, base; };
 
 namespace Content {
-bool load(const std::string& dir);
+bool load(const std::string& dir);      // in the language that is set
 extern std::vector<Scene> scenes;
 extern std::vector<Ware> wares;
 extern std::vector<Order> orders;

@@ -1,0 +1,275 @@
+# Station 1: Santa Catarina. The other stations have the same form, see station2.txt.
+# {m|f}: masculine or feminine form, chosen by the player. A tile that holds several words is written with _ .
+
+station 1 | Santa Catarina | vila | padaria | Behind the Counter | estrada_aberta | Help Seu Ivo behind the counter for a while.
+person lucia | Dona Lúcia | 0
+person ivo | Seu Ivo | 1
+person bia | Bia | 2
+names Dona_Lúcia Alemanha Hilde Farofa
+
+scene lucia | At the Garden Gate | vila | lucia | Say hello and introduce yourself
+view 0.2 0.6 2.1
+call Talk to the woman at the garden gate.
+intro Vila Bromélia, Santa Catarina. The bus has dropped you at the crossroads. You are holding Aunt Hilde’s letter, and in front of you is a garden gate between blue hydrangeas. Behind it a woman straightens up and pulls off her gardening gloves.
+say smile | Oi! Bom dia! | Hi! Good morning!
+build Greet her back and ask how she is.
+ok 3 | Oi, bom dia! Tudo bem? | Hi, good morning! How are you? | laugh | “Tudo bem?” literally means “All well?”. In Brazil it is part of almost every greeting. || Tudo bem! E você? | I’m fine! And you?
+ok 3 | Bom dia! Tudo bem? | Good morning! How are you? | laugh | “Tudo bem?” literally means “All well?”. In Brazil it is part of almost every greeting. || Tudo bem! E você? | I’m fine! And you?
+ok 2 | Oi, tudo bem? | Hi, how are you? | smile | That works! Before noon, people also like to hear a “bom dia”. || Tudo bem! E você? | I’m fine! And you?
+ok 2 | Oi, bom dia! | Hi, good morning! | smile | Correct. It is even nicer with a “Tudo bem?” after it. || Tudo bem com você? | Are you well?
+extra tchau noite
+wrong noite | “Noite” is the night. In the morning you say “bom dia”.
+wrong tchau | “Tchau” is only for saying goodbye.
+build Say that everything is great, and thank her.
+ok 3 | Tudo ótimo, {obrigado|obrigada}! | Everything’s great, thanks! | smile | “{Obrigado|Obrigada}” depends on you, not on the person you are talking to: men say “obrigado”, women say “obrigada”.
+ok 3 | Tudo bem, {obrigado|obrigada}! | All good, thanks! | smile | “{Obrigado|Obrigada}” depends on you, not on the person you are talking to: men say “obrigado”, women say “obrigada”.
+ok 2 | Tudo ótimo! | Everything’s great! | smile | Nice! Add “{obrigado|obrigada}” and it is even more polite.
+ok 2 | Tudo bem! | All good! | smile | Nice! Add “{obrigado|obrigada}” and it is even more polite.
+extra {obrigada|obrigado} mal
+wrong {obrigada|obrigado} | Almost! You yourself say “{obrigado|obrigada}”. The other form is for {women|men}.
+wrong mal | “Mal” means “badly”. But you are doing great!
+hear talk | Você é {o sobrinho-neto|a sobrinha-neta} da Hilde, né? | You’re Hilde’s {great-nephew|great-niece}, aren’t you?
+ask What does she want to know?
+yes Whether you are related to Hilde
+no Whether you want to visit Hilde
+no When Hilde is coming back
+tip Né? | The little word “né?” is short for “não é?” and means “isn’t it?” or “right?”. You will hear it everywhere. Some people add it to nearly every sentence, né?
+build Confirm it: yes, you are!
+ok 3 | Sou, sim! | Yes, I am! | laugh | To say yes, Brazilians like to repeat the verb: “Você é …?” – “Sou, sim!” It sounds much warmer than a plain “sim”.
+ok 3 | Sou! | I am! | laugh | That is just how Brazilians do it: the answer to “Você é …?” is the verb, “sou”.
+ok 2 | Sim, sou! | Yes, I am! | smile | Correct! The more common word order is “Sou, sim!”
+ok 2 | Sim! | Yes! | smile | Understood. It sounds warmer with the verb: “Sou, sim!”
+extra é não
+wrong é | “É” means “is”, or “are” with você. About yourself you say “sou”.
+wrong não | That would be “no”. But it is you!
+say laugh | Que alegria! Eu sou a Lúcia. A Hilde era minha melhor amiga. | What a joy! I’m Lúcia. Hilde was my best friend.
+choose She gives you a little kiss on the cheek. What do you say?
+opt 3 | Prazer, Dona Lúcia! | Nice to meet you, Dona Lúcia! | smile | “Dona” with the first name is respectful and warm at the same time. For men it is “Seu”, as in Seu Ivo.
+opt 2 | Prazer, Lúcia. | Nice to meet you, Lúcia. | smile | That works too. But with older people “Dona Lúcia” is more polite.
+opt 1 | Tchau, Lúcia! | Bye, Lúcia! | puzzled | “Tchau” comes from the Italian “ciao”. But in Brazil it only means “bye”. || Tchau? Já vai? | Bye? Are you leaving already?
+tip Little kisses | People often greet each other with kisses on the cheek. How many depends on the region: one, two or three. Just wait and see what the other person does. Men usually shake hands with each other, or hug.
+say talk | Você fala português? | Do you speak Portuguese?
+build Say that you speak a tiny bit.
+ok 3 | Falo um pouquinho! | I speak a tiny bit! | laugh | The ending “-inho” makes things small and sounds friendly: “um pouco”, “um pouquinho”.
+ok 3 | Eu falo um pouquinho! | I speak a tiny bit! | laugh | The ending “-inho” makes things small and sounds friendly: “um pouco”, “um pouquinho”.
+ok 2 | Um pouquinho! | A tiny bit! | smile | Short and sweet. As a full sentence: “Falo um pouquinho.”
+extra muito fala
+wrong muito | “Falo muito” would mean: I talk a lot. She might believe that too.
+wrong fala | “Fala” goes with você, ele and ela. About yourself you say “falo”.
+say laugh | Nossa, fala muito bem! | Wow, you speak very well!
+hear talk | Vai lá na padaria do Seu Ivo. Ele tem uma coisa da Hilde pra você. | Go to Seu Ivo’s bakery. He has something from Hilde for you.
+ask Where is she sending you?
+yes To Seu Ivo’s bakery
+no To Bia’s workshop
+no Back to the bus stop
+build Say thank you and “See you later!”
+ok 3 | {Obrigado|Obrigada}, Dona_Lúcia! Até mais! | Thanks, Dona Lúcia! See you later! | laugh | “Até mais” literally means “until more”. You say it when you will meet again soon.
+ok 3 | Muito {obrigado|obrigada}, Dona_Lúcia! Até mais! | Thank you very much, Dona Lúcia! See you later! | laugh | “Até mais” literally means “until more”. You say it when you will meet again soon.
+ok 3 | Muito {obrigado|obrigada}! Até mais, Dona_Lúcia! | Thank you very much! See you later, Dona Lúcia! | laugh | “Até mais” literally means “until more”. You say it when you will meet again soon.
+ok 3 | {Obrigado|Obrigada}! Até mais, Dona_Lúcia! | Thanks! See you later, Dona Lúcia! | laugh | “Até mais” literally means “until more”. You say it when you will meet again soon.
+ok 2 | {Obrigado|Obrigada}! Até mais! | Thanks! See you later! | smile | Great. She likes it even more with “Dona Lúcia”.
+ok 2 | Muito {obrigado|obrigada}! Até mais! | Thank you very much! See you later! | smile | Great. She likes it even more with “Dona Lúcia”.
+extra menos
+wrong menos | “Menos” means “less”. “See you later” is “até mais”.
+stickers casa colibri
+
+scene ivo | At the Bakery | padaria | ivo | Order politely and pay
+needs lucia
+call Go to the bakery. Seu Ivo has something for you.
+intro The bakery smells of yeast and cinnamon. A man with a mustache comes to meet you, covered in flour up to his elbows.
+say smile | Bom dia! Pois não? | Good morning! What can I get you?
+tip Pois não? | False alarm: “Pois não?” does contain the word “no”, but it means “Yes, how can I help?”. And “pois é” is what you say when you agree with a sigh: “Well, that’s how it is.”
+build Politely order a small coffee.
+ok 3 | Bom_dia! Me vê um cafezinho, por_favor? | Good morning! Could you get me a small coffee, please? | smile | “Me vê …” literally means “see me …”. That is how you order at almost any counter.
+ok 3 | Bom_dia! Eu queria um cafezinho, por_favor. | Good morning! I’d like a small coffee, please. | smile | “Eu queria” means “I would like”. It makes you sound polite everywhere.
+ok 2 | Me vê um cafezinho, por_favor? | Could you get me a small coffee, please? | smile | Very natural! With “bom dia” in front it is perfect.
+ok 2 | Eu queria um cafezinho, por_favor. | I’d like a small coffee, please. | smile | Very polite! With “bom dia” in front it is perfect.
+ok 2 | Um cafezinho, por_favor. | A small coffee, please. | smile | Short and friendly. It is even nicer with “bom dia” in front.
+ok 2 | Bom_dia! Um cafezinho, por_favor. | Good morning! A small coffee, please. | smile | Short and friendly. The longer version: “Eu queria um cafezinho, por favor.”
+ok 1 | Eu quero um cafezinho. | I want a small coffee. | puzzled | You will get your coffee, but it sounds curt. Better: “eu queria …, por favor”. || Hum. Tá bom. | Hm. All right.
+ok 2 | Eu quero um cafezinho, por_favor. | I want a small coffee, please. | smile | With “por favor” that is fine. “Eu queria” sounds softer.
+extra uma
+wrong uma | “Cafezinho” is masculine: um cafezinho.
+hear talk | Com açúcar ou sem açúcar? | With sugar or without sugar?
+ask What is Seu Ivo asking?
+yes Whether you want sugar
+no Whether you want milk
+no Whether you want it to go
+choose You drink your coffee without sugar.
+opt 3 | Sem açúcar, por favor. | Without sugar, please. | laugh | “Sem” means “without”, “com” means “with”. || Sem açúcar? Igualzinho à Hilde! | Without sugar? Just like Hilde!
+opt 1 | Com açúcar, por favor. | With sugar, please. | laugh | “Com” means “with”. Now it gets sweet! || Bem docinho! A Hilde tomava sem. | Nice and sweet! Hilde drank it without.
+opt 2 | Sem nada, por favor. | With nothing, please. | smile | Understandable! More exact is “sem açúcar”. || Sem nada? Igualzinho à Hilde! | With nothing? Just like Hilde!
+tip O cafezinho | A cafezinho is more than coffee: it is a little break for a chat. You will be offered one at the garage, at the hairdresser’s and at the office, often with plenty of sugar already in it.
+say smile | Mais alguma coisa? | Anything else?
+build Order two cheese rolls as well.
+ok 3 | Dois pães_de_queijo, por_favor. | Two cheese rolls, please. | smile | One “pão”, two “pães”: the plural is irregular. A “pão de queijo” is a little ball of cassava starch and cheese.
+ok 3 | Eu queria dois pães_de_queijo, por_favor. | I’d like two cheese rolls, please. | smile | One “pão”, two “pães”: the plural is irregular. A “pão de queijo” is a little ball of cassava starch and cheese.
+ok 2 | Dois pães_de_queijo. | Two cheese rolls. | smile | Correct! It sounds friendlier with “por favor”.
+ok 2 | Eu queria dois pães_de_queijo. | I’d like two cheese rolls. | smile | Correct! It sounds friendlier with “por favor”.
+extra duas pão_de_queijo
+wrong duas | “Pão” is masculine: dois pães. “Duas” goes with feminine words, such as duas cucas.
+wrong pão_de_queijo | With two of them you need the plural: pães de queijo.
+say talk | Só isso? | Is that all?
+choose That is enough for you.
+opt 3 | Só isso, {obrigado|obrigada}! | That’s all, thanks! | smile | “Só isso” means “just that”. The same words are both the question and the answer.
+opt 2 | É só isso. | That’s all. | smile | Correct. It is even nicer with a thank you after it.
+opt 1 | Não. | No. | puzzled | Oh, now he thinks you want something else. “That’s all” is “só isso”. || Não? O que mais? | No? What else?
+build Ask how much you have to pay.
+ok 3 | Quanto é? | How much is it? | smile | “Quanto é?” asks for the total.
+ok 3 | Quanto deu? | How much does it come to? | smile | Very colloquial and exactly right! Literally: “How much did it give?”
+ok 2 | Quanto custa? | How much does it cost? | smile | Correct! “Quanto custa?” is more for a single thing. For the whole bill it is “quanto é?”.
+extra quando quem
+wrong quando | “Quando” means “when”. “How much” is “quanto”.
+wrong quem | “Quem” means “who”. “How much” is “quanto”.
+hear smile | São doze reais. | That’s twelve reais.
+ask How much does it cost?
+yes 12 reais
+no 2 reais
+no 20 reais
+tip Real and reais | The currency is called “real”, and the plural is “reais”. An R at the start of a word sounds like an English H: “heh-ICE”. The banknotes show animals: sea turtle, egret, macaw, golden lion tamarin, jaguar, grouper and maned wolf.
+say talk | A Hilde deixou essa carta pra você. | Hilde left this letter for you.
+hear talk | Olha, eu preciso de ajuda aqui. Topa? | Listen, I need some help here. Are you in?
+ask What does Seu Ivo want?
+yes He wants you to help him in the bakery
+no He wants you to read him the letter
+no He wants you to come back tomorrow
+build Say that you’re in.
+ok 3 | Topo! | I’m in! | laugh | “Topar” means “to be up for something”. With “Topo!” you sound like a local.
+ok 3 | Claro! Topo! | Sure! I’m in! | laugh | “Topar” means “to be up for something”. With “Topo!” you sound like a local.
+ok 3 | Topo, sim! | Yes, I’m in! | laugh | “Topar” means “to be up for something”. With “Topo!” you sound like a local.
+ok 2 | Claro! | Sure! | smile | Sure! You can also answer “Topa?” simply with “Topo!”.
+ok 2 | Sim! | Yes! | smile | Good! It sounds livelier with the verb: “Topo!”
+extra topa não
+wrong topa | “Topa?” is what he asks you. About yourself you say “topo”: with “I”, the verb usually ends in -o.
+wrong não | Come on, it’ll be fun!
+stickers mate cerveja
+unlock padaria
+
+scene bia | Outside the Workshop | vila | bia | Say where you are from, and ask someone to repeat
+needs ivo
+view 0.84 0.6 2.1
+call Drop in at the workshop. Hilde’s bus is there.
+intro Outside the workshop stands a teal van with a stovepipe on its roof. A young woman wipes the oil off her hands, and a caramel-colored dog is guarding the tools.
+say smile | E aí, beleza? | Hey, what’s up?
+choose Bia is about your age and very relaxed. What fits best?
+opt 3 | Beleza! E você? | All good! And you? | laugh | “Beleza” really means “beauty”. Among friends it is the Brazilian “all good”. || Beleza! | All good!
+opt 2 | Tudo bem, e você? | I’m fine, and you? | smile | Always works. It is more casual to just say “beleza” back. || Tudo bem! | All good!
+opt 1 | Muito prazer, senhora. | Pleased to meet you, madam. | laugh | That is very formal. You say “senhora” to older ladies. Bia has to laugh. || Senhora? Eu tenho vinte e cinco anos! | Madam? I’m twenty-five!
+say talk | Eu sou a Bia. Você é de onde? | I’m Bia. Where are you from?
+build You have come all the way from Germany. Say so.
+ok 3 | Eu sou da Alemanha. | I’m from Germany. | smile | Most countries have an article: a Alemanha, o Brasil. With “de” in front, that turns into “da Alemanha” and “do Brasil”.
+ok 3 | Sou da Alemanha. | I’m from Germany. | smile | Most countries have an article: a Alemanha, o Brasil. With “de” in front, that turns into “da Alemanha” and “do Brasil”.
+extra do estou é
+wrong do | “Alemanha” is feminine: da Alemanha. “Do” goes with masculine countries: do Brasil.
+wrong estou | Both mean “I am”: “estou” is for right now, “sou” for what you are and where you come from.
+wrong é | “É” goes with você, ele and ela. About yourself you say “sou”.
+hear laugh | Caramba! E quando você chegou? | Cool! And when did you arrive?
+ask What does Bia want to know?
+yes When you arrived
+no How you got here
+no How long you are staying
+build Say that you arrived today.
+ok 3 | Eu cheguei hoje. | I arrived today. | smile | “Hoje” sounds roughly like “OH-zhee”, with the soft sound in “measure”. The H is always silent.
+ok 3 | Cheguei hoje. | I arrived today. | smile | “Hoje” sounds roughly like “OH-zhee”, with the soft sound in “measure”. The H is always silent.
+extra ontem chegou
+wrong ontem | “Ontem” is yesterday. “Today” is “hoje”.
+wrong chegou | “Chegou” means “you, he or she arrived”. With “I” it is “cheguei”.
+mumble talk | Então, o carburador tava entupido, mas o alternador tá novinho e a correia eu troquei. | So, the carburetor was clogged, but the alternator is as good as new, and I changed the belt.
+build You didn’t understand a word. Apologize and ask her to speak more slowly.
+ok 3 | Desculpa, não entendi. Pode falar mais devagar? | Sorry, I didn’t understand. Can you speak more slowly? | laugh | That is the most important sentence of the whole trip. Nobody will mind!
+ok 2 | Não entendi. Pode falar mais devagar? | I didn’t understand. Can you speak more slowly? | smile | Very good! It sounds even nicer with “desculpa” in front.
+ok 2 | Desculpa, pode falar mais devagar? | Sorry, can you speak more slowly? | smile | Very good! You can add “não entendi”, I didn’t understand.
+ok 2 | Pode falar mais devagar? | Can you speak more slowly? | smile | Very good! With “desculpa, não entendi” in front it is perfect.
+ok 2 | Desculpa, não entendi. | Sorry, I didn’t understand. | smile | Correct! With “pode falar mais devagar?” you ask for help right away.
+extra rápido
+wrong rápido | “Rápido” means “fast”. Even faster? Better go for “devagar”!
+say laugh | Foi mal! O carro tá bom. Tá pronto! | Sorry! The car’s fine. It’s ready!
+tip Tá! | In speech, “está” nearly always becomes “tá”, and “estou” becomes “tô”. “Tá!” on its own means “okay!”.
+hear smile | Esse aqui é o Farofa. Ele era o cachorro da Hilde. Agora ele é seu! | This is Farofa. He was Hilde’s dog. Now he’s yours!
+ask What do you find out about Farofa?
+yes He was Hilde’s dog and now belongs to you
+no He is Bia’s dog and guards the workshop
+no He has run away and is looking for his family
+tip Vira-lata caramelo | Farofa is toasted cassava flour, the side dish that goes with almost everything. And a mutt is called a “vira-lata”, literally: one who knocks over trash cans. The caramel-colored kind is the country’s unofficial mascot.
+choose Farofa puts his paw on your knee. What do you say to him?
+opt 3 | Oi, Farofa! Vem cá! | Hi, Farofa! Come here! | laugh | Every dog in Brazil understands “Vem cá!”.
+opt 3 | Que fofo! | How cute! | laugh | “Fofo” really means “soft, fluffy”. People say it about anything cute.
+opt 1 | Sai daqui! | Go away! | puzzled | That scares him off! “Come here!” is “Vem cá!”. || Coitadinho! | Poor thing!
+build Point at the bus and ask what it is called.
+ok 3 | E ele, como se_chama? | And him, what’s his name? | smile | “Como se chama?” literally means “How does one call oneself?”
+ok 3 | Como ele se_chama? | What’s his name? | smile | “Como ele se chama?” literally means “How does he call himself?”
+extra ela quem
+wrong ela | “Carro” is masculine, so it is “ele”.
+wrong quem | “Quem” means “who”. Here Portuguese asks “how”: “como”.
+say laugh | Jabuti! Ele é devagar, mas sempre chega. | Jabuti, like the tortoise! He’s slow, but he always gets there.
+stickers caramelo capivara
+unlock radio
+
+scene cafe | Coffee at Dona Lúcia’s | cozinha | lucia | Accept, praise, and politely say no
+call Dona Lúcia has made coffee. Knock on her door!
+needs lucia ivo bia padaria radio
+intro In the afternoon, a lovely smell drifts from Dona Lúcia’s kitchen. The table is groaning under cakes, bread, cheese and jam: café colonial, southern Brazil’s answer to German coffee and cake.
+say smile | Boa tarde! Entra, fica à vontade! | Good afternoon! Come in, make yourself at home!
+build Greet her as fits the afternoon, and politely ask permission to enter.
+ok 3 | Boa tarde! Com_licença! | Good afternoon! May I? | smile | When you step into someone’s home, you say “com licença”, literally “with permission”. It also helps when you want to get past people.
+ok 2 | Boa tarde! | Good afternoon! | smile | Correct! When entering, people like to add “com licença”, with permission.
+ok 2 | Com_licença! | May I? | smile | Very polite! The greeting “boa tarde” goes well with it.
+extra bom noite
+wrong bom | “Tarde” is feminine: boa tarde. “Bom” only goes with “bom dia”.
+wrong noite | You say “boa noite” when it is dark.
+hear talk | Senta aqui! Você quer um pedaço de cuca? | Sit down here! Would you like a piece of cuca?
+ask What is she offering you?
+yes A piece of cake
+no A cup of coffee
+no A jar of jam
+tip Cuca | “Cuca” comes from the German word for cake, “Kuchen”: yeast dough with crumble on top, in Brazil often with bananas. Watch out, it has a double: the Cuca is also a bogeywoman who scares little children into bed.
+build Accept gladly and say thank you.
+ok 3 | Quero, sim! {Obrigado|Obrigada}! | Yes, please! Thank you! | laugh | Careful: if you answer an offer with just “{obrigado|obrigada}”, it often means “no, thanks”. The “quero” makes it clear.
+ok 2 | Quero, sim! | Yes, please! | laugh | Exactly, the verb again! A “{obrigado|obrigada}” at the end rounds it off.
+ok 2 | Sim, {obrigado|obrigada}! | Yes, thank you! | smile | Good! “Quero, sim!” sounds even warmer.
+ok 2 | Quero! {Obrigado|Obrigada}! | I’d love to! Thank you! | smile | Exactly, the verb again! “Quero, sim” sounds even softer.
+ok 1 | {Obrigado|Obrigada}! | Thank you! | puzzled | Careful: as an answer to an offer, that sounds like “no, thanks”. Say “quero, sim!”. || Não quer? Que pena! | Don’t you want any? What a pity!
+extra quer
+wrong quer | “Quer” goes with você. About yourself you say “quero”.
+say smile | Come à vontade! | Eat as much as you like!
+build Praise the cake: it is delicious!
+ok 3 | Tá uma delícia! | It’s delicious! | laugh | “Tá”, because it is about this cake, right now. “Uma delícia” works for anything that tastes good.
+ok 3 | Está uma delícia! | It’s delicious! | laugh | In speech, “está” nearly always becomes “tá”: “Tá uma delícia!”
+ok 3 | Que delícia! | How delicious! | laugh | Short and enthusiastic. “Que …!” means “What a …!” or “How …!”
+ok 2 | É uma delícia! | It’s a real treat! | smile | Correct! For the piece on your plate, people are more likely to say “tá uma delícia”.
+extra um
+wrong um | “Delícia” is feminine: uma delícia.
+hear talk | Quer mais um pedaço? Tem bastante! | Would you like another piece? There’s plenty!
+ask What is she saying?
+yes That there is a lot left and you can have more
+no That the cake is all gone, unfortunately
+no That you should take a piece with you
+choose You really are full.
+opt 3 | Não, {obrigado|obrigada}. Tô {satisfeito|satisfeita}! Tava ótimo! | No, thank you. I’m full! It was wonderful! | laugh | It is fine to say no, ideally with some praise. Expect to be asked again anyway.
+opt 3 | Só mais um pedacinho! | Just one more little piece! | laugh | Full? Never mind. With “-inho”, there is always room for a bit more. Dona Lúcia beams.
+opt 1 | Não quero. | I don’t want it. | puzzled | That sounds harsh. Better: “Não, {obrigado|obrigada}. Tô {satisfeito|satisfeita}!” || Ah, não? | Oh, you don’t?
+say talk | Olha essa foto! Essa aqui é a Hilde, com vinte anos. | Look at this photo! This is Hilde, when she was twenty.
+build There is a young man next to Hilde. Ask who that is.
+ok 3 | E quem é esse? | And who is that? | smile | “Quem” means “who”. “Esse” stands for a man, “essa” for a woman.
+ok 3 | E esse, quem é? | And that one, who is it? | smile | “Quem” means “who”. “Esse” stands for a man, “essa” for a woman.
+ok 3 | Quem é esse? | Who is that? | smile | “Quem” means “who”. “Esse” stands for a man, “essa” for a woman.
+extra essa qual
+wrong essa | “Essa” is feminine. For a man you say “esse”.
+wrong qual | “Qual” means “which”. To ask about people, use “quem”.
+hear laugh | Esse é o Chico! Ele mora em São Paulo. Ele tem a segunda página do caderno. | That’s Chico! He lives in São Paulo. He has the second page of the notebook.
+ask What do you find out about Chico?
+yes He lives in São Paulo and has the next page
+no He was Hilde’s brother and lives next door
+no He is coming from São Paulo tonight
+say smile | E a primeira página é sua. É a receita da minha cuca de banana! | And the first page is yours. It’s the recipe for my banana cuca!
+build Thank her warmly for everything.
+ok 3 | Muito {obrigado|obrigada} por tudo! | Thank you very much for everything! | laugh | “Thanks for …” is “{obrigado|obrigada} por …”.
+ok 3 | Muito {obrigado|obrigada} por tudo, Dona_Lúcia! | Thank you very much for everything, Dona Lúcia! | laugh | “Thanks for …” is “{obrigado|obrigada} por …”.
+ok 2 | {Obrigado|Obrigada} por tudo! | Thanks for everything! | smile | Nice! With “muito” in front it becomes “thank you very much”.
+ok 2 | {Obrigado|Obrigada} por tudo, Dona_Lúcia! | Thanks for everything, Dona Lúcia! | smile | Nice! With “muito” in front it becomes “thank you very much”.
+extra para
+wrong para | “Thanks for” is “{obrigado|obrigada} por”. “Para” is for a goal or the person who gets something: para você, for you.
+say laugh | Boa viagem! Vai com Deus, e volta logo! | Have a good trip! Go with God, and come back soon!
+tip Vai com Deus | “Go with God” is a perfectly normal, loving goodbye, even among people who rarely go to church. The answer is: “Fica com Deus!” – stay with God.
+stickers navio cesto
+recipe cuca

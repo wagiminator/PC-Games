@@ -8,9 +8,9 @@
   <project_license>CC-BY-SA-3.0</project_license>
   <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
   <description>
-    <p>A learning game for German speakers. Aunt Hilde has left you her old bus and a recipe notebook with missing pages.
+    <p>A learning game for beginners, in English and German. Aunt Hilde has left you her old bus and a recipe notebook with missing pages.
       Her friends all over Brazil have them: a journey through eight stations, from Santa Catarina to the Amazon.</p>
-    <p xml:lang="de">Ein Lernspiel für Anfänger. Tante Hilde hat dir ihren alten Bus und ein Rezeptheft vererbt, in dem Seiten
+    <p xml:lang="de">Ein Lernspiel für Anfänger, auf Deutsch und Englisch. Tante Hilde hat dir ihren alten Bus und ein Rezeptheft vererbt, in dem Seiten
       fehlen. Ihre Freunde in ganz Brasilien haben sie: eine Reise in acht Stationen von Santa Catarina bis zum Amazonas.</p>
     <ul>
       <li>Conversations with spoken Brazilian Portuguese: put your answers together from words; friendly answers win hearts.</li>

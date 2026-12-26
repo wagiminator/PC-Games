@@ -1,0 +1,190 @@
+# Station 6: Salvador da Bahia
+station 6 | Salvador da Bahia | salvador | trommeln | Drumming Verbs | estrada_aberta | Drum with Mestre Tonho. Pay attention to who is doing it!
+person jacira | Dona Jacira | 0
+person tonho | Mestre Tonho | 2
+names Dona_Jacira Mestre_Tonho Hilde Severino
+
+scene jacira | At the Acarajé Stand | salvador | jacira | Say what you did
+view 0.24 0.62 2.0
+call Follow the smell: Dona Jacira sells acarajé.
+intro Colorful houses, cobblestones, and drums drifting over from somewhere. Under a parasol sits a woman in white lace, in front of a pot of red-gold oil. Everyone here seems to know her.
+say smile | Oxente! Chegou gente nova! | Well, well! Here comes somebody new!
+build Say that you arrived yesterday.
+ok 3 | Eu cheguei ontem! | I arrived yesterday! | smile | You know “cheguei” from Bia. With -ar verbs, the past with “I” ends in -ei.
+ok 3 | Cheguei ontem! | I arrived yesterday! | smile | =
+extra hoje chego
+wrong hoje | “Hoje” is today. Yesterday is “ontem”.
+wrong chego | “Chego” means “I arrive”. The past is “cheguei”.
+hear talk | E já comeu acarajé? | And have you eaten acarajé yet?
+ask What does Dona Jacira want to know?
+yes Whether you have ever eaten acarajé
+no Whether you can cook acarajé
+no Whether you brought acarajé with you
+build Say that you have never eaten it.
+ok 3 | Não, nunca comi. | No, I’ve never eaten it. | laugh | “Nunca” means “never”. With -er verbs, the past with “I” ends in -i: comi.
+ok 3 | Nunca comi! | I’ve never eaten it! | laugh | =
+ok 2 | Ainda não! | Not yet! | smile | You know that from Dona Neide! With a verb: “Nunca comi!”
+extra comeu sempre
+wrong comeu | “Comeu” means “you ate”. About yourself you say “comi”.
+wrong sempre | “Sempre” means “always”. “Never” is “nunca”.
+hear talk | Quente ou frio? Aqui, quente quer dizer com muita pimenta! | Hot or cold? Here, “hot” means with lots of chili!
+ask What does “quente” mean at this stand?
+yes With lots of chili
+no Fresh out of the pot
+no With warm sauce
+choose How would you like your first acarajé?
+opt 3 | Frio, por favor! | Cold, please! | laugh | Wise! It is still hot, just not spicy. || Muito bem! Um dia você chega lá! | Very good! One day you’ll manage it!
+opt 3 | Quente, por favor! | Hot, please! | laugh | Brave! Keep some coconut water handy. || Assim que eu gosto! | That’s how I like it!
+opt 1 | Gelado! | Ice-cold! | puzzled | “Gelado” is iced. That is for drinks. || Gelada é a água de coco! | Ice-cold is what the coconut water is!
+hear talk | Eu aprendi com a minha mãe, e ela aprendeu com a minha avó. | I learned it from my mother, and she learned it from my grandmother.
+ask Who taught her to cook it?
+yes Her mother
+no Her daughter
+no A book
+build Ask when she started.
+ok 3 | Quando a senhora começou? | When did you start? | smile | “Comecei”, I started, “começou”, you started.
+ok 2 | Quando você começou? | When did you start? | smile | Correct! With Dona Jacira, “a senhora” is more polite.
+extra comecei onde
+wrong comecei | “Comecei” means “I started”. You are asking about her: “começou”.
+wrong onde | “Onde” means “where”. “When” is “quando”.
+hear talk | Comecei com doze anos. Já faz quase cinquenta anos! | I started when I was twelve. That’s almost fifty years ago!
+ask How old was she when she started?
+yes Twelve
+no Two
+no Fifty
+build You have tried it. Say that you liked it a lot.
+ok 3 | Gostei muito! | I liked it a lot! | laugh | You say “gostei” about anything you have just enjoyed.
+ok 3 | Adorei! | I loved it! | laugh | “Adorei!” is the strongest form of “gostei”.
+ok 2 | Gostei! | I liked it! | smile | Nice! With “muito” she beams even more.
+extra gosto
+wrong gosto | “Gosto” means “I like”. You have just tried it, so it is “gostei”.
+hear laugh | A Hilde comeu cinco! Depois dormiu até o outro dia! | Hilde ate five! After that she slept until the next day!
+ask What happened after the five acarajés?
+yes Hilde slept until the next day
+no Hilde ordered five more
+no Hilde danced all night
+tip Yesterday | For the past, two patterns are enough to begin with. With -ar: “falei”, I spoke, “falou”, you spoke. With -er: “comi”, I ate, “comeu”, you ate. And if you add “ontem”, yesterday, everyone will understand you anyway.
+say smile | Vai ver a roda do Mestre Tonho! Ele é meu vizinho. | Go and see Mestre Tonho’s roda! He’s my neighbor.
+stickers acaraje
+
+scene tonho | In the Roda | salvador | tonho | Fall down and get up again
+needs jacira
+view 0.76 0.62 2.0
+call Watch Mestre Tonho’s capoeira.
+intro On the square people stand in a circle, clapping. In the middle two of them whirl around each other as if they had no bones. A man with a musical bow waves you over.
+say smile | Salve! Já viu uma roda de capoeira? | Welcome! Have you ever seen a capoeira roda?
+build Say that you have seen one on television.
+ok 3 | Já vi na televisão. | I’ve seen one on television. | smile | “Já” means “already” or “ever”. “Vi”, I saw, “viu”, you saw.
+ok 3 | Já, na televisão. | I have, on television. | smile | =
+ok 2 | Já vi! | I’ve seen one! | smile | Correct! And where? “Na televisão.”
+extra viu nunca
+wrong viu | “Viu” means “you saw”. About yourself you say “vi”.
+wrong nunca | “Nunca” means “never”. “Already” is “já”.
+hear talk | Esse é o berimbau. Se ele toca rápido, a gente joga rápido. | This is the berimbau. When it plays fast, we play fast.
+ask Who sets the pace?
+yes The berimbau, the musical bow
+no The oldest one in the circle
+no The spectators
+build Ask if this is a fight or a dance.
+ok 3 | É luta ou dança? | Is it a fight or a dance? | laugh | Many people have wondered exactly that.
+ok 3 | Isso é luta ou dança? | Is it a fight or a dance? | laugh | =
+extra e onde
+wrong e | “E” means “and”. “Or” is “ou”.
+wrong onde | “Onde” means “where”. “Or” is “ou”.
+hear laugh | É luta, é dança e é jogo. E já foi proibida! | It’s a fight, a dance and a game. And it was banned once!
+ask What do you find out about capoeira?
+yes It used to be banned
+no It is brand-new
+no It is only a dance
+say talk | Entra na roda! Abaixa! Levanta! Gira! | Get into the circle! Down! Up! Turn!
+choose You are sitting on your backside. What do you shout?
+opt 3 | Caí! De novo! | I fell! Again! | laugh | “De novo” means “again, once more”. The most important shout when you are learning. || Assim que se aprende! | That’s how you learn!
+opt 3 | Não foi nada! | It’s nothing! | laugh | “Não foi nada” calms everyone who looks startled. || Muito bem! De novo! | Very good! Again!
+opt 1 | Cadê o meu sapato? | Where’s my shoe? | laugh | “Cadê …?” means “where is …?” and can be heard everywhere in everyday life. || O cachorro pegou! | The dog took it!
+hear talk | Eu caí mil vezes. Todo mundo cai! | I’ve fallen a thousand times. Everybody falls!
+ask What is he trying to tell you?
+yes Falling is part of it
+no You had better stop
+no He has never fallen
+build Ask him when he started.
+ok 3 | Quando o senhor começou? | When did you start? | smile | As with Dona Jacira, only with “o senhor”.
+ok 3 | Quando você começou? | When did you start? | smile | In the roda, many people use the relaxed “você” too.
+extra comecei a
+wrong comecei | “Comecei” means “I started”. You are asking about him: “começou”.
+wrong a | For a man it is “o senhor”.
+hear talk | Há trinta anos, com o meu tio, aqui na praça. | Thirty years ago, with my uncle, here on this square.
+ask Who taught him?
+yes His uncle
+no His father
+no His neighbor
+build Ask if you may play the drum.
+ok 3 | Posso tocar o tambor? | Can I play the drum? | smile | You “touch” an instrument: “tocar”. You “play” games and capoeira: “jogar”.
+ok 2 | Posso tocar? | Can I play? | smile | Sure! Which instrument? “O tambor.”
+extra jogar pode
+wrong jogar | “Jogar” is for games. With instruments you say “tocar”.
+wrong pode | “Pode” means “you may”. About yourself you say “posso”.
+say laugh | Pode! Mas presta atenção no verbo! | You can! But watch the verb!
+stickers berimbau
+unlock trommeln
+
+scene mar | Three Knots by the Sea | salvador | jacira | Tell a story, and listen
+evening
+needs jacira tonho trommeln
+view 0.42 0.66 1.7
+call Dona Jacira is cooking for you this evening. Go and see her!
+intro The sun sinks into the sea. Dona Jacira has closed her stand and put a clay pot on the table. It is still bubbling softly.
+hear smile | Fiz moqueca, com peixe, leite de coco e dendê! | I made moqueca, with fish, coconut milk and palm oil!
+ask What is in the pot?
+yes Fish, coconut milk and palm oil
+no Chicken, coconut milk and rice
+no Fish, milk and potatoes
+build Tell her that you played capoeira today.
+ok 3 | Hoje eu joguei capoeira! | Today I played capoeira! | laugh | “Joguei”, I played: the -ei pattern again.
+ok 3 | Eu joguei capoeira hoje! | I played capoeira today! | laugh | =
+ok 2 | Eu joguei capoeira! | I played capoeira! | smile | Correct! “Hoje” also says when.
+extra jogo toquei
+wrong jogo | “Jogo” means “I play”. The past is “joguei”.
+wrong toquei | “Toquei” is for instruments. Capoeira goes with “jogar”.
+hear laugh | Eu sei! O bairro inteiro viu! | I know! The whole neighborhood saw it!
+ask How does she know?
+yes The whole neighborhood was watching
+no Mestre Tonho called her
+no It was in the newspaper
+build Ask what Hilde did here in Salvador.
+ok 3 | O que a Hilde fez aqui? | What did Hilde do here? | smile | “Fez” is for something completed, “fazia” for something she did again and again.
+ok 2 | O que ela fez aqui? | What did she do here? | smile | Correct! With the name it is clear right away who you mean.
+extra faz fiz
+wrong faz | “Faz” is for today. The past is “fez”.
+wrong fiz | “Fiz” means “I did”. For her it is “fez”.
+hear talk | Meu marido morreu, e ela ficou seis meses comigo. Eu nunca esqueci. | My husband died, and she stayed with me for six months. I never forgot that.
+ask What did Hilde do for her?
+yes She stayed with her in a hard time
+no She sold acarajé for six months
+no She looked for a new husband for her
+choose What do you say?
+opt 3 | Sinto muito. | I’m so sorry. | smile | Quiet and right. “Sinto muito” needs nothing more. || Já faz tempo, meu bem. A vida continua. | It was a long time ago, my dear. Life goes on.
+opt 3 | Que amizade bonita! | What a beautiful friendship! | smile | “Amizade” is friendship. || Era, sim. Ela era assim. | Yes, it was. That’s how she was.
+opt 1 | Que legal! | How cool! | puzzled | “Legal” is for happy things. Here “sinto muito” would be good. || Legal? | Cool?
+say smile | Ela deixou essa página e essa fitinha pra você. | She left this page and this ribbon for you.
+tip Three knots | The ribbon of Senhor do Bonfim is tied around your wrist with three knots, one wish for each knot. They come true when the ribbon falls off by itself. So be patient, and never cut it!
+build You can’t tie it on your own. Ask her to help you with the knot.
+ok 3 | Me ajuda com o nó? | Can you help me with the knot? | laugh | “Me ajuda?” opens doors, jars and hearts.
+ok 3 | A senhora me ajuda com o nó? | Can you help me with the knot? | laugh | =
+ok 2 | Me ajuda? | Can you help me? | smile | Gladly! With what? “Com o nó.”
+extra ajudo sem
+wrong ajudo | “Ajudo” means “I help”. You are asking her: “me ajuda”.
+wrong sem | “Sem” means “without”. “With” is “com”.
+hear talk | Agora vai pra Pernambuco e procura o Severino. Ele fala em verso! | Now go to Pernambuco and find Severino. He speaks in verse!
+ask What is special about Severino?
+yes He speaks in verse
+no He speaks very quietly
+no He speaks German
+build Say “Axé!” and thank her.
+ok 3 | Axé, Dona_Jacira! {Obrigado|Obrigada}! | Axé, Dona Jacira! Thank you! | laugh | “Axé” comes from Yoruba and means life force. In Bahia people wish it to each other as a greeting.
+ok 3 | {Obrigado|Obrigada}, Dona_Jacira! Axé! | Thank you, Dona Jacira! Axé! | laugh | =
+ok 2 | {Obrigado|Obrigada}, Dona_Jacira! | Thank you, Dona Jacira! | smile | Polite! With “Axé!” it sounds like Bahia.
+extra tchau
+wrong tchau | No “tchau” for once. In Bahia, “axé” is the word.
+say laugh | Axé, meu bem! | Axé, my dear!
+stickers fita
+recipe moqueca

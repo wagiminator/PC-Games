@@ -1,0 +1,62 @@
+# id | title | English text | where to find it
+sticker casa | Enxaimel | In Brazil, half-timbering is called “enxaimel”. Pomerode has over 200 such houses, more than anywhere else outside Europe. Unlike in Germany, the bricks were often left unplastered.
+sticker araucaria | Araucaria | The umbrella tree of the south once formed huge forests. Today only about three percent of the old stands are left, and the species is critically endangered. Its seeds, the “pinhões”, are boiled in winter.
+sticker gralha | Gralha-azul | The azure jay buries araucaria seeds as a store and forgets some of them. That is how it plants new trees. In the neighboring state of Paraná it is the official state bird.
+sticker mate | Chimarrão | Mate with hot water, without sugar, from a gourd. The Guarani and Kaingang drank it long before the Europeans came. Everyone in the circle drinks from the same straw, and here “obrigado” means: thanks, I have had enough.
+sticker caramelo | Vira-lata caramelo | The caramel-colored mutt is everywhere: in the street, on T-shirts and in a thousand memes. In 2026 the state of São Paulo even made it cultural heritage by law.
+sticker capivara | Capivara | The largest rodent in the world can weigh over 50 kilos (110 pounds) and is an excellent swimmer. Capybaras live in groups and often graze on riverbanks right in the middle of town.
+sticker navio | The Ship of 1828 | At the end of 1828 the first German families arrived in Santa Catarina. In 1829 they founded São Pedro de Alcântara. In 1850 the colony of Blumenau followed, with just 17 settlers.
+sticker livro | Forbidden Language | From 1938 on, the Vargas government pushed back the immigrants’ languages. German schools had to close, and during the Second World War it was forbidden to speak German in public. Many families only whispered it.
+sticker cesto | The Laklãnõ-Xokleng | The valley was never empty: this is the home of the Laklãnõ-Xokleng. During the settlement, many of them were murdered by paid hunters, and the survivors were driven out. To this day they are fighting for their land near Ibirama.
+sticker acordeao | Accordion | In the south it is called “gaita”, elsewhere “sanfona”. It came with Italian and German immigrants, and today it is part of every village party.
+sticker colibri | Beija-flor | The hummingbird is called “flower kisser”. It beats its wings so fast that it can stand still in the air. It used to be on the one-real note.
+sticker cerveja | Oktoberfest | Since 1984 Blumenau has celebrated its own Oktoberfest with hundreds of thousands of guests. In Brazil, draft beer is called “chope”, from the German word “Schoppen”.
+# São Paulo
+sticker cafe | Coffee | Coffee made São Paulo rich. Brazil has been the world’s largest coffee producer for over 150 years: about one bean in three grows here. First enslaved people toiled on the plantations, later immigrants from Italy and Japan.
+sticker pastel | Pastel de feira | A crispy filled pastry, a must at any open-air market. Immigrants from Japan made it famous, probably following a Chinese model. It goes with freshly pressed sugarcane juice.
+sticker lanterna | Liberdade | On June 18, 1908, the Kasato Maru docked in Santos with the first 781 Japanese immigrants. Today more people of Japanese descent live in Brazil than in any other country outside Japan.
+sticker brigadeiro | Brigadeiro | Condensed milk, cocoa, butter, sprinkles: no children’s birthday without brigadeiro. The name probably goes back to Brigadier Eduardo Gomes, who wanted to become president in 1945. He lost the election, the chocolate ball won.
+sticker futebol | Futebol | In 1894 Charles Miller came back to São Paulo from his studies in England, with two balls and a rule book in his suitcase. Brazil is the only country that has been at every World Cup.
+sticker grafite | Graffiti | In São Paulo, whole walls turn into paintings. The colorful murals are called “grafite”. The angular lettering that climbs up to the highest roofs is called “pixo” and is far more controversial.
+# Minas Gerais
+sticker fogao | The Wood Stove | The “fogão a lenha” is the living room of Minas. This is where beans simmer, laundry dries and people talk. Coffee is ready all day long, and nobody leaves without having eaten something.
+sticker queijo | Queijo Minas | Raw-milk cheese, made by farmers this way for three centuries. Since December 2024 the craft has been on UNESCO’s list of intangible cultural heritage, the first food from Brazil to make it.
+sticker lobo | Lobo-guará | The maned wolf is neither a wolf nor a fox. It strides through the tall grass on legs like stilts, and fruit is its favorite food. Since 2020 it has adorned the 200-real note.
+sticker ouro | Ouro Preto | “Black gold” gave the town its name: gold nuggets with a dark crust. In the 18th century it was one of the richest towns in the Americas. It was enslaved Africans who brought the gold out of the mines.
+sticker profeta | Aleijadinho | The sculptor Antônio Francisco Lisboa, the son of an enslaved woman, lost fingers to a disease and kept on working. His twelve soapstone prophets in Congonhas are a World Heritage Site.
+sticker jabuticaba | Jabuticaba | These fruits grow right on the trunk, as if someone had glued black pearls to the tree. People eat them fresh, because after a few days they start to ferment. Then they are made into liqueur.
+# Rio
+sticker bonde | Bonde de Santa Teresa | Since 1896 the electric tram has rattled up the hill over the arches of an old aqueduct. After a serious accident in 2011 it stood still for years. Today it is running again.
+sticker mico | Mico-leão-dourado | In the 1970s there were only about 200 golden lion tamarins left. After fifty years of protection, some 4,800 were counted in 2023. They live only in the coastal forest of the state of Rio.
+sticker tambor | Samba | Samba was born in the homes of Black families near the port of Rio. Many of them had come from Bahia. At first the police hounded the musicians. “Pelo Telefone”, registered in 1916, is considered the first samba recording.
+sticker feijoada | Feijoada | Black beans with meat, served with rice, collard greens, farofa and orange. People often say that enslaved people invented it from leftovers. Historians doubt that: similar stews were already known in Portugal.
+sticker teleferico | Sugarloaf Cable Car | Since 1912 a cable car has floated up to the Pão de Açúcar. The granite rock is just under 400 meters (1,300 feet) high. It probably got its name from the cone-shaped sugarloaves in which sugar was shipped.
+sticker corrente | Cais do Valongo | Between 1811 and 1831, an estimated 900,000 enslaved people from Africa arrived at this wharf. Later it was buried. In 2011 it came to light during construction work, and since 2017 it has been a World Heritage Site.
+# Pantanal
+sticker onca | Onça-pintada | The jaguar is the largest cat in the Americas, and nowhere can you see it as often as in the Pantanal. It loves to swim and even hunts caimans. Every animal has its own pattern of spots.
+sticker arara | Arara-azul | Around 1990 only some 1,500 hyacinth macaws were left in the Pantanal. The biologist Neiva Guedes began to protect nesting holes and put up boxes. Today there are around 6,000 again.
+sticker tuiuiu | Tuiuiú | The jabiru, the emblem of the Pantanal, stands as tall as a schoolchild and spreads its wings almost three meters (nine feet) wide. Its nests are so sturdy that parakeets move in downstairs.
+sticker tamandua | Tamanduá-bandeira | The giant anteater has no teeth, but a tongue up to 60 centimeters (two feet) long. It slurps up thousands of ants and termites a day. To sleep, it covers itself with its bushy tail.
+sticker jacare | Jacaré | Millions of caimans live in the Pantanal. In the dry season they crowd around the last water holes by the hundreds. They take little interest in people, but a great deal in piranhas.
+sticker anta | Anta | The lowland tapir is the largest land mammal in South America and is called the “gardener of the forest”: it spreads the seeds of the fruit it eats. Of all things, “anta” is what Brazilians call a stupid person.
+# Bahia
+sticker acaraje | Acarajé | Black-eyed pea dough, fried in palm oil. The recipe came from West Africa with enslaved people, the word from Yoruba. The trade of the Baianas, who sell it dressed in white, is protected cultural heritage.
+sticker berimbau | Capoeira | Developed by enslaved Africans and their descendants. From 1890 capoeira was a crime. That only changed in the 1930s, thanks in part to Mestre Bimba from Salvador. Since 2014 the roda has been UNESCO cultural heritage.
+sticker fita | Fita do Bonfim | The first ribbons, documented since 1809, were exactly 47 centimeters long: as long as the right arm of the statue of Christ in the church of Bonfim. Back then people wore them around their necks.
+sticker trio | Trio elétrico | At Carnival 1950, Dodô and Osmar drove through Salvador in an old Ford with loudspeakers. Today they have become stages on trucks as tall as houses, and hundreds of thousands dance along behind them.
+sticker males | The Malê Revolt | In January 1835 some 600 enslaved and free Africans rose up in Salvador, many of them Muslims. Some could read and write Arabic. The revolt failed, but it shook the entire empire.
+sticker coco | Água de coco | Ice-cold coconut water from the green nut belongs to the beach like the sand. The palm itself is not a native: Portuguese ships brought it along in the 16th century.
+# Pernambuco
+sticker sombrinha | Frevo | The dance with the little umbrella was born in Recife around 1900. The steps come from capoeira fighters who ran ahead of the brass bands. Since 2012 frevo has been UNESCO cultural heritage.
+sticker boneco | The Giants of Olinda | At Carnival, puppets three meters (ten feet) tall parade through the streets. The most famous is the “Homem da Meia-Noite”: since the 1930s he has opened Carnival at midnight, with a tailcoat and a gold tooth.
+sticker folheto | Cordel | Verses and woodcuts in little booklets, sold on a string at the market. In the Northeast they were newspaper, novel and satire all in one for a long time. Since 2018 they have been national cultural heritage.
+sticker mandacaru | Mandacaru | This tall cactus stands for the sertão, the dry backlands. When it blooms, people say, rain is on its way. In years of harsh drought they burn off its spines and feed it to the cattle.
+sticker fogueira | São João | In June the Northeast celebrates with bonfires, corn dishes and forró. In Caruaru the party goes on all month. For many people São João matters more than Carnival.
+sticker sinagoga | Kahal Zur Israel | From 1630 to 1654 the Dutch ruled Recife. During that time the first synagogue in the Americas was established here. When the Portuguese returned, the members of the community fled, some as far as New York.
+# Amazon
+sticker acai | Açaí | The berry of this palm grows more than 20 meters (65 feet) up, and the pickers climb barefoot. In Belém people eat it as a savory mash with fish and cassava flour. Granola and banana were only added in the south.
+sticker boto | Boto-cor-de-rosa | The pink river dolphin gets pinker and pinker with age. Legend has it that at night it goes to parties as a handsome man in a hat. The hat covers its blowhole.
+sticker remo | 295 Languages | That is how many Indigenous languages the 2022 census counted, spoken by 391 peoples. In São Gabriel da Cachoeira on the Rio Negro, Nheengatu, Tukano and Baniwa are even official languages alongside Portuguese.
+sticker castanha | Castanha-do-pará | The Brazil nut tree grows up to 50 meters (160 feet) tall and lives for many hundreds of years. Almost only the agouti, a rodent, can crack the hard pod. It buries the nuts, forgets a few, and so the forest grows back.
+sticker borracha | The Rubber Boom | Around 1900 rubber made Manaus so rich that it had its own opera house as early as 1896. The price was paid by tappers trapped in debt bondage and by many Indigenous peoples. Then rubber grew more cheaply in Asia, and the wealth was gone.
+sticker vitoria | Vitória-régia | The leaves of the giant water lily grow up to two and a half meters (eight feet) wide and can carry a child. The flower opens for only two nights: white on the first, pink on the second.

@@ -13,7 +13,7 @@ static double now() { SDL_Time t = 0; SDL_GetCurrentTime(&t); return t / 1e9; }
 static std::string key(const std::string& w) { return lower(bare(w)); }
 /* ---------- words added by hand: m_<word> = number in the order of adding ---------- */
 bool own(const std::string& w) { return Store::getNum("m_" + key(w), 0) > 0; }
-bool canAdd(const std::string& w) { auto* q = Content::gloss(w); return q && q->de.find("(Name)") == std::string::npos && q->de.find("(Kurzform") == std::string::npos; }
+bool canAdd(const std::string& w) { auto* q = Content::gloss(w); return q && q->de.find(tr("(Name)", "(name)")) == std::string::npos && q->de.find(tr("(Kurzform", "(nickname")) == std::string::npos; }
 bool inBook(const std::string& w) { auto* e = Content::entryFor(w); return own(w) || (e && Progress::wordOpen(*e)); }
 void add(const std::string& w) { if (own(w) || !canAdd(w)) return; double n = Store::getNum("ownWords", 0) + 1; Store::set("ownWords", n); Store::set("m_" + key(w), n); }
 void remove(const std::string& w) { Store::set("m_" + key(w), 0.0); }
@@ -39,7 +39,7 @@ void answered(const Card& c, bool right) {
 Card cardOf(const Word& w) { return {w.pt, w.pt, w.de, w.hint, w.pt, false, w.index}; }
 Card cardOf(const std::string& w) {
   auto* q = Content::gloss(w);
-  return {"+" + w, w, q ? q->de : "?", q && !q->base.empty() ? "von: " + q->base : "", Content::recordingOf(w), true, -1};
+  return {"+" + w, w, q ? q->de : "?", q && !q->base.empty() ? tr("von: ", "from: ") + q->base : "", Content::recordingOf(w), true, -1};
 }
 std::vector<Card> cards() {
   std::vector<Card> v;
@@ -111,7 +111,7 @@ void popup(Canvas& ctx) {
   bool there = false; for (auto& p : spots) there |= p.w == sel.w && std::fabs(sel.x - p.x) < 1 && std::fabs(sel.y - p.y) < 1;
   if (!there) { isOpen = false; return; }
   auto* q = Content::gloss(sel.w);
-  std::string word = lower(bare(sel.w)), de = q ? q->de : "?", base = q && !q->base.empty() ? "Grundform: " + q->base : "";
+  std::string word = lower(bare(sel.w)), de = q ? q->de : "?", base = q && !q->base.empty() ? tr("Grundform: ", "Basic form: ") + q->base : "";
   bool can = Vocab::canAdd(sel.w), mine = Vocab::own(sel.w), book = Vocab::inBook(sel.w);
   if (!can) word = bare(sel.w);
   ctx.font(800, 21, Family::Sans); float dw = (float)ctx.measureText(de);
@@ -128,9 +128,9 @@ void popup(Canvas& ctx) {
   if (can) {
     bool rec = A::has("vok", Content::recordingOf(sel.w));
     button(ctx, HEAR, x + 18, yy - 8, 64, 48, "", QUIET, rec); speakerIcon(ctx, x + 50, yy + 16, 24, INK, A::speaker() == "vok");
-    if (mine) button(ctx, ADD, x + 96, yy - 8, w - 118, 48, "WIEDER HERAUSNEHMEN", QUIET, true, 18);
-    else if (book) { plain(ctx, "Steht schon in Hildes Heft.", x + 128, yy + 17, 18, "#4f6026", Align::Left, 800, w - 146); tick(ctx, x + 108, yy + 16, 20, LEAF); }
-    else button(ctx, ADD, x + 96, yy - 8, w - 118, 48, "+ IN MEIN HEFT", PRIMARY, true, 19);
+    if (mine) button(ctx, ADD, x + 96, yy - 8, w - 118, 48, tr("WIEDER HERAUSNEHMEN", "TAKE OUT AGAIN"), QUIET, true, 18);
+    else if (book) { plain(ctx, tr("Steht schon in Hildes Heft.", "Already in Hilde’s notebook."), x + 128, yy + 17, 18, "#4f6026", Align::Left, 800, w - 146); tick(ctx, x + 108, yy + 16, 20, LEAF); }
+    else button(ctx, ADD, x + 96, yy - 8, w - 118, 48, tr("+ IN MEIN HEFT", "+ TO MY NOTEBOOK"), PRIMARY, true, 19);
   }
 }
 }  // namespace Lex

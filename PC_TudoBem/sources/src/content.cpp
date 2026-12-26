@@ -1,5 +1,6 @@
 // TUDO BEM?: reads the text files (tools/content.py follows the same rules for the checks and the recordings)
 #include "content.h"
+#include <SDL3/SDL.h>
 #include <algorithm>
 #include <cstdio>
 #include <map>
@@ -9,6 +10,22 @@
 #include "store.h"
 
 namespace TB {
+// chosen in the main menu; until then the language of the system, and German for saved games from before there was a choice
+static int enState = -1;
+static std::string textDir;
+bool en() {
+  if (enState < 0) {
+    if (Store::has("lang")) enState = Store::getStr("lang", "de") == "en";
+    else if (Store::has("fem")) enState = 0;
+    else {
+      int n = 0; SDL_Locale** l = SDL_GetPreferredLocales(&n);
+      enState = l && n > 0 && l[0]->language && std::string(l[0]->language) != "de";
+      SDL_free(l);
+    }
+  }
+  return enState == 1;
+}
+void setEnglish(bool on) { enState = on; Store::set("lang", std::string(on ? "en" : "de")); if (!textDir.empty()) Content::load(textDir); }
 static int femState = -1;
 bool fem() { if (femState < 0) femState = Store::getBool("fem", false); return femState == 1; }
 void setFem(bool f) { femState = f; Store::setBool("fem", f); }
@@ -150,7 +167,11 @@ static void loadStation(const std::string& path) {
 }
 static int find(const std::vector<Thing>& v, const std::string& id) { for (size_t i = 0; i < v.size(); i++) if (v[i].id == id) return (int)i; std::fprintf(stderr, "text: unknown thing %s\n", id.c_str()); return 0; }
 static std::string withoutArticle(const std::string& s) { for (const char* a : {"o ", "a ", "os ", "as ", "um ", "uma ", "eu "}) if (s.rfind(a, 0) == 0) return s.substr(std::string(a).size()); return s; }
-bool load(const std::string& dir) {
+bool load(const std::string& base) {
+  textDir = base;
+  const std::string dir = en() ? base + "/en" : base;
+  scenes.clear(); wares.clear(); orders.clear(); thanks.clear(); pairs.clear(); earLevels.clear(); drumLevels.clear(); verseLevels.clear(); weekLevels.clear(); stations.clear(); recipes.clear();
+  things.clear(); animals.clear(); tasks.clear(); clues.clear(); verbs.clear(); verses.clear(); plans.clear(); stickers.clear(); words.clear(); glosses.clear(); entries.clear(); names.clear(); proper.clear();
   for (int i = 1; i <= 8; i++) loadStation(dir + "/station" + std::to_string(i) + ".txt");
   for (auto& l : linesOf(dir + "/padaria.txt")) {
     size_t sp = l.find(' ');

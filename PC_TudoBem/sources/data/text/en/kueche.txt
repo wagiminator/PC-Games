@@ -1,0 +1,41 @@
+# Dona Cida's kitchen. thing id | with article | English ; task level | Portuguese | English | things in the order in which they have to be touched
+thing ovo | os ovos | eggs
+thing leite | o leite | milk
+thing polvilho | o polvilho | cassava starch
+thing queijo | o queijo | cheese
+thing manteiga | a manteiga | butter
+thing sal | o sal | salt
+thing acucar | o açúcar | sugar
+thing cafe | o café | coffee
+thing colher | a colher | spoon
+thing faca | a faca | knife
+thing tigela | a tigela | bowl
+thing panela | a panela | pot
+task 1 | Pega a colher, por favor! | Take the spoon, please! | colher
+task 1 | Me dá o sal! | Give me the salt! | sal
+task 1 | Cadê a manteiga? | Where is the butter? | manteiga
+task 1 | Eu preciso da tigela. | I need the bowl. | tigela
+task 1 | Traz os ovos! | Bring the eggs! | ovo
+task 1 | Abre o leite, por favor. | Open the milk, please. | leite
+task 1 | Cuidado com a faca! | Careful with the knife! | faca
+task 1 | Onde está o polvilho? | Where is the cassava starch? | polvilho
+task 1 | Lava a panela, por favor. | Wash the pot, please. | panela
+task 1 | Corta o queijo! | Cut the cheese! | queijo
+task 2 | Coloca o leite na panela. | Put the milk in the pot. | leite panela
+task 2 | Quebra os ovos na tigela. | Crack the eggs into the bowl. | ovo tigela
+task 2 | Corta o queijo com a faca. | Cut the cheese with the knife. | queijo faca
+task 2 | Mistura o polvilho com o sal. | Mix the cassava starch with the salt. | polvilho sal
+task 2 | Mexe o café com a colher. | Stir the coffee with the spoon. | cafe colher
+task 2 | Derrete a manteiga na panela. | Melt the butter in the pot. | manteiga panela
+task 2 | Coloca açúcar no café. | Put sugar in the coffee. | acucar cafe
+task 2 | Põe o polvilho na tigela. | Put the cassava starch in the bowl. | polvilho tigela
+task 2 | Pega a colher e o açúcar. | Take the spoon and the sugar. | colher acucar
+task 3 | Primeiro os ovos, depois o leite e, no fim, o queijo. | First the eggs, then the milk and, at the end, the cheese. | ovo leite queijo
+task 3 | Antes de colocar o leite, coloca o sal. | Before you add the milk, add the salt. | sal leite
+task 3 | Não quero açúcar, quero sal e manteiga. | I don’t want sugar, I want salt and butter. | sal manteiga
+task 3 | Pega a tigela, coloca o polvilho e mexe com a colher. | Take the bowl, put in the cassava starch and stir with the spoon. | tigela polvilho colher
+task 3 | Depois do queijo, a manteiga. Mas antes, os ovos! | After the cheese, the butter. But before that, the eggs! | ovo queijo manteiga
+task 3 | Esquenta o leite na panela e faz o café. | Heat the milk in the pot and make the coffee. | leite panela cafe
+task 3 | Não, a faca não! Me dá a colher e a tigela. | No, not the knife! Give me the spoon and the bowl. | colher tigela
+task 3 | Antes do café, lava a colher e a panela. | Before the coffee, wash the spoon and the pot. | colher panela cafe
+task 3 | Tudo menos o sal: açúcar, manteiga e ovos. | Everything except the salt: sugar, butter and eggs. | acucar manteiga ovo

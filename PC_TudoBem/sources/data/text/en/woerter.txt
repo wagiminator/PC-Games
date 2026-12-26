@@ -1,0 +1,347 @@
+# the notebook: scene | Portuguese | English | hint
+lucia | oi | hi |
+lucia | bom dia | good morning | until noon
+lucia | Tudo bem? | How are you? | also the answer: Tudo bem!
+lucia | obrigado / obrigada | thank you | said by a man / by a woman
+lucia | prazer | nice to meet you |
+lucia | eu sou | I am | for good: name, origin, job
+lucia | você é | you are |
+lucia | falar | to speak | eu falo, você fala
+lucia | um pouquinho | a tiny bit | -inho makes things small
+lucia | português | Portuguese |
+lucia | a amiga | the friend (female) | o amigo: male friend
+lucia | até mais | see you later |
+lucia | tchau | bye |
+ivo | por favor | please |
+ivo | eu queria | I would like |
+ivo | Me vê …? | Can you get me …? | at the counter
+ivo | o cafezinho | the small coffee |
+ivo | o pão de queijo | the cheese roll | plural: pães de queijo
+ivo | com | with |
+ivo | sem | without |
+ivo | o açúcar | the sugar |
+ivo | mais | more, else |
+ivo | só isso | that’s all |
+ivo | Quanto é? | How much is it? |
+ivo | doze | twelve |
+ivo | a ajuda | the help |
+ivo | Topo! | I’m in! | from topar, to be up for it
+bia | Beleza! | All good! | casual
+bia | Você é de onde? | Where are you from? |
+bia | da Alemanha | from Germany | de + a = da
+bia | hoje | today |
+bia | ontem | yesterday |
+bia | eu cheguei | I arrived |
+bia | desculpa | sorry |
+bia | não entendi | I didn’t understand |
+bia | devagar | slowly |
+bia | quando | when |
+bia | o carro | the car |
+bia | pronto | ready |
+bia | o cachorro | the dog |
+bia | Vem cá! | Come here! |
+cafe | boa tarde | good afternoon | from noon on
+cafe | boa noite | good evening, good night |
+cafe | com licença | may I?, excuse me | when entering or passing by
+cafe | Você quer …? | Would you like …? | answer: Quero!
+cafe | o pedaço | the piece | um pedacinho: a little piece
+cafe | a delícia | the delight, the treat | Tá uma delícia!
+cafe | satisfeito / satisfeita | full, satisfied |
+cafe | ótimo | great, wonderful |
+cafe | quem | who |
+cafe | ele mora em | he lives in |
+cafe | a página | the page |
+cafe | a receita | the recipe |
+cafe | Boa viagem! | Have a good trip! |
+padaria | a água | the water |
+padaria | o suco de laranja | the orange juice |
+padaria | o café com leite | the coffee with milk |
+padaria | o pão francês | the bread roll | plural: pães franceses
+padaria | a fatia | the slice |
+padaria | o bolo | the cake |
+padaria | a coxinha | the chicken croquette |
+padaria | o misto quente | the ham and cheese toastie |
+padaria | o queijo | the cheese |
+padaria | um / uma | a, one | masculine / feminine
+padaria | dois / duas | two | masculine / feminine
+padaria | três | three |
+padaria | quatro | four |
+padaria | cinco | five |
+padaria | seis | six |
+padaria | pra viagem | to go, takeout |
+# --- stations 2 to 8 (new words only at the end: saved games of the first version count the entries)
+chico | a senhora / o senhor | you (polite) | to older people
+chico | posso ajudar? | can I help? |
+chico | depende | it depends |
+chico | o ano | the year | Quantos anos você tem?
+chico | eu tenho | I have | for your age too: tenho trinta anos
+chico | vinte | twenty |
+chico | trinta | thirty |
+chico | cem | a hundred | from 101: cento e um
+chico | o telefone | the telephone |
+chico | meia | six (in phone numbers) | from meia dúzia
+chico | a cidade | the city, the town |
+chico | o coração | the heart |
+chico | a feira | the open-air market |
+chico | combinado | it’s a deal |
+yumi | o sabor | the flavor |
+yumi | qual / quais | which | one / several
+yumi | a carne | the meat |
+yumi | o palmito | the heart of palm |
+yumi | a pimenta | the chili |
+yumi | o dinheiro | the money |
+yumi | o real / os reais | the real / the reais |
+yumi | Quanto custa? | How much does it cost? |
+yumi | o caldo de cana | the sugarcane juice |
+yumi | gostoso | tasty |
+yumi | a avó / o avô | the grandmother / the grandfather |
+yumi | sempre | always |
+yumi | o número | the number |
+yumi | claro | sure, of course |
+banca | Que horas são? | What time is it? |
+banca | e meia | half past | São sete e meia: half past seven
+banca | a noite | the night, the evening |
+banca | o mês / os meses | the month / the months |
+banca | a história | the story, the history |
+banca | sinto muito | I’m so sorry |
+banca | que bom | how nice |
+banca | pegar | to take, to get |
+banca | próximo / próxima | next |
+banca | se cuida | take care |
+zahlen | duzentos | two hundred |
+zahlen | trezentos | three hundred |
+zahlen | quinhentos | five hundred |
+zahlen | mil | a thousand |
+zahlen | quarenta | forty |
+zahlen | cinquenta | fifty |
+zahlen | sessenta | sixty |
+zahlen | setenta | seventy |
+zahlen | oitenta | eighty |
+zahlen | noventa | ninety |
+zahlen | da manhã | in the morning, a.m. |
+zahlen | da tarde | in the afternoon, p.m. |
+cida | a família | the family |
+cida | o filho / a filha | the son / the daughter |
+cida | o irmão / a irmã | the brother / the sister |
+cida | os pais | the parents |
+cida | o neto / a neta | the grandson / the granddaughter |
+cida | a mulher | the woman, the wife |
+cida | velho / velha | old |
+cida | perto | near |
+cida | longe | far away |
+cida | a casa | the house |
+cida | a vaca | the cow |
+cida | chamar | to call | se chama: is called
+tiao | gostar de | to like | always with “de”
+tiao | forte | strong |
+tiao | macio / macia | soft |
+tiao | novo / nova | new, young |
+tiao | o dia | the day | masculine, in spite of the -a
+tiao | o leite | the milk |
+tiao | levantar | to get up, to lift |
+tiao | trabalhar | to work |
+tiao | o domingo | Sunday |
+tiao | também | also, too |
+tiao | eu adoro | I love, I like a lot |
+fogao | cuidado | careful |
+fogao | quente | hot, warm |
+fogao | a fome | the hunger | Tô com fome!
+fogao | o cheiro | the smell |
+fogao | o fim de semana | the weekend |
+fogao | ficar | to stay, to become |
+fogao | que pena | what a pity |
+fogao | a saudade | the longing |
+fogao | perguntar | to ask |
+fogao | Volta sempre! | Come back anytime! |
+kueche | o ovo | the egg |
+kueche | a manteiga | the butter |
+kueche | o sal | the salt |
+kueche | a colher | the spoon |
+kueche | a faca | the knife |
+kueche | a tigela | the bowl |
+kueche | a panela | the pot |
+kueche | primeiro | first |
+kueche | depois | after that, then |
+rafa | onde fica | where is | for places
+rafa | à direita | on the right, to the right |
+rafa | à esquerda | on the left, to the left |
+rafa | reto | straight ahead |
+rafa | a rua | the street |
+rafa | a praia | the beach |
+rafa | o ônibus | the bus |
+rafa | a pé | on foot |
+rafa | o minuto | the minute |
+rafa | amanhã | tomorrow |
+rafa | a estação | the station, the season |
+rafa | a esquina | the street corner |
+rafa | ali | over there |
+neide | a cor | the color |
+neide | azul | blue |
+neide | verde | green |
+neide | a fantasia | the costume |
+neide | o chapéu | the hat |
+neide | lindo / linda | beautiful |
+neide | melhor | better |
+neide | o carnaval | Carnival |
+neide | sair | to leave, to go out |
+neide | agora | now |
+neide | buscar | to fetch |
+neide | o caminho | the way |
+feijao | o sábado | Saturday |
+feijao | por que? | why? |
+feijao | porque | because |
+feijao | a laranja | the orange |
+feijao | dançar | to dance |
+feijao | aprender | to learn |
+feijao | ainda não | not yet |
+feijao | cansado / cansada | tired |
+feijao | levar | to take along |
+feijao | um abraço | a hug | also at the end of a message
+wege | virar | to turn |
+wege | primeiro / primeira | first (in a row) |
+wege | segundo / segunda | second |
+wege | terceiro / terceira | third |
+wege | a loja | the shop |
+wege | o lado | the side |
+juca | o calor | the heat |
+juca | o cavalo | the horse |
+juca | grande | big |
+juca | marrom | brown |
+juca | branco / branca | white |
+juca | a árvore | the tree |
+juca | atrás de | behind |
+juca | o olho | the eye |
+juca | gelado / gelada | ice-cold |
+juca | o barco | the boat |
+juca | conhecer | to know, to get to know |
+juca | Pode ser! | Sure, why not! |
+marina | a onça | the jaguar |
+marina | o jacaré | the caiman |
+marina | o rio | the river |
+marina | perigoso / perigosa | dangerous |
+marina | maior | bigger |
+marina | menos | less |
+marina | comprido / comprida | long |
+marina | tirar uma foto | to take a photo |
+marina | precisar de | to need |
+marina | cada | each, every |
+marina | socorro | help! |
+fazenda | o garfo | the fork |
+fazenda | a sopa | the soup |
+fazenda | o milho | the corn |
+fazenda | chover | to rain |
+fazenda | bravo / brava | angry, mad |
+fazenda | engraçado / engraçada | funny |
+fazenda | triste | sad |
+fazenda | a comida | the food |
+safari | o animal | the animal |
+safari | o macaco | the monkey |
+safari | a cobra | the snake |
+safari | pequeno / pequena | small |
+safari | preto / preta | black |
+safari | a perna | the leg |
+safari | o nariz | the nose |
+safari | a boca | the mouth |
+jacira | eu comi | I ate |
+jacira | nunca | never |
+jacira | já | already |
+jacira | frio / fria | cold |
+jacira | a mãe | the mother |
+jacira | começar | to start |
+jacira | dormir | to sleep |
+jacira | outro / outra | another, other |
+jacira | o vizinho / a vizinha | the neighbor | male / female
+tonho | jogar | to play (a game) | also capoeira
+tonho | tocar | to play (an instrument) |
+tonho | a luta | the fight |
+tonho | rápido | fast |
+tonho | cair | to fall |
+tonho | de novo | again |
+tonho | não foi nada | it’s nothing |
+tonho | cadê …? | where is …? |
+tonho | o sapato | the shoe |
+tonho | a praça | the square |
+tonho | há trinta anos | thirty years ago |
+mar | o peixe | the fish |
+mar | o mar | the sea |
+mar | o marido | the husband |
+mar | o bairro | the neighborhood |
+mar | esquecer | to forget |
+mar | a amizade | the friendship |
+mar | deixar | to leave, to let |
+mar | o nó | the knot |
+trommeln | eu fui | I was, I went | from ser and ir
+trommeln | eu tive | I had | from ter
+trommeln | eu fiz | I made, I did | from fazer
+trommeln | eu vim | I came | from vir
+trommeln | eu vi | I saw | from ver
+trommeln | a gente | we | literally: the people
+ju | feliz | happy |
+ju | o aniversário | the birthday |
+ju | parabéns | congratulations |
+ju | a festa | the party |
+ju | chegar | to arrive |
+ju | trazer | to bring |
+ju | o gelo | the ice |
+ju | calma | relax, calm down |
+ju | vai dar certo | it will work out |
+ju | todo mundo | everybody |
+severino | O que aconteceu? | What happened? |
+severino | escrever | to write |
+severino | ler | to read |
+severino | a palavra | the word |
+severino | difícil | difficult, hard |
+severino | o céu | the sky |
+severino | nenhum / nenhuma | not a single one |
+severino | coitado | poor thing |
+severino | tentar | to try (to do something) |
+festa | chorar | to cry |
+festa | estar | to be | right now, for a while
+festa | animado / animada | in high spirits |
+festa | o medo | the fear |
+festa | a terra | the earth, the homeland |
+festa | o lugar | the place, the spot |
+festa | até a próxima | until next time |
+cordel | a rima | the rhyme |
+cordel | o verso | the verse |
+cordel | a lua | the moon |
+cordel | a estrela | the star |
+cordel | o vento | the wind |
+cordel | a cama | the bed |
+iara | eu vou | I go, I’m going to |
+iara | a viagem | the trip, the journey |
+iara | a rede | the hammock, the net |
+iara | a corda | the rope |
+iara | a fruta | the fruit |
+iara | a paciência | the patience |
+iara | provar | to try, to taste |
+iara | a farinha | the flour |
+iara | subir | to get on, to go up |
+taina | livre | free |
+taina | a professora / o professor | the teacher | female / male
+taina | voltar | to come back |
+taina | a língua | the language, the tongue |
+taina | Como se diz …? | How do you say …? |
+taina | a escola | the school |
+taina | lembrar | to remember |
+taina | a ideia | the idea |
+taina | a preguiça | the laziness | also: the sloth
+encontro | escuro / escura | dark |
+encontro | juntos | together |
+encontro | nada | nothing |
+encontro | último / última | last |
+encontro | sou eu | it’s me |
+encontro | o melhor | the best |
+encontro | encontrar | to meet, to find |
+encontro | visitar | to visit |
+encontro | o mundo | the world |
+woche | a segunda-feira | Monday |
+woche | a terça-feira | Tuesday |
+woche | a quarta-feira | Wednesday |
+woche | a quinta-feira | Thursday |
+woche | a sexta-feira | Friday |
+woche | a semana | the week |
+woche | de manhã | in the morning |
+woche | à tarde | in the afternoon |
+woche | à noite | in the evening, at night |
+woche | depois de amanhã | the day after tomorrow |

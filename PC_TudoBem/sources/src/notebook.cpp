@@ -20,7 +20,8 @@ struct Notebook : State {
   static constexpr int PER = 16;
   void enter(const Arg& a) override {
     back = a.back.empty() ? "vila" : a.back; from = a.level; tab = a.id == "rezept" ? 1 : 0; t = 0;
-    if (parts.empty()) for (auto& q : Content::stations) {
+    parts.clear();   // (the language may have changed)
+    for (auto& q : Content::stations) {
       parts.emplace_back();
       for (int i : q.scenes) parts.back().push_back({Content::scenes[i].id, Content::scenes[i].title});
       parts.back().push_back({q.game, q.gameLabel});
@@ -54,12 +55,12 @@ struct Notebook : State {
     beginFrame();
     Gfx::scenery(ctx, "cozinha", 0.4f);
     paper(ctx, 40, 90, 1200, 610, nullptr, 9);
-    title(ctx, "Hildes Heft", 100, 46, 38, OCHRE, Align::Left);
-    button(ctx, 1, 470, 18, 180, 56, "WÖRTER", tab == 0 ? PRIMARY : QUIET, true, 20);
-    button(ctx, 2, 664, 18, 180, 56, "REZEPTE", tab == 1 ? PRIMARY : QUIET, true, 20);
+    title(ctx, tr("Hildes Heft", "Hilde’s Notebook"), 100, 46, 38, OCHRE, Align::Left);
+    button(ctx, 1, 470, 18, 180, 56, tr("WÖRTER", "WORDS"), tab == 0 ? PRIMARY : QUIET, true, 20);
+    button(ctx, 2, 664, 18, 180, 56, tr("REZEPTE", "RECIPES"), tab == 1 ? PRIMARY : QUIET, true, 20);
     auto all = Vocab::cards();
     int ready = 0; for (auto& k : all) ready += Vocab::ready(k);
-    button(ctx, 3, 900, 18, 340, 56, ready > 1 ? "ÜBEN: " + std::to_string(ready) + " Wörter warten" : "ÜBEN", NORMAL, all.size() >= 4, 20);
+    button(ctx, 3, 900, 18, 340, 56, ready > 1 ? tr("ÜBEN: ", "PRACTICE: ") + std::to_string(ready) + tr(" Wörter warten", " words waiting") : tr("ÜBEN", "PRACTICE"), NORMAL, all.size() >= 4, 20);
     if (tab == 0) words(ctx); else recipe(ctx);
     backButton(ctx);
     cursor(ctx);
@@ -81,20 +82,20 @@ struct Notebook : State {
     button(ctx, 4, 60, 108, 46, 52, "<", QUIET, true, 24); button(ctx, 5, 282, 108, 46, 52, ">", QUIET, true, 24);
     plain(ctx, std::to_string(st + 1) + "  " + Content::stations[st].title, 194, 135, 19, RED, Align::Center, 800, 166);
     for (int i = 0; i < (int)parts[st].size(); i++) button(ctx, 10 + i, 60, 172 + i * 62, 268, 54, parts[st][i].title, !ownOpen && page == i ? NORMAL : QUIET, open(i), 18);
-    button(ctx, 6, 60, 496, 268, 60, own.empty() ? "MEINE WÖRTER" : "MEINE WÖRTER (" + std::to_string(own.size()) + ")", ownOpen ? PRIMARY : QUIET, true, 19);
-    box(ctx, "Tippe auf ein Wort, um es zu hören. Die Punkte zeigen, wie sicher es sitzt.", 64, 566, 260, 120, 18, SOFT, Align::Left, 700);
+    button(ctx, 6, 60, 496, 268, 60, own.empty() ? tr("MEINE WÖRTER", "MY WORDS") : tr("MEINE WÖRTER (", "MY WORDS (") + std::to_string(own.size()) + ")", ownOpen ? PRIMARY : QUIET, true, 19);
+    box(ctx, tr("Tippe auf ein Wort, um es zu hören. Die Punkte zeigen, wie sicher es sitzt.", "Tap a word to hear it. The dots show how well you know it."), 64, 566, 260, 120, 18, SOFT, Align::Left, 700);
     if (ownOpen) {
-      if (own.empty()) { title(ctx, "Meine Wörter", 780, 236, 34, RED); box(ctx, "Hier sammelst du, was du dir selbst merken willst. Tippe im Gespräch oder in einem Spiel auf irgendein Wort in einem Satz und dann auf „+ In mein Heft“.\nBeim Üben kommen deine Wörter mit dran.", 520, 280, 520, 220, 22, INK, Align::Center, 700); return; }
+      if (own.empty()) { title(ctx, tr("Meine Wörter", "My Words"), 780, 236, 34, RED); box(ctx, tr("Hier sammelst du, was du dir selbst merken willst. Tippe im Gespräch oder in einem Spiel auf irgendein Wort in einem Satz und dann auf „+ In mein Heft“.\nBeim Üben kommen deine Wörter mit dran.", "Here you collect the words you want to remember. In a conversation or a game, tap any word in a sentence and then “+ To my notebook”.\nYour words will also come up when you practice."), 520, 280, 520, 220, 22, INK, Align::Center, 700); return; }
       int n = ((int)own.size() + PER - 1) / PER, per = n > 1 ? PER - 2 : PER; (void)per;
       for (int i = ownPage * PER; i < std::min((ownPage + 1) * PER, (int)own.size()); i++) entry(ctx, own[i], i - ownPage * PER, 3000 + i, true, 5000 + i);
-      if (n > 1) { button(ctx, 7, 60, 628, 60, 50, "<", QUIET, true, 24); button(ctx, 8, 268, 628, 60, 50, ">", QUIET, true, 24); plain(ctx, "Seite " + std::to_string(ownPage + 1) + " von " + std::to_string(n), 194, 654, 18, INK, Align::Center, 800); }
+      if (n > 1) { button(ctx, 7, 60, 628, 60, 50, "<", QUIET, true, 24); button(ctx, 8, 268, 628, 60, 50, ">", QUIET, true, 24); plain(ctx, tr("Seite ", "Page ") + std::to_string(ownPage + 1) + tr(" von ", " of ") + std::to_string(n), 194, 654, 18, INK, Align::Center, 800); }
       return;
     }
-    if (!open(page)) { lock(ctx, 780, 330, 80, "#8b7355"); box(ctx, "Diese Seite ist noch leer. Sie füllt sich mit dem Gespräch oder dem Spiel, das dazugehört.", 560, 400, 440, 100, 21, INK, Align::Center, 700); return; }
+    if (!open(page)) { lock(ctx, 780, 330, 80, "#8b7355"); box(ctx, tr("Diese Seite ist noch leer. Sie füllt sich mit dem Gespräch oder dem Spiel, das dazugehört.", "This page is still empty. It fills up with the conversation or the game that belongs to it."), 560, 400, 440, 100, 21, INK, Align::Center, 700); return; }
     int i = 0; for (auto& w : Content::words) if (w.scene == parts[st][page].id && i < PER) entry(ctx, Vocab::cardOf(w), i++, 1000 + w.index, false, 0);
   }
   void recipe(Canvas& ctx) {
-    static const char* NTH[8] = {"erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte"};
+    static const char* NTH_DE[8] = {"erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte"}; static const char* NTH_EN[8] = {"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"}; const char** NTH = en() ? NTH_EN : NTH_DE;
     static const char* PIC[8] = {"ware/cuca.png", "sticker/brigadeiro.png", "ware/queijinho.png", "sticker/feijoada.png", "zeug/queijo.png", "zeug/panela.png", "", "sticker/castanha.png"};
     const Recipe& r = Content::recipes[rec];
     // Hilde's sentence: every page has one word on its back
@@ -110,18 +111,18 @@ struct Notebook : State {
     }
     if (!has(rec)) {
       lock(ctx, W / 2, 270, 80, "#8b7355");
-      title(ctx, std::string("Die ") + NTH[rec] + " Seite fehlt noch", W / 2, 360, 34, RED);
-      box(ctx, "Sie liegt bei " + r.from + ", " + Content::stations[rec].title + ".", 390, 400, 500, 70, 22, INK, Align::Center, 700);
+      title(ctx, std::string(tr("Die ", "The ")) + NTH[rec] + tr(" Seite fehlt noch", " page is still missing"), W / 2, 360, 34, RED);
+      box(ctx, tr("Sie liegt bei ", "It is with ") + r.from + ", " + Content::stations[rec].title + ".", 390, 400, 500, 70, 22, INK, Align::Center, 700);
       return;
     }
     title(ctx, r.title, 80, 134, 36, RED, Align::Left);
-    plain(ctx, r.what + ". Von " + r.from + ".", 80, 176, 19, SOFT, Align::Left, 700, 960);
+    plain(ctx, r.what + tr(". Von ", ". From ") + r.from + ".", 80, 176, 19, SOFT, Align::Left, 700, 960);
     if (*PIC[rec]) Gfx::picture(ctx, Gfx::image(PIC[rec]), 1140, 168, 170, 140);
     float y = 216, step = std::min(39.f, 400.f / r.parts.size());
     for (auto& p : r.parts) { plain(ctx, p.first, 80, y, 18, TEAL, Align::Left, 800, 236); plain(ctx, p.second, 326, y, 18, INK, Align::Left, 700, 322); y += step; }
     y = 244;
     for (size_t i = 0; i < r.steps.size(); i++) { title(ctx, std::to_string(i + 1), 672, y + 25, 30, RED, Align::Center); box(ctx, r.steps[i], 706, y, 500, 60, 19, INK, Align::Left, 600); y += 68; }
-    plain(ctx, "„" + r.hilde + "“", 706, y + 18, 20, "#8a5a14", Align::Left, 800, 500);
+    plain(ctx, tr("„", "“") + r.hilde + tr("“", "”"), 706, y + 18, 20, "#8a5a14", Align::Left, 800, 500);
   }
 };
 
@@ -178,24 +179,24 @@ struct Practice : State {
     paper(ctx, 190, 84, 900, 600, nullptr, 9);
     if (over) {
       title(ctx, right >= (int)list.size() - 1 ? "Perfeito!" : right * 2 >= (int)list.size() ? "Muito bem!" : "Devagar e sempre!", W / 2, 180, 46, RED);
-      plain(ctx, std::to_string(right) + " von " + std::to_string(list.size()) + " Wörtern gewusst.", W / 2, 250, 25, INK, Align::Center, 800);
-      box(ctx, "Was sicher sitzt, kommt erst nach Tagen wieder. Was noch wackelt, bald. Zehn Minuten am Tag bringen mehr als zwei Stunden am Sonntag.", 290, 300, 700, 130, 22, INK, Align::Center, 600, true);
+      plain(ctx, std::to_string(right) + tr(" von ", " of ") + std::to_string(list.size()) + tr(" Wörtern gewusst.", " words known."), W / 2, 250, 25, INK, Align::Center, 800);
+      box(ctx, tr("Was sicher sitzt, kommt erst nach Tagen wieder. Was noch wackelt, bald. Zehn Minuten am Tag bringen mehr als zwei Stunden am Sonntag.", "Words you know well only come back after days. Shaky ones come back soon. Ten minutes a day do more than two hours on Sunday."), 290, 300, 700, 130, 22, INK, Align::Center, 600, true);
       Gfx::picture(ctx, Gfx::image(right * 2 >= (int)list.size() ? "fig/dog_jump.png" : "fig/dog_sit.png"), W / 2, 500, 160, 130);
-      button(ctx, 2, 340, 586, 280, 66, "ZUM HEFT", QUIET, true, 21);
-      button(ctx, 1, 660, 586, 280, 66, "NOCH EINE RUNDE", PRIMARY, true, 21);
+      button(ctx, 2, 340, 586, 280, 66, tr("ZUM HEFT", "TO THE NOTEBOOK"), QUIET, true, 21);
+      button(ctx, 1, 660, 586, 280, 66, tr("NOCH EINE RUNDE", "ANOTHER ROUND"), PRIMARY, true, 21);
       cursor(ctx);
       return;
     }
     const Vocab::Card& w = list[at];
-    plain(ctx, "Wort " + std::to_string(at + 1) + " von " + std::to_string(list.size()), W / 2, 116, 18, SOFT, Align::Center, 800);
+    plain(ctx, tr("Wort ", "Word ") + std::to_string(at + 1) + tr(" von ", " of ") + std::to_string(list.size()), W / 2, 116, 18, SOFT, Align::Center, 800);
     bool sol = picked >= 0;
-    if (kind == 1) { plain(ctx, "Wie sagt man auf Portugiesisch?", W / 2, 152, 21, INK, Align::Center, 700); plain(ctx, w.de, W / 2, 208, 42, TEAL, Align::Center, 800, 820); }
+    if (kind == 1) { plain(ctx, tr("Wie sagt man auf Portugiesisch?", "How do you say this in Portuguese?"), W / 2, 152, 21, INK, Align::Center, 700); plain(ctx, w.de, W / 2, 208, 42, TEAL, Align::Center, 800, 820); }
     else {
-      plain(ctx, kind == 0 ? "Was heißt das?" : "Was hörst du?", W / 2, 152, 21, INK, Align::Center, 700);
+      plain(ctx, kind == 0 ? tr("Was heißt das?", "What does this mean?") : tr("Was hörst du?", "What do you hear?"), W / 2, 152, 21, INK, Align::Center, 700);
       if (kind == 0 || sol) plain(ctx, w.pt, W / 2, 208, 42, TEAL, Align::Center, 800, 820);
       else for (int i = 0; i < 9; i++) { float a = A::speaking() ? 0.35f + 0.65f * std::fabs(std::sin(Main::clock() * 7 + i * 1.7)) : 0.16f; shape(ctx, W / 2 - 124 + i * 28, 208 - 26 * a, 14, 52 * a, i % 3 == 1 ? OCHRE : i % 3 ? RED : TEAL, INK, 2, 0.8f); }
     }
-    if ((kind != 1 || sol) && rec()) { button(ctx, 10, 470, 250, 180, 50, "   Noch mal", QUIET, true, 18); speakerIcon(ctx, 498, 276, 22, INK, A::speaking()); button(ctx, 11, 664, 250, 146, 50, "Langsam", QUIET, true, 18); }
+    if ((kind != 1 || sol) && rec()) { button(ctx, 10, 470, 250, 180, 50, tr("   Noch mal", "   Again"), QUIET, true, 18); speakerIcon(ctx, 498, 276, 22, INK, A::speaking()); button(ctx, 11, 664, 250, 146, 50, tr("Langsam", "Slowly"), QUIET, true, 18); }
     for (int i = 0; i < (int)choice.size(); i++) {
       const Vocab::Card& q = choice[i];
       float x = 220 + (i % 2) * 426, y = 326 + (i / 2) * 92;
@@ -205,7 +206,7 @@ struct Practice : State {
     if (sol) {
       std::string n = w.pt + " = " + w.de + (w.hint.empty() ? "" : "  (" + w.hint + ")");
       plain(ctx, n, 226, 548, 20, INK, Align::Left, 700, 600);
-      button(ctx, 1, 850, 520, 210, 66, "WEITER", PRIMARY, true, 23);
+      button(ctx, 1, 850, 520, 210, 66, tr("WEITER", "NEXT"), PRIMARY, true, 23);
     }
     for (int i = 0; i < (int)list.size(); i++) { ctx.beginPath(); ctx.arc(W / 2 - (list.size() - 1) * 15 + i * 30.f, 648, 9, 0, U::TAU); ctx.fillStyle(i < at ? OCHRE : i == at ? RED : "rgba(107,85,64,0.25)"); ctx.fill(); ctx.strokeStyle(INK); ctx.lineWidth(2); ctx.stroke(); }
     backButton(ctx);

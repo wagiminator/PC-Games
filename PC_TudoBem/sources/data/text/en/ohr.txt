@@ -1,0 +1,28 @@
+# pairs of words that sound alike: level | word | English | word | English | what to listen for
+level Open or Closed? | stress and open vowels
+level Through the Nose | nasal sounds
+level Tongue and Throat | lh, nh, r and rr
+pair 1 | avó | grandmother | avô | grandfather | “Avó” has an open O, as in “off”. “Avô” has a closed one, closer to “oh”.
+pair 1 | coco | coconut | cocô | poop | It all depends on the stress: CÓco or coCÔ. Better listen closely when you order!
+pair 1 | bebe | (he, she) drinks | bebê | baby | One has the stress on the first syllable, the other on the second.
+pair 1 | pais | parents | país | country | “Pais” has one syllable, “país” has two: pa-ÍS.
+pair 1 | ele | he | ela | she | Listen to the first E above all: closed in “ele”, open as in “bet” in “ela”.
+pair 1 | sábia | wise | sabiá | thrush (bird) | SÁbia or sabiÁ: the stress moves from the beginning to the end.
+pair 1 | esta | this | está | (he, she, it) is | ESta or esTÁ. The accent shows which syllable is stressed.
+pair 1 | para | for, to | Pará | state in the north | PAra or paRÁ: again, only the stress is different.
+pair 2 | pão | bread | pau | stick, wood | “Pão” goes through the nose. If you order “pau”, people will giggle.
+pair 2 | mão | hand | mau | bad, evil | “Mão” is nasal, “mau” rhymes with “cow”.
+pair 2 | lã | wool | lá | there | The tilde (~) sends the sound through your nose.
+pair 2 | são | (they) are | sal | salt | An L at the end of a syllable sounds like a W: “sal” rhymes with “cow”. Only “são” is nasal.
+pair 2 | vim | I came | vi | I saw | The M at the end is not pronounced as an M. It only makes the I nasal.
+pair 2 | mundo | world | mudo | mute | The N in “mundo” makes the U nasal.
+pair 2 | manta | blanket | mata | forest | The N in “manta” makes the A nasal.
+pair 2 | cinto | belt | cito | I quote | The N in “cinto” makes the I nasal.
+pair 3 | caro | expensive | carro | car | An R between vowels is a quick tap, like the tt in American “butter”. “Rr” sounds like an H.
+pair 3 | vela | candle | velha | old (feminine) | “Lh” sounds like the “lli” in “million”.
+pair 3 | fila | line, queue | filha | daughter | “Lh” sounds like the “lli” in “million”.
+pair 3 | sono | sleepiness | sonho | dream | “Nh” sounds like the “ny” in “canyon”.
+pair 3 | mala | suitcase | malha | knitwear | “Lh” sounds like the “lli” in “million”.
+pair 3 | tia | aunt | dia | day | Before an I, T turns into “ch” as in “cheese”, and D into “j” as in “jeans”: “CHEE-ah” and “JEE-ah”.
+pair 3 | rua | street | lua | moon | An R at the start of a word sounds like an English H: “HOO-ah”.
+pair 3 | era | (he, she, it) was | erra | (he, she) is wrong | A single R is a quick tap of the tongue, “rr” sounds like an H.

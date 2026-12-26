@@ -1,0 +1,22 @@
+# Mestre Tonho's drums. level title | note ; verb level | infinitive | English | eu | você ele ela a_gente | nós | eles vocês
+level Today | Present: eu falo, você fala
+level Yesterday | Past: eu falei, você falou
+level Stubborn Verbs | The past of ser, ter, fazer and friends
+verb 1 | falar | to speak | falo | fala | falamos | falam
+verb 1 | dançar | to dance | danço | dança | dançamos | dançam
+verb 1 | tocar | to play (an instrument) | toco | toca | tocamos | tocam
+verb 1 | comer | to eat | como | come | comemos | comem
+verb 1 | beber | to drink | bebo | bebe | bebemos | bebem
+verb 1 | abrir | to open | abro | abre | abrimos | abrem
+verb 2 | falar | to speak | falei | falou | falamos | falaram
+verb 2 | dançar | to dance | dancei | dançou | dançamos | dançaram
+verb 2 | chegar | to arrive | cheguei | chegou | chegamos | chegaram
+verb 2 | comer | to eat | comi | comeu | comemos | comeram
+verb 2 | aprender | to learn | aprendi | aprendeu | aprendemos | aprenderam
+verb 2 | cair | to fall | caí | caiu | caímos | caíram
+verb 3 | ser, ir | to be, to go | fui | foi | fomos | foram
+verb 3 | ter | to have | tive | teve | tivemos | tiveram
+verb 3 | fazer | to make, to do | fiz | fez | fizemos | fizeram
+verb 3 | estar | to be (right now) | estive | esteve | estivemos | estiveram
+verb 3 | ver | to see | vi | viu | vimos | viram
+verb 3 | vir | to come | vim | veio | viemos | vieram

@@ -1,0 +1,179 @@
+# Station 2: São Paulo. In ok and opt lines "=" as the note repeats the note (and the reply) of the line before.
+station 2 | São Paulo | paulo | zahlen | Chico’s Telephone | estrada_aberta | Help Seu Chico with the numbers on the telephone.
+person chico | Seu Chico | 0
+person yumi | Yumi | 1
+names Seu_Chico Hilde Chico Yumi Jabuti
+
+scene chico | At the Newsstand | paulo | chico | Numbers, ages and phone numbers
+view 0.2 0.62 2.1
+call Find Seu Chico. He has a newsstand.
+intro São Paulo: twelve million people, and Jabuti is the slowest of them all. Between the skyscrapers stands a newsstand. An old gentleman in a flat cap is pouring himself coffee from a thermos.
+say smile | Bom dia! Posso ajudar? | Good morning! Can I help you?
+build Politely ask if he is Seu Chico.
+ok 3 | Bom_dia! O senhor é o Seu_Chico? | Good morning! Are you Seu Chico? | smile | “O senhor” is the polite “you” for older men, “a senhora” for women. The verb stays the same as with “você”.
+ok 3 | O senhor é o Seu_Chico? | Are you Seu Chico? | smile | =
+ok 2 | Você é o Seu_Chico? | Are you Seu Chico? | smile | Understood! With older people, “o senhor” is more polite than “você”.
+extra a senhora
+wrong senhora | You say “a senhora” to a woman and “o senhor” to a man.
+wrong a | For a man the article is “o”.
+say laugh | Depende! Quem quer saber? | That depends! Who wants to know?
+choose Explain to him who you are.
+opt 3 | Eu sou {o sobrinho-neto|a sobrinha-neta} da Hilde. | I’m Hilde’s {great-nephew|great-niece}. | laugh | Hilde’s name opens every heart around here. || Da Hilde! Meu Deus do céu! | Hilde’s! Good heavens!
+opt 2 | Eu sou da Alemanha. | I’m from Germany. | smile | True, but what he really wants to know is what brings you to him. || Da Alemanha? Igual à Hilde! | From Germany? Just like Hilde!
+opt 1 | Eu sou o Chico. | I’m Chico. | puzzled | Then there would be two of you. But “Eu sou …” is correct! || Ué, mas o Chico sou eu! | Huh, but I’m Chico!
+hear talk | Eu conheci a Hilde em mil novecentos e setenta e cinco. | I met Hilde in nineteen seventy-five.
+ask When did he meet Hilde?
+yes 1975
+no 1965
+no 1957
+tip Years | In Portuguese, a year is read as one whole number. 1975 is “mil novecentos e setenta e cinco”, that is, thousand nine hundred and seventy and five. 2026 is quicker: “dois mil e vinte e seis”.
+say talk | E você, quantos anos você tem? | And you, how old are you?
+build Say that you are thirty. For today, at least.
+ok 3 | Eu tenho trinta anos. | I’m thirty years old. | smile | In Portuguese you “have” your age: “Eu tenho trinta anos”, I have thirty years.
+ok 3 | Tenho trinta anos. | I’m thirty years old. | smile | =
+extra sou treze
+wrong sou | You “have” your age: “tenho”, not “sou”.
+wrong treze | “Treze” is thirteen. Thirty is “trinta”.
+hear laugh | Eu tenho setenta e quatro, mas o meu coração tem vinte! | I’m seventy-four, but my heart is twenty!
+ask How old is Seu Chico?
+yes 74
+no 64
+no 47
+build Politely ask him if he has Hilde’s page.
+ok 3 | O senhor tem a página da Hilde? | Do you have Hilde’s page? | smile | “Tem” means “has” or “have” and goes with você, ele, ela and “o senhor”.
+ok 2 | Você tem a página da Hilde? | Do you have Hilde’s page? | smile | Correct! “O senhor tem …” is more polite.
+extra tenho do
+wrong tenho | “Tenho” means “I have”. “O senhor” goes with “tem”.
+wrong do | For a woman it is “da”: da Hilde.
+hear talk | Tenho, mas ela está em casa. O meu telefone é nove, meia, dois, meia. | I do, but it’s at home. My phone number is nine, six, two, six.
+ask Which number does he give you?
+yes 9 6 2 6
+no 9 5 2 5
+no 9 1 2 1
+tip Meia | In phone numbers, people usually say “meia” instead of “seis”. It comes from “meia dúzia”, half a dozen. That way nobody mixes up “seis” and “três” on the line.
+say smile | Vai na feira e procura a Yumi. Ela faz o melhor pastel da cidade! | Go to the market and find Yumi. She makes the best pastéis in town!
+build Say that it’s a deal, and say goodbye until later.
+ok 3 | Combinado! Até mais_tarde! | It’s a deal! See you later! | laugh | “Combinado!” is the perfect end to any arrangement.
+ok 3 | Combinado! Até mais! | It’s a deal! See you later! | laugh | =
+ok 2 | Até mais_tarde! | See you later! | smile | Good! With “Combinado!” in front, the deal is sealed.
+extra ontem
+wrong ontem | “Ontem” means “yesterday”. Later in the day is “mais tarde”.
+stickers cafe
+
+scene yumi | At the Market | paulo | yumi | Fillings, prices and praise
+needs chico
+view 0.5 0.62 2.1
+call Find Yumi at the market. Her stall has the longest line.
+intro The “feira” is the weekly open-air market. Between mangoes and fish, something is sizzling in a big pan. The young woman at the stall flips three pastéis at once and laughs.
+say smile | Oi! O que vai querer hoje? | Hi! What would you like today?
+build Ask which flavors there are.
+ok 3 | Quais sabores tem? | Which flavors are there? | smile | “Tem” means not only “has” but also “there is” and “there are”. With several things, “qual” becomes “quais”.
+ok 3 | Que sabores você tem? | What flavors do you have? | smile | =
+ok 2 | Que sabores tem? | What flavors are there? | smile | That works! If you want to choose, ask “Quais sabores tem?”
+extra qual quanto
+wrong qual | “Qual” is for a single thing. With several it is “quais”.
+wrong quanto | “Quanto” means “how much”.
+hear talk | Tem de carne, de queijo, de palmito e de pizza! | There’s meat, cheese, heart of palm and pizza!
+ask Which filling is not available?
+yes Chicken
+no Cheese
+no Heart of palm
+build Order one with cheese and one with heart of palm.
+ok 3 | Um de queijo e um de palmito, por_favor. | One cheese and one heart of palm, please. | smile | Fillings and flavors take “de”: pastel de queijo, suco de laranja.
+ok 3 | Um de palmito e um de queijo, por_favor. | One heart of palm and one cheese, please. | smile | =
+ok 2 | Um de queijo e um de palmito. | One cheese and one heart of palm. | smile | Correct order! A “por favor” rounds it off.
+extra uma com
+wrong uma | “Pastel” is masculine: um pastel, um de queijo.
+wrong com | People will understand you. But for a filling you say “de queijo”.
+say talk | Com pimenta? | With chili?
+choose You like it just a little bit spicy.
+opt 3 | Só um pouquinho, por favor. | Just a tiny bit, please. | laugh | “Só um pouquinho” will save your day at many a counter. || A Hilde colocava meio vidro! | Hilde always put on half a jar!
+opt 2 | Sem pimenta, por favor. | Without chili, please. | smile | Good too! “A little bit” would be “um pouquinho”. || Sem problema! | No problem!
+opt 1 | Muita pimenta! | Lots of chili! | laugh | “Muita” means “a lot of”. Now you have to go through with it! || Nossa, que coragem! | Wow, how brave!
+hear talk | São vinte e seis reais. Dinheiro ou pix? | That’s twenty-six reais. Cash or Pix?
+ask What is she saying?
+yes 26 reais, in cash or by phone
+no 36 reais, in cash or by phone
+no 26 reais, but cash only
+tip Pix | Pix sends money from phone to phone within seconds. The central bank launched it in 2020, and today people use it to pay for almost everything, even the street musician: next to the hat lies a QR code.
+build Ask how much the sugarcane juice costs.
+ok 3 | Quanto custa o caldo_de_cana? | How much is the sugarcane juice? | smile | “Caldo de cana” is freshly pressed and goes with a pastel like ketchup goes with fries.
+ok 3 | Quanto é o caldo_de_cana? | How much is the sugarcane juice? | smile | =
+extra quantos a
+wrong quantos | “Quantos” means “how many”. To ask for the price, use “quanto”.
+wrong a | “Caldo” is masculine: o caldo de cana.
+hear laugh | Pra você, é por conta da casa! | For you it’s on the house!
+ask What does Yumi mean?
+yes You get it for free
+no You pay inside at the register
+no It is sold out, unfortunately
+build Praise her pastel. It is really tasty!
+ok 3 | Nossa, que pastel gostoso! | Wow, what a tasty pastel! | laugh | In Brazil, “gostoso” is for good food, for a cozy afternoon and for a refreshing swim.
+ok 3 | Que pastel gostoso! | What a tasty pastel! | laugh | =
+ok 2 | O pastel é gostoso! | The pastel is tasty! | smile | Correct! “Que pastel gostoso!” sounds more enthusiastic.
+extra gostosa
+wrong gostosa | “Pastel” is masculine, so it is “gostoso”.
+say smile | Minha avó veio do Japão. A receita é dela. | My grandmother came from Japan. The recipe is hers.
+say talk | O Chico sempre anota os números errados. Você pode ajudar ele? | Chico always writes down the wrong numbers. Can you help him?
+choose Will you help Seu Chico on the telephone?
+opt 3 | Posso, sim! | Yes, I can! | laugh | Once again, the answer uses the verb: “Você pode …?” – “Posso, sim!” || Valeu! Ele vai adorar! | Thanks! He’ll be happy!
+opt 2 | Claro! | Sure! | smile | Always works. With the verb: “Posso, sim!” || Valeu! | Thanks!
+opt 1 | Não posso. | I can’t. | puzzled | Hm, that was a no. “Posso, sim!” would be a yes. || Ah, vai, por favor! | Oh, come on, please!
+stickers pastel lanterna
+unlock zahlen
+
+scene banca | Two Stools in the Evening | paulo | chico | The time, and old stories
+evening
+needs chico yumi zahlen
+view 0.24 0.64 1.8
+call Evening is falling. Seu Chico is waiting for you at the newsstand.
+intro The city lights come on. Seu Chico has put two stools in front of the newsstand. On a plate there are little chocolate balls, and next to it a folded sheet of paper.
+say smile | Que bom que você veio! Que horas são? | I’m glad you came! What time is it?
+build It is half past seven. Tell him.
+ok 3 | São sete e meia. | It’s half past seven. | smile | “Sete e meia” literally means “seven and a half”: half past seven.
+ok 3 | São sete e meia da noite. | It’s half past seven in the evening. | smile | =
+extra oito é
+wrong oito | “Oito e meia” would be half past eight. Half past seven is “sete e meia”.
+wrong é | Only with one o’clock do you say “é”: É uma hora. Otherwise it is “são”.
+hear talk | Toda noite, às sete e meia, a Hilde passava aqui. | Every evening at half past seven, Hilde came by here.
+ask What happened every evening at half past seven?
+yes Hilde came by the newsstand
+no Chico drove home
+no The newsstand closed
+build Ask if the two of them were a couple.
+ok 3 | Vocês eram namorados? | Were you two a couple? | laugh | “Eram” is the past: “eles são”, they are, “eles eram”, they were.
+ok 3 | Vocês namoravam? | Were you two dating? | laugh | “Namorar” means to be boyfriend and girlfriend. It has its very own verb!
+extra são você
+wrong são | “São” is for today. For back then it is “eram”.
+wrong você | You are asking about both of them, so it is “vocês”.
+hear laugh | Por três meses! Depois ela comprou o meu carro e foi embora com ele. | For three months! Then she bought my car and drove off in it.
+ask What did Hilde do?
+yes She bought his bus and drove off
+no She opened the newsstand with him
+no She moved in with him for three years
+choose What do you say to that?
+opt 3 | Que história! | What a story! | laugh | “Que …!” works for anything that amazes you. || Valeu a pena! | It was worth it!
+opt 3 | Sinto muito! | I’m so sorry! | laugh | “Sinto muito” is real sympathy, “desculpa” is an apology. || Que nada! Valeu a pena! | Oh, no! It was worth it!
+opt 1 | Que bom! | How nice! | puzzled | Hm, that came across as a little heartless. || Que bom?! | How nice?!
+tip A gente | Instead of “nós”, most people say “a gente” when they mean “we”. The verb is then the same as with “ele”: “a gente conversa”, we talk. It looks like “the people”, but it means us.
+say smile | Come um brigadeiro! É a receita dela. | Have a brigadeiro! It’s her recipe.
+build Ask if you may take another one.
+ok 3 | Posso pegar mais um? | Can I take another one? | laugh | “Posso …?” means both “may I?” and “can I?”.
+ok 2 | Mais um, por_favor! | Another one, please! | laugh | Understandable! As a question: “Posso pegar mais um?”
+extra pode uma
+wrong pode | “Pode” means “you may”. About yourself you say “posso”.
+wrong uma | “Brigadeiro” is masculine: mais um.
+hear talk | Essa é a segunda página. A próxima está com a Dona Cida, em Minas Gerais. | This is the second page. Dona Cida in Minas Gerais has the next one.
+ask Where does the journey go next?
+yes To Dona Cida in Minas Gerais
+no To Dona Cida in Rio de Janeiro
+no Back to Dona Lúcia
+build Thank him for everything and tell him to take care.
+ok 3 | {Obrigado|Obrigada} por tudo! Se_cuida! | Thanks for everything! Take care! | laugh | “Se cuida!” is a warm goodbye between people who like each other.
+ok 3 | {Obrigado|Obrigada} por tudo, Seu_Chico! Se_cuida! | Thanks for everything, Seu Chico! Take care! | laugh | =
+ok 2 | {Obrigado|Obrigada} por tudo! | Thanks for everything! | smile | Nice! With “Se cuida!” you show that you have grown fond of him.
+extra para
+wrong para | “Thanks for” is “{obrigado|obrigada} por”.
+say laugh | Boa viagem! E cuida bem do meu Jabuti! | Have a good trip! And take good care of my Jabuti!
+stickers brigadeiro
+recipe brigadeiro

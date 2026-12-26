@@ -1,0 +1,23 @@
+# Seu Severino's verses; the last word of the last line is missing. level title | note
+# verse level | line / line / line / line | the right word | wrong words | English
+level Farmyard | Short verses with simple rhymes
+level Sea and Moon | Listen to the sound of the last syllable
+level Saudade | Nearly everything rhymes here, but only one word fits
+verse 1 | O galo canta bem cedo, / acorda todo o sertão. / Quem gosta mesmo da cama / esconde o galo no | porão | jardim telhado | The rooster crows so early and wakes up all the sertão. Whoever really loves their bed hides the rooster in the cellar.
+verse 1 | A vaca perdeu o sino, / o sino caiu no chão. / Agora ela canta sozinha / a música do | sertão | rio mato | The cow has lost her bell, the bell fell to the ground. Now she sings all alone the song of the sertão.
+verse 1 | Meu burro é muito teimoso, / não anda, não quer trabalhar. / Mas quando vê a comida, / começa logo a | cantar | dormir correr | My donkey is very stubborn, he won’t walk, he won’t work. But when he sees his food, he starts to sing at once.
+verse 1 | O gato subiu na mesa, / comeu o meu requeijão. / Depois pediu com carinho / um pouquinho mais de | pão | leite queijo | The cat climbed on the table and ate up my cream cheese. Then it sweetly asked for a little more bread.
+verse 1 | Choveu a noite inteira, / a rua virou um rio. / O sapo ficou contente, / o gato ficou com | frio | medo fome | It rained all night long, the street turned into a river. The frog was happy, the cat was cold.
+verse 1 | A cabra fugiu de casa / com medo do lobisomem. / Quem viu a cabra correndo / pensou que era um | homem | menino cavalo | The goat ran away from home, afraid of the werewolf. Whoever saw the goat running thought it was a man.
+verse 2 | A lua olhou pro mar / e viu o seu próprio rosto. / Achou o mundo tão lindo / que ficou lá até | agosto | julho amanhã | The moon looked at the sea and saw its own face. It found the world so beautiful that it stayed until August.
+verse 2 | O barco saiu bem cedo, / o vento soprou do norte. / Pescador não tem relógio, / só tem coragem e | sorte | rede tempo | The boat set out very early, the wind blew from the north. A fisherman has no clock, he has only courage and luck.
+verse 2 | Pedi um beijo à morena, / ela me disse que não. / Pedi então uma dança, / e ela me deu a | mão | flor vez | I asked the dark-haired girl for a kiss, she told me no. So I asked for a dance, and she gave me her hand.
+verse 2 | O peixe falou pra rede: / “Hoje eu não vou te encontrar!” / A rede ficou tão triste / que quis voltar pro | mar | rio barco | The fish said to the net: “Today I’m not going to meet you!” The net became so sad that it wanted to go back to the sea.
+verse 2 | A estrela caiu na areia, / brilhou e depois apagou. / Um menino fez um pedido, / e a estrela logo | voltou | sumiu dormiu | The star fell on the sand, shone and then went out. A boy made a wish, and the star came straight back.
+verse 2 | Farol, me mostra o caminho, / que a noite já escureceu. / Quem vai sozinho no barco / é um velho amigo | meu | nosso bom | Lighthouse, show me the way, for the night has already grown dark. The one alone in the boat is an old friend of mine.
+verse 3 | Quem parte leva uma mala, / quem fica guarda a verdade: / na mala cabe a roupa, / no peito cabe a | saudade | cidade camisa | Those who leave take a suitcase, those who stay keep the truth: the clothes fit in the suitcase, the longing fits in the heart.
+verse 3 | Aprendi a dizer obrigado, / aprendi a dizer bom dia. / Quem fala com o coração / espalha a maior | alegria | tristeza viagem | I learned to say thank you, I learned to say good morning. Whoever speaks from the heart spreads the greatest joy.
+verse 3 | A Hilde chegou cantando, / ninguém entendeu a canção. / Mas todo mundo dançava, / porque era do | coração | vizinho Brasil | Hilde arrived singing, nobody understood the song. But everybody danced, because it came from the heart.
+verse 3 | O tempo não tem estrada, / o tempo não tem lugar. / Amigo que é de verdade / a gente sabe | esperar | vender perder | Time has no road, time has no place. For a true friend, we know how to wait.
+verse 3 | Jabuti é devagar, / mas nunca parou no caminho. / Quem anda com os amigos / jamais viaja | sozinho | correndo cansado | Jabuti is slow, but he never stopped along the way. Whoever travels with friends never travels alone.
+verse 3 | Se a vida te der limão, / não chora nem perde a cor. / Põe água, gelo e açúcar / e convida o teu | amor | vizinho patrão | If life gives you lemons, don’t cry and don’t turn pale. Add water, ice and sugar, and invite the one you love.

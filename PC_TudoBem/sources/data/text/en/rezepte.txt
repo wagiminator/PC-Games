@@ -1,0 +1,130 @@
+# Hilde's eight recipes. recipe id | title | what it is | who had it | the word on the back
+# zutat Portuguese | English ; schritt English ; hilde her remark
+
+recipe cuca | Cuca de banana | Banana crumble cake, for one baking tray | Dona Lúcia | O
+zutat farinha de trigo | 500 g wheat flour
+zutat fermento seco | 1 packet dry yeast (7 g)
+zutat açúcar | 80 g sugar
+zutat leite morno | 200 ml lukewarm milk
+zutat ovos | 2 eggs
+zutat manteiga | 80 g soft butter
+zutat sal | 1 pinch of salt
+zutat bananas maduras | 6 ripe bananas
+zutat farofa: farinha | Crumble: 200 g flour
+zutat açúcar e canela | 150 g sugar, 1 tsp cinnamon
+zutat manteiga fria | 125 g cold butter
+schritt Dissolve the yeast and a spoonful of sugar in the milk and let it stand for ten minutes.
+schritt Knead into a soft dough with the flour, sugar, eggs, butter and salt. Cover and let it rise for an hour.
+schritt Press the dough onto a greased baking tray and top it with banana slices.
+schritt Rub the flour, sugar, cinnamon and butter into crumbs and scatter them on top.
+schritt Let it rise for another 20 minutes, then bake at 180 °C (350 °F) for about 35 minutes until golden brown.
+hilde Don’t forget: you never eat cake alone.
+
+recipe brigadeiro | Brigadeiro | Chocolate balls, makes about 25 | Seu Chico | melhor
+zutat leite condensado | 1 can sweetened condensed milk (400 g)
+zutat cacau em pó | 3 tbsp cocoa powder
+zutat manteiga | 1 tbsp butter
+zutat sal | 1 pinch of salt
+zutat granulado | 100 g chocolate sprinkles
+zutat forminhas | 25 small paper cups
+schritt Stir the condensed milk, cocoa, butter and salt together in a pot.
+schritt Stir over low heat for about ten minutes, and keep stirring until the mixture comes away from the bottom of the pot.
+schritt Spread it on a buttered plate and let it cool completely.
+schritt With buttered hands, roll it into balls the size of cherries.
+schritt Roll them in the sprinkles and put them in the paper cups.
+hilde Chico eats eleven and claims it was three.
+
+recipe pao | Pão de queijo | Cheese rolls, makes about 30, without wheat | Dona Cida | da
+zutat polvilho | 500 g cassava or tapioca starch
+zutat leite | 250 ml milk
+zutat óleo | 100 ml sunflower oil
+zutat sal | 1 tsp salt
+zutat ovos | 2 eggs
+zutat queijo curado | 150 g parmesan, grated
+zutat queijo fresco | 100 g mild cheese, grated
+schritt Bring the milk, oil and salt to a boil, pour it hot over the starch and stir with the spoon. Let it cool.
+schritt Work in the eggs first, then the cheese. The dough may be sticky.
+schritt With oiled hands, shape it into balls the size of walnuts.
+schritt Place them well apart on a baking tray. They need their space, just like Tião.
+schritt Bake at 190 °C (375 °F) for about 25 minutes until golden. Eat them warm!
+hilde Anyone who takes only one has never been to Minas.
+
+recipe feijoada | Feijoada | Bean stew for six people or two dancers | Dona Neide | viagem
+zutat feijão preto | 500 g dried black beans
+zutat costela defumada | 400 g smoked ribs
+zutat linguiça | 300 g smoked sausage
+zutat bacon | 150 g bacon
+zutat cebola | 1 large onion
+zutat alho | 4 cloves of garlic
+zutat louro | 2 bay leaves
+zutat arroz e couve | with rice and collard greens
+zutat laranja | and 2 oranges, sliced
+schritt Soak the beans overnight in plenty of water. Pour the water away.
+schritt Boil with fresh water, the ribs and the bay leaves, then simmer for about 90 minutes until everything is tender.
+schritt Fry the bacon, onion and garlic. Crush a ladle of beans in it, that thickens the broth.
+schritt Put everything in the pot with the sausage, simmer for another 30 minutes, and only then add salt.
+schritt Serve with rice, collard greens, farofa and oranges.
+hilde Nobody dances after that. Except Neide.
+
+recipe sopa | Sopa paraguaia | Cornbread with cheese, for one baking dish | Seu Juca | é
+zutat fubá | 300 g fine cornmeal
+zutat leite | 350 ml milk
+zutat ovos | 3 eggs
+zutat queijo | 250 g cheese, diced
+zutat cebolas | 2 onions
+zutat manteiga | 100 g butter
+zutat fermento em pó | 2 tsp baking powder
+zutat sal | 1 tsp salt
+schritt Cut the onions into rings and cook them in the butter until soft, without browning them.
+schritt Add the milk, let it get warm once, then cool.
+schritt Beat the eggs until foamy, then stir in the cornmeal, baking powder, salt and the onion milk.
+schritt Fold in the cheese and pour everything into a greased baking dish.
+schritt Bake at 180 °C (350 °F) for about 40 minutes. Eat with a fork.
+hilde I brought a spoon. Juca is still laughing.
+
+recipe moqueca | Moqueca baiana | Fish stew for four | Dona Jacira | quem
+zutat peixe | 800 g firm white fish
+zutat limão | juice of 1 lime
+zutat alho | 3 cloves of garlic
+zutat cebolas | 2 onions
+zutat tomates | 3 tomatoes
+zutat pimentões | 2 bell peppers, red and yellow
+zutat leite de coco | 400 ml coconut milk
+zutat azeite de dendê | 3 tbsp red palm oil
+zutat coentro | 1 bunch of cilantro
+zutat pimenta | chili, as much as you dare
+schritt Cut the fish into large pieces and let it marinate with lime, garlic and salt for 20 minutes.
+schritt Cut the onions, tomatoes and peppers into rings. Layer half of them in a wide pot.
+schritt Lay the fish on top and cover it with the rest of the vegetables and half of the cilantro.
+schritt Pour in the coconut milk, cover, and simmer gently for 15 to 20 minutes. Don’t stir, just shake!
+schritt Add the dendê, the chili and the rest of the cilantro. Serve with rice.
+hilde This dish got Jacira through the worst year. And me too.
+
+recipe cartola | Cartola | Warm bananas with cheese and cinnamon, for four | Seu Severino | você
+zutat bananas maduras | 4 very ripe bananas
+zutat manteiga | 2 tbsp butter
+zutat queijo coalho | 4 thick slices of grilling cheese
+zutat açúcar | 2 tbsp sugar
+zutat canela | 1 tsp cinnamon
+schritt Halve the bananas lengthwise and fry them in the butter on both sides until golden brown.
+schritt Put them on four plates.
+schritt In the same pan, fry the cheese until it is brown outside and soft inside.
+schritt Lay a slice of cheese on each portion of bananas.
+schritt Mix the sugar and cinnamon, sprinkle thickly on top and eat right away.
+hilde A cartola is a top hat. So the banana is wearing a hat.
+
+recipe castanha | Bolo de castanha | Brazil nut cake, for one round cake pan | Capitã Iara | encontra
+zutat castanhas-do-pará | 200 g Brazil nuts, ground
+zutat farinha de trigo | 150 g wheat flour
+zutat açúcar | 180 g sugar
+zutat ovos | 4 eggs
+zutat manteiga | 120 g soft butter
+zutat leite de coco | 100 ml coconut milk
+zutat fermento em pó | 2 tsp baking powder
+zutat sal | 1 pinch of salt
+schritt Cream the butter and sugar, then add the eggs one at a time.
+schritt Mix the nuts, flour, baking powder and salt, and stir them in with the coconut milk.
+schritt Pour into a greased cake pan and put a few whole nuts on top.
+schritt Bake at 175 °C (350 °F) for about 45 minutes. When a toothpick comes out clean, it is done.
+schritt Let it cool in the pan, or it will break. That goes for captains too.
+hilde Reading this? Then you have found them all. Write to them!

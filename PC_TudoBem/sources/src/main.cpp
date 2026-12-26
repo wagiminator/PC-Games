@@ -241,7 +241,7 @@ static std::string prefDir() {
 
 /* ---------- test mode: run without a window and save a picture ---------- */
 // --state S (title, brief, karte, vila, ort, talk, padaria, radio, zahlen, kueche, wege, safari, trommeln, cordel, woche, heft, ueben, album, fest, optionen), --scene ID and --at N (talk),
-// --set KEY=VALUE (a saved value), --fem, --level N, --auto, --touch,
+// --set KEY=VALUE (a saved value), --fem, --lang de|en, --level N, --auto, --touch,
 // --press KEY@seconds, --hold-keys S, --click X,Y@seconds, --move X,Y@seconds, --seconds N, --every N,
 // --shot file.png, --scale K, --prof, --seed N, --series SECONDS PREFIX, --drag X0,Y0,X1,Y1@SECONDS,DURATION (mouse held)
 static int testMode(int argc, char** argv) {
@@ -264,6 +264,7 @@ static int testMode(int argc, char** argv) {
     else if (a == "--state") start = next();
     else if (a == "--scene") TB::Test::scene = next();
     else if (a == "--fem") TB::setFem(true);
+    else if (a == "--lang") TB::setEnglish(next() == "en");
     else if (a == "--set") { std::string v = next(); size_t e = v.find('='); Store::set(v.substr(0, e), v.substr(e + 1)); }
     else if (a == "--at") atItem = std::stoi(next());
     else if (a == "--level") TB::Test::level = std::stoi(next()) - 1;

@@ -1,13 +1,13 @@
 # TUDO BEM?
-TUDO BEM? is a learning game for Brazilian Portuguese for Linux, Windows, macOS and Android tablets. **The game itself is in German**: it is made for German speakers who start from zero. Aunt Hilde has left you her old bus and a recipe notebook with eight missing pages; she gave them to friends all over Brazil. To get them back you have to talk to people – and on the way you learn how the country lives, eats and celebrates.
+TUDO BEM? is a learning game for Brazilian Portuguese for Linux, Windows, macOS and Android tablets. It is made for people who start from zero, and it explains everything **in English or in German**: choose the language in the main menu. Aunt Hilde has left you her old bus and a recipe notebook with eight missing pages; she gave them to friends all over Brazil. To get them back you have to talk to people – and on the way you learn how the country lives, eats and celebrates.
 
 The journey has eight stations: a village in Santa Catarina, São Paulo, Minas Gerais, Rio de Janeiro, the Pantanal, Salvador, Pernambuco, and Belém with a boat on the Amazon. It starts with greetings and ends with plans for the future, by way of prices, family, directions, comparisons, stories in the past, feelings and invitations.
 
-- **Conversations:** 25 scenes with 17 people and spoken Brazilian Portuguese. Listen, then put your answer together from words, or pick the right thing to say. Several answers are correct, and the friendlier one wins more hearts. Every sentence can be heard again, slowly, and with or without the German text.
+- **Conversations:** 25 scenes with 17 people and spoken Brazilian Portuguese. Listen, then put your answer together from words, or pick the right thing to say. Several answers are correct, and the friendlier one wins more hearts. Every sentence can be heard again, slowly, and with or without the translation.
 - **Every word can be tapped:** in the conversations and in the games a tap on a word shows its meaning and its basic form and lets you hear it. If you want to keep it, put it into your notebook; it is then practised like the others.
 - **Nine games**, one or two at every station, with three levels each:
   - *Behind the counter:* understand what the guests order in Seu Ivo's bakery, and on the third day add up the prices.
-  - *The radio of the bus:* word pairs that sound alike to Germans: *avô* or *avó*, *pão* or *pau*, *caro* or *carro*?
+  - *The radio of the bus:* word pairs that sound alike to beginners: *avô* or *avó*, *pão* or *pau*, *caro* or *carro*?
   - *Chico's telephone:* write down telephone numbers, numbers up to 999 and times of day.
   - *Dona Cida's kitchen:* hand over what she asks for, in the right order.
   - *The way to the shop:* left, right, the second street: follow the directions on a map.
@@ -16,7 +16,7 @@ The journey has eight stations: a village in Santa Catarina, São Paulo, Minas G
   - *The missing rhyme:* complete the verses of a *cordel* poet.
   - *The plan for the week:* put what Tainá says into the calendar.
 - **Hilde's notebook:** about 350 words, each to be heard, plus your own; practice with spaced repetition: safe words come back after days, shaky ones soon. And eight recipes that can really be cooked, from *pão de queijo* to *moqueca*.
-- **The sticker album:** 54 stickers with short true stories about the country and its people, from the timber-framed houses of Pomerode to the 295 languages of Brazil.
+- **The sticker album:** 54 stickers with short true stories about the country and its people, from the half-timbered houses of Pomerode to the 295 languages of Brazil.
 - **Pictures** in the style of the woodcuts on Brazilian *cordel* booklets, **music** with guitar, cavaquinho, accordion, flute and percussion, played live by a small band inside the program.
 
 ![tudobem_title.jpg](documentation/tudobem_title.jpg)
@@ -40,14 +40,16 @@ Everything is done by tapping or clicking, so mouse, finger and gamepad work ali
 |:-|:-|:-|:-|
 | Choose and press | click or tap | arrow keys, `Enter` | left stick and A, or D-pad and A |
 | Back | the arrow at the top left | `Esc` | B |
-| Say the sentence | SAGEN | `Space` | |
+| Say the sentence | SAY IT | `Space` | |
 | Take the last word back | tap it | `Delete` | |
 | Look a word up, put it into the notebook | tap it in a sentence | | |
 | Telephone, drums | tap | `0`–`9`, `Backspace`; `1`–`4` | |
 | Full screen / window | in the options | `F` or `F11` | |
 | Sound off / on | | `M` | |
 
-The scenes open one after the other; a line at the bottom of every station says what comes next. The last conversation of a station brings one of the lost recipes and opens the next station on the map. Up to three hearts per conversation and three stars per level can be won, and everything can be repeated as often as you like. TIPP puts the next word in place and costs a little of the hearts.
+The scenes open one after the other; a line at the bottom of every station says what comes next. The last conversation of a station brings one of the lost recipes and opens the next station on the map. Up to three hearts per conversation and three stars per level can be won, and everything can be repeated as often as you like. HINT puts the next word in place and costs a little of the hearts.
+
+The buttons DEUTSCH and ENGLISH in the main menu change the language at any time; hearts, stars, stickers and words stay as they are. At the first start the game follows the language of the system. The story is the same in both: you come from Germany, like Aunt Hilde.
 
 Options: volume of voices, music and sounds, the form you use to say thank you (*obrigado* / *obrigada*, which also decides the voice of your answers), sharpness (automatic, 720p, 1440p) and full screen.
 
@@ -76,7 +78,8 @@ Progress and settings are kept in `settings.txt`:
 SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D. The screens are states of a small state machine (`title`, `brief`, `karte`, `vila`, `ort`, `talk`, `heft`, `ueben`, `album`, `fest`, `optionen`, and one for every game). The game runs in fixed steps of 1/60 s at a logical size of 1280×720 and is drawn at the resolution of the screen, up to 2560×1440.
 
 ## Texts
-Nothing of the language lives in the program. The files in `data/text` are plain text:
+The lessons are plain text files. `data/text` holds them with German explanations, `data/text/en` the same files with English ones. The Portuguese sentences are identical in both, as the recordings belong to them; the hints on pronunciation and grammar are written for the speakers of each language. The labels of the screens stand in the source in both languages: `tr("deutsch", "english")`.
+
 
 | File | Content |
 |:-|:-|
@@ -88,7 +91,7 @@ Nothing of the language lives in the program. The files in `data/text` are plain
 | `rezepte.txt` | the recipes |
 | `sticker.txt` | the stickers and their stories |
 
-`{obrigado|obrigada}` holds the masculine and the feminine form, `_` joins words that share one tile. The tiles of a task are made from all accepted answers plus a few wrong words; an answer that is not listed is compared with the closest one, and the game says where the two part. `tools/check_content.py` checks that every line has its recordings and every spoken word a meaning.
+`{obrigado|obrigada}` holds the masculine and the feminine form, `_` joins words that share one tile. The tiles of a task are made from all accepted answers plus a few wrong words; an answer that is not listed is compared with the closest one, and the game says where the two part. `tools/check_content.py` checks that every line has its recordings and every spoken word a meaning, and that the English files agree with the German ones in everything but the explanations.
 
 ## Voices
 `data/voice` has one file for every speaker. It holds each sentence and word twice, at normal speed and slowed down without changing the pitch; `index.txt` says where in the file. While somebody speaks, the music steps back. The numbers on the telephone and the directions are put together from recorded parts.
@@ -97,7 +100,7 @@ Nothing of the language lives in the program. The files in `data/text` are plain
 The three pieces in `data/music` are scores in plain text, played live from the samples in `data/banks` (nylon guitar, cavaquinho, accordion, flute, percussion).
 
 ## Practice
-Every word sits in one of six boxes. A right answer moves it one box up and it comes back after 10 minutes, 1, 3, 10 or 30 days; a wrong one sends it back to the first box. Words are asked in three ways: read, heard, or from German to Portuguese. Words that the player has added take part in the same way.
+Every word sits in one of six boxes. A right answer moves it one box up and it comes back after 10 minutes, 1, 3, 10 or 30 days; a wrong one sends it back to the first box. Words are asked in three ways: read, heard, or from your own language to Portuguese. Words that the player has added take part in the same way.
 
 # Source Code
 | File | Content |
@@ -115,7 +118,7 @@ Every word sits in one of six boxes. A right answer moves it one box up and it c
 | `audio.cpp/.h`, `music/` | voices, effects; the band |
 | `canvas.*`, `input.*`, `store.*`, `core.h`, `prof.h` | the canvas layer, input, settings, helpers |
 
-Tools: `check_content.py` (recordings and meanings), `check_glyphs.py` (characters the fonts cannot draw), `make_sfx.py` (sound effects), `tour.sh` (a robot plays everything, every screen is photographed, shrunken texts are reported).
+Tools: `check_content.py` (recordings, meanings, English against German), `check_glyphs.py` (characters the fonts cannot draw), `make_sfx.py` (sound effects), `tour.sh` (a robot plays everything, every screen is photographed, shrunken texts are reported; `LNG=en` for English).
 
 # Building
 ## Program
@@ -172,7 +175,7 @@ tudobem --test --state heft --set hearts_lucia=3 --seconds 1 --shot notebook.png
 |:-|:-|
 | `--state S`, `--scene ID`, `--at N` | the screen to start from; the conversation (its name in the station file, for example `lucia`) and its N-th step |
 | `--level N`, `--auto` | the level of a game, the station (`--state ort`), or which of the accepted answers the robot gives; the robot plays |
-| `--set KEY=VALUE`, `--fem` | a stored value; the feminine form |
+| `--set KEY=VALUE`, `--fem`, `--lang de\|en` | a stored value; the feminine form; the language |
 | `--touch` | as on a tablet |
 | `--press KEY@sec`, `--click X,Y@sec`, `--move X,Y@sec`, `--drag X0,Y0,X1,Y1@sec,dur` | input at that time |
 | `--seed N`, `--scale K`, `--every N`, `--series S PREFIX`, `--shot frame.png` | random numbers, size, draw every n-th frame, pictures |

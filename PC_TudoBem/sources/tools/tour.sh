@@ -3,7 +3,8 @@
 # Missing recordings and texts that had to shrink to fit their box are reported. tour.sh [BUILD_DIR [OUT_DIR]]
 B=${1:-build}; O=${2:-/tmp/tour}; mkdir -p "$O"
 export TB_CHECK_TEXT=1 XDG_DATA_HOME="$O/settings"
-s() { name=$1; shift; "$B/tudobem" --test --every 6 "$@" --shot "$O/$name.png" 2>&1 | grep -v "^state" | sort -u | sed "s/^/$name: /"; }
+L=${LNG:-de}                                       # the language of the explanations: LNG=en for English
+s() { name=$1; shift; "$B/tudobem" --test --lang $L --every 6 "$@" --shot "$O/$name.png" 2>&1 | grep -v "^state" | sort -u | sed "s/^/$name: /"; }
 TALKS="lucia ivo bia cafe chico yumi banca cida tiao fogao rafa neide feijao juca marina fazenda jacira tonho mar ju severino festa iara taina encontro"
 GAMES="padaria radio zahlen kueche wege safari trommeln cordel woche"
 ALL=; for c in $TALKS; do ALL="$ALL --set hearts_$c=3"; done; for g in $GAMES; do ALL="$ALL --set stars_${g}0=2"; done

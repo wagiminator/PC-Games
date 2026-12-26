@@ -49,7 +49,7 @@ struct Bakery : State {
       // what is wrong, without giving the answer away at once
       int more = 0, less = 0; std::vector<int> n(tray.size(), 0); for (auto& w : o->want) n[w.first] += w.second;
       for (size_t i = 0; i < n.size(); i++) { more += std::max(0, tray[i] - n[i]); less += std::max(0, n[i] - tray[i]); }
-      note = more && less ? "Da liegt etwas Falsches auf dem Tablett." : more ? "Das ist zu viel." : "Da fehlt noch etwas.";
+      note = more && less ? tr("Da liegt etwas Falsches auf dem Tablett.", "There is something wrong on the tray.") : more ? tr("Das ist zu viel.", "That is too much.") : tr("Da fehlt noch etwas.", "Something is still missing.");
     }
   }
   void leave() { ph = LEAVE; t = 0; if (!misses && !sumMiss) right++; reaction(true); Gfx::burst(640, 330, Rgb(226, 160, 52), 10, 180); }
@@ -131,19 +131,19 @@ struct Bakery : State {
       bool talk = A::speaker() == o->who;
       for (int i = 0; i < 9; i++) { float a = talk ? 0.35f + 0.65f * std::fabs(std::sin(Main::clock() * 7 + i * 1.7)) : 0.16f; shape(ctx, 640 - 124 + i * 28, 126 - 24 * a, 14, 48 * a, i % 3 == 1 ? OCHRE : i % 3 ? RED : TEAL, INK, 2, 0.8f); }
     }
-    button(ctx, 10, bx + 20, 176, 190, 44, "   Noch mal", QUIET, ph == ORDER || ph == SUM, 17); speakerIcon(ctx, bx + 48, 199, 20, INK, A::speaker() == o->who);
-    button(ctx, 11, bx + 224, 176, 150, 44, "Langsam", QUIET, ph == ORDER || ph == SUM, 17);
-    button(ctx, 12, bx + bw - 210, 176, 190, 44, "Text zeigen", QUIET, ph == ORDER && !shown_, 17);
+    button(ctx, 10, bx + 20, 176, 190, 44, tr("   Noch mal", "   Again"), QUIET, ph == ORDER || ph == SUM, 17); speakerIcon(ctx, bx + 48, 199, 20, INK, A::speaker() == o->who);
+    button(ctx, 11, bx + 224, 176, 150, 44, tr("Langsam", "Slowly"), QUIET, ph == ORDER || ph == SUM, 17);
+    button(ctx, 12, bx + bw - 210, 176, 190, 44, tr("Text zeigen", "Show text"), QUIET, ph == ORDER && !shown_, 17);
     // the tray on the counter
     float sx = shake > 0 ? std::sin(shake * 60) * 7 * shake : 0;
     if (ph == SUM) {
       paper(ctx, 200, 568, 880, 136, nullptr, 6);
-      plain(ctx, "Rechne zusammen und nenn den Preis:", 640, 594, 20, INK, Align::Center, 800);
+      plain(ctx, tr("Rechne zusammen und nenn den Preis:", "Add it up and say the price:"), 640, 594, 20, INK, Align::Center, 800);
       for (int i = 0; i < 3; i++) button(ctx, 300 + i, 220 + i * 284.f, 618, 272, 66, "São " + ptNumber(sums[i]) + " reais.", badSum == i ? WRONGS : TILE, badSum != i, 20);
     } else {
       shape(ctx, 206 + sx, 574, 800, 122, "#7a4a2c", INK, 3.5f); shape(ctx, 220 + sx, 586, 772, 98, "#c98d4e", INK, 2.5f);
       int n = 0; for (int k : tray) n += k > 0;
-      if (!n) plain(ctx, "Tippe an, was bestellt wurde. Es kommt auf dieses Tablett.", 606 + sx, 635, 20, "#5a3a22", Align::Center, 800);
+      if (!n) plain(ctx, tr("Tippe an, was bestellt wurde. Es kommt auf dieses Tablett.", "Tap what was ordered. It goes on this tray."), 606 + sx, 635, 20, "#5a3a22", Align::Center, 800);
       int j = 0;
       for (int i = 0; i < (int)tray.size(); i++) if (tray[i]) {
         float x = 606 + sx + (j++ - (n - 1) / 2.f) * 150;
@@ -152,24 +152,24 @@ struct Bakery : State {
         Gfx::picture(ctx, Gfx::image("ware/" + Content::wares[i].id + ".png"), x - 8, 634, 108, 88);
         if (tray[i] > 1) { ctx.beginPath(); ctx.arc(x + 48, 610, 19, 0, U::TAU); ctx.fillStyle(RED); ctx.fill(); ctx.strokeStyle(INK); ctx.lineWidth(2.5); ctx.stroke(); plain(ctx, std::to_string(tray[i]), x + 48, 611, 22, CREAM, Align::Center, 800); }
       }
-      button(ctx, 13, 1030, 588, 230, 82, "BITTE SCHÖN!", PRIMARY, ph == ORDER && n > 0, 24);
+      button(ctx, 13, 1030, 588, 230, 82, tr("BITTE SCHÖN!", "HERE YOU ARE!"), PRIMARY, ph == ORDER && n > 0, 24);
       if (!note.empty() && ph == ORDER) { paper(ctx, 400, 512, 480, 46, "rgba(226,160,52,0.4)", 5, 3); plain(ctx, note, 640, 536, 19, INK, Align::Center, 800, 460); }
     }
     // how it is going
     for (int i = 0; i < ROUNDS; i++) { float x = 1246 - (ROUNDS - 1 - i) * 30.f; ctx.beginPath(); ctx.arc(x, 42, 11, 0, U::TAU); ctx.fillStyle(i < round ? OCHRE : i == round ? RED : CREAM); ctx.fill(); ctx.strokeStyle(INK); ctx.lineWidth(2.5); ctx.stroke(); }
     backButton(ctx);
     paper(ctx, 92, 16, 178, 50, nullptr, 4, 2.5f);
-    plain(ctx, "Sofort richtig: " + std::to_string(right), 181, 42, 17, INK, Align::Center, 800, 164);
+    plain(ctx, tr("Sofort richtig: ", "Right first time: ") + std::to_string(right), 181, 42, 17, INK, Align::Center, 800, 164);
     Gfx::fxDraw(ctx);
     Lex::popup(ctx);
     cursor(ctx);
   }
   void drawPick(Canvas& ctx) {
-    static const char* N[3] = {"Der erste Tag", "Wochenende", "Mit Kasse"};
-    static const char* D[3] = {"Eine Sache nach der anderen. Achte auf „um“ und „uma“.", "Mehrere Sachen und Zahlen bis fünf: dois, duas, três …", "Lange Bestellungen mit Extrawünschen. Am Ende nennst du den Preis."};
+    const char* N[3] = {tr("Der erste Tag", "The First Day"), tr("Wochenende", "Weekend"), tr("Mit Kasse", "At the Register")};
+    const char* D[3] = {tr("Eine Sache nach der anderen. Achte auf „um“ und „uma“.", "One thing at a time. Watch out for “um” and “uma”."), tr("Mehrere Sachen und Zahlen bis fünf: dois, duas, três …", "Several things, and numbers up to five: dois, duas, três …"), tr("Lange Bestellungen mit Extrawünschen. Am Ende nennst du den Preis.", "Long orders with special requests. At the end you say the price.")};
     paper(ctx, 190, 70, 900, 600, nullptr, 9);
-    title(ctx, "Hinter der Theke", W / 2, 126, 42, RED);
-    plain(ctx, "Hör zu, was die Leute möchten, und stell es ihnen hin.", W / 2, 176, 21, INK, Align::Center, 700, 840);
+    title(ctx, tr("Hinter der Theke", "Behind the Counter"), W / 2, 126, 42, RED);
+    plain(ctx, tr("Hör zu, was die Leute möchten, und stell es ihnen hin.", "Listen to what people want and put it in front of them."), W / 2, 176, 21, INK, Align::Center, 700, 840);
     for (int i = 0; i < 3; i++) {
       float y = 214 + i * 146;
       button(ctx, 20 + i, 230, y, 820, 128, "", QUIET);
@@ -183,15 +183,15 @@ struct Bakery : State {
   void drawOver(Canvas& ctx) {
     paper(ctx, 240, 80, 800, 580, nullptr, 9);
     title(ctx, stars_ == 3 ? "Excelente!" : stars_ == 2 ? "Muito bem!" : "Bom trabalho!", W / 2, 142, 46, RED);
-    plain(ctx, std::to_string(right) + " von " + std::to_string(ROUNDS) + " Bestellungen waren sofort richtig.", W / 2, 196, 22, INK, Align::Center, 700);
+    plain(ctx, std::to_string(right) + tr(" von ", " of ") + std::to_string(ROUNDS) + tr(" Bestellungen waren sofort richtig.", " orders were right the first time."), W / 2, 196, 22, INK, Align::Center, 700);
     stars(ctx, W / 2, 262, 36 * std::min(1.f, t * 3) + 1, stars_);
     if (!prizes.empty()) {
-      plain(ctx, "Neu in deinem Stickeralbum", W / 2, 330, 20, SOFT, Align::Center, 800);
+      plain(ctx, tr("Neu in deinem Stickeralbum", "New in your sticker album"), W / 2, 330, 20, SOFT, Align::Center, 800);
       for (size_t i = 0; i < prizes.size(); i++) { float x = W / 2 + (i - (prizes.size() - 1) / 2.f) * 240; Gfx::sticker(ctx, prizes[i], x, 420, 200, 140); if (auto* s = Content::sticker(prizes[i])) plain(ctx, s->title, x, 508, 19, INK, Align::Center, 800); }
-    } else box(ctx, stars_ == 3 ? "Seu Ivo zwirbelt zufrieden seinen Schnurrbart." : "Für mehr Sterne muss die Bestellung gleich beim ersten Mal stimmen. „Langsam“ hilft und kostet nichts.", 300, 340, 680, 120, 22, INK, Align::Center, 700, true);
-    button(ctx, 2, day < 2 ? 280 : 410, 560, 220, 66, "INS DORF", QUIET, true, 21);
-    button(ctx, 3, day < 2 ? 520 : 650, 560, 220, 66, "NOCH MAL", day < 2 ? NORMAL : PRIMARY, true, 21);
-    if (day < 2) button(ctx, 1, 760, 560, 240, 66, "NÄCHSTER TAG", PRIMARY, true, 21);
+    } else box(ctx, stars_ == 3 ? tr("Seu Ivo zwirbelt zufrieden seinen Schnurrbart.", "Seu Ivo happily twirls his mustache.") : tr("Für mehr Sterne muss die Bestellung gleich beim ersten Mal stimmen. „Langsam“ hilft und kostet nichts.", "For more stars, you need to get the order right the first time. “Slowly” helps and costs nothing."), 300, 340, 680, 120, 22, INK, Align::Center, 700, true);
+    button(ctx, 2, day < 2 ? 280 : 410, 560, 220, 66, tr("INS DORF", "TO THE VILLAGE"), QUIET, true, 21);
+    button(ctx, 3, day < 2 ? 520 : 650, 560, 220, 66, tr("NOCH MAL", "PLAY AGAIN"), day < 2 ? NORMAL : PRIMARY, true, 21);
+    if (day < 2) button(ctx, 1, 760, 560, 240, 66, tr("NÄCHSTER TAG", "NEXT DAY"), PRIMARY, true, 21);
     Gfx::fxDraw(ctx);
     cursor(ctx);
   }

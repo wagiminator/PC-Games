@@ -1,0 +1,168 @@
+# Station 5: Pantanal
+station 5 | Pantanal | pantanal | safari | Photo Safari | pao_quentinho | Take photos for Marina. She will describe the animals to you.
+person juca | Seu Juca | 0
+person marina | Marina | 2
+names Seu_Juca Hilde Marina
+
+scene juca | On the Jetty | pantanal | juca | Describe what something looks like
+view 0.24 0.6 2.0
+call Seu Juca is standing on the jetty. He is looking for something.
+intro The land is as flat as a plate, and there is water on the plate. A man in a wide straw hat leans on the railing of the jetty and fans himself. Somewhere something big goes splash.
+say smile | Boa tarde! Que calor, né? | Good afternoon! What heat, huh?
+build Agree with him: it really is very hot!
+ok 3 | Nossa, que calor! | Phew, what heat! | smile | In Brazil, too, moaning about the weather brings people together.
+ok 3 | Tá muito quente! | It’s very hot! | smile | Heat as a noun is “calor”, hot as an adjective is “quente”.
+ok 2 | Que calor! | What heat! | smile | That works! With “Nossa!” in front you can sigh even better.
+extra frio
+wrong frio | “Frio” means “cold”. If only!
+hear talk | Aqui só tem duas estações: a cheia e a seca. | There are only two seasons here: the high water and the dry season.
+ask What is Seu Juca telling you?
+yes There are only two seasons
+no There are only two train stations
+no It rains two days a year
+tip The Pantanal | One of the largest wetlands on Earth. In the rainy season the rivers rise, and large parts of the plain stay under water for months. By the way, “estação” means both season and train station.
+say puzzled | Você viu o meu cavalo? Ele sumiu! | Have you seen my horse? It’s gone!
+build Ask what it looks like.
+ok 3 | Como ele é? | What does it look like? | smile | “Como ele é?” asks what someone looks like, “Como ele está?” asks how he is doing.
+ok 3 | Como é o seu cavalo? | What does your horse look like? | smile | =
+extra está quem
+wrong está | “Como ele está?” would mean: how is he doing? To ask about looks, use “é”.
+wrong quem | “Quem” means “who”. Here Portuguese asks “how”: “como”.
+hear talk | Ele é grande e marrom, com uma mancha branca na testa. | It’s big and brown, with a white spot on its forehead.
+ask Which horse are you looking for?
+yes Big, brown, white spot on its forehead
+no Small, brown, white feet
+no Big, white, brown spot on its forehead
+build There it is! Say that it is over there, behind the tree.
+ok 3 | Ele tá ali, atrás da árvore! | It’s over there, behind the tree! | laugh | Where something is right now takes “estar”, short “tá”. Looks and character take “ser”.
+ok 3 | Tá ali, atrás da árvore! | It’s over there, behind the tree! | laugh | =
+ok 2 | Atrás da árvore! | Behind the tree! | laugh | Correct! With “tá ali” you also point the way.
+extra é do
+wrong é | Where something is right now takes “tá”: ele tá ali.
+wrong do | “Árvore” is feminine: atrás da árvore.
+say laugh | Achou! Você tem olho de onça! | Found it! You have the eyes of a jaguar!
+hear smile | Quer tereré? É como o chimarrão, mas com água bem gelada. | Would you like some tereré? It’s like chimarrão, but with ice-cold water.
+ask What is he offering you?
+yes Mate with ice-cold water
+no Mate with hot water
+no A cup of ice cubes
+choose He holds out a cow’s horn with a drinking straw in it.
+opt 3 | Quero, sim! | Yes, please! | laugh | You know how it goes: answer with the verb. In a mate circle, you only say thank you when you have had enough. || Então toma! Tá bem gelado! | Then take it! It’s ice-cold!
+opt 2 | Pode ser! | Why not! | smile | “Pode ser” is an easygoing “sure, why not”. || Então toma! | Then take it!
+opt 1 | {Obrigado|Obrigada}. | Thank you. | puzzled | Careful: in a mate circle, a plain thank you means: I have had enough. || Já chega? | Enough already?
+say smile | A Marina tá lá no barco. Ela conhece as onças pelo nome! | Marina is over there in the boat. She knows the jaguars by name!
+stickers tuiuiu
+
+scene marina | Quiet in the Boat | pantanal | marina | Compare things, and be amazed
+needs juca
+view 0.74 0.62 2.0
+call Marina is waiting in the boat. Climb in quietly!
+intro The boat glides along the bank without its motor. Marina is a biologist. She has binoculars around her neck and puts a finger to her lips.
+say talk | Fala baixo! | Keep your voice down!
+build Whisper: what did you see?
+ok 3 | O que você viu? | What did you see? | smile | “Vi” means “I saw”, “viu” means “you saw”.
+ok 2 | O que foi? | What is it? | smile | That works! More exact would be “O que você viu?”
+extra vi quem
+wrong vi | “Vi” means “I saw”. You are asking about her: “você viu”.
+wrong quem | “Quem” means “who”. “What” is “o que”.
+hear talk | Uma onça! Ela tá deitada na beira do rio. | A jaguar! It’s lying on the riverbank.
+ask What is the jaguar doing?
+yes It is lying on the bank
+no It is swimming in the river
+no It is climbing a tree
+build Say that it is beautiful.
+ok 3 | Nossa, ela é linda! | Wow, it’s beautiful! | laugh | “A onça” is always feminine, even when it is a male. “Linda” is even more than “bonita”.
+ok 3 | Que linda! | How beautiful! | laugh | =
+ok 2 | Ela é linda! | It’s beautiful! | smile | Correct! “Nossa” in front lets people hear your amazement.
+extra lindo ele
+wrong lindo | “A onça” is feminine, so it is “linda”.
+wrong ele | “A onça” is feminine, so it is “ela”.
+hear talk | Cada onça tem manchas diferentes. Assim eu sei quem é quem. | Every jaguar has different spots. That’s how I know who is who.
+ask How does Marina recognize the animals?
+yes By their spots
+no By their voices
+no By their size
+build Ask if they are dangerous.
+ok 3 | Elas são perigosas? | Are they dangerous? | smile | Several females: “elas”, and the adjective gets an -as as well.
+ok 2 | É perigoso? | Is that dangerous? | smile | A good question too! For the jaguars: “Elas são perigosas?”
+extra ela perigosa
+wrong ela | You are asking about several: “elas”.
+wrong perigosa | With several: “perigosas”.
+hear laugh | Menos do que o mosquito! | Less than the mosquito!
+ask What does she find more dangerous than jaguars?
+yes Mosquitoes
+no Caimans
+no Giant snakes
+tip Comparisons | “Mais … do que” means “more than”, “menos … do que” means “less than”. Four words go their own way: “maior”, bigger, “menor”, smaller, “melhor”, better, and “pior”, worse.
+hear talk | O jacaré é maior do que a capivara, mas a sucuri é a mais comprida. | The caiman is bigger than the capybara, but the anaconda is the longest.
+ask Which animal is the longest?
+yes The anaconda, a sucuri
+no The caiman, o jacaré
+no The capybara, a capivara
+build Ask if you may take a photo.
+ok 3 | Posso tirar uma foto? | Can I take a photo? | smile | You “take” photos in Portuguese too: “tirar uma foto”.
+ok 2 | Posso fazer uma foto? | Can I take a photo? | smile | People will understand you! The usual phrase is “tirar uma foto”.
+extra pode um
+wrong pode | “Pode” means “you may”. About yourself you say “posso”.
+wrong um | “Foto” is feminine, in spite of the O: uma foto.
+say smile | Pode! Eu preciso de fotos pra minha pesquisa. Você me ajuda? | You can! I need photos for my research. Will you help me?
+choose What do you say?
+opt 3 | Ajudo, sim! | Yes, I’ll help! | laugh | “Você me ajuda?” – “Ajudo, sim!” The verb moves from -a to -o. || Que bom! Então escuta! | Great! Then listen closely!
+opt 2 | Claro! | Sure! | smile | Always good! With the verb: “Ajudo, sim!” || Que bom! | Great!
+opt 1 | Socorro! | Help! | laugh | That is what you shout when you want to be rescued yourself. || Calma! A onça tá longe! | Calm down! The jaguar is far away!
+stickers onca arara
+unlock safari
+
+scene fazenda | Soup with a Fork | pantanal | juca | Guess, and say what is about to happen
+evening
+needs juca marina safari
+view 0.4 0.66 1.7
+call Seu Juca has made soup. Bring your appetite!
+intro The sky turns orange, then purple. In front of the house on stilts a fire is burning. Seu Juca is setting the table, and something about it strikes you as odd.
+say smile | Hoje tem sopa! Pega um garfo! | Today there’s soup! Get yourself a fork!
+build Act surprised: soup with a fork?
+ok 3 | Ué, sopa com garfo? | Huh, soup with a fork? | laugh | “Ué?” is the little word for great surprise.
+ok 3 | Sopa com garfo? | Soup with a fork? | laugh | The tone of your voice alone turns it into a question.
+extra colher sem
+wrong colher | “Colher” is a spoon. He offered you a fork: “garfo”.
+wrong sem | “Sem” means “without”. “With” is “com”.
+hear laugh | É sopa paraguaia! É um bolo de milho com queijo! | It’s Paraguayan soup! It’s a cornbread with cheese!
+ask What is a “sopa paraguaia”?
+yes A savory cornbread
+no A soup with corn noodles
+no A cold cheese soup
+build You have tried it. Say that it is better than soup.
+ok 3 | É melhor do_que sopa! | This is better than soup! | laugh | “Melhor” already means “better”, it doesn’t need a “mais”.
+ok 2 | É melhor! | This is better! | smile | Better than what? “É melhor do que sopa!”
+extra mais bom
+wrong mais | “Melhor” already means “better”, without “mais”.
+wrong bom | “Bom” becomes “melhor”, just as “good” becomes “better”.
+hear talk | Escuta os sapos! Quando eles cantam assim, vai chover. | Listen, the frogs! When they sing like that, it’s going to rain.
+ask What are the frogs announcing?
+yes That it is going to rain
+no That a jaguar is coming
+no That it will stay hot
+tip Vai chover | “Ir”, to go, plus a verb makes the future, just like “going to”: “vou comer”, I’m going to eat, “vai chover”, it’s going to rain, “a gente vai dançar”, we’re going to dance.
+build Ask if Hilde liked it here.
+ok 3 | A Hilde gostava daqui? | Did Hilde like it here? | smile | “Gostava” tells of a feeling that lasted a long time. “Daqui” is “de” and “aqui”.
+ok 2 | Ela gostava daqui? | Did she like it here? | smile | Correct! With the name it is clear right away who you mean.
+extra gosta
+wrong gosta | “Gosta” is for today. For back then it is “gostava”.
+hear laugh | Gostava tanto que ficou brava quando eu consertei o carro! | So much that she was mad when I fixed the car!
+ask Why was Hilde mad?
+yes Because the bus was running again
+no Because the bus had broken down
+no Because it was raining
+choose What do you say to that?
+opt 3 | Que engraçado! | How funny! | laugh | “Engraçado” means “funny”, and sometimes “strange” as well. Just like in English! || Eu consertei bem devagar! | I did the repairs very slowly!
+opt 2 | Eu entendo a Hilde. | I understand Hilde. | smile | Anyone who has sat here understands her. || Todo mundo entende! | Everybody understands that!
+opt 1 | Que triste! | How sad! | puzzled | There is not much sad about it. He is grinning. || Triste? Que nada! | Sad? Not at all!
+say smile | Essa é a quinta página. A próxima está em Salvador, com a Dona Jacira. | This is the fifth page. The next one is in Salvador, with Dona Jacira.
+build Thank him for the food.
+ok 3 | {Obrigado|Obrigada} pela comida, Seu_Juca! | Thanks for the food, Seu Juca! | laugh | “Por” and “a” melt into “pela”, “por” and “o” into “pelo”.
+ok 3 | {Obrigado|Obrigada} pela comida! | Thanks for the food! | laugh | =
+extra pelo
+wrong pelo | “Comida” is feminine, so it is “pela”.
+say laugh | Boa viagem! E cuidado com os jacarés! | Have a good trip! And watch out for the caimans!
+stickers tamandua
+recipe sopa

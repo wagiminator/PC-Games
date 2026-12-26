@@ -1,0 +1,180 @@
+# Station 4: Rio de Janeiro
+station 4 | Rio de Janeiro | rio | wege | The Way to the Shop | estrada_aberta | Get glue for Dona Neide. Listen closely to the directions!
+person rafa | Rafa | 1
+person neide | Dona Neide | 0
+names Dona_Neide Rafa Hilde Juca
+
+scene rafa | At the Tram Stop | rio | rafa | Ask the way, and make a date
+view 0.5 0.6 2.0
+call Ask the tram driver about Dona Neide.
+intro Santa Teresa, high above Rio. A yellow tram squeals around the bend and stops right in front of you. The driver leans out and pushes up his sunglasses.
+say smile | E aí, beleza? Tá {perdido|perdida}? | Hey, what’s up? Are you lost?
+build Ask where Dona Neide’s workshop is.
+ok 3 | Onde fica o ateliê da Dona_Neide? | Where is Dona Neide’s workshop? | smile | “Onde fica …?” asks about places that don’t move: streets, houses, cities.
+ok 3 | Oi! Onde fica o ateliê da Dona_Neide? | Hi! Where is Dona Neide’s workshop? | smile | =
+ok 2 | Onde é o ateliê da Dona_Neide? | Where is Dona Neide’s workshop? | smile | That works too! What you hear most often is “Onde fica …?”
+extra quando do
+wrong quando | “Quando” means “when”. “Where” is “onde”.
+wrong do | For a woman it is “da”: da Dona Neide.
+hear talk | É pertinho! Segue reto e vira à esquerda na segunda rua. | It’s really close! Go straight ahead and take the second street on the left.
+ask How do you get there?
+yes Straight ahead, then the second left
+no Straight ahead, then the second right
+no Straight ahead, then the first left
+tip Left and right | “À esquerda” is left, “à direita” is right, “reto” is straight ahead. “Na esquina” means “at the corner”. And “pertinho” is the diminutive of “perto”: really close. Careful, in Brazil that can still take a while.
+build Double-check: straight ahead and then left?
+ok 3 | Reto e depois à_esquerda? | Straight ahead and then left? | smile | There is no shame in checking. “Depois” means “after that, then”.
+ok 2 | Reto e à_esquerda? | Straight ahead and left? | smile | Understood! “Depois” makes the order clear.
+extra à_direita antes
+wrong à_direita | “À direita” is on the right.
+wrong antes | “Antes” means “before”. “After that” is “depois”.
+say laugh | Isso aí! Ou você vai de bonde comigo! | Exactly! Or you take the tram with me!
+choose Will you ride along?
+opt 3 | Bora! | Let’s go! | laugh | “Bora!” comes from “vamos embora” and gets any group moving. || Bora! Sobe aí! | Let’s go! Hop on!
+opt 3 | Vamos! | Let’s go! | laugh | “Vamos” means both “we go” and “let’s go!” || Sobe aí! | Hop on!
+opt 1 | Vou a pé. | I’ll walk. | puzzled | “A pé” means on foot. Uphill, at 95 degrees … || A pé? Nesse calor? | Walk? In this heat?
+hear talk | Olha à direita, o Pão de Açúcar! E lá embaixo, a praia! | Look to the right, Sugarloaf Mountain! And the beach down there!
+ask What do you see down below?
+yes The beach
+no Sugarloaf Mountain
+no The harbor
+build Ask if the beach is far from here.
+ok 3 | A praia fica longe daqui? | Is the beach far from here? | smile | “Daqui” is “de” and “aqui” in one word: from here.
+ok 3 | A praia é longe? | Is the beach far? | smile | =
+ok 2 | É longe? | Is it far? | smile | Short and clear! In full: “A praia fica longe daqui?”
+extra o perto
+wrong perto | “Perto” means “near”. “Far” is “longe”.
+hear talk | Uns quarenta minutos de ônibus. A gente podia ir amanhã! | About forty minutes by bus. We could go tomorrow!
+ask What does Rafa suggest?
+yes Going to the beach together tomorrow
+no Walking to the beach today
+no Going up Sugarloaf Mountain tomorrow
+build Say yes and ask what time.
+ok 3 | Topo! A_que_horas? | I’m in! What time? | laugh | “Que horas são?” asks what time it is. “A que horas?” asks when something starts.
+ok 3 | Vamos! A_que_horas? | I’d love to! What time? | laugh | =
+ok 2 | Topo! | I’m in! | smile | Great! Now only the time is missing: “A que horas?”
+extra quantos
+wrong quantos | “Quantos” means “how many”. To ask at what time, say “A que horas?”
+hear smile | Às nove, na frente da estação! | At nine, in front of the station!
+ask When and where are you meeting?
+yes At nine in front of the station
+no At nine on the beach
+no At ten in front of the station
+say laugh | Chegamos! O ateliê é ali, na esquina. | Here we are! The workshop is there on the corner.
+choose Say goodbye to Rafa. You will see each other tomorrow.
+opt 3 | Valeu, Rafa! Até amanhã! | Thanks, Rafa! See you tomorrow! | laugh | “Valeu” is the casual thank you among friends. || Até amanhã! Leva protetor solar! | See you tomorrow! Bring sunscreen!
+opt 2 | Tchau! | Bye! | smile | That works! “Até amanhã”, see you tomorrow, is nicer. || Tchau, até amanhã! | Bye, see you tomorrow!
+opt 1 | Boa noite! | Good night! | puzzled | It is still light! You only say “boa noite” when it is dark. || Boa noite? É meio-dia! | Good night? It’s noon!
+stickers bonde mico
+
+scene neide | Among the Feathers | atelie | neide | Colors, and what is happening right now
+needs rafa
+call Visit Dona Neide in her samba workshop.
+intro Bales of fabric up to the ceiling, bowls full of rhinestones, feathers everywhere. Between two sewing machines stands a woman with pins in her collar. She nods to you.
+say talk | Pode entrar, mas não pisa nas plumas! | Come in, but don’t step on the feathers!
+build Too late. Apologize!
+ok 3 | Opa, desculpa! | Whoops, sorry! | laugh | “Opa!” means “whoops”, and it is also a casual “hey”.
+ok 3 | Desculpa, Dona_Neide! | Sorry, Dona Neide! | laugh | “Desculpa” is for small mishaps, “sinto muito” for real sorrow.
+ok 2 | Desculpa! | Sorry! | smile | Correct! With “Opa!” in front you sound like a local.
+extra parabéns
+wrong parabéns | “Parabéns” means “congratulations”. There is no reason for that.
+hear talk | Segura isso aqui! Eu tô terminando a fantasia da rainha. | Hold this! I’m just finishing the queen’s costume.
+ask What is Dona Neide doing right now?
+yes She is finishing a costume
+no She is dreaming of a queen
+no She is selling feathers
+tip Fantasia | Careful, false friend: at Carnival, a “fantasia” is a costume. And “tô terminando” shows what is happening right now: “estar” plus a verb in -ndo, just like English -ing. “Tô comendo”, I am eating.
+say talk | Que cor fica melhor, azul ou verde? | Which color goes better, blue or green?
+build Say that blue is prettier.
+ok 3 | O azul é mais bonito. | The blue is prettier. | smile | Comparing is easy: “bonito”, pretty, “mais bonito”, prettier.
+ok 3 | O azul fica melhor. | The blue goes better. | smile | “Melhor” means “better”, without any “mais”.
+ok 2 | Azul! | Blue! | smile | Decisive! As a sentence: “O azul é mais bonito.”
+extra bonita a
+wrong bonita | “O azul” is masculine, so it is “bonito”.
+wrong a | As nouns, colors are masculine: o azul.
+hear laugh | Também acho! Põe esse chapéu. Ficou lindo em você! | I think so too! Put on this hat. It looks wonderful on you!
+ask What does she say about the hat?
+yes It looks wonderful on you
+no It is too big for you
+no It belongs to the queen
+build Ask when the parade is.
+ok 3 | Quando é o desfile? | When is the parade? | smile | “Desfile” is the big parade of the samba schools.
+ok 3 | Que_dia é o desfile? | What day is the parade? | smile | =
+extra onde quem
+wrong onde | “Onde” means “where”. “When” is “quando”.
+wrong quem | “Quem” means “who”. “When” is “quando”.
+hear talk | No carnaval! A gente trabalha o ano inteiro pra uma noite só. | At Carnival! We work all year long for a single night.
+ask How long does she work on the costumes?
+yes All year long
+no One month
+no One night
+tip Samba schools | An “escola de samba” is not a dance school but a club, often the heart of a whole neighborhood. Thousands of people sew, build, drum and sing all year for a parade of little more than an hour.
+say puzzled | Ai, a cola acabou! E eu não posso sair agora. | Oh no, we’re out of glue! And I can’t leave right now.
+build Offer to go and get some.
+ok 3 | Eu vou buscar! | I’ll go and get it! | laugh | “Vou” plus a verb: I will, I am going to. That’s the future done.
+ok 3 | Eu posso buscar! | I can get it! | laugh | =
+ok 2 | Eu vou! | I’ll go! | smile | Very kind! More exact: “Eu vou buscar!”
+extra vai
+wrong vai | “Vai” means “he or she goes”. About yourself you say “vou”.
+say laugh | Você é um anjo! Escuta bem o caminho! | You’re an angel! Listen closely to the directions!
+stickers tambor
+unlock wege
+
+scene feijao | Saturday Is Feijoada Day | atelie | neide | Why? Because! And how things used to be
+needs rafa neide wege
+call Dona Neide has set the table. Don’t keep her waiting!
+intro The sewing machines are silent. On the cutting table a black pot is steaming, and next to it there are rice, orange slices and a bowl of something that has the same name as your dog.
+hear laugh | Hoje é sábado, e sábado é dia de feijoada! | Today is Saturday, and Saturday is feijoada day!
+ask What is for lunch today?
+yes Feijoada, because it is Saturday
+no Feijoada, because it is Sunday
+no Nothing, today is a fasting day
+build Ask why there is orange with it.
+ok 3 | Por_que tem laranja? | Why is there orange with it? | smile | In the question you write “por que” as two words, in the answer “porque” as one.
+ok 2 | Por_que laranja? | Why orange? | smile | Understood! “Tem” turns it into a full sentence.
+extra porque quem
+wrong porque | “Porque” means “because” and starts the answer. “Why” is “por que”.
+wrong quem | “Quem” means “who”.
+hear talk | Porque ajuda a digestão. E porque é gostoso! | Because it helps the digestion. And because it’s delicious!
+ask What is the orange good for?
+yes It helps the digestion
+no It makes the food spicier
+no It is only decoration
+build Ask what Hilde used to do here.
+ok 3 | O que a Hilde fazia aqui? | What did Hilde do here? | smile | “Fazia” tells what someone used to do regularly in the past.
+ok 2 | O que ela fazia aqui? | What did she do here? | smile | Correct! With the name it is clear right away who you mean.
+extra faz quem
+wrong faz | “Faz” is for today. For back then it is “fazia”.
+wrong quem | “Quem” means “who”. “What” is “o que”.
+hear laugh | Ela costurava mal, mas dançava muito bem! | She sewed badly, but she danced very well!
+ask What was Hilde good at?
+yes Dancing
+no Sewing
+no Singing
+say talk | E você, sabe sambar? | And you, can you dance samba?
+build Say: not yet, but you want to learn.
+ok 3 | Ainda não, mas quero aprender! | Not yet, but I want to learn! | laugh | “Ainda não” means “not yet”. That sounds much better than a plain no.
+ok 3 | Não, mas quero aprender! | No, but I want to learn! | laugh | =
+ok 2 | Ainda não! | Not yet! | smile | Honest! Add “mas quero aprender” and you have a teacher at once.
+extra já quer
+wrong já | “Já” means “already”. “Not yet” is “ainda não”.
+wrong quer | “Quer” goes with você. About yourself you say “quero”.
+choose Dona Neide turns up the radio. What do you say?
+opt 3 | Me ensina? | Will you teach me? | laugh | In Brazil, “me” likes to come first: me ensina, me ajuda, me dá. || Primeiro o pé direito! | First the right foot!
+opt 3 | Vamos dançar! | Let’s dance! | laugh | “Vamos” plus a verb: let’s …! || Assim que eu gosto! | That’s how I like it!
+opt 1 | Tô {cansado|cansada}. | I’m tired. | puzzled | Understandable after that climb, but it doesn’t count here. || Depois do carnaval você descansa! | You can rest after Carnival!
+say smile | Essa é a quarta página: a minha feijoada. | This is the fourth page: my feijoada.
+hear talk | A próxima está no Pantanal, com o Juca. Leva repelente! | The next one is in the Pantanal, with Juca. Take mosquito repellent!
+ask What should you take with you?
+yes Mosquito repellent
+no An umbrella
+no A costume
+build Say goodbye with a hug.
+ok 3 | Um abraço, Dona_Neide! | A hug, Dona Neide! | laugh | “Um abraço” and “um beijo” are also what people write at the end of messages to friends.
+ok 3 | Um beijo, Dona_Neide! | A kiss, Dona Neide! | laugh | =
+ok 2 | Tchau, Dona_Neide! | Bye, Dona Neide! | smile | Fine! “Um abraço!” is warmer.
+extra uma
+wrong uma | “Abraço” and “beijo” are masculine: um abraço.
+say laugh | Vai com Deus! E samba no pé! | Go with God! And always keep the samba in your feet!
+stickers feijoada teleferico
+recipe feijoada

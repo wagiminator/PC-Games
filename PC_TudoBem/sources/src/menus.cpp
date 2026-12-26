@@ -47,12 +47,12 @@ std::string nextTask(int st, std::string* next) {
     const Scene& s = Content::scenes[q.scenes[i]];
     if (i + 1 == q.scenes.size()) {   // the games come before the last conversation
       if (!starSum(q.game)) { is(q.game); return q.gameCall; }
-      if (st == 0 && !starSum("radio")) { is("radio"); return "Probier das alte Radio im Bus aus."; }
+      if (st == 0 && !starSum("radio")) { is("radio"); return tr("Probier das alte Radio im Bus aus.", "Try out the old radio in the bus."); }
     }
     if (!hearts(s.id)) { is(s.id); return s.call; }
   }
   is("");
-  return st == 7 ? "Alle acht Seiten sind zurück. In Vila Bromélia wartet das Fest!" : "Hier ist alles geschafft. Die nächste Station: " + Content::stations[st + 1].title + ".";
+  return st == 7 ? tr("Alle acht Seiten sind zurück. In Vila Bromélia wartet das Fest!", "All eight pages are back. The party is waiting in Vila Bromélia!") : tr("Hier ist alles geschafft. Die nächste Station: ", "Everything is done here. The next stop: ") + Content::stations[st + 1].title + ".";
 }
 void goHome(const std::string& id) { int st = Content::stationOf(id); if (st <= 0) Main::setState("vila"); else Main::setState("ort", {"", "", st}); }
 
@@ -69,19 +69,22 @@ struct Title : State {
     if (c == 3) Main::setState("album", {"", "title"});
     if (c == 4) Main::setState("optionen");
     if (c == 5) Main::quit();
+    if ((c == 6 && en()) || (c == 7 && !en())) { setEnglish(c == 7); focus(c); }
   }
   void update(double dt) override { t += (float)dt; }
   void draw(Canvas& ctx) override {
     beginFrame();
     Gfx::scenery(ctx, "titel");
     title(ctx, "Tudo bem?", 52, 88, 92, RED, Align::Left);
-    plain(ctx, "Portugiesisch lernen auf einer Reise durch Brasilien", 56, 158, 23, INK, Align::Left, 800);
+    plain(ctx, tr("Portugiesisch lernen auf einer Reise durch Brasilien", "Learn Portuguese on a journey through Brazil"), 56, 158, 23, INK, Align::Left, 800);
     float x = 56, y = 204, w = 330, h = 60;
-    button(ctx, 1, x, y, w, 70, Store::has("fem") ? "WEITERREISEN" : "REISE BEGINNEN", PRIMARY, true, 26);
-    button(ctx, 2, x, y + 86, w, h, "HILDES HEFT", NORMAL, true, 22);
-    button(ctx, 3, x, y + 160, w, h, "STICKERALBUM", NORMAL, true, 22);
-    button(ctx, 4, x, y + 234, 158, h, "OPTIONEN", QUIET, true, 19);
-    button(ctx, 5, x + 172, y + 234, 158, h, "BEENDEN", QUIET, true, 19);
+    button(ctx, 1, x, y, w, 70, Store::has("fem") ? tr("WEITERREISEN", "TRAVEL ON") : tr("REISE BEGINNEN", "START THE JOURNEY"), PRIMARY, true, 26);
+    button(ctx, 2, x, y + 86, w, h, tr("HILDES HEFT", "HILDE’S NOTEBOOK"), NORMAL, true, 22);
+    button(ctx, 3, x, y + 160, w, h, tr("STICKERALBUM", "STICKER ALBUM"), NORMAL, true, 22);
+    button(ctx, 4, x, y + 234, 158, h, tr("OPTIONEN", "OPTIONS"), QUIET, true, 19);
+    button(ctx, 5, x + 172, y + 234, 158, h, tr("BEENDEN", "QUIT"), QUIET, true, 19);
+    button(ctx, 6, x, y + 308, 158, 48, "DEUTSCH", en() ? QUIET : RIGHT, true, 17);
+    button(ctx, 7, x + 172, y + 308, 158, 48, "ENGLISH", en() ? RIGHT : QUIET, true, 17);
     ctx.font(700, 15, Family::Sans);
     std::string l = "CC-BY-SA 3.0 wagiminator.github.io";
     float lw = (float)ctx.measureText(l) + 20;
@@ -107,22 +110,27 @@ struct Letter : State {
     Gfx::scenery(ctx, "titel", 0.35f);
     paper(ctx, 210, 50, 860, 620, nullptr, 10);
     if (page == 0) {
-      title(ctx, "Ein Brief aus Brasilien", W / 2, 112, 38, RED);
-      box(ctx, "Mein liebes Kind,\n"
+      title(ctx, tr("Ein Brief aus Brasilien", "A Letter from Brazil"), W / 2, 112, 38, RED);
+      box(ctx, tr("Mein liebes Kind,\n"
                "wenn du das liest, bin ich schon weitergereist, und diesmal ohne den Bus. Der gehört jetzt dir. Er steht in Vila Bromélia, ist langsam und hat noch nie jemanden im Stich gelassen.\n"
                "In meinem Rezeptheft fehlen acht Seiten. Ich habe sie an Freunde im ganzen Land verschenkt, damit ich immer einen Grund hatte, sie zu besuchen. Jetzt hast du einen.\n"
                "Die Sprache? Die lernst du unterwegs. Sag freundlich „Oi, tudo bem?“, dann geht jede Tür auf.\n"
-               "Deine Tante Hilde", 266, 154, 750, 410, 25.5f, INK, Align::Left, 600);
+               "Deine Tante Hilde",
+               "My dear child,\n"
+               "when you read this, back home in Germany, I have already moved on, and this time without the bus. It is yours now. It is waiting in Vila Bromélia. It is slow and has never let anyone down.\n"
+               "Eight pages are missing from my recipe notebook. I gave them away to friends all over the country, so that I would always have a reason to visit them. Now you have one.\n"
+               "The language? You will pick it up along the way. Say a friendly “Oi, tudo bem?” and every door will open.\n"
+               "Your Aunt Hilde"), 266, 154, 750, 410, 25.5f, INK, Align::Left, 600);
       Gfx::picture(ctx, Gfx::image("fig/van.png"), 340, 596, 170, 130);
-      button(ctx, 1, 790, 578, 230, 64, "WEITER", PRIMARY, true, 24);
+      button(ctx, 1, 790, 578, 230, 64, tr("WEITER", "NEXT"), PRIMARY, true, 24);
     } else {
-      title(ctx, "Wie bedankst du dich?", W / 2, 112, 38, RED);
-      box(ctx, "Im Portugiesischen sagt ein Mann „obrigado“ und eine Frau „obrigada“. Auch einige andere Wörter richten sich danach, wer spricht. Welche Form soll das Spiel für dich benutzen?", 270, 160, 740, 130, 23, INK, Align::Center, 600);
+      title(ctx, tr("Wie bedankst du dich?", "How do you say thank you?"), W / 2, 112, 38, RED);
+      box(ctx, tr("Im Portugiesischen sagt ein Mann „obrigado“ und eine Frau „obrigada“. Auch einige andere Wörter richten sich danach, wer spricht. Welche Form soll das Spiel für dich benutzen?", "In Portuguese, a man says “obrigado” and a woman says “obrigada”. A few other words also depend on who is speaking. Which form should the game use for you?"), 270, 160, 740, 130, 23, INK, Align::Center, 600);
       button(ctx, 2, 270, 316, 350, 150, "obrigado", NORMAL, true, 40);
       button(ctx, 3, 660, 316, 350, 150, "obrigada", NORMAL, true, 40);
-      plain(ctx, "männliche Form", 445, 494, 21, SOFT, Align::Center, 700);
-      plain(ctx, "weibliche Form", 835, 494, 21, SOFT, Align::Center, 700);
-      plain(ctx, "Du kannst das später in den Optionen ändern.", W / 2, 590, 20, SOFT, Align::Center, 700);
+      plain(ctx, tr("männliche Form", "masculine form"), 445, 494, 21, SOFT, Align::Center, 700);
+      plain(ctx, tr("weibliche Form", "feminine form"), 835, 494, 21, SOFT, Align::Center, 700);
+      plain(ctx, tr("Du kannst das später in den Optionen ändern.", "You can change this later in the options."), W / 2, 590, 20, SOFT, Align::Center, 700);
     }
     backButton(ctx);
     cursor(ctx);
@@ -130,9 +138,9 @@ struct Letter : State {
 };
 
 /* ---------- the map ---------- */
-struct Stop { const char* name; const char* topic; float x, y; };
-static const Stop STOPS[8] = {{"Santa Catarina", "Begrüßen und vorstellen", 869, 584}, {"São Paulo", "Zahlen und bestellen", 911, 529}, {"Minas Gerais", "Essen und Familie", 942, 462}, {"Rio de Janeiro", "Wege und Verabredungen", 984, 512},
-  {"Pantanal", "Beschreiben, Tiere", 751, 450}, {"Salvador da Bahia", "Vergangenes erzählen", 1037, 357}, {"Pernambuco", "Gefühle und Einladungen", 1079, 283}, {"Belém und Amazonas", "Pläne und Zukunft", 881, 180}};
+struct Stop { const char* name; const char* topic; const char* topicEn; float x, y; const char* nameEn = nullptr; const char* title() const { return nameEn ? tr(name, nameEn) : name; } };
+static const Stop STOPS[8] = {{"Santa Catarina", "Begrüßen und vorstellen", "Greetings and introductions", 869, 584}, {"São Paulo", "Zahlen und bestellen", "Numbers and ordering", 911, 529}, {"Minas Gerais", "Essen und Familie", "Food and family", 942, 462}, {"Rio de Janeiro", "Wege und Verabredungen", "Directions and dates", 984, 512},
+  {"Pantanal", "Beschreiben, Tiere", "Descriptions, animals", 751, 450}, {"Salvador da Bahia", "Vergangenes erzählen", "Talking about the past", 1037, 357}, {"Pernambuco", "Gefühle und Einladungen", "Feelings and invitations", 1079, 283}, {"Belém und Amazonas", "Pläne und Zukunft", "Plans and the future", 881, 180, "Belém and Amazonas"}};
 struct Map : State {
   float t = 0; int sel = 0;
   void enter(const Arg&) override {
@@ -174,25 +182,25 @@ struct Map : State {
     // the station
     auto& s = STOPS[sel]; auto& q = Content::stations[sel];
     paper(ctx, 40, 90, 400, 560, nullptr, 9);
-    plain(ctx, "Station " + std::to_string(sel + 1) + " von 8", 240, 124, 19, SOFT, Align::Center, 800);
-    float z = 34; ctx.font(700, z, Family::Display); while (ctx.measureText(s.name) > 340) { z -= 1; ctx.font(700, z, Family::Display); }
-    title(ctx, s.name, 240, 166, z, RED);
-    plain(ctx, s.topic, 240, 208, 20, INK, Align::Center, 800, 360);
+    plain(ctx, tr("Station ", "Stop ") + std::to_string(sel + 1) + tr(" von 8", " of 8"), 240, 124, 19, SOFT, Align::Center, 800);
+    float z = 34; ctx.font(700, z, Family::Display); while (ctx.measureText(s.title()) > 340) { z -= 1; ctx.font(700, z, Family::Display); }
+    title(ctx, s.title(), 240, 166, z, RED);
+    plain(ctx, tr(s.topic, s.topicEn), 240, 208, 20, INK, Align::Center, 800, 360);
     if (stationOpen(sel)) {
       float y = 252; int st = 0, all = 0;
-      auto starRow = [&](const std::string& label, const std::string& game) { plain(ctx, label, 66, y, 19, INK, Align::Left, 700, 238); plain(ctx, std::to_string(Progress::starSum(game)) + " von 9", 390, y, 19, INK, Align::Right, 800); star(ctx, 408, y - 1, 10, true); y += 36; };
+      auto starRow = [&](const std::string& label, const std::string& game) { plain(ctx, label, 66, y, 19, INK, Align::Left, 700, 238); plain(ctx, std::to_string(Progress::starSum(game)) + tr(" von 9", " of 9"), 390, y, 19, INK, Align::Right, 800); star(ctx, 408, y - 1, 10, true); y += 36; };
       for (int i : q.scenes) { auto& sc = Content::scenes[i]; plain(ctx, sc.title, 66, y, 19, INK, Align::Left, 700, 238); hearts(ctx, 372, y, 10, Progress::hearts(sc.id)); y += 36; }
       starRow(q.gameLabel, q.game);
       if (sel == 0) starRow("Radio", "radio");
       for (auto& k : Content::stickers) if (k.station == sel) { st += Progress::hasSticker(k.id); all++; }
-      plain(ctx, "Sticker", 66, y, 19, INK, Align::Left, 700); plain(ctx, std::to_string(st) + " von " + std::to_string(all), 418, y, 19, INK, Align::Right, 800); y += 30;
+      plain(ctx, tr("Sticker", "Stickers"), 66, y, 19, INK, Align::Left, 700); plain(ctx, std::to_string(st) + tr(" von ", " of ") + std::to_string(all), 418, y, 19, INK, Align::Right, 800); y += 30;
       if (y < 440) { ctx.strokeStyle("rgba(34,28,24,0.3)"); ctx.lineWidth(2); ctx.beginPath(); ctx.moveTo(66, y); ctx.lineTo(414, y); ctx.stroke(); box(ctx, nextTask(sel), 66, y + 8, 348, 530 - y, 20, TEAL, Align::Center, 800, true); }
-      button(ctx, 1, 90, 552, 300, 70, "HINFAHREN", PRIMARY, true, 25);
+      button(ctx, 1, 90, 552, 300, 70, tr("HINFAHREN", "GO THERE"), PRIMARY, true, 25);
     } else {
       lock(ctx, 240, 320, 90, "#8b7355");
-      box(ctx, "Hierher führt die Reise, sobald du die Rezeptseite aus " + std::string(STOPS[sel - 1].name) + " hast. Hildes Bus fährt langsam, aber er kommt immer an.", 80, 390, 320, 180, 21, INK, Align::Center, 700);
+      box(ctx, tr("Hierher führt die Reise, sobald du die Rezeptseite aus ", "The journey leads here as soon as you have the recipe page from ") + std::string(STOPS[sel - 1].title()) + tr(" hast. Hildes Bus fährt langsam, aber er kommt immer an.", ". Hilde’s bus is slow, but it always gets there."), 80, 390, 320, 180, 21, INK, Align::Center, 700);
     }
-    if (stationDone(7)) button(ctx, 2, 980, 636, 270, 62, "DAS FEST", PRIMARY, true, 24);
+    if (stationDone(7)) button(ctx, 2, 980, 636, 270, 62, tr("DAS FEST", "THE PARTY"), PRIMARY, true, 24);
     backButton(ctx);
     cursor(ctx);
   }
@@ -239,7 +247,7 @@ struct Place : State {
     plain(ctx, label, cx + o, y + 22 + o, 18.5f, open ? INK : "#6f5b45", Align::Center, 800, w - 14);
     if (!open) lock(ctx, cx, y + 47, 24, "#6f5b45");
     else if (hearts_ >= 0) hearts(ctx, cx + o, y + 47 + o, 10, hearts_);
-    else if (stars_ >= 0) { plain(ctx, std::to_string(stars_) + " von 9", cx - 6 + o, y + 47 + o, 17, SOFT, Align::Right, 800); star(ctx, cx + 14 + o, y + 46 + o, 10, true); }
+    else if (stars_ >= 0) { plain(ctx, std::to_string(stars_) + tr(" von 9", " of 9"), cx - 6 + o, y + 47 + o, 17, SOFT, Align::Right, 800); star(ctx, cx + 14 + o, y + 46 + o, 10, true); }
   }
   void draw(Canvas& ctx) override {
     using namespace Progress;
@@ -263,7 +271,7 @@ struct Place : State {
     std::string next, task = nextTask(st, &next);
     for (size_t i = 0; i < signs.size(); i++) {
       auto& g = signs[i]; const Scene* s = Content::scene(g.id);
-      std::string label = s ? s->title : g.id == "radio" ? "Das Radio im Bus" : village ? "Hinter der Theke helfen" : q.gameLabel;
+      std::string label = s ? s->title : g.id == "radio" ? tr("Das Radio im Bus", "The Radio in the Bus") : village ? tr("Hinter der Theke helfen", "Help Behind the Counter") : q.gameLabel;
       sign(ctx, (int)i + 1, g.cx, g.y, label, s ? Progress::open(*s) : gameOpen(g.id), next == g.id, s ? hearts(g.id) : -1, s ? -1 : starSum(g.id));
     }
     std::string name = village ? "Vila Bromélia" : q.title;
@@ -273,8 +281,8 @@ struct Place : State {
     // the next task and the two books
     paper(ctx, 20, 640, 800, 62, "rgba(226,160,52,0.28)", 5, 3);
     plain(ctx, task, 420, 672, 21, INK, Align::Center, 800, 770);
-    button(ctx, 17, 840, 640, 200, 62, "HILDES HEFT", NORMAL, true, 20);
-    button(ctx, 18, 1056, 640, 204, 62, "STICKERALBUM", NORMAL, true, 20);
+    button(ctx, 17, 840, 640, 200, 62, tr("HILDES HEFT", "HILDE’S NOTEBOOK"), NORMAL, true, 20);
+    button(ctx, 18, 1056, 640, 204, 62, tr("STICKERALBUM", "STICKER ALBUM"), NORMAL, true, 20);
     backButton(ctx);
     cursor(ctx);
   }
@@ -309,9 +317,9 @@ struct Album : State {
     Gfx::scenery(ctx, "karte", 0.35f);
     paper(ctx, 40, 84, 790, 616, nullptr, 8);
     paper(ctx, 846, 84, 394, 616, nullptr, 8);
-    title(ctx, "Stickeralbum", 110, 44, 36, OCHRE, Align::Left);
+    title(ctx, tr("Stickeralbum", "Sticker Album"), 110, 44, 36, OCHRE, Align::Left);
     button(ctx, 1, 470, 16, 60, 52, "<", QUIET, true, 26); button(ctx, 2, 770, 16, 60, 52, ">", QUIET, true, 26);
-    plain(ctx, "Seite " + std::to_string(page + 1) + " von " + std::to_string(pages()), 650, 43, 21, CREAM, Align::Center, 800);
+    plain(ctx, tr("Seite ", "Page ") + std::to_string(page + 1) + tr(" von ", " of ") + std::to_string(pages()), 650, 43, 21, CREAM, Align::Center, 800);
     int n = 0; for (auto& s : Content::stickers) n += Progress::hasSticker(s.id);
     float w = 180, h = 188;
     for (int i = page * PER; i < std::min((page + 1) * PER, (int)Content::stickers.size()); i++) {
@@ -330,8 +338,8 @@ struct Album : State {
       Gfx::sticker(ctx, s.id, 1043, 200, 260, 200);
       plain(ctx, s.title, 1043, 324, 26, RED, Align::Center, 800, 360);
       box(ctx, s.text, 872, 350, 344, 330, 20, INK, Align::Left, 600);
-    } else box(ctx, n ? "Auf dieser Seite klebt noch nichts. Für jedes Gespräch und jedes Spiel gibt es Sticker." : "Noch ist das Album leer. Für jedes Gespräch und jedes Spiel gibt es Sticker mit einer kleinen Geschichte über Land und Leute.", 880, 250, 326, 300, 22, INK, Align::Center, 700, true);
-    plain(ctx, std::to_string(n) + " von " + std::to_string(Content::stickers.size()), 1240, 43, 24, CREAM, Align::Right, 800);
+    } else box(ctx, n ? tr("Auf dieser Seite klebt noch nichts. Für jedes Gespräch und jedes Spiel gibt es Sticker.", "There is nothing on this page yet. You get stickers for every conversation and every game.") : tr("Noch ist das Album leer. Für jedes Gespräch und jedes Spiel gibt es Sticker mit einer kleinen Geschichte über Land und Leute.", "The album is still empty. Every conversation and every game brings you stickers with a little story about Brazil and its people."), 880, 250, 326, 300, 22, INK, Align::Center, 700, true);
+    plain(ctx, std::to_string(n) + tr(" von ", " of ") + std::to_string(Content::stickers.size()), 1240, 43, 24, CREAM, Align::Right, 800);
     backButton(ctx);
     cursor(ctx);
   }
@@ -343,12 +351,12 @@ struct Options : State {
   static std::string pct(float v) { return std::to_string((int)std::lround(v * 100)) + " %"; }
   Options() {
     items = {
-      {[] { return "Stimmen: " + pct(A::voiceVol); }, nullptr, [](int d) { A::setVoiceVol(U::clamp(std::round(A::voiceVol * 10 + d) / 10, 0.1f, 1)); A::say(fem() ? "f" : "m", fem() ? "Tudo bem, obrigada!" : "Tudo bem, obrigado!"); }},
-      {[] { return "Musik: " + pct(A::musicVol); }, nullptr, [](int d) { A::setMusicVol(U::clamp(std::round(A::musicVol * 10 + d) / 10, 0, 1)); }},
-      {[] { return "Geräusche: " + pct(A::sfxVol); }, nullptr, [](int d) { A::setSfxVol(U::clamp(std::round(A::sfxVol * 10 + d) / 10, 0, 1)); A::sfx("right"); }},
-      {[] { return std::string("Du sagst: ") + (fem() ? "obrigada" : "obrigado"); }, nullptr, [](int) { setFem(!fem()); A::say(fem() ? "f" : "m", fem() ? "Tudo bem, obrigada!" : "Tudo bem, obrigado!"); }},
-      {[] { int v = (int)Store::getNum("renderScale", 0); return std::string("Schärfe: ") + (v <= 0 ? "automatisch" : v == 1 ? "720p" : "1440p"); }, nullptr, [](int d) { int v = (int)Store::getNum("renderScale", 0); Store::set("renderScale", (double)((v + d + 3) % 3)); A::sfx("tap"); }}};
-    if (!touchUI) items.push_back({[] { return std::string("Vollbild: ") + (Main::isFullscreen() ? "an" : "aus"); }, nullptr, [](int) { Main::toggleFullscreen(); }});
+      {[] { return tr("Stimmen: ", "Voices: ") + pct(A::voiceVol); }, nullptr, [](int d) { A::setVoiceVol(U::clamp(std::round(A::voiceVol * 10 + d) / 10, 0.1f, 1)); A::say(fem() ? "f" : "m", fem() ? "Tudo bem, obrigada!" : "Tudo bem, obrigado!"); }},
+      {[] { return tr("Musik: ", "Music: ") + pct(A::musicVol); }, nullptr, [](int d) { A::setMusicVol(U::clamp(std::round(A::musicVol * 10 + d) / 10, 0, 1)); }},
+      {[] { return tr("Geräusche: ", "Sounds: ") + pct(A::sfxVol); }, nullptr, [](int d) { A::setSfxVol(U::clamp(std::round(A::sfxVol * 10 + d) / 10, 0, 1)); A::sfx("right"); }},
+      {[] { return std::string(tr("Du sagst: ", "You say: ")) + (fem() ? "obrigada" : "obrigado"); }, nullptr, [](int) { setFem(!fem()); A::say(fem() ? "f" : "m", fem() ? "Tudo bem, obrigada!" : "Tudo bem, obrigado!"); }},
+      {[] { int v = (int)Store::getNum("renderScale", 0); return std::string(tr("Schärfe: ", "Sharpness: ")) + (v <= 0 ? tr("automatisch", "automatic") : v == 1 ? "720p" : "1440p"); }, nullptr, [](int d) { int v = (int)Store::getNum("renderScale", 0); Store::set("renderScale", (double)((v + d + 3) % 3)); A::sfx("tap"); }}};
+    if (!touchUI) items.push_back({[] { return std::string(tr("Vollbild: ", "Full screen: ")) + (Main::isFullscreen() ? tr("an", "on") : tr("aus", "off")); }, nullptr, [](int) { Main::toggleFullscreen(); }});
   }
   void enter(const Arg&) override { A::hush(); }
   void input(double) override {
@@ -360,14 +368,14 @@ struct Options : State {
     beginFrame();
     Gfx::scenery(ctx, "titel", 0.45f);
     paper(ctx, 270, 96, 740, 560, nullptr, 9);
-    title(ctx, "Optionen", W / 2, 150, 44, RED);
+    title(ctx, tr("Optionen", "Options"), W / 2, 150, 44, RED);
     float y = 204, h = items.size() > 5 ? 66 : 76;
     for (size_t i = 0; i < items.size(); i++, y += h) {
       button(ctx, 10 + (int)i * 2, 310, y, 76, 54, "–", NORMAL, true, 30);
       button(ctx, 11 + (int)i * 2, 894, y, 76, 54, "+", NORMAL, true, 30);
       plain(ctx, items[i].label(), W / 2, y + 28, 25, INK, Align::Center, 800, 470);
     }
-    if (!touchUI) plain(ctx, "F: Vollbild · M: Ton aus und an · Esc: zurück", W / 2, 632, 17, SOFT, Align::Center, 700);
+    if (!touchUI) plain(ctx, tr("F: Vollbild · M: Ton aus und an · Esc: zurück", "F: full screen · M: sound off and on · Esc: back"), W / 2, 632, 17, SOFT, Align::Center, 700);
     backButton(ctx);
     cursor(ctx);
   }

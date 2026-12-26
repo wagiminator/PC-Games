@@ -19,7 +19,7 @@ Pop-Location
 $port = "dist\TudoBem-$ver-x64-portable"
 New-Item -ItemType Directory -Force $port | Out-Null
 Copy-Item -Recurse -Force dist\windows\* $port
-"Spielstand und Einstellungen liegen im Ordner TudoBem-Data neben dem Programm, solange diese Datei da ist." | Out-File -Encoding ascii "$port\portable.txt"
+"Progress and settings are kept in the folder TudoBem-Data next to the program as long as this file is here.`r`nSpielstand und Einstellungen liegen im Ordner TudoBem-Data neben dem Programm, solange diese Datei da ist." | Out-File -Encoding ascii "$port\portable.txt"
 Compress-Archive -Force $port "$port.zip"
 Remove-Item -Recurse -Force $port, dist\windows
 Get-ChildItem dist

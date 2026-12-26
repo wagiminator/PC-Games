@@ -1,0 +1,172 @@
+# Station 8: Belém and the Amazon
+station 8 | Belém and Amazonas | belem | woche | The Plan for the Week | cafe_colonial | Plan the week on board with Tainá.
+person iara | Capitã Iara | 2
+person taina | Tainá | 1
+names Iara Tainá Hilde Manaus Amazonas Rio_Negro
+
+scene iara | At the Harbor | belem | iara | Plan a journey
+view 0.7 0.6 2.0
+call At the harbor, look for Captain Iara’s boat.
+intro Baskets full of dark berries, fish as big as suitcases, and behind them a river that looks like an ocean. A white wooden ship is rocking at the dock. The captain is counting bunches of bananas and looks up.
+say smile | Bom dia! Pra onde você vai? | Good morning! Where are you going?
+build Say that you are going to Manaus.
+ok 3 | Eu vou pra Manaus. | I’m going to Manaus. | smile | “Ir” is the all-purpose “to go”: “eu vou”, “você vai”. The destination takes “pra”.
+ok 3 | Vou pra Manaus. | I’m going to Manaus. | smile | =
+ok 2 | Pra Manaus! | To Manaus! | smile | Clear! As a sentence: “Vou pra Manaus.”
+extra vai da
+wrong vai | “Vai” goes with você. About yourself you say “vou”.
+wrong da | “Da” means “from the”. The destination takes “pra”.
+hear talk | O barco sai na quarta-feira, ao meio-dia. A viagem leva cinco dias. | The boat leaves on Wednesday, at noon. The trip takes five days.
+ask When does the boat leave?
+yes Wednesday, twelve noon
+no Wednesday, five in the afternoon
+no Thursday, twelve noon
+build Ask where you are going to sleep.
+ok 3 | Onde eu vou dormir? | Where am I going to sleep? | smile | “Vou dormir”, I’m going to sleep: “ir” plus a verb, and that’s the future done.
+ok 3 | Onde eu durmo? | Where do I sleep? | smile | =
+extra quando vai
+wrong quando | “Quando” means “when”. “Where” is “onde”.
+wrong vai | “Vai” means “you are going to”. About yourself you say “vou”.
+hear laugh | Na rede! Você tem rede? | In the hammock! Do you have a hammock?
+ask Where do people sleep on the boat?
+yes In a hammock
+no In a cabin
+no On the floor
+tip Rede | The hammock is an invention of the Indigenous peoples of the Americas, and on the riverboats they hang side by side. “Rede” also means “net” and “network”, even the one for your phone. On the way, neither is always available.
+build You don’t have one. Say that you are going to buy one.
+ok 3 | Não, mas vou comprar uma! | No, but I’m going to buy one! | laugh | “Rede” is feminine, so it is “uma”.
+ok 3 | Vou comprar uma! | I’m going to buy one! | laugh | =
+ok 2 | Ainda não! | Not yet! | smile | Good answer! And the plan: “Vou comprar uma!”
+extra um comprei
+wrong um | “Rede” is feminine: uma rede.
+wrong comprei | “Comprei” means “I bought”. Your plan: “vou comprar”.
+hear talk | Compra duas cordas também. E leva fruta, água e paciência! | Buy two ropes as well. And bring fruit, water and patience!
+ask What do you not have to bring?
+yes A sleeping bag
+no Two ropes
+no Patience
+say talk | Já provou açaí? Aqui a gente come com peixe e farinha! | Have you tried açaí yet? Here we eat it with fish and cassava flour!
+choose What do you say?
+opt 3 | Ainda não, mas quero provar! | Not yet, but I want to try it! | laugh | “Provar” means “to try”, for food and for clothes too. || Então vem almoçar! | Then come and have lunch!
+opt 2 | Com peixe? Sério? | With fish? Really? | laugh | “Sério?” is the amazed “Seriously?” || Sério! Prova! | Really! Try it!
+opt 1 | Cadê a granola? | Where’s the granola? | laugh | In the south, people eat açaí frozen and sweet with granola. Here it is a savory side dish. || Granola? Aqui, não! | Granola? Not here!
+build Ask when you are all going to arrive.
+ok 3 | Quando a_gente vai chegar? | When are we going to arrive? | smile | “A gente vai”, we are going to: the verb is the same as with “ele”.
+ok 3 | Que_dia a_gente vai chegar? | What day are we going to arrive? | smile | =
+extra vamos chegou
+wrong vamos | “Vamos” goes with “nós”. With “a gente” it is “vai”.
+wrong chegou | “Chegou” is already over. The future: “vai chegar”.
+hear laugh | Na segunda, se o rio deixar! | On Monday, if the river lets us!
+ask When will you arrive?
+yes On Monday, if the river plays along
+no On the second day, if it rains
+no On Sunday, for certain
+say smile | Pode subir! A sua vizinha de rede é a Tainá. | Come aboard! Your hammock neighbor is Tainá.
+stickers acai
+
+scene taina | Hammock to Hammock | barco | taina | About plans and languages
+needs iara
+call Go on board and find a place for your hammock.
+intro The whole deck is one big colorful sea of hammocks. The engine hums, the riverbank drifts by, somewhere a radio is playing. Next to you a young woman moves her bag aside.
+say smile | Oi! Esse lugar tá livre! | Hi! This spot is free!
+build Thank her and ask what her name is.
+ok 3 | {Obrigado|Obrigada}! Como você se_chama? | Thank you! What’s your name? | smile | Also good and even shorter: “Qual é o seu nome?”
+ok 3 | {Obrigado|Obrigada}! Qual é o seu nome? | Thank you! What is your name? | smile | =
+ok 2 | Como você se_chama? | What’s your name? | smile | Correct! And a thank you for the spot: “{Obrigado|Obrigada}!”
+extra quem sua
+wrong quem | “Quem” means “who”. Here Portuguese asks “how”: “como”.
+wrong sua | “Nome” is masculine: o seu nome.
+say talk | Tainá. Eu sou professora. Tô voltando pra casa, no Rio Negro. | Tainá. I’m a teacher. I’m going home, to the Rio Negro.
+hear talk | Na minha cidade a gente fala português, tukano, baniwa e nheengatu. | In my town we speak Portuguese, Tukano, Baniwa and Nheengatu.
+ask How many languages does she name?
+yes Four
+no Three
+no Five
+tip You already speak Tupi | Jabuti, capivara, Ipanema, abacaxi (pineapple), pipoca (popcorn), carioca: thousands of words in Brazil come from Indigenous languages, many of them from Tupi. Nheengatu is its living granddaughter.
+build Ask how to say “thank you” in Nheengatu.
+ok 3 | Como se_diz obrigado em nheengatu? | How do you say thank you in Nheengatu? | laugh | “Como se diz …?” is the key to any language.
+ok 2 | Como é obrigado em nheengatu? | What is thank you in Nheengatu? | smile | Understood! The usual phrase is “Como se diz …?”
+extra quem na
+wrong quem | “Quem” means “who”. Here Portuguese asks “how”: “como”.
+wrong na | With languages it is “em”: em português, em inglês.
+say laugh | Kuekatu reté! | Thank you very much!
+say talk | E você? O que vai fazer depois da viagem? | And you? What are you going to do after the trip?
+build Say that you are going to learn more Portuguese.
+ok 3 | Vou aprender mais português! | I’m going to learn more Portuguese! | laugh | A good plan! And you have just said it in Portuguese.
+ok 3 | Eu vou aprender mais português! | I’m going to learn more Portuguese! | laugh | =
+extra aprendi vai
+wrong aprendi | “Aprendi” means “I learned”. Your plan: “vou aprender”.
+wrong vai | “Vai” means “you are going to”. About yourself you say “vou”.
+hear smile | Quando eu era pequena, uma alemã ensinou música na minha escola. A Hilde! | When I was little, a German woman taught music at my school. Hilde!
+ask How does Tainá know Hilde?
+yes Hilde was her music teacher
+no Hilde was her neighbor
+no Hilde was on the boat with her
+choose What do you say?
+opt 3 | Não acredito! | I don’t believe it! | laugh | “Não acredito!” expresses amazement, not doubt. || Pode acreditar! | Believe it!
+opt 3 | Que coincidência! | What a coincidence! | laugh | “Coincidência” is a coincidence. With Hilde, though, you never know. || Com a Hilde não tem coincidência! | With Hilde there are no coincidences!
+opt 1 | Quem é Hilde? | Who is Hilde? | puzzled | A joke, hopefully! || Ué, não é a sua tia? | Huh, isn’t she your aunt?
+build Ask if she still remembers a song.
+ok 3 | Você ainda lembra de uma música? | Do you still remember a song? | smile | “Ainda” means “still”. “Música” is music, and also a single song.
+ok 3 | Você lembra de uma música? | Do you remember a song? | smile | =
+extra lembro já
+wrong lembro | “Lembro” means “I remember”. You are asking her: “lembra”.
+wrong já | “Já” means “already”. “Still” is “ainda”.
+hear laugh | Lembro de todas! Mas primeiro vamos fazer um plano pra semana! | All of them! But first we’ll make a plan for the week!
+ask What does Tainá want to do first?
+yes Plan the week
+no Sing a song
+no Have lunch
+choose Are you in?
+opt 3 | Boa ideia! | Good idea! | laugh | “Boa ideia!” is short and warm. || Então vamos lá! | Let’s do it then!
+opt 3 | Vamos! | Let’s do it! | laugh | “Vamos!” always works. || Então vamos lá! | Let’s do it then!
+opt 1 | Que preguiça! | I’m feeling so lazy! | laugh | “Preguiça” is laziness and also the sloth. In a hammock, people will forgive you anything. || Preguiça mora na árvore! | The sloth lives in the tree!
+stickers remo boto
+unlock woche
+
+scene encontro | Where Two Rivers Meet | barco | iara | The last page
+needs iara taina woche
+call Captain Iara is calling everyone on deck. Come quickly!
+intro On the fifth day the captain calls everyone to the bow. On the left the river is as black as coffee, on the right as light as coffee with milk, and between them runs a line, as if someone had drawn it.
+hear talk | O rio escuro é o Negro, o claro é o Solimões. Eles andam juntos sem se misturar. | The dark river is the Rio Negro, the light one the Solimões. They flow side by side without mixing.
+ask What is so special?
+yes The rivers don’t mix here
+no The rivers flow backwards
+no The rivers are dry here
+build Say that you have never seen anything like it.
+ok 3 | Nunca vi nada assim! | I’ve never seen anything like it! | laugh | “Nunca … nada”, never … nothing: in Portuguese, a double negative is exactly right.
+ok 3 | Eu nunca vi nada assim! | I’ve never seen anything like it! | laugh | =
+extra viu sempre
+wrong viu | “Viu” goes with você. About yourself you say “vi”.
+wrong sempre | “Sempre” means “always”. “Never” is “nunca”.
+hear talk | Foi aqui que a Hilde me deu a última página. Ela disse: um dia alguém vem buscar. | This is where Hilde gave me the last page. She said: one day somebody will come and get it.
+ask What did Hilde say?
+yes One day somebody will come and get it
+no The page should go into the river
+no She will come back herself
+build Say that it’s you.
+ok 3 | Sou eu! | That’s me! | laugh | “That’s me” is “sou eu”. It is also how you answer “Quem é?” at the door.
+ok 3 | Esse alguém sou eu! | That somebody is me! | laugh | =
+extra é mim
+wrong é | “É” means “is”. About yourself you say “sou”.
+wrong mim | “Mim” only comes after little words: pra mim. Here it is “eu”.
+say smile | Então toma: bolo de castanha. Agora você tem as oito palavras! | Then take it: Brazil nut cake. Now you have all eight words!
+build Every page had one word on its back. Build Hilde’s sentence: the best thing about the journey is who you meet.
+ok 3 | O melhor da viagem é quem você encontra. | The best thing about the journey is who you meet. | laugh | Eight pages, eight words, eight places full of friends. That was Hilde’s whole secret.
+say laugh | Que linda! Essa era a Hilde! | How beautiful! That was Hilde!
+say talk | E agora, o que você vai fazer? | And what are you going to do now?
+choose What are your plans?
+opt 3 | Vou dar uma festa! | I’m going to throw a party! | laugh | “Dar uma festa” literally means “to give a party”. || Uma festa? Eu levo o bolo! | A party? I’ll bring the cake!
+opt 3 | Vou visitar todo mundo de novo! | I’m going to visit everyone again! | laugh | “Todo mundo”, literally “the whole world”, means “everybody”. || Melhor: chama todo mundo pra uma festa! | Better: invite everyone to a party!
+opt 2 | Vou pra casa. | I’m going home. | smile | “Pra casa”, home, has no article. || Qual casa? Agora você tem oito! | Which home? You have eight of them now!
+build Invite her to your party.
+ok 3 | Vem pra minha festa! | Come to my party! | laugh | You know “vem” from Farofa: “Vem cá!”
+ok 3 | Você quer vir pra minha festa? | Would you like to come to my party? | laugh | =
+ok 2 | Vem pra festa! | Come to the party! | smile | Nice! “Pra minha festa” is what the host says.
+extra meu vou
+wrong meu | “Festa” is feminine: minha festa.
+wrong vou | “Vou” means “I go”. “Come!” is “vem!”
+say laugh | Claro que eu vou! Todo mundo vai! | Of course I’ll come! Everybody will come!
+stickers castanha
+recipe castanha
+finale

@@ -1,0 +1,39 @@
+# Marina's animals. animal id | name | English ; clue level | animal | Portuguese | English
+animal onca | a onça | jaguar
+animal jacare | o jacaré | caiman
+animal capivara | a capivara | capybara
+animal arara | a arara-azul | hyacinth macaw
+animal tuiuiu | o tuiuiú | jabiru stork
+animal tamandua | o tamanduá | anteater
+animal anta | a anta | tapir
+animal sucuri | a sucuri | anaconda
+animal ariranha | a ariranha | giant otter
+animal veado | o veado | marsh deer
+animal macaco | o macaco | monkey
+animal tucano | o tucano | toucan
+clue 1 | arara | É um pássaro grande e azul. | It is a big, blue bird.
+clue 1 | onca | É um gato muito grande, com manchas pretas. | It is a very big cat with black spots.
+clue 1 | sucuri | É muito comprida e não tem pernas. | It is very long and has no legs.
+clue 1 | tucano | Ele é preto, com um bico enorme e laranja. | It is black, with a huge orange beak.
+clue 1 | jacare | Ele é verde e tem muitos dentes. | It is green and has a lot of teeth.
+clue 1 | tuiuiu | Ele é branco e tem pernas compridas. | It is white and has long legs.
+clue 1 | macaco | Ele tem duas mãos e um rabo comprido. | It has two hands and a long tail.
+clue 1 | veado | Ele é marrom e tem chifres. | It is brown and has antlers.
+clue 2 | tamandua | Ele come formigas e não tem dentes. | It eats ants and has no teeth.
+clue 2 | capivara | Ela come capim e adora nadar com a família. | It eats grass and loves to swim with its family.
+clue 2 | ariranha | Ela nada muito bem e come peixe. | It swims very well and eats fish.
+clue 2 | arara | Ela voa e mora num buraco na árvore. | It flies and lives in a hole in a tree.
+clue 2 | macaco | Ele pula de árvore em árvore. | It jumps from tree to tree.
+clue 2 | jacare | Ele fica parado no sol com a boca aberta. | It lies still in the sun with its mouth open.
+clue 2 | onca | Ela caça de noite e nada muito bem. | It hunts at night and swims very well.
+clue 2 | anta | Ela é pesada, tem um nariz comprido e come folhas. | It is heavy, has a long nose and eats leaves.
+clue 2 | tuiuiu | Ele faz um ninho enorme lá no alto. | It builds a huge nest high up.
+clue 3 | anta | É maior do que a capivara, mas não é perigosa. | It is bigger than the capybara, but it is not dangerous.
+clue 3 | tucano | O bico dele é quase maior do que ele! | Its beak is almost bigger than itself!
+clue 3 | sucuri | Ela não morde: ela abraça. E que abraço! | It doesn’t bite: it hugs. And what a hug!
+clue 3 | tamandua | O rabo parece uma vassoura, e a língua é compridíssima. | Its tail looks like a broom, and its tongue is incredibly long.
+clue 3 | capivara | Parece um porquinho, mas é parente do rato. | It looks like a little pig, but it is related to the rat.
+clue 3 | ariranha | É menor do que a onça, mas até o jacaré tem medo dela. | It is smaller than the jaguar, but even the caiman is afraid of it.
+clue 3 | tuiuiu | De asas abertas, ele é mais largo do que um carro! | With its wings open, it is wider than a car!
+clue 3 | veado | Ele corre mais rápido do que a onça, se tiver sorte. | It runs faster than the jaguar, if it is lucky.
+clue 3 | onca | Todo mundo quer ver, mas ninguém quer encontrar! | Everybody wants to see it, but nobody wants to run into it!

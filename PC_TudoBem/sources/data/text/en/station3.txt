@@ -1,0 +1,160 @@
+# Station 3: Minas Gerais
+station 3 | Minas Gerais | minas | kueche | Dona Cida’s Kitchen | cafe_colonial | Help Dona Cida in the kitchen.
+person cida | Dona Cida | 0
+person tiao | Seu Tião | 2
+names Dona_Cida Seu_Tião Tião Hilde Farofa
+
+scene cida | On the Veranda | minas | cida | Talk about your family
+view 0.26 0.62 2.0
+call Knock at Dona Cida’s. She is sitting on the veranda.
+intro Hills as far as the eye can see, and among them a white house with blue windows. Farofa leaps out of the bus and runs ahead as if he lived here. On the veranda a woman laughs and opens her arms wide.
+say laugh | Uai, é o Farofa! Entra, a casa é sua! | Well, if it isn’t Farofa! Come in, make yourself at home!
+tip Uai! | “Uai” is the trademark word of the people of Minas. It expresses surprise and fits almost anywhere else too. And “trem”, which really means “train”, is simply “thing” in Minas: “Que trem bom!”
+build There are lots of photos on the wall. Ask if that is her family.
+ok 3 | Essa é a sua família? | Is that your family? | smile | “Sua” depends on the word after it: “a família” is feminine, so it is “sua família”, but “seu filho”.
+ok 3 | É a sua família? | Is that your family? | smile | =
+extra seu esse
+wrong seu | “Família” is feminine, so it is “sua”.
+wrong esse | “Família” is feminine, so it is “essa”.
+hear talk | É! Eu tenho quatro filhos, nove netos e uma bisneta. | Yes! I have four children, nine grandchildren and one great-granddaughter.
+ask How many grandchildren does Dona Cida have?
+yes Nine
+no Four
+no Seven
+hear smile | Esse aqui é o meu filho mais velho, com a mulher dele. | This is my oldest son with his wife.
+ask Who is in the photo?
+yes Her oldest son and his wife
+no Her youngest son and his daughter
+no Her brother and his wife
+say talk | E você? Tem irmãos? | And you? Do you have any brothers or sisters?
+build Say that you have one brother and two sisters.
+ok 3 | Tenho um irmão e duas irmãs. | I have one brother and two sisters. | smile | “Irmãos” means “brothers” and also “brothers and sisters”. The tilde sends the sound through your nose.
+ok 3 | Eu tenho um irmão e duas irmãs. | I have one brother and two sisters. | smile | =
+ok 3 | Tenho duas irmãs e um irmão. | I have two sisters and one brother. | smile | =
+extra dois tem
+wrong dois | “Irmãs” are feminine: duas irmãs.
+wrong tem | “Tem” goes with você. About yourself you say “tenho”.
+hear talk | E os seus pais, moram perto? | And your parents, do they live nearby?
+ask What does Dona Cida want to know?
+yes Whether your parents live nearby
+no How old your parents are
+no Whether your parents came with you
+choose Your parents live far away.
+opt 3 | Não, eles moram longe. | No, they live far away. | smile | “Perto” is near, “longe” is far. || Ah, que saudade, né? | Oh, you must miss them, don’t you?
+opt 2 | Não. | No. | smile | True, but she would love to hear more: “Eles moram longe.” || Ah, é longe? | Oh, is it far?
+opt 1 | Moram, sim. | Yes, they do. | smile | That would mean: yes, they live nearby. || Que sorte! | How lucky!
+build Ask if you can help.
+ok 3 | Posso ajudar? | Can I help? | laugh | With this question, any Brazilian household will adopt you on the spot.
+ok 3 | A senhora quer ajuda? | Would you like some help? | laugh | =
+ok 2 | Quer ajuda? | Do you want some help? | smile | Kind! More polite to Dona Cida: “A senhora quer ajuda?”
+extra pode
+wrong pode | “Pode” means “you can”. “Can I?” is “posso?”.
+say laugh | Pode! Vai lá no curral e chama o Tião. Ele tá com as vacas. | You can! Go over to the barn and call Tião. He’s with the cows.
+stickers fogao
+
+scene tiao | At the Cheesemaker’s | minas | tiao | Say what you like
+needs cida
+view 0.78 0.62 2.0
+call Fetch Seu Tião. He is with the cows.
+intro Seu Tião carries two milk cans across the yard, whistling. In a cool room next to the barn, round cheeses lie on long boards, some pale, some golden.
+say smile | Opa! Tudo bão? | Whoa! All good?
+choose He says “bão” instead of “bom”. What do you answer?
+opt 3 | Tudo bão! E o senhor? | All good! And you? | laugh | “Bão” is “bom” in the dialect of Minas. Say it back and you have won him over. || Bão demais! | Couldn’t be better!
+opt 2 | Tudo bem, e o senhor? | I’m fine, and you? | smile | Always right. “Bão” is “bom” in the dialect of Minas. || Bão demais! | Couldn’t be better!
+opt 1 | Tchau! | Bye! | puzzled | But you have only just arrived! || Uai, já vai? | Huh, are you leaving already?
+hear talk | Esse queijo aqui tem vinte dias. Aquele lá em cima tem dois meses e é mais forte. | This cheese here is twenty days old. That one up there is two months old, and stronger.
+ask Which cheese has the stronger taste?
+yes The old one, up there
+no The young one, down here
+no Both the same
+tip Esse and aquele | “Esse” points to something close, “aquele” to something farther away. They go with “aqui”, here, and “lá”, there. The feminine forms are “essa” and “aquela”.
+say talk | De qual você gosta mais? | Which one do you like better?
+build You prefer the young cheese here.
+ok 3 | Eu gosto mais desse aqui. | I like this one here better. | laugh | “Gostar” always comes with “de”. And “de” and “esse” melt into “desse”.
+ok 3 | Gosto mais desse aqui. | I like this one here better. | laugh | =
+ok 2 | Eu gosto mais desse. | I like this one better. | smile | Correct! With “aqui” it is clear which one you mean.
+extra esse daquele
+wrong esse | “Gostar” is always followed by “de”: de + esse = desse.
+wrong daquele | “Daquele” would be the one up there.
+say laugh | O mais novo é o mais macio! | The youngest one is the softest!
+hear talk | Eu levanto às cinco, tiro o leite e depois faço o queijo. | I get up at five, milk the cows, and then I make the cheese.
+ask What does he do right before he makes the cheese?
+yes He milks the cows
+no He gets up
+no He has breakfast
+build Politely ask him if he works on Sundays too.
+ok 3 | O senhor trabalha no domingo também? | Do you work on Sundays too? | smile | “Também” means “too” and, just like “too”, likes to stand at the end.
+ok 3 | O senhor também trabalha no domingo? | Do you work on Sundays too? | smile | =
+ok 2 | No domingo também? | On Sundays too? | smile | Short and clear! In full: “O senhor trabalha no domingo também?”
+extra trabalho segunda
+wrong trabalho | “Trabalho” means “I work”. “O senhor” goes with “trabalha”.
+wrong segunda | “Segunda” is Monday. Sunday is “domingo”.
+hear laugh | Uai, a vaca não sabe que é domingo! | Well, the cow doesn’t know it’s Sunday!
+ask Why does he work on Sundays too?
+yes Because cows don’t know about Sundays
+no Because there is a market on Sundays
+no Because Dona Cida wants him to
+build Say that you love cheese.
+ok 3 | Eu adoro queijo! | I love cheese! | laugh | “Adorar” does not take “de”: “adoro queijo”, but “gosto de queijo”.
+ok 3 | Adoro queijo! | I love cheese! | laugh | =
+ok 2 | Eu gosto muito de queijo! | I like cheese a lot! | smile | Nice too! “Eu adoro queijo!” sounds even more enthusiastic.
+extra do gosta
+wrong gosta | “Gosta” goes with você. About yourself you say “gosto”.
+say smile | Então leva esse pra Cida. Ela precisa de ajuda na cozinha! | Then take this one to Cida. She needs help in the kitchen!
+stickers queijo lobo
+unlock kueche
+
+scene fogao | At the Wood Stove | mineira | cida | Hunger, good smells and days of the week
+needs cida tiao kueche
+call Something smells good in Dona Cida’s kitchen. Go in!
+intro The wood stove crackles, and on the baking tray little cheese rolls are puffing up. Dona Cida wipes her hands and pulls up a chair for you.
+hear talk | Cuidado, a panela tá quente! | Careful, the pot is hot!
+ask What is she warning you about?
+yes The hot pot
+no The sharp knife
+no The wet floor
+build It smells wonderful. Tell her!
+ok 3 | Que cheiro bom! | What a good smell! | laugh | “Cheiro” is any smell, good or bad. “Que cheiro bom!” makes any cook happy.
+ok 3 | Nossa, que cheiro bom! | Wow, what a good smell! | laugh | =
+extra boa mal
+wrong boa | “Cheiro” is masculine: que cheiro bom.
+wrong mal | “Mal” means “badly”. But it smells good!
+say smile | Tá com fome? | Are you hungry?
+build Say that you are very hungry.
+ok 3 | Tô com muita fome! | I’m very hungry! | laugh | You “are with hunger”: tô com fome. It is the same with “com sede”, thirsty, and “com frio”, cold.
+ok 3 | Tô morrendo de fome! | I’m starving! | laugh | Gloriously exaggerated and perfectly normal.
+ok 2 | Tô com fome! | I’m hungry! | smile | Correct! “Tô com muita fome!” guarantees you a full plate.
+extra muito sou
+wrong muito | “Fome” is feminine: muita fome.
+wrong sou | Luckily, hunger is not forever: “tô”, not “sou”.
+hear laugh | A Hilde veio passar um fim de semana e ficou dois anos! | Hilde came for a weekend and stayed two years!
+ask How long did Hilde stay?
+yes Two years
+no One weekend
+no Two weeks
+choose What do you say to that?
+opt 3 | Eu entendo! | I understand! | laugh | Short, charming, and the next cheese roll is sure to come. || Então fica também! | Then you stay too!
+opt 3 | Dois anos? Caramba! | Two years? Goodness! | laugh | “Caramba!” fits any surprise. || Foi por causa do café! | It was the coffee!
+opt 1 | Que pena! | What a pity! | puzzled | A pity? She loved having Hilde here! || Pena? Foi uma festa! | A pity? It was a party!
+tip Days of the week | The days are counted from Sunday on: “segunda-feira”, the second, is Monday, then “terça” Tuesday, “quarta” Wednesday, “quinta” Thursday, “sexta” Friday. Only “sábado” and “domingo” have names of their own.
+say smile | Essa é a terceira página: o meu pão de queijo. Olha atrás! | This is the third page: my pão de queijo. Take a look at the back!
+build There is a single word on the back. Ask what it means.
+ok 3 | O que isso significa? | What does this mean? | smile | “O que isso significa?” helps you with every word you don’t know.
+ok 3 | O que significa isso? | What does this mean? | smile | =
+ok 2 | O que é isso? | What is this? | smile | That works! To ask for the meaning, say “O que isso significa?”
+extra quem
+wrong quem | “Quem” means “who”. “What” is “o que”.
+hear talk | Não sei! Pergunta pra Neide, no Rio de Janeiro. | That I don’t know! Ask Neide in Rio de Janeiro.
+ask Who should you ask?
+yes Neide in Rio
+no Chico in São Paulo
+no Seu Tião in the barn
+build Say that you will miss them.
+ok 3 | Vou sentir saudade! | I’m going to miss you all! | laugh | “Vou” plus a verb: the future is as easy as “I’m going to”.
+ok 3 | Vou sentir saudade, Dona_Cida! | I’m going to miss you, Dona Cida! | laugh | =
+extra vai fome
+wrong vai | “Vai” means “you are going to”. About yourself you say “vou”.
+wrong fome | “Fome” is hunger. That is gone after this meal.
+say laugh | Volta sempre! E leva um queijo pra viagem! | Come back anytime! And take a cheese for the road!
+stickers ouro
+recipe pao

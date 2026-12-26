@@ -20,6 +20,7 @@ struct Game : State {
   float t = 0, shake = 0; std::string note;
   std::vector<std::string> prizes;
 
+  virtual void setup() = 0;                          // name, texts and prizes; again whenever the game is entered, as the language may have changed
   virtual void prepare() {}                          // a new level
   virtual void next() = 0;                           // a new round
   virtual void play(int c) = 0;
@@ -29,7 +30,7 @@ struct Game : State {
   virtual void backdrop(Canvas& ctx, float dim) = 0;
 
   void enter(const Arg&) override {
-    screen = PICK; t = 0; note.clear(); A::hush(); Gfx::fxClear();
+    setup(); screen = PICK; t = 0; note.clear(); A::hush(); Gfx::fxClear();
     A::music(Content::stations[Content::stationOf(id)].music, 0.55f); focus(20);
     if (Test::autoplay) start(U::clamp(Test::level, 0, 2));
   }
@@ -77,12 +78,12 @@ struct Game : State {
       bool talk = A::speaking();
       for (int i = 0; i < 9; i++) { float a = talk ? 0.35f + 0.65f * std::fabs(std::sin(Main::clock() * 7 + i * 1.7)) : 0.16f; shape(ctx, x + w / 2 - 124 + i * 28, y + 50 - 24 * a, 14, 48 * a, i % 3 == 1 ? OCHRE : i % 3 ? RED : TEAL, INK, 2, 0.8f); }
     }
-    button(ctx, 10, x + 20, y + 100, 190, 44, "   Noch mal", QUIET, true, 17); speakerIcon(ctx, x + 48, y + 123, 20, INK, A::speaking());
-    button(ctx, 11, x + 224, y + 100, 150, 44, "Langsam", QUIET, true, 17);
-    button(ctx, 12, x + w - 210, y + 100, 190, 44, "Text zeigen", QUIET, !solved && !shown_, 17);
+    button(ctx, 10, x + 20, y + 100, 190, 44, tr("   Noch mal", "   Again"), QUIET, true, 17); speakerIcon(ctx, x + 48, y + 123, 20, INK, A::speaking());
+    button(ctx, 11, x + 224, y + 100, 150, 44, tr("Langsam", "Slowly"), QUIET, true, 17);
+    button(ctx, 12, x + w - 210, y + 100, 190, 44, tr("Text zeigen", "Show text"), QUIET, !solved && !shown_, 17);
   }
   void remark(Canvas& ctx, float cx, float y, float w = 460) { if (note.empty()) return; paper(ctx, cx - w / 2, y, w, 48, "rgba(226,160,52,0.4)", 5, 3); plain(ctx, note, cx, y + 25, 19, INK, Align::Center, 800, w - 20); }
-  void goOn(Canvas& ctx, float x, float y, float w = 200) { if (solved) button(ctx, 13, x, y, w, 68, "WEITER", PRIMARY, true, 24); }
+  void goOn(Canvas& ctx, float x, float y, float w = 200) { if (solved) button(ctx, 13, x, y, w, 68, tr("WEITER", "NEXT"), PRIMARY, true, 24); }
   void draw(Canvas& ctx) override {
     beginFrame();
     backdrop(ctx, screen == PLAY ? 0.12f : 0.35f);
@@ -92,7 +93,7 @@ struct Game : State {
     float gap = std::min(30.f, 330.f / rounds);
     for (int i = 0; i < rounds; i++) { float x = 1246 - (rounds - 1 - i) * gap; ctx.beginPath(); ctx.arc(x, 42, gap * 0.37f, 0, U::TAU); ctx.fillStyle(i < round ? OCHRE : i == round ? RED : CREAM); ctx.fill(); ctx.strokeStyle(INK); ctx.lineWidth(2.3); ctx.stroke(); }
     paper(ctx, 92, 16, 178, 50, nullptr, 4, 2.5f);
-    plain(ctx, "Sofort richtig: " + std::to_string(right), 181, 42, 17, INK, Align::Center, 800, 164);
+    plain(ctx, tr("Sofort richtig: ", "Right first time: ") + std::to_string(right), 181, 42, 17, INK, Align::Center, 800, 164);
     backButton(ctx);
     Gfx::fxDraw(ctx);
     Lex::popup(ctx);
@@ -115,15 +116,15 @@ struct Game : State {
   void drawOver(Canvas& ctx) {
     paper(ctx, 240, 80, 800, 580, nullptr, 9);
     title(ctx, stars_ == 3 ? "Excelente!" : stars_ == 2 ? "Muito bem!" : "Continue assim!", W / 2, 142, 46, RED);
-    plain(ctx, std::to_string(right) + " von " + std::to_string(rounds) + " waren sofort richtig.", W / 2, 196, 22, INK, Align::Center, 700);
+    plain(ctx, std::to_string(right) + tr(" von ", " of ") + std::to_string(rounds) + tr(" waren sofort richtig.", " were right the first time."), W / 2, 196, 22, INK, Align::Center, 700);
     stars(ctx, W / 2, 262, 36 * std::min(1.f, t * 3) + 1, stars_);
     if (!prizes.empty()) {
-      plain(ctx, "Neu in deinem Stickeralbum", W / 2, 330, 20, SOFT, Align::Center, 800);
+      plain(ctx, tr("Neu in deinem Stickeralbum", "New in your sticker album"), W / 2, 330, 20, SOFT, Align::Center, 800);
       for (size_t i = 0; i < prizes.size(); i++) { float x = W / 2 + (i - (prizes.size() - 1) / 2.f) * 240; Gfx::sticker(ctx, prizes[i], x, 420, 200, 140); if (auto* s = Content::sticker(prizes[i])) plain(ctx, s->title, x, 508, 19, INK, Align::Center, 800, 230); }
     } else box(ctx, stars_ == 3 ? praise : advice, 300, 340, 680, 120, 22, INK, Align::Center, 700, true);
-    button(ctx, 2, lv < 2 ? 280 : 410, 560, 220, 66, "ZURÜCK", QUIET, true, 21);
-    button(ctx, 3, lv < 2 ? 520 : 650, 560, 220, 66, "NOCH MAL", lv < 2 ? NORMAL : PRIMARY, true, 21);
-    if (lv < 2) button(ctx, 1, 760, 560, 240, 66, "NÄCHSTE STUFE", PRIMARY, true, 21);
+    button(ctx, 2, lv < 2 ? 280 : 410, 560, 220, 66, tr("ZURÜCK", "BACK"), QUIET, true, 21);
+    button(ctx, 3, lv < 2 ? 520 : 650, 560, 220, 66, tr("NOCH MAL", "PLAY AGAIN"), lv < 2 ? NORMAL : PRIMARY, true, 21);
+    if (lv < 2) button(ctx, 1, 760, 560, 240, 66, tr("NÄCHSTE STUFE", "NEXT LEVEL"), PRIMARY, true, 21);
     Gfx::fxDraw(ctx);
     cursor(ctx);
   }
@@ -138,11 +139,11 @@ template <class T> static std::vector<int> deck(const std::vector<T>& v, int lev
 /* ---------- 2 São Paulo: Chico's telephone ---------- */
 struct Phone : Game {
   std::vector<std::string> parts; std::string answer, typed, text, last;
-  Phone() {
-    id = "zahlen"; head = "Chicos Telefon"; host = "chico"; intro = "Hör zu und tipp ein, was Seu Chico sagt.";
-    levels = {{"Telefonnummern", "Ziffer für Ziffer, und „meia“ ist die Sechs"}, {"Große Zahlen", "Hausnummern und Preise bis 999"}, {"Uhrzeiten", "Von morgens bis abends: „São sete e meia da noite“"}};
+  void setup() override {
+    id = "zahlen"; head = tr("Chicos Telefon", "Chico’s Telephone"); host = "chico"; intro = tr("Hör zu und tipp ein, was Seu Chico sagt.", "Listen and type in what Seu Chico says.");
+    levels = {{tr("Telefonnummern", "Phone Numbers"), tr("Ziffer für Ziffer, und „meia“ ist die Sechs", "Digit by digit, and “meia” is six")}, {tr("Große Zahlen", "Big Numbers"), tr("Hausnummern und Preise bis 999", "House numbers and prices up to 999")}, {tr("Uhrzeiten", "Telling the Time"), tr("Von morgens bis abends: „São sete e meia da noite“", "From morning to evening: “São sete e meia da noite”")}};
     gifts[0] = {"futebol"}; gifts[1] = {"grafite"};
-    praise = "Seu Chico hat alles richtig notiert. Das gab es seit 1975 nicht mehr."; advice = "Sprich die Zahlen laut mit, am besten beim Treppensteigen. Dann sitzen sie bald.";
+    praise = tr("Seu Chico hat alles richtig notiert. Das gab es seit 1975 nicht mehr.", "Seu Chico has written everything down correctly. That hasn’t happened since 1975."); advice = tr("Sprich die Zahlen laut mit, am besten beim Treppensteigen. Dann sitzen sie bald.", "Say the numbers out loud, ideally while climbing stairs. They will soon stick.");
   }
   void backdrop(Canvas& ctx, float dim) override { Gfx::sceneryPart(ctx, "paulo", 0.2f, 0.62f, 2.1f, dim); }
   void next() override {
@@ -187,7 +188,7 @@ struct Phone : Game {
   void say(bool slow) { A::hush(); for (auto& p : parts) A::sayNext("chico", p, slow); }
   void check() {
     if (typed == answer) { good(610, 330); return; }
-    typed.clear(); bad(misses ? "Hör noch einmal zu, oder lass dir den Text zeigen." : "Das war es noch nicht. Noch einmal!"); say(misses > 1);
+    typed.clear(); bad(misses ? tr("Hör noch einmal zu, oder lass dir den Text zeigen.", "Listen again, or let the game show you the text.") : tr("Das war es noch nicht. Noch einmal!", "That wasn’t it yet. Once more!")); say(misses > 1);
   }
   void play(int c) override {
     if (c == 10) say(false);
@@ -203,7 +204,7 @@ struct Phone : Game {
   void table(Canvas& ctx) override {
     figure(ctx, 190, 380);
     std::string shownAs = solved ? answer : typed;
-    speech(ctx, text, lv == 2 ? answer.substr(0, 2) + ":" + answer.substr(2) + " Uhr" : answer);
+    speech(ctx, text, lv == 2 ? answer.substr(0, 2) + ":" + answer.substr(2) + tr(" Uhr", "") : answer);
     // the display
     paper(ctx, 372 + sway(), 252, 400, 130, nullptr, 6);
     shape(ctx, 392 + sway(), 272, 360, 90, "#2c3a34", INK, 3);
@@ -213,7 +214,7 @@ struct Phone : Game {
     plain(ctx, d, 572 + sway(), 318, 50, solved ? "#cfe08a" : "#f6e2ba", Align::Center, 800, 340);
     remark(ctx, 572, 404, 400);
     if (solved) paper(ctx, 376, 400, 392, 138, nullptr, 5, 3);
-    if (solved) box(ctx, lv == 0 && text.find("eia") != std::string::npos ? "„Meia“ kommt von „meia dúzia“, ein halbes Dutzend. So verwechselt am Telefon niemand „seis“ mit „três“." : lv == 2 && answer.substr(2) == "30" ? "Achtung: „sete e meia“ heißt halb acht, wörtlich „sieben und eine halbe“." : "Tippe oben auf die Wörter, wenn du etwas nachschauen willst.", 392, 404, 360, 130, 18, INK, Align::Center, 700, true);
+    if (solved) box(ctx, lv == 0 && text.find("eia") != std::string::npos ? tr("„Meia“ kommt von „meia dúzia“, ein halbes Dutzend. So verwechselt am Telefon niemand „seis“ mit „três“.", "“Meia” comes from “meia dúzia”, half a dozen. That way nobody on the phone mixes up “seis” and “três”.") : lv == 2 && answer.substr(2) == "30" ? tr("Achtung: „sete e meia“ heißt halb acht, wörtlich „sieben und eine halbe“.", "“Sete e meia” is half past seven, literally “seven and a half”.") : tr("Tippe oben auf die Wörter, wenn du etwas nachschauen willst.", "Tap the words above if you want to look something up."), 392, 404, 360, 130, 18, INK, Align::Center, 700, true);
     goOn(ctx, 472, 560);
     // the keys
     paper(ctx, 826, 240, 424, 466, nullptr, 7);
@@ -230,18 +231,18 @@ struct Phone : Game {
 /* ---------- 3 Minas Gerais: Dona Cida's kitchen ---------- */
 struct Kitchen : Game {
   std::vector<int> d; const Task* k = nullptr; int done = 0, wrongAt = -1; float wrongT = 0;
-  Kitchen() {
-    id = "kueche"; head = "Dona Cidas Küche"; host = "cida"; intro = "Tippe an, was Dona Cida braucht, und zwar in der richtigen Reihenfolge.";
-    levels = {{"Gib mir mal …", "Eine Sache nach der anderen"}, {"Jetzt wird gekocht", "Schneiden, mischen, schmelzen: zwei Sachen auf einmal"}, {"Primeiro, depois, antes", "Zuerst, danach, davor. Und manches gar nicht!"}};
+  void setup() override {
+    id = "kueche"; head = tr("Dona Cidas Küche", "Dona Cida’s Kitchen"); host = "cida"; intro = tr("Tippe an, was Dona Cida braucht, und zwar in der richtigen Reihenfolge.", "Tap what Dona Cida needs, and do it in the right order.");
+    levels = {{tr("Gib mir mal …", "Pass Me the …"), tr("Eine Sache nach der anderen", "One thing at a time")}, {tr("Jetzt wird gekocht", "Now We’re Cooking"), tr("Schneiden, mischen, schmelzen: zwei Sachen auf einmal", "Cut, mix, melt: two things at once")}, {"Primeiro, depois, antes", tr("Zuerst, danach, davor. Und manches gar nicht!", "First, after, before. And some things not at all!")}};
     gifts[0] = {"profeta"}; gifts[1] = {"jabuticaba"};
-    praise = "Dona Cida gibt dir den Kochlöffel. Das macht sie sonst nie."; advice = "Achte auf die kleinen Wörter: primeiro, depois, antes. Sie bestimmen, was zuerst kommt.";
+    praise = tr("Dona Cida gibt dir den Kochlöffel. Das macht sie sonst nie.", "Dona Cida hands you the wooden spoon. She never does that."); advice = tr("Achte auf die kleinen Wörter: primeiro, depois, antes. Sie bestimmen, was zuerst kommt.", "Watch the little words: primeiro, depois, antes. They decide what comes first.");
   }
   void backdrop(Canvas& ctx, float dim) override { Gfx::scenery(ctx, "mineira", dim); }
   void prepare() override { d = deck(Content::tasks, lv + 1); rounds = std::min(8, (int)d.size()); }
   void next() override { k = &Content::tasks[d[round]]; done = 0; wrongAt = -1; A::say(host, k->pt); }
   void touch(int i) {
     if (i == k->want[done]) { done++; A::sfx("drop", 0.7f, 0, 0.9f + done * 0.08f); note.clear(); if (done == (int)k->want.size()) good(640, 330); }
-    else { wrongAt = i; wrongT = 0.6f; bool later = std::find(k->want.begin() + done, k->want.end(), i) != k->want.end(); bad(later ? "Das kommt auch dran, aber noch nicht jetzt." : "Das braucht sie gerade nicht."); if (misses > 1) shown_ = true; }
+    else { wrongAt = i; wrongT = 0.6f; bool later = std::find(k->want.begin() + done, k->want.end(), i) != k->want.end(); bad(later ? tr("Das kommt auch dran, aber noch nicht jetzt.", "That one’s turn will come, but not yet.") : tr("Das braucht sie gerade nicht.", "She doesn’t need that right now.")); if (misses > 1) shown_ = true; }
   }
   void play(int c) override {
     if (c == 10) A::say(host, k->pt);
@@ -288,38 +289,38 @@ struct Ways : Game {
   static float hy(int j) { return MY + MH - 116 * (j + 1); }
   struct Pt { float x, y; };
   std::vector<Pt> spots, path; int goal = 0, badSpot = -1; std::vector<std::string> say_; std::string pt, de; float walk = 0; uint32_t town = 7;
-  Ways() {
-    id = "wege"; head = "Der Weg zum Laden"; host = "neide"; intro = "Du stehst unten in der Mitte und schaust die Straße hinauf. Finde den Laden!";
-    levels = {{"Einmal abbiegen", "Rechts oder links, und in welche Straße?"}, {"Zweimal abbiegen", "Vorsicht: Nach dem Abbiegen drehen sich rechts und links mit"}, {"Bis vor die Tür", "Zweimal abbiegen, und dann noch die Straßenseite"}};
+  void setup() override {
+    id = "wege"; head = tr("Der Weg zum Laden", "The Way to the Shop"); host = "neide"; intro = tr("Du stehst unten in der Mitte und schaust die Straße hinauf. Finde den Laden!", "You are at the bottom in the middle, looking up the street. Find the shop!");
+    levels = {{tr("Einmal abbiegen", "One Turn"), tr("Rechts oder links, und in welche Straße?", "Right or left, and into which street?")}, {tr("Zweimal abbiegen", "Two Turns"), tr("Vorsicht: Nach dem Abbiegen drehen sich rechts und links mit", "Careful: once you turn, left and right turn with you")}, {tr("Bis vor die Tür", "Right to the Door"), tr("Zweimal abbiegen, und dann noch die Straßenseite", "Two turns, and then the side of the street as well")}};
     gifts[0] = {"corrente"};
-    praise = "Dona Neide hat ihren Kleber, und du kennst Santa Teresa besser als Rafa."; advice = "Stell dir vor, du gehst wirklich. Oder steh auf und dreh dich mit!";
+    praise = tr("Dona Neide hat ihren Kleber, und du kennst Santa Teresa besser als Rafa.", "Dona Neide has her glue, and you know Santa Teresa better than Rafa does."); advice = tr("Stell dir vor, du gehst wirklich. Oder steh auf und dreh dich mit!", "Imagine you are really walking. Or get up and turn along!");
   }
   void backdrop(Canvas& ctx, float dim) override { Gfx::sceneryPart(ctx, "rio", 0.2f, 0.55f, 1.8f, dim); }
   void next() override {
-    static const char* N[3] = {"primeira", "segunda", "terceira"}; static const char* ND[3] = {"erste", "zweite", "dritte"};
+    static const char* N[3] = {"primeira", "segunda", "terceira"}; const char* ND[3] = {tr("erste", "first"), tr("zweite", "second"), tr("dritte", "third")};
     town = (uint32_t)U::randi(1, 99999); badSpot = -1; walk = 0; spots.clear(); say_.clear(); path.clear();
     int a = U::randi(0, 2), dir = U::randi(0, 1) ? 1 : -1;
     path = {{vx(3), MY + MH}, {vx(3), hy(a)}};
     auto side = [](bool r) { return std::string(r ? "à direita" : "à esquerda"); };
-    auto sideDe = [](bool r) { return std::string(r ? "rechts" : "links"); };
-    if (lv == 2 && U::randi(0, 2) == 0) { say_.push_back("Segue reto."); de = "Geh geradeaus. "; } else de.clear();
+    auto sideDe = [](bool r) { return std::string(r ? tr("rechts", "right") : tr("links", "left")); };
+    if (lv == 2 && U::randi(0, 2) == 0) { say_.push_back("Segue reto."); de = tr("Geh geradeaus. ", "Go straight ahead. "); } else de.clear();
     say_.push_back("Vira " + side(dir > 0) + " na " + N[a] + " rua.");
-    de += "Bieg in die " + std::string(ND[a]) + " Straße " + sideDe(dir > 0) + " ab. ";
+    de += tr("Bieg in die ", "Take the ") + std::string(ND[a]) + tr(" Straße ", " street on the ") + sideDe(dir > 0) + tr(" ab. ", ". ");
     if (lv == 0) {
       for (int j = 0; j < 3; j++) for (int s = -1; s <= 1; s += 2) { if (j == a && s == dir) goal = (int)spots.size(); spots.push_back({s > 0 ? MX + MW - 30 : MX + 30, hy(j)}); }
-      say_.push_back("Vai até o fim da rua."); de += "Geh bis zum Ende der Straße.";
+      say_.push_back("Vai até o fim da rua."); de += tr("Geh bis zum Ende der Straße.", "Go to the end of the street.");
       path.push_back({dir > 0 ? MX + MW - 30 : MX + 30, hy(a)});
     } else {
       int n = U::randi(0, 2), col = 3 + dir * (n + 1); bool r = U::randi(0, 1);
       int up = (dir > 0) == r ? 1 : -1;                   // going east, right is down the map; going west it is up
       if (a == 2 && up < 0 && hy(a) - 116 < MY - 20) { r = !r; up = -up; }
       float ty = hy(a) + up * 58;
-      say_.push_back("Depois vira " + side(r) + " na " + N[n] + " rua."); de += "Bieg dann in die " + std::string(ND[n]) + " Straße " + sideDe(r) + " ab.";
+      say_.push_back("Depois vira " + side(r) + " na " + N[n] + " rua."); de += tr("Bieg dann in die ", "Then take the ") + std::string(ND[n]) + tr(" Straße ", " street on the ") + sideDe(r) + tr(" ab.", ".");
       path.push_back({vx(col), hy(a)}); path.push_back({vx(col), ty});
       bool rs = U::randi(0, 1); float gx = vx(col);
       if (lv == 2) {
         gx += (rs == (up < 0) ? 1 : -1) * 33.f;           // walking up the map, right is right
-        say_.push_back(std::string("A loja fica do lado ") + (rs ? "direito." : "esquerdo.")); de += std::string(" Der Laden ist auf der ") + (rs ? "rechten" : "linken") + " Seite.";
+        say_.push_back(std::string("A loja fica do lado ") + (rs ? "direito." : "esquerdo.")); de += std::string(tr(" Der Laden ist auf der ", " The shop is on the ")) + (rs ? tr("rechten", "right") : tr("linken", "left")) + tr(" Seite.", " side.");
       }
       for (int i = 0; i < 7; i++) if (i != 3) for (int j = 0; j < 4; j++) for (int s = -1; s <= 1; s += 2) {
         if (lv == 1 && s > 0) continue;
@@ -332,7 +333,7 @@ struct Ways : Game {
     talk(false);
   }
   void talk(bool slow) { A::hush(); for (auto& s : say_) A::sayNext(host, s, slow); }
-  void choose(int i) { if (i == goal) { good(spots[i].x, spots[i].y); walk = 0; } else { badSpot = i; bad(misses ? "Lass dir den Text zeigen und geh den Weg mit dem Finger ab." : "Dort steht kein Laden. Hör noch einmal zu."); if (misses > 1) shown_ = true; } }
+  void choose(int i) { if (i == goal) { good(spots[i].x, spots[i].y); walk = 0; } else { badSpot = i; bad(misses ? tr("Lass dir den Text zeigen und geh den Weg mit dem Finger ab.", "Let the game show you the text and trace the way with your finger.") : tr("Dort steht kein Laden. Hör noch einmal zu.", "There is no shop there. Listen again.")); if (misses > 1) shown_ = true; } }
   void play(int c) override { if (c == 10) talk(false); if (c == 11) talk(true); if (!solved && c >= 100 && c < 100 + (int)spots.size()) choose(c - 100); }
   void step(float dt) override { if (solved) walk = std::min(1.f, walk + dt * 0.45f); }
   void robot() override { if (solved) { if (t > 1.2f) advance(); return; } choose(round % 4 == 3 && !misses ? (goal + 1) % (int)spots.size() : goal); }
@@ -396,11 +397,11 @@ struct Ways : Game {
 /* ---------- 5 Pantanal: the photo safari ---------- */
 struct Safari : Game {
   std::vector<int> d, cards; const Task* k = nullptr; int badCard = -1;
-  Safari() {
-    id = "safari"; head = "Fotosafari"; host = "marina"; intro = "Marina beschreibt ein Tier. Welches meint sie? Mach das Foto!";
-    levels = {{"Groß, klein, bunt", "Farben, Zähne, Beine und Schnäbel"}, {"Was es frisst und tut", "Verben aus dem Alltag der Tiere"}, {"Vergleiche", "Größer als, kleiner als, fast so groß wie"}};
+  void setup() override {
+    id = "safari"; head = tr("Fotosafari", "Photo Safari"); host = "marina"; intro = tr("Marina beschreibt ein Tier. Welches meint sie? Mach das Foto!", "Marina describes an animal. Which one does she mean? Take the photo!");
+    levels = {{tr("Groß, klein, bunt", "Big, Small, Colorful"), tr("Farben, Zähne, Beine und Schnäbel", "Colors, teeth, legs and beaks")}, {tr("Was es frisst und tut", "What It Eats and Does"), tr("Verben aus dem Alltag der Tiere", "Verbs from the animals’ everyday life")}, {tr("Vergleiche", "Comparisons"), tr("Größer als, kleiner als, fast so groß wie", "Bigger than, smaller than, almost as big as")}};
     gifts[0] = {"jacare"}; gifts[1] = {"anta"};
-    praise = "Marinas Forschung ist gerettet, und alle zwölf Tiere haben gelächelt."; advice = "Achte auf Wörter wie „comprido“, „bico“ oder „maior do que“. Eins davon verrät das Tier fast immer.";
+    praise = tr("Marinas Forschung ist gerettet, und alle zwölf Tiere haben gelächelt.", "Marina’s research is saved, and all twelve animals smiled."); advice = tr("Achte auf Wörter wie „comprido“, „bico“ oder „maior do que“. Eins davon verrät das Tier fast immer.", "Watch for words like “comprido”, “bico” or “maior do que”. One of them nearly always gives the animal away.");
   }
   void backdrop(Canvas& ctx, float dim) override { Gfx::sceneryPart(ctx, "pantanal", 0.74f, 0.62f, 1.7f, dim); }
   void prepare() override { d = deck(Content::clues, lv + 1); rounds = std::min(8, (int)d.size()); }
@@ -414,7 +415,7 @@ struct Safari : Game {
     if (cards[i] == k->want[0]) {
       good(480 + (i % 3) * 305, 350 + (i / 3) * 232);
       std::string r = Content::recordingOf(wordsOf(Content::animals[cards[i]].pt).back()); if (A::has("vok", r)) { A::hush(); A::sayNext("vok", r); }
-    } else { badCard = i; bad("Nein, das ist " + std::string(Content::animals[cards[i]].pt) + ", " + Content::animals[cards[i]].de + "."); if (misses > 1) shown_ = true; }
+    } else { badCard = i; bad(tr("Nein, das ist ", "No, that is ") + std::string(Content::animals[cards[i]].pt) + ", " + Content::animals[cards[i]].de + "."); if (misses > 1) shown_ = true; }
   }
   void play(int c) override { if (c == 10) A::say(host, k->pt); if (c == 11) A::say(host, k->pt, true); if (!solved && c >= 100 && c < 106) choose(c - 100); }
   void robot() override { if (solved) { if (t > 0.9f) advance(); return; } int g = 0; while (cards[g] != k->want[0]) g++; choose(round % 4 == 3 && !misses ? (g + 1) % 6 : g); }
@@ -440,14 +441,14 @@ struct Safari : Game {
 struct Drums : Game {
   std::vector<std::pair<int, int>> d;             // verb, person
   float x = 0, flash[4] = {}, wait = 0, beat = 0; int hitAt = -1, beats = 0; bool hit = false, late = false;
-  Drums() {
-    id = "trommeln"; head = "Verben trommeln"; host = "tonho"; intro = "Wer tut es? Schlag die Trommel, die zur Form gehört, bevor die Karte vorbeizieht.";
+  void setup() override {
+    id = "trommeln"; head = tr("Verben trommeln", "Drumming Verbs"); host = "tonho"; intro = tr("Wer tut es? Schlag die Trommel, die zur Form gehört, bevor die Karte vorbeizieht.", "Who is doing it? Hit the drum that goes with the form before the card has passed.");
     gifts[0] = {"trio"}; gifts[1] = {"males"}; gifts[2] = {"coco"};
-    praise = "Mestre Tonho nickt. Mehr Lob gibt es in der Roda nicht."; advice = "Hör auf das Ende: -o, -a, -amos, -am. In der Endung steckt die Person.";
+    praise = tr("Mestre Tonho nickt. Mehr Lob gibt es in der Roda nicht.", "Mestre Tonho nods. There is no higher praise in the roda."); advice = tr("Hör auf das Ende: -o, -a, -amos, -am. In der Endung steckt die Person.", "Listen to the end: -o, -a, -amos, -am. The ending tells you the person.");
   }
   void backdrop(Canvas& ctx, float dim) override { Gfx::sceneryPart(ctx, "salvador", 0.78f, 0.6f, 1.7f, dim + 0.08f); }
   static std::string who(int p) { static const char* W4[4] = {"eu", "você, ele, ela, a gente", "nós", "vocês, eles, elas"}; return W4[p]; }
-  static std::string whoDe(int p) { static const char* W4[4] = {"ich", "du, er, sie, wir", "wir", "ihr, sie"}; return W4[p]; }
+  static std::string whoDe(int p) { const char* W4[4] = {tr("ich", "I"), tr("du, er, sie, wir", "you, he, she, we"), tr("wir", "we"), tr("ihr, sie", "you all, they")}; return W4[p]; }
   float time() const { return 6.2f - lv * 0.5f; }  // seconds for the way across the screen
   void prepare() override {
     levels = Content::drumLevels; d.clear();
@@ -510,16 +511,16 @@ struct Drums : Game {
 /* ---------- 7 Pernambuco: the missing rhyme ---------- */
 struct Rhymes : Game {
   std::vector<int> d; const Verse* v = nullptr; std::vector<std::string> choice; std::vector<bool> tried;
-  Rhymes() {
-    id = "cordel"; head = "Der fehlende Reim"; host = "severino"; intro = "Seu Severino fehlt das letzte Wort. Welches reimt sich und passt?";
+  void setup() override {
+    id = "cordel"; head = tr("Der fehlende Reim", "The Missing Rhyme"); host = "severino"; intro = tr("Seu Severino fehlt das letzte Wort. Welches reimt sich und passt?", "Seu Severino is missing the last word. Which one rhymes and fits?");
     gifts[0] = {"boneco"}; gifts[1] = {"sinagoga"};
-    praise = "Seu Severino schreibt wieder. Das neue Heft ist dir gewidmet."; advice = "Lies die Zeilen laut. Der Reim steckt am Ende der zweiten und der vierten Zeile.";
+    praise = tr("Seu Severino schreibt wieder. Das neue Heft ist dir gewidmet.", "Seu Severino is writing again. The new booklet is dedicated to you."); advice = tr("Lies die Zeilen laut. Der Reim steckt am Ende der zweiten und der vierten Zeile.", "Read the lines out loud. The rhyme is at the end of the second and the fourth line.");
   }
   void backdrop(Canvas& ctx, float dim) override { Gfx::scenery(ctx, "oficina", dim); }
   void enter(const Arg& a) override { levels = Content::verseLevels; Game::enter(a); }
   void prepare() override { d = deck(Content::verses, lv + 1); rounds = std::min(6, (int)d.size()); }
   void next() override { v = &Content::verses[d[round]]; choice = {v->right, v->wrong[0], v->wrong[1]}; std::shuffle(choice.begin(), choice.end(), U::rngEngine); tried.assign(3, false); A::hush(); }
-  void choose(int i) { if (tried[i]) return; if (choice[i] == v->right) { good(640, 380); A::hush(); A::sayNext(host, v->spoken()); } else { tried[i] = true; auto* g = Content::gloss(choice[i]); bad("„" + choice[i] + "“ heißt „" + (g ? g->de : "?") + "“. Das reimt sich nicht."); } }
+  void choose(int i) { if (tried[i]) return; if (choice[i] == v->right) { good(640, 380); A::hush(); A::sayNext(host, v->spoken()); } else { tried[i] = true; auto* g = Content::gloss(choice[i]); bad(tr("„", "“") + choice[i] + tr("“ heißt „", "” means “") + (g ? g->de : "?") + tr("“. Das reimt sich nicht.", "”. That doesn’t rhyme.")); } }
   void play(int c) override { if (solved && c == 10) A::say(host, v->spoken()); if (solved && c == 11) A::say(host, v->spoken(), true); if (!solved && c >= 100 && c < 103) choose(c - 100); }
   void robot() override { if (solved) { if (t > 0.9f) advance(); return; } int g = 0; while (choice[g] != v->right) g++; choose(round % 4 == 3 && !misses ? (g + 1) % 3 : g); }
   void table(Canvas& ctx) override {
@@ -535,12 +536,12 @@ struct Rhymes : Game {
       remark(ctx, 730, 424, 700);
       for (int i = 0; i < 3; i++) button(ctx, 100 + i, 340 + i * 266, 490, 250, 84, choice[i], tried[i] ? WRONGS : TILE, !tried[i], 32);
       paper(ctx, 440, 594, 580, 46, nullptr, 4, 2.5f);
-      plain(ctx, "Tippe auf ein Wort im Vers, wenn du es nicht kennst.", 730, 618, 20, INK, Align::Center, 800, 560);
+      plain(ctx, tr("Tippe auf ein Wort im Vers, wenn du es nicht kennst.", "Tap a word in the verse if you don’t know it."), 730, 618, 20, INK, Align::Center, 800, 560);
     } else {
       paper(ctx, 340, 434, 780, 128, nullptr, 6);
       box(ctx, v->de, 366, 442, 728, 112, 21, INK, Align::Center, 700, true);
-      button(ctx, 10, 340, 590, 200, 68, "   Noch mal", QUIET, true, 20); speakerIcon(ctx, 372, 625, 24, INK, A::speaking());
-      button(ctx, 11, 556, 590, 160, 68, "Langsam", QUIET, true, 20);
+      button(ctx, 10, 340, 590, 200, 68, tr("   Noch mal", "   Again"), QUIET, true, 20); speakerIcon(ctx, 372, 625, 24, INK, A::speaking());
+      button(ctx, 11, 556, 590, 160, 68, tr("Langsam", "Slowly"), QUIET, true, 20);
       goOn(ctx, 900, 590, 220);
     }
   }
@@ -549,10 +550,10 @@ struct Rhymes : Game {
 /* ---------- 8 Amazonas: Tainá's plan for the week ---------- */
 struct Week : Game {
   std::vector<int> d, done; const Plan* p = nullptr; int badDay = -1, badPart = -1;
-  Week() {
-    id = "woche"; head = "Der Plan für die Woche"; host = "taina"; intro = "Hör zu, was wann passiert, und tippe das richtige Feld im Kalender an.";
+  void setup() override {
+    id = "woche"; head = tr("Der Plan für die Woche", "The Plan for the Week"); host = "taina"; intro = tr("Hör zu, was wann passiert, und tippe das richtige Feld im Kalender an.", "Listen to what happens when, and tap the right box in the calendar.");
     gifts[0] = {"borracha"}; gifts[1] = {"vitoria"};
-    praise = "Die Woche an Bord ist geplant. Der Fluss hält sich trotzdem nicht daran."; advice = "Segunda, terça, quarta: Die Tage sind einfach nummeriert, und der Sonntag war der erste.";
+    praise = tr("Die Woche an Bord ist geplant. Der Fluss hält sich trotzdem nicht daran.", "The week on board is planned. The river will not stick to it anyway."); advice = tr("Segunda, terça, quarta: Die Tage sind einfach nummeriert, und der Sonntag war der erste.", "Segunda, terça, quarta: the days are simply numbered, and Sunday was the first.");
   }
   void backdrop(Canvas& ctx, float dim) override { Gfx::scenery(ctx, "barco", dim); }
   void enter(const Arg& a) override { levels = Content::weekLevels; Game::enter(a); }
@@ -560,21 +561,21 @@ struct Week : Game {
   void next() override { p = &Content::plans[d[round]]; badDay = -1; A::say(host, p->pt); }
   void choose(int day, int part) {
     if (day == p->day && (p->part < 0 || part == p->part)) { good(410 + day * 124, 420); done.push_back(d[round]); }
-    else { badDay = day; badPart = part; bad(day == p->day ? "Der Tag stimmt. Aber wann genau?" : p->part >= 0 && part == p->part ? "Die Tageszeit stimmt. Aber welcher Tag?" : "Dieser Tag ist es nicht."); if (misses > 1) shown_ = true; }
+    else { badDay = day; badPart = part; bad(day == p->day ? tr("Der Tag stimmt. Aber wann genau?", "The day is right. But when exactly?") : p->part >= 0 && part == p->part ? tr("Die Tageszeit stimmt. Aber welcher Tag?", "The time of day is right. But which day?") : tr("Dieser Tag ist es nicht.", "It’s not that day.")); if (misses > 1) shown_ = true; }
   }
   void play(int c) override { if (c == 10) A::say(host, p->pt); if (c == 11) A::say(host, p->pt, true); if (!solved && c >= 100 && c < 121) choose((c - 100) / 3, (c - 100) % 3); }
   void robot() override { if (solved) { if (t > 0.9f) advance(); return; } if (round % 4 == 3 && !misses) choose((p->day + 1) % 7, 0); else choose(p->day, std::max(0, p->part)); }
   void table(Canvas& ctx) override {
     speech(ctx, p->pt, p->de, 330, 924);
     figure(ctx, 150, 330);
-    static const char* N[7] = {"segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"}; static const char* D[7] = {"Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"}; static const char* P[3] = {"de manhã", "à tarde", "à noite"};
+    static const char* N[7] = {"segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"}; static const char* DD[7] = {"Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"}; static const char* DE_[7] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}; const char** D = en() ? DE_ : DD; static const char* P[3] = {"de manhã", "à tarde", "à noite"};
     int rows = lv ? 3 : 1; float x0 = lv ? 402 : 330, w = (1254 - x0) / 7, y0 = 316, h = lv ? 112 : 230;
     paper(ctx, 320, 244, 940, (lv ? 336 : 230) + 80, nullptr, 8);
     for (int i = 0; i < 7; i++) {
       float x = x0 + i * w; bool today = lv == 2 && i == 2;
       shape(ctx, x + 2, 252, w - 4, 60, today ? OCHRE : i > 4 ? "#c9704f" : TEAL, INK, 2.5f);
       plain(ctx, N[i], x + w / 2, 273, 20, today ? INK : CREAM, Align::Center, 800, w - 12);
-      plain(ctx, today ? "Mi, heute" : D[i], x + w / 2, 298, 14.5f, today ? INK : "#f6e2ba", Align::Center, 700, w - 12);
+      plain(ctx, today ? tr("Mi, heute", "Wed, today") : D[i], x + w / 2, 298, 14.5f, today ? INK : "#f6e2ba", Align::Center, 700, w - 12);
       for (int r = 0; r < rows; r++) {
         int id_ = 100 + i * 3 + r; float y = y0 + r * h;
         region(id_, x, y, w, h, !solved);

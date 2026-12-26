@@ -103,7 +103,7 @@ struct Talk : State {
     auto k = keysOf(a->pt);
     if (p < (int)k.size()) for (int i = 0; i < (int)tiles.size(); i++) if (!tiles[i].used && tiles[i].key == k[p]) { chosen.push_back(i); tiles[i].used = true; break; }
     good = (int)chosen.size(); wrongs++;
-    feedback = good == (int)k.size() ? "Jetzt ist der Satz fertig." : "So geht es weiter."; feedbackT = 0;
+    feedback = good == (int)k.size() ? tr("Jetzt ist der Satz fertig.", "Now the sentence is complete.") : tr("So geht es weiter.", "This is how it goes on."); feedbackT = 0;
     A::sfx("page", 0.6f);
   }
   void check() {
@@ -114,8 +114,8 @@ struct Talk : State {
     good = p; wrongs++; shake = 0.4f; feedbackT = 0; mood = "puzzled";
     A::sfx("wrong", 0.5f);
     for (auto& w : item().wrong) if (std::find(n.begin(), n.end(), lower(g(w.first))) != n.end()) { feedback = g(w.second); return; }
-    for (auto& a : item().ok) { auto k = keysOf(a.pt), m = n; std::sort(k.begin(), k.end()); std::sort(m.begin(), m.end()); if (k == m) { feedback = "Alle Wörter stimmen. Nur die Reihenfolge passt noch nicht."; return; } }
-    feedback = p == (int)n.size() ? "Das fängt gut an. Da fehlt noch etwas." : p > 0 ? "Der Anfang stimmt. Schau dir den Rest noch einmal an." : "Das passt noch nicht. Womit könnte der Satz anfangen?";
+    for (auto& a : item().ok) { auto k = keysOf(a.pt), m = n; std::sort(k.begin(), k.end()); std::sort(m.begin(), m.end()); if (k == m) { feedback = tr("Alle Wörter stimmen. Nur die Reihenfolge passt noch nicht.", "All the words are right. Only the order isn’t yet."); return; } }
+    feedback = p == (int)n.size() ? tr("Das fängt gut an. Da fehlt noch etwas.", "A good start. Something is still missing.") : p > 0 ? tr("Der Anfang stimmt. Schau dir den Rest noch einmal an.", "The beginning is right. Take another look at the rest.") : tr("Das passt noch nicht. Womit könnte der Satz anfangen?", "That’s not it yet. How could the sentence begin?");
   }
   void answer(const Answer& a, int pts) {
     said = a; saidPt = shown(g(a.pt)); gained = pts; sum += pts; stage = DONE; t = 0; feedback.clear();
@@ -171,7 +171,7 @@ struct Talk : State {
       int k = order[c - 200];
       if (it.kind == Item::CHOOSE) { answer(it.ok[k], it.ok[k].pts); return; }
       if (k == 0) understood();
-      else { tried[c - 200] = true; wrongs++; shake = 0.4f; A::sfx("wrong", 0.5f); feedback = "Hör noch einmal genau hin."; feedbackT = 0; A::say(sc->who, pt, wrongs > 1); }
+      else { tried[c - 200] = true; wrongs++; shake = 0.4f; A::sfx("wrong", 0.5f); feedback = tr("Hör noch einmal genau hin.", "Listen closely once more."); feedbackT = 0; A::say(sc->who, pt, wrongs > 1); }
     }
   }
   // test runs play the whole conversation; Test::level picks which of the answers is given
@@ -203,15 +203,15 @@ struct Talk : State {
     if (hidden) {
       float cx = x + w / 2, cy = y + 66;
       for (int i = 0; i < 9; i++) { float a = talking ? 0.35f + 0.65f * std::fabs(std::sin(Main::clock() * 7 + i * 1.7)) : 0.16f; shape(ctx, cx - 124 + i * 28, cy - 30 * a, 14, 60 * a, i % 3 == 1 ? OCHRE : i % 3 ? RED : TEAL, INK, 2, 0.8f); }
-      plain(ctx, fast ? "Das ging viel zu schnell …" : "Hör gut zu. Den Text siehst du danach.", cx, y + 122, 20, SOFT, Align::Center, 700);
+      plain(ctx, fast ? tr("Das ging viel zu schnell …", "That was much too fast …") : tr("Hör gut zu. Den Text siehst du danach.", "Listen closely. You will see the text afterwards."), cx, y + 122, 20, SOFT, Align::Center, 700);
     } else {
       float yy = Lex::sentence(ctx, pt, x + 26, y + 16, w - 52, showDe ? 86 : 124, 32);
       if (showDe) box(ctx, de, x + 26, yy + 2, w - 52, y + 146 - yy, 20, SOFT, Align::Left, 700);
     }
     float by = y + h - 60;
-    button(ctx, 1, x + 22, by, 172, 48, "    Noch mal", QUIET, true, 18); speakerIcon(ctx, x + 50, by + 25, 24, INK, talking);
-    button(ctx, 2, x + 206, by, 150, 48, "Langsam", QUIET, true, 18);
-    button(ctx, 3, x + w - 194, by, 172, 48, showDe ? "Deutsch weg" : "Auf Deutsch", QUIET, !hidden, 18);
+    button(ctx, 1, x + 22, by, 172, 48, tr("    Noch mal", "    Again"), QUIET, true, 18); speakerIcon(ctx, x + 50, by + 25, 24, INK, talking);
+    button(ctx, 2, x + 206, by, 150, 48, tr("Langsam", "Slowly"), QUIET, true, 18);
+    button(ctx, 3, x + w - 194, by, 172, 48, showDe ? tr("Deutsch weg", "Hide English") : tr("Auf Deutsch", "In English"), QUIET, !hidden, 18);
   }
   void drawTiles(Canvas& ctx) {
     const float x0 = 44, x1 = 1022, th = 52, gap = 9;
@@ -230,7 +230,7 @@ struct Talk : State {
       button(ctx, 100 + chosen[n], x + sx, 508, ww, th, tl.text, good >= 0 && n < good ? RIGHT : TILE, true, size * k);
       x += ww + gap * k;
     }
-    if (chosen.empty()) plain(ctx, "Tippe die Wörter in der richtigen Reihenfolge an.", x0 + 6, 535, 19, "#8b7355", Align::Left, 700);
+    if (chosen.empty()) plain(ctx, tr("Tippe die Wörter in der richtigen Reihenfolge an.", "Tap the words in the right order."), x0 + 6, 535, 19, "#8b7355", Align::Left, 700);
     // the pool: every tile keeps its place
     std::vector<std::vector<int>> rows(1); std::vector<float> rw(1, 0.f);
     for (int i = 0; i < (int)tiles.size(); i++) {
@@ -247,10 +247,10 @@ struct Talk : State {
         xx += tiles[i].w + gap;
       }
     }
-    button(ctx, 12, 1048, 507, 194, 54, "TIPP", QUIET, true, 20);
-    button(ctx, 11, 1048, 616, 194, 72, "SAGEN", PRIMARY, !chosen.empty(), 26);
+    button(ctx, 12, 1048, 507, 194, 54, tr("TIPP", "HINT"), QUIET, true, 20);
+    button(ctx, 11, 1048, 616, 194, 72, tr("SAGEN", "SAY IT"), PRIMARY, !chosen.empty(), 26);
   }
-  void next(Canvas& ctx, const char* label = "WEITER") { button(ctx, 10, 1048, 616, 194, 72, label, PRIMARY, true, 25); }
+  void next(Canvas& ctx, const char* label = tr("WEITER", "NEXT")) { button(ctx, 10, 1048, 616, 194, 72, label, PRIMARY, true, 25); }
   void card(Canvas& ctx, const std::string& head, const std::string& body, const char* band) {
     ctx.fillStyle("rgba(34,24,16,0.5)"); ctx.fillRect(0, 0, W, H);
     float w = 780, inner = w - 100, bottom = box(ctx, body, 0, 0, inner, 400, 24, INK, Align::Left, 600, false, false);
@@ -260,7 +260,7 @@ struct Talk : State {
     ctx.font(700, 28, Family::Display); float s = 28; while (ctx.measureText(head) > w - 130 && s > 14) { s -= 1; ctx.font(700, s, Family::Display); }
     title(ctx, head, W / 2, y + 10, s, CREAM, Align::Center, nullptr);
     box(ctx, body, x + 50, y + 66, inner, 400, 24);
-    button(ctx, 10, W / 2 - 110, y + h - 92, 220, 64, "WEITER", PRIMARY, true, 24);
+    button(ctx, 10, W / 2 - 110, y + h - 92, 220, 64, tr("WEITER", "NEXT"), PRIMARY, true, 24);
   }
   void draw(Canvas& ctx) override {
     beginFrame();
@@ -282,12 +282,12 @@ struct Talk : State {
       if (stage == DONE) {
         if (it.kind == Item::HEAR) {
           tick(ctx, 66, 496, 30, LEAF);
-          plain(ctx, "Richtig verstanden!", 96, 497, 25, INK, Align::Left, 800);
+          plain(ctx, tr("Richtig verstanden!", "You got it!"), 96, 497, 25, INK, Align::Left, 800);
           box(ctx, g(it.options[0]) + ".", 48, 526, 960, 60, 21, SOFT, Align::Left, 700);
-          plain(ctx, "Tippe oben auf ein Wort: Du siehst seine Bedeutung und kannst es in dein Heft aufnehmen.", 48, 660, 18, "#8b7355", Align::Left, 700, 960);
+          plain(ctx, tr("Tippe oben auf ein Wort: Du siehst seine Bedeutung und kannst es in dein Heft aufnehmen.", "Tap a word above to see its meaning and add it to your notebook."), 48, 660, 18, "#8b7355", Align::Left, 700, 960);
         } else {
           button(ctx, 4, 44, 472, 60, 52, "", QUIET); speakerIcon(ctx, 74, 498, 26, INK, A::speaker() == me());
-          button(ctx, 5, 114, 472, 116, 52, "Langsam", QUIET, true, 17);
+          button(ctx, 5, 114, 472, 116, 52, tr("Langsam", "Slowly"), QUIET, true, 17);
           Lex::sentence(ctx, saidPt, 248, 470, 770, 40, 28);
           plain(ctx, g(said.de), 248, 520, 19, SOFT, Align::Left, 700, 770);
           ctx.strokeStyle("rgba(34,28,24,0.3)"); ctx.lineWidth(2); ctx.beginPath(); ctx.moveTo(48, 546); ctx.lineTo(1016, 546); ctx.stroke();
@@ -306,8 +306,8 @@ struct Talk : State {
           button(ctx, 200 + k, 44, 503 + k * 65.f, 1192, 56, s, off ? WRONGS : it.kind == Item::HEAR ? QUIET : TILE, !off, 23);
         }
       } else {
-        plain(ctx, "Tippe auf ein Wort: Du siehst seine Bedeutung und kannst es in dein Heft aufnehmen.", 48, 652, 20, "#8b7355", Align::Left, 700, 960);
-        plain(ctx, name() + (it.kind == Item::MUMBLE ? " redet und redet …" : " spricht mit dir."), 48, 500, 24, INK, Align::Left, 800, 960);
+        plain(ctx, tr("Tippe auf ein Wort: Du siehst seine Bedeutung und kannst es in dein Heft aufnehmen.", "Tap a word to see its meaning and add it to your notebook."), 48, 652, 20, "#8b7355", Align::Left, 700, 960);
+        plain(ctx, name() + (it.kind == Item::MUMBLE ? tr(" redet und redet …", " talks and talks …") : tr(" spricht mit dir.", " is talking to you.")), 48, 500, 24, INK, Align::Left, 800, 960);
         next(ctx);
       }
       if (!feedback.empty()) {
@@ -328,18 +328,18 @@ struct Talk : State {
     cursor(ctx);
   }
   std::string name() const { return Content::nameOf(sc->who); }
-  void hearts_(Canvas& ctx) { float k = std::min(1.f, t * 4); UI::hearts(ctx, 1145, 520, 21 * k + 1, gained); plain(ctx, gained >= 3 ? "Muita simpatia!" : gained == 2 ? "Sympathisch!" : "Geschafft!", 1145, 572, 18, SOFT, Align::Center, 800, 196); }
+  void hearts_(Canvas& ctx) { float k = std::min(1.f, t * 4); UI::hearts(ctx, 1145, 520, 21 * k + 1, gained); plain(ctx, gained >= 3 ? "Muita simpatia!" : gained == 2 ? tr("Sympathisch!", "Charming!") : tr("Geschafft!", "You did it!"), 1145, 572, 18, SOFT, Align::Center, 800, 196); }
   void drawEnd(Canvas& ctx) {
     ctx.fillStyle("rgba(34,24,16,0.5)"); ctx.fillRect(0, 0, W, H);
     float w = 860, h = 560, x = W / 2 - w / 2, y = 84;
     paper(ctx, x, y, w, h, nullptr, 9);
     title(ctx, hearts == 3 ? "Que simpatia!" : hearts == 2 ? "Muito bem!" : "Legal!", W / 2, y + 62, 50, RED, Align::Center);
-    plain(ctx, hearts == 3 ? "Wie sympathisch! Du hast fast alles richtig gut gesagt." : hearts == 2 ? "Sehr gut! Beim nächsten Mal holst du auch das dritte Herz." : "Schön! Sprich ruhig noch einmal mit " + name() + ".", W / 2, y + 112, 21, INK, Align::Center, 700, w - 80);
+    plain(ctx, hearts == 3 ? tr("Wie sympathisch! Du hast fast alles richtig gut gesagt.", "How charming! You said almost everything really well.") : hearts == 2 ? tr("Sehr gut! Beim nächsten Mal holst du auch das dritte Herz.", "Very good! Next time you will get the third heart too.") : tr("Schön! Sprich ruhig noch einmal mit ", "Nice! Feel free to have another chat with ") + name() + ".", W / 2, y + 112, 21, INK, Align::Center, 700, w - 80);
     UI::hearts(ctx, W / 2, y + 168, 30 * std::min(1.f, t * 3) + 1, hearts);
     int words = 0; for (auto& q : Content::words) words += q.scene == sc->id;
     float cy = y + 230;
     if (!prizes.empty()) {
-      plain(ctx, prizes.size() > 1 ? "Neue Sticker für dein Album" : "Ein neuer Sticker für dein Album", W / 2, cy, 20, SOFT, Align::Center, 800);
+      plain(ctx, prizes.size() > 1 ? tr("Neue Sticker für dein Album", "New stickers for your album") : tr("Ein neuer Sticker für dein Album", "A new sticker for your album"), W / 2, cy, 20, SOFT, Align::Center, 800);
       for (size_t i = 0; i < prizes.size(); i++) {
         float px = W / 2 + (i - (prizes.size() - 1) / 2.f) * 250;
         Gfx::sticker(ctx, prizes[i], px, cy + 82, 200, 116);
@@ -348,17 +348,17 @@ struct Talk : State {
       }
     }
     else Gfx::picture(ctx, Gfx::image(hearts == 3 ? "fig/dog_jump.png" : "fig/dog_sit.png"), W / 2, cy + 84, 210, 170);
-    std::string more = std::to_string(words) + " neue Wörter stehen in Hildes Heft.";
-    if (sc->unlock == "padaria") more += " Und du darfst jetzt in der Bäckerei helfen!";
-    else if (sc->unlock == "radio") more += " Und im Bus wartet Hildes altes Radio!";
-    else if (!sc->unlock.empty()) more += " Und es wartet etwas Neues auf dich: „" + Content::stations[sc->station].gameLabel + "“.";
+    std::string more = std::to_string(words) + tr(" neue Wörter stehen in Hildes Heft.", " new words are in Hilde’s notebook.");
+    if (sc->unlock == "padaria") more += tr(" Und du darfst jetzt in der Bäckerei helfen!", " And now you can help out in the bakery!");
+    else if (sc->unlock == "radio") more += tr(" Und im Bus wartet Hildes altes Radio!", " And Hilde’s old radio is waiting in the bus!");
+    else if (!sc->unlock.empty()) more += tr(" Und es wartet etwas Neues auf dich: „", " And something new is waiting for you: “") + Content::stations[sc->station].gameLabel + tr("“.", "”.");
     if (!sc->recipe.empty()) {
-      static const char* NTH[8] = {"erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte"};
-      more = std::string("Hildes ") + NTH[sc->station] + " Rezeptseite ist zurück! ";
-      more += sc->finale ? "Damit ist das Heft wieder vollständig." : "Die nächste Station auf der Karte ist jetzt offen: " + Content::stations[sc->station + 1].title + ".";
+      static const char* NTH_DE[8] = {"erste", "zweite", "dritte", "vierte", "fünfte", "sechste", "siebte", "achte"}; static const char* NTH_EN[8] = {"first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"}; const char** NTH = en() ? NTH_EN : NTH_DE;
+      more = std::string(tr("Hildes ", "Hilde’s ")) + NTH[sc->station] + tr(" Rezeptseite ist zurück! ", " recipe page is back! ");
+      more += sc->finale ? tr("Damit ist das Heft wieder vollständig.", "The notebook is complete again.") : tr("Die nächste Station auf der Karte ist jetzt offen: ", "The next stop on the map is now open: ") + Content::stations[sc->station + 1].title + ".";
     }
     box(ctx, more, x + 50, y + 404, w - 100, 56, 20, INK, Align::Center, 700, true);
-    button(ctx, 10, W / 2 - 150, y + h - 88, 300, 66, sc->recipe.empty() ? "WEITER" : "ZUM REZEPT", PRIMARY, true, 23);
+    button(ctx, 10, W / 2 - 150, y + h - 88, 300, 66, sc->recipe.empty() ? tr("WEITER", "NEXT") : tr("ZUM REZEPT", "TO THE RECIPE"), PRIMARY, true, 23);
     Gfx::fxDraw(ctx);
     cursor(ctx);
   }

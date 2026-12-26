@@ -1,0 +1,29 @@
+# Tainá's week on the boat. plan level | Portuguese | English | day 0 Monday .. 6 Sunday | part 0 morning, 1 afternoon, 2 evening, - none | short English note for the calendar
+# level 3: today is Wednesday
+level The Days | Monday to Sunday
+level Morning, Afternoon, Evening | Days and times of day
+level Change of Plan | Postponed, the day after tomorrow, a day later
+plan 1 | Na segunda a gente vai pescar. | On Monday we’re going fishing. | 0 | - | fishing
+plan 1 | Na terça eu vou lavar roupa. | On Tuesday I’m going to do the laundry. | 1 | - | laundry
+plan 1 | Na quarta vamos jogar dominó. | On Wednesday we’re going to play dominoes. | 2 | - | dominoes
+plan 1 | Na quinta o barco vai parar em Santarém. | On Thursday the boat is going to stop in Santarém. | 3 | - | Santarém
+plan 1 | Na sexta a gente vai comer peixe. | On Friday we’re going to eat fish. | 4 | - | fish
+plan 1 | No sábado vai ter música. | On Saturday there will be music. | 5 | - | music
+plan 1 | No domingo eu vou descansar. | On Sunday I’m going to rest. | 6 | - | rest
+plan 1 | Na quinta você vai cozinhar! | On Thursday you’re going to cook! | 3 | - | cooking
+plan 2 | Na segunda de manhã a gente vai ver os botos. | On Monday morning we’re going to see the river dolphins. | 0 | 0 | dolphins
+plan 2 | Na terça à noite vamos cantar. | On Tuesday evening we’re going to sing. | 1 | 2 | singing
+plan 2 | Na quarta à tarde eu vou dar aula. | On Wednesday afternoon I’m going to teach a class. | 2 | 1 | class
+plan 2 | Na sexta de manhã vamos comprar frutas. | On Friday morning we’re going to buy fruit. | 4 | 0 | fruit
+plan 2 | No sábado à noite tem festa no barco! | On Saturday evening there’s a party on the boat! | 5 | 2 | party
+plan 2 | No domingo à tarde vou escrever uma carta. | On Sunday afternoon I’m going to write a letter. | 6 | 1 | letter
+plan 2 | Na quinta à noite a gente vai olhar as estrelas. | On Thursday evening we’re going to look at the stars. | 3 | 2 | stars
+plan 2 | Na quinta de manhã vai chover muito. | On Thursday morning it’s going to rain a lot. | 3 | 0 | rain
+plan 3 | Hoje é quarta. Amanhã à tarde a gente vai nadar. | Today is Wednesday. Tomorrow afternoon we’re going swimming. | 3 | 1 | swimming
+plan 3 | Hoje é quarta. Depois de amanhã de manhã vamos chegar em Parintins. | Today is Wednesday. On the morning after next we arrive in Parintins. | 4 | 0 | Parintins
+plan 3 | A aula não é na segunda à tarde, é na terça à tarde. | The class isn’t on Monday afternoon, it’s on Tuesday afternoon. | 1 | 1 | class
+plan 3 | A festa era na sexta à noite, mas mudou pra sábado à noite. | The party was on Friday evening, but it was moved to Saturday evening. | 5 | 2 | party
+plan 3 | No sábado de manhã eu não posso. No domingo de manhã, sim! | On Saturday morning I can’t. On Sunday morning I can! | 6 | 0 | breakfast
+plan 3 | Um dia depois da terça, à noite, tem filme. | One day after Tuesday, in the evening, there’s a movie. | 2 | 2 | movie
+plan 3 | Um dia antes do sábado, à tarde, vou cortar o cabelo. | One day before Saturday, in the afternoon, I’m getting my hair cut. | 4 | 1 | haircut
+plan 3 | Na segunda não, porque eu trabalho. Pode ser no domingo à tarde? | Not on Monday, because I work. How about Sunday afternoon? | 6 | 1 | meeting
