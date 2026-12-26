@@ -1,4 +1,5 @@
 #include "canvas.h"
+#include <atomic>
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -187,6 +188,9 @@ void Canvas::roundRect(double x, double y, double w, double h, double r) {
 
 void Canvas::clipRect(double x, double y, double w, double h) { c.clip_to_rect(BLRect(x, y, w, h)); }
 
+struct Big { uint32_t id = 0; bool pix = false; uint64_t used = 0; BLImage img; };
+static thread_local Big bigs[4];  // (loaders draw in threads of their own)
+static thread_local uint64_t bigClock = 0;
 // Large pictures drawn axis-aligned at a fixed size (backgrounds, panels, bosses) are scaled once and then
 // copied 1:1, which costs a fraction of scaling them every frame.
 bool Canvas::blitScaled(const Img& im, double dx, double dy, double dw, double dh) {
@@ -194,7 +198,7 @@ bool Canvas::blitScaled(const Img& im, double dx, double dy, double dw, double d
   if (m.m01 != 0 || m.m10 != 0 || m.m00 <= 0 || m.m11 <= 0) return false;
   double sw = dw * m.m00, sh = dh * m.m11;
   int iw = (int)std::lround(sw), ih = (int)std::lround(sh);
-  if (std::fabs(sw - iw) > 0.01 || std::fabs(sh - ih) > 0.01 || iw * ih < 96 * 96 || iw * ih > 1000000) return false;
+  if (std::fabs(sw - iw) > 0.01 || std::fabs(sh - ih) > 0.01 || iw * ih < 96 * 96 || iw * ih > 1000000 * scale_ * scale_) return false;
   double x = m.m00 * dx + m.m20, y = m.m11 * dy + m.m21;
   bool pix = !st_.smooth;
   // smooth pictures only when they sit on whole pixels, so that nothing moves in steps
@@ -203,16 +207,31 @@ bool Canvas::blitScaled(const Img& im, double dx, double dy, double dw, double d
     c.save(); c.reset_transform(); c.blit_image(BLPointI((int)std::floor(x + 0.5), (int)std::floor(y + 0.5)), im.img); c.restore();
     return true;
   }
-  if (im.scaled.width() != iw || im.scaled.height() != ih || im.scaledPix != pix) {
-    im.scaledPix = pix;
+  const BLImage* img = &im.scaled;
+  bool make = false;
+  if (iw * ih > 1000000) {
+    // pictures of the size of the screen take much memory: only the ones used last are kept
+    Big* b = &bigs[0];
+    for (Big& q : bigs) if (q.id == im.bigId && q.id) { b = &q; break; } else if (q.used < b->used) b = &q;
+    if (b->id != im.bigId || !b->id || b->img.width() != iw || b->img.height() != ih || b->pix != pix) {
+      static std::atomic<uint32_t> ids{0};
+      b->id = im.bigId = ++ids; b->pix = pix; make = true;
+      b->img.create(iw, ih, BL_FORMAT_PRGB32);
+    }
+    b->used = ++bigClock;
+    img = &b->img;
+  } else if (im.scaled.width() != iw || im.scaled.height() != ih || im.scaledPix != pix) {
+    im.scaledPix = pix; make = true;
     im.scaled.create(iw, ih, BL_FORMAT_PRGB32);
-    BLContext g(im.scaled);
+  }
+  if (make) {
+    BLContext g(*const_cast<BLImage*>(img));
     g.set_comp_op(BL_COMP_OP_SRC_COPY);
     g.set_pattern_quality(pix ? BL_PATTERN_QUALITY_NEAREST : BL_PATTERN_QUALITY_BILINEAR);
     g.blit_image(BLRect(0, 0, iw, ih), im.img);
     g.end();
   }
-  c.save(); c.reset_transform(); c.blit_image(BLPointI((int)std::floor(x + 0.5), (int)std::floor(y + 0.5)), im.scaled); c.restore();
+  c.save(); c.reset_transform(); c.blit_image(BLPointI((int)std::floor(x + 0.5), (int)std::floor(y + 0.5)), *img); c.restore();
   return true;
 }
 

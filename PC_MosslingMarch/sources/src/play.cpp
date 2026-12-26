@@ -421,12 +421,54 @@ struct Play : State {
     }
     if (I::lastDevice != "mouse" && (m.y >= FH || menu)) D::hand(c, m.x, m.y);
   }
+  // The panel is drawn into a picture of its own, and again only when something on it has changed; the minimap on it
+  // is drawn every time.
+  Img panelPic;
+  std::string panelKey;
   void drawPanel(Canvas& c) {
+    G::Sim& s = *G::cur;
+    auto& m = I::mouse;
+    const double k = c.scale();
+    std::string key;
+    char buf[96];
+    auto add = [&](auto... v) { ((key += std::to_string(v), key += '|'), ...); };
+    add(k, G::alive(s), s.saved, s.lv->need, s.lv->count, std::max(0, (int)std::ceil(s.time)), (int)fast, (int)paused, (int)(nukeArm > 0), (int)s.nuke, s.minRate, s.rate);
+    if (s.nuke) add(t);  // the sparks around the bomb turn
+    if (hover) { key += hover->st; add((int)hover->climb, (int)hover->flt); }
+    key += "|" + sel;
+    for (auto& b : btns) { std::snprintf(buf, sizeof buf, "|%s%s%d%d%.0f,%.0f", b.id.c_str(), b.skill.c_str(), (int)inR(m, b), b.id == "skill" ? s.skills[b.skill] : 0, b.x, b.y); key += buf; }
+    if (key != panelKey) {
+      panelKey = key;
+      int pw = (int)std::lround(W * k), ph = (int)std::lround((H - FH) * k);
+      if (panelPic.pw() != pw || panelPic.ph() != ph) panelPic.img.create(pw, ph, BL_FORMAT_PRGB32);
+      panelPic.w = W; panelPic.h = H - FH; panelPic.dropScaled();
+      Canvas g;
+      g.begin(panelPic.img, k, 0);
+      g.smoothing(true);
+      g.translate(0, -FH);
+      paintPanel(g);
+      g.end();
+    }
+    c.drawImage(panelPic, 0, FH, W, H - FH);
+    D::line(c, 0, FH + 1, W, FH + 1, C::ink, 4);  // (reaches a little into the world)
+    // minimap
+    const Level& lv = *s.lv;
+    float sc = mini.w / lv.w, mh = T::H * sc, my = mini.y + (mini.h - mh) / 2;
+    c.save(); c.smoothing(true);
+    T::flush(*s.t);
+    c.drawImage(s.t->img, 0, 0, s.t->img.w, s.t->img.h, mini.x, my, mini.w, mh);
+    c.restore();
+    c.fillStyle("#ffe680");
+    for (auto& q : s.ms) if (!G::gone(q->st)) c.fillRect(mini.x + q->x * sc - 1, my + (q->y - 4) * sc - 1, 2, 2);
+    c.fillStyle("#7ad04a"); c.fillRect(mini.x + lv.xx * sc - 2, my + (lv.xy - 6) * sc - 2, 5, 5);
+    c.strokeStyle("#fff"); c.lineWidth(2);
+    c.strokeRect(mini.x + cam * sc, my, VIEW * sc, mh);
+  }
+  void paintPanel(Canvas& c) {
     G::Sim& s = *G::cur;
     auto& m = I::mouse;
     c.fillStyle(C::woodD); c.fillRect(0, FH, W, H - FH);
     for (float y = FH; y < H; y += 30) { c.fillStyle("rgba(255,220,170,0.05)"); c.fillRect(0, y, W, 12); D::line(c, 0, y, W, y, "rgba(30,15,5,0.4)", 2); }
-    D::line(c, 0, FH + 1, W, FH + 1, C::ink, 4);
     // status line
     int al = G::alive(s);
     auto pct = [&](int n) { return n * 100 / s.lv->count; };
@@ -485,19 +527,8 @@ struct Play : State {
         lab("BOOM", nukeArm > 0 ? "#ff8a6a" : C::cream);
       }
     }
-    // minimap
-    const Level& lv = *s.lv;
-    float sc = mini.w / lv.w, mh = T::H * sc, my = mini.y + (mini.h - mh) / 2;
+    // the ground of the minimap
     D::rr(c, mini.x - 4, mini.y - 2, mini.w + 8, mini.h + 4, 8, "#1e1208", C::ink, 3);
-    c.save(); c.smoothing(true);
-    T::flush(*s.t);
-    c.drawImage(s.t->img, 0, 0, s.t->img.w, s.t->img.h, mini.x, my, mini.w, mh);
-    c.restore();
-    c.fillStyle("#ffe680");
-    for (auto& q : s.ms) if (!G::gone(q->st)) c.fillRect(mini.x + q->x * sc - 1, my + (q->y - 4) * sc - 1, 2, 2);
-    c.fillStyle("#7ad04a"); c.fillRect(mini.x + lv.xx * sc - 2, my + (lv.xy - 6) * sc - 2, 5, 5);
-    c.strokeStyle("#fff"); c.lineWidth(2);
-    c.strokeRect(mini.x + cam * sc, my, VIEW * sc, mh);
   }
 };
 

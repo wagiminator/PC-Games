@@ -532,24 +532,29 @@ void Canvas::drawImageShadow(const Img& im, double dx, double dy, double dw, dou
   int iw = (int)std::lround(dw * k), ih = (int)std::lround(dh * k);
   if (iw <= 0 || ih <= 0 || iw > 4096 || ih > 4096) return;
   char kb[160];
-  std::snprintf(kb, sizeof kb, "img|%p|%d|%d|%.1f|%08x", (const void*)&im, iw, ih, blur, col.value);
+  // A picture that pulses would need a new shadow in every frame. It is soft, so one for the next size in steps of 64
+  // pixels serves them all, drawn a little smaller.
+  const int qw = (iw + 63) / 64 * 64, qh = std::max(1, (int)std::lround(qw * dh / dw));
+  const double q = qw / (dw * k);
+  std::snprintf(kb, sizeof kb, "img|%p|%d|%.1f|%.3f|%08x", (const void*)&im, qw, blur, k, col.value);
   auto it = blurCache.find(kb);
   if (it == blurCache.end()) {
-    double sigma = blur / 2 * k;
+    double sigma = blur / 2 * k * q;
     int pad = (int)std::ceil(sigma * 3 + 2);
-    BLImage sc(iw, ih, BL_FORMAT_PRGB32);
+    BLImage sc(qw, qh, BL_FORMAT_PRGB32);
     BLContext g(sc);
     g.clear_all();
     g.set_pattern_quality(st_.smooth ? BL_PATTERN_QUALITY_BILINEAR : BL_PATTERN_QUALITY_NEAREST);
-    g.blit_image(BLRect(0, 0, iw, ih), im.img);
+    g.blit_image(BLRect(0, 0, qw, qh), im.img);
     g.end();
     trimBlurCache();
-    it = blurCache.emplace(kb, BlurEntry{blurred(sc, pad, sigma, col), pad / k, pad / k, 0}).first;
+    it = blurCache.emplace(kb, BlurEntry{blurred(sc, pad, sigma, col), (double)pad, (double)pad, 0}).first;
   }
   it->second.used = ++blurClock;
   const BlurEntry& e = it->second;
   c.set_pattern_quality(BL_PATTERN_QUALITY_BILINEAR);
-  c.blit_image(BLRect(dx - e.ox, dy - e.oy, e.img.width() / k, e.img.height() / k), e.img);
+  const double f = 1 / (k * q);  // pixels of the shadow -> logical pixels
+  c.blit_image(BLRect(dx - e.ox * f, dy - e.oy * f, e.img.width() * f, e.img.height() * f), e.img);
   c.set_pattern_quality(st_.smooth ? BL_PATTERN_QUALITY_BILINEAR : BL_PATTERN_QUALITY_NEAREST);
 }
 

@@ -276,7 +276,7 @@ cd PC_Primordia2/sources
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
-The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.ps1`, `macos.sh`). The GitHub Actions workflow [build](.github/workflows/build.yml) runs them for all three systems and puts the packages into the `binaries` folder of the game: Actions → build → Run workflow → enter the game folder.
+The scripts in `sources/packaging/ci` create the packages (`linux.sh`, `windows.ps1`, `macos.sh`). The GitHub Actions workflow [build](.github/workflows/build.yml) runs them for all three systems and puts the packages into the `binaries` folder of the game: Actions → build → Run workflow → enter the game folder (or several, separated by spaces), or tick "All games". The build can be limited to one system, and the macOS packages are tried several times, because GitHub does not always have a free machine for them.
 
 # License
 ![license.png](https://i.creativecommons.org/l/by-sa/3.0/88x31.png)

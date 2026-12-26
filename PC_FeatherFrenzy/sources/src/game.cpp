@@ -92,11 +92,26 @@ const Pics& layers(int level, double k) {
     g.end();
     P.l[i] = std::move(im);
   }
+  // the rows worth drawing: not the empty ones on top, not those that a nearer layer hides on its whole width
+  int hidden = (int)std::lround(H * k);
+  for (int i = 2; i >= 0; i--) {
+    BLImageData d;
+    P.l[i]->img.get_data(&d);
+    auto row = [&](int y) { return (const uint32_t*)((const uint8_t*)d.pixel_data + (intptr_t)y * d.stride); };
+    auto empty = [&](int y) { const uint32_t* p = row(y); return std::all_of(p, p + d.size.w, [](uint32_t v) { return v == 0; }); };
+    auto solid = [&](int y) { const uint32_t* p = row(y); return std::all_of(p, p + d.size.w, [](uint32_t v) { return v >> 24 == 255; }); };
+    int a = 0, b = d.size.h;
+    while (a < d.size.h && empty(a)) a++;
+    while (b > a && solid(b - 1)) b--;
+    P.from[i] = a; P.to[i] = std::max(a, hidden);
+    hidden = std::min(hidden, b);
+  }
   return P;
 }
 void drawLayer(Canvas& c, const Pics& p, int l, float sx) {
   double k = p.k;  // the source rectangle is given in pixels of the picture
-  c.drawImage(*p.l[l], sx * k, 0, W * k, H * k, 0, 0, W, H);
+  int a = p.from[l], n = p.to[l] - a;
+  if (n > 0) c.drawImage(*p.l[l], sx * k, a, W * k, n, 0, a / k, W, n / k);
 }
 // the browser keeps every level it has painted; here only the menu backdrop (level 1) and the one being played stay
 void dropLayers(int keep) {

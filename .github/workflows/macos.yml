@@ -1,0 +1,72 @@
+# One try to build the macOS packages (called by build.yml, which makes several of them): looks which of the games have no
+# package yet in this run and builds those. When nothing is missing it is done after a few seconds.
+name: macos
+on:
+  workflow_call:
+    inputs:
+      games:  # JSON list of game folders
+        type: string
+        required: true
+      runner:  # macos-15 or macos-26 (both Apple silicon)
+        type: string
+        required: true
+      wait:  # minutes to wait before the try, if something is missing
+        type: number
+        default: 0
+
+jobs:
+  missing:
+    runs-on: ubuntu-24.04
+    outputs:
+      games: ${{ steps.look.outputs.games }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAMES: ${{ inputs.games }}
+          WAIT: ${{ inputs.wait }}
+        run: |
+          run="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          have=$(gh api --paginate "$run/artifacts?per_page=100" --jq '.artifacts[] | select(.expired | not) | .name')
+          # a build that ran on a machine and failed twice has a mistake in it: more tries do not help
+          failed=$(gh api --paginate "$run/jobs?per_page=100" --jq '.jobs[] | select(.conclusion == "failure" and (.runner_id // 0) > 0) | .name')
+          games="[]"
+          for g in $(echo "$GAMES" | jq -r '.[]'); do
+            echo "$have" | grep -qxF "macos-$g" && continue
+            n=$(echo "$failed" | grep -c "^macos.* / $g\$" || true)
+            if [ "$n" -ge 2 ]; then echo "::error::$g failed $n times on macOS, giving up"; continue; fi
+            games=$(echo "$games" | jq -c --arg g "$g" '. + [$g]')
+          done
+          echo "still missing: $games"
+          echo "games=$games" >> "$GITHUB_OUTPUT"
+          if [ "$games" != "[]" ] && [ "$WAIT" -gt 0 ]; then echo "next try in $WAIT min"; sleep $((WAIT * 60)); fi
+
+  app:
+    needs: missing
+    if: ${{ needs.missing.outputs.games != '[]' }}
+    name: ${{ matrix.game }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJSON(needs.missing.outputs.games) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: ${{ matrix.game }}/sources
+      # the script fetches SDL3 and Blend2D from the net; a dropped connection is retried
+      - name: app bundle
+        run: |
+          for i in 1 2 3; do
+            sh "${{ matrix.game }}/sources/packaging/ci/macos.sh" && exit 0
+            echo "attempt $i failed, trying again in 30 s"; sleep 30
+          done
+          exit 1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macos-${{ matrix.game }}
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+          path: ${{ matrix.game }}/sources/dist/*.zip

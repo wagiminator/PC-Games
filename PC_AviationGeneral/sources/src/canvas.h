@@ -21,7 +21,8 @@ struct Img {
   // copy at the size it is drawn on screen, so that it can be copied 1:1 (built on first use)
   mutable BLImage scaled;
   mutable bool scaledPix = false;
-  void dropScaled() const { scaled.reset(); }
+  mutable uint32_t bigId = 0;  // copies of more than a million pixels lie in a small store of their own (canvas.cpp)
+  void dropScaled() const { scaled.reset(); bigId = 0; }
   bool ok() const { return !img.is_empty(); }
   int pw() const { return img.width(); }
   int ph() const { return img.height(); }

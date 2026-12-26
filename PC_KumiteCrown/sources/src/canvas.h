@@ -23,7 +23,8 @@ struct Img {
   mutable bool scaledPix = false;
   bool vent = false;  // a decoration with a smoking crater at (ventX, ventY)
   float ventX = 0, ventY = 0;
-  void dropScaled() const { scaled.reset(); }
+  mutable uint32_t bigId = 0;  // copies of more than a million pixels lie in a small store of their own (canvas.cpp)
+  void dropScaled() const { scaled.reset(); bigId = 0; }
   bool ok() const { return !img.is_empty(); }
   int pw() const { return img.width(); }
   int ph() const { return img.height(); }

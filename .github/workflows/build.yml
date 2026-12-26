@@ -1,15 +1,34 @@
-# Builds the packages of one game for Linux, Windows and macOS and puts them into <game>/binaries.
-# Actions -> build -> Run workflow -> enter the game folder (e.g. PC_Primordia2, PC_HelixDiver, PC_XFathom, PC_SunsetHighway, PC_KumiteCrown, PC_DeepDiner, PC_GardenSiege, PC_RunwayRush, PC_BubblePuff, PC_FeatherFrenzy, PC_MosslingMarch, PC_MoleMayhem, PC_PearlPanic, PC_AlienArmada, PC_DinoHaven, PC_BedsideManor, PC_AviationGeneral, PC_StarlaneCommand, PC_CraneDance, PC_NestDuel, PC_MoorMeadow, PC_CraneJourney, PC_PaperCranes, PC_Geoscope, PC_LowEnd, PC_Dreamhop, PC_Ironfall, PC_Starhaul, PC_TrapsAndManners, PC_BreakTurn or PC_TudoBem).
-# Every game brings its own build scripts in <game>/sources/packaging/ci/ (linux.sh, windows.ps1, macos.sh),
-# which write their packages into <game>/sources/dist/.
+# Builds the packages of one game, of several games or of all games for Linux, Windows and macOS and puts them into
+# <game>/binaries.
+#
+# Actions -> build -> Run workflow, then
+#   - enter the game folder, e.g. PC_Primordia2 (several folders: separated by spaces), or
+#   - tick "All games".
+# "Systems" limits the build to one system, e.g. to macOS when only those packages are missing.
+#
+# Every folder PC_* counts as a game. It brings its own build scripts in <game>/sources/packaging/ci/ (linux.sh,
+# windows.ps1, macos.sh), which write their packages into <game>/sources/dist/. A new game needs no change here.
+#
+# GitHub has few machines with macOS and gives up a job when none becomes free. So the macOS packages have six tries
+# (macos.yml): each one builds only what is still missing, and they take turns between macOS 15 and macOS 26.
 name: build
+run-name: build ${{ inputs.all && 'all games' || inputs.game }} (${{ inputs.systems }})
 on:
   workflow_dispatch:
     inputs:
+      all:
+        description: "All games"
+        type: boolean
+        default: false
       game:
-        description: "Game folder"
-        required: true
+        description: "or only: game folder(s)"
+        type: string
         default: "PC_Primordia2"
+      systems:
+        description: "Systems"
+        type: choice
+        options: [all, linux, windows, macos]
+        default: all
       commit:
         description: "Commit the packages into <game>/binaries"
         type: boolean
@@ -17,12 +36,46 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  linux:
+  # the games to build, as a JSON list for the jobs below
+  list:
     runs-on: ubuntu-24.04
+    outputs:
+      games: ${{ steps.list.outputs.games }}
     steps:
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALL: ${{ inputs.all }}
+          GAME: ${{ inputs.game }}
+        run: |
+          have=$(gh api "repos/$GITHUB_REPOSITORY/contents?ref=$GITHUB_SHA" --jq '.[] | select(.type == "dir" and (.name | startswith("PC_"))) | .name')
+          if [ "$ALL" = true ]; then
+            games=$have
+          else
+            games=$(echo "$GAME" | tr -s ',; ' '\n' | sed 's#/*$##; /^$/d' | sort -u)
+            for g in $games; do echo "$have" | grep -qxF "$g" || { echo "::error::there is no game folder $g"; exit 1; }; done
+          fi
+          [ -n "$games" ] || { echo "::error::no game given"; exit 1; }
+          echo "$games"
+          echo "games=$(echo "$games" | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  linux:
+    needs: list
+    if: ${{ inputs.systems == 'all' || inputs.systems == 'linux' }}
+    name: linux ${{ matrix.game }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJSON(needs.list.outputs.games) }}
+    steps:
+      # only the sources of this game: the packages of all games together have several gigabytes
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: ${{ matrix.game }}/sources
       - name: build tools and SDL3 headers
         run: |
           sudo apt-get update
@@ -31,80 +84,114 @@ jobs:
             libwayland-dev wayland-protocols libdecor-0-dev libegl-dev libgl-dev \
             libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev
       - name: tar.gz
-        run: NO_FLATPAK=1 sh "${{ inputs.game }}/sources/packaging/ci/linux.sh"
+        run: NO_FLATPAK=1 sh "${{ matrix.game }}/sources/packaging/ci/linux.sh"
       # a failing Flatpak build must not cost the tar.gz: the job goes on and uploads what was built
       # flatpak-builder fetches its sources from the net; a dropped connection is retried (downloads are kept)
       - name: Flatpak
         continue-on-error: true
         run: |
           for i in 1 2 3; do
-            sh "${{ inputs.game }}/sources/packaging/flatpak/build-flatpak.sh" && exit 0
+            sh "${{ matrix.game }}/sources/packaging/flatpak/build-flatpak.sh" && exit 0
             echo "attempt $i failed, trying again in 30 s"; sleep 30
           done
           exit 1
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: linux
+          name: linux-${{ matrix.game }}
           if-no-files-found: warn
+          overwrite: true
+          retention-days: 14
           path: |
-            ${{ inputs.game }}/sources/dist/*.tar.gz
-            ${{ inputs.game }}/sources/dist/*.flatpak
+            ${{ matrix.game }}/sources/dist/*.tar.gz
+            ${{ matrix.game }}/sources/dist/*.flatpak
 
   windows:
+    needs: list
+    if: ${{ inputs.systems == 'all' || inputs.systems == 'windows' }}
+    name: windows ${{ matrix.game }}
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJSON(needs.list.outputs.games) }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: ${{ matrix.game }}/sources
       - name: NSIS
         run: if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
       - name: setup.exe and portable zip
-        run: '& "${{ inputs.game }}\sources\packaging\ci\windows.ps1"'
+        run: '& "${{ matrix.game }}\sources\packaging\ci\windows.ps1"'
       - uses: actions/upload-artifact@v6
         with:
-          name: windows
+          name: windows-${{ matrix.game }}
+          overwrite: true
+          retention-days: 14
           path: |
-            ${{ inputs.game }}/sources/dist/*.exe
-            ${{ inputs.game }}/sources/dist/*.zip
+            ${{ matrix.game }}/sources/dist/*.exe
+            ${{ matrix.game }}/sources/dist/*.zip
 
-  macos:
-    # Apple silicon; GitHub no longer offers the macos-14 runner
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v5
-      - name: app bundle
-        run: sh "${{ inputs.game }}/sources/packaging/ci/macos.sh"
-      - uses: actions/upload-artifact@v6
-        with:
-          name: macos
-          path: ${{ inputs.game }}/sources/dist/*.zip
-
-  # puts whatever was built into <game>/binaries, even if one of the systems failed
+  # puts what was built for Linux and Windows into <game>/binaries, without waiting for macOS
   publish:
-    needs: [linux, windows, macos]
-    if: ${{ always() && inputs.commit }}
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v7
-        with:
-          path: ${{ inputs.game }}/binaries
-          merge-multiple: true
-      - name: commit
-        run: |
-          cd "${{ inputs.game }}/binaries"
-          ls -la
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A .
-          git diff --cached --quiet && { echo "nothing new"; exit 0; }
-          git commit -m "${{ inputs.game }}: binaries built by GitHub Actions"
-          # several games may be built at the same time and push one after the other:
-          # fetch what the others pushed meanwhile, put this commit on top and try again
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            echo "push attempt $i failed, trying again in $((i * 10)) s"; sleep $((i * 10))
-          done
-          exit 1
+    needs: [list, linux, windows]
+    if: ${{ always() && inputs.commit && inputs.systems != 'macos' && needs.list.result == 'success' }}
+    uses: ./.github/workflows/publish.yml
+    with:
+      systems: linux windows
+
+  # macOS: six tries, see macos.yml
+  macos1:
+    needs: list
+    if: ${{ inputs.systems == 'all' || inputs.systems == 'macos' }}
+    uses: ./.github/workflows/macos.yml
+    with:
+      games: ${{ needs.list.outputs.games }}
+      runner: macos-15
+  macos2:
+    needs: [list, macos1]
+    if: ${{ always() && (inputs.systems == 'all' || inputs.systems == 'macos') && needs.list.result == 'success' }}
+    uses: ./.github/workflows/macos.yml
+    with:
+      games: ${{ needs.list.outputs.games }}
+      runner: macos-26
+      wait: 1
+  macos3:
+    needs: [list, macos2]
+    if: ${{ always() && (inputs.systems == 'all' || inputs.systems == 'macos') && needs.list.result == 'success' }}
+    uses: ./.github/workflows/macos.yml
+    with:
+      games: ${{ needs.list.outputs.games }}
+      runner: macos-15
+      wait: 5
+  macos4:
+    needs: [list, macos3]
+    if: ${{ always() && (inputs.systems == 'all' || inputs.systems == 'macos') && needs.list.result == 'success' }}
+    uses: ./.github/workflows/macos.yml
+    with:
+      games: ${{ needs.list.outputs.games }}
+      runner: macos-26
+      wait: 10
+  macos5:
+    needs: [list, macos4]
+    if: ${{ always() && (inputs.systems == 'all' || inputs.systems == 'macos') && needs.list.result == 'success' }}
+    uses: ./.github/workflows/macos.yml
+    with:
+      games: ${{ needs.list.outputs.games }}
+      runner: macos-15
+      wait: 20
+  macos6:
+    needs: [list, macos5]
+    if: ${{ always() && (inputs.systems == 'all' || inputs.systems == 'macos') && needs.list.result == 'success' }}
+    uses: ./.github/workflows/macos.yml
+    with:
+      games: ${{ needs.list.outputs.games }}
+      runner: macos-26
+      wait: 30
+
+  publish-macos:
+    needs: [list, macos6]
+    if: ${{ always() && inputs.commit && (inputs.systems == 'all' || inputs.systems == 'macos') && needs.list.result == 'success' }}
+    uses: ./.github/workflows/publish.yml
+    with:
+      systems: macos

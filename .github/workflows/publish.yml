@@ -1,0 +1,50 @@
+# Puts the packages of this run into <game>/binaries (called by build.yml): one commit for each game, whatever was built.
+name: publish
+on:
+  workflow_call:
+    inputs:
+      systems:  # the first words of the artifact names, separated by spaces
+        type: string
+        required: true
+
+jobs:
+  commit:
+    runs-on: ubuntu-24.04
+    steps:
+      # without the files of the repository: they are not needed here, and there are gigabytes of them
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+      - name: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYSTEMS: ${{ inputs.systems }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          names=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.expired | not) | .name')
+          bad=0
+          for game in $(echo "$names" | sed -n 's/^[a-z]*-\(PC_.*\)$/\1/p' | sort -u); do
+            mkdir -p "$game/binaries"
+            for s in $SYSTEMS; do
+              echo "$names" | grep -qxF "$s-$game" || { echo "::warning::no $s package of $game"; continue; }
+              # into a folder of its own first: gh does not replace files that exist
+              gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "$s-$game" -D "$RUNNER_TEMP/$s-$game" || { bad=1; continue; }
+              mv -v "$RUNNER_TEMP/$s-$game"/* "$game/binaries/"
+            done
+            git add --sparse "$game/binaries"
+            if git diff --cached --quiet; then echo "$game: nothing new"; continue; fi
+            git commit -q -m "$game: binaries built by GitHub Actions"
+            # several runs may push at the same time: fetch what the others pushed meanwhile, put this commit on top, try again
+            ok=0
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              if git pull -q --rebase origin main && git push -q origin HEAD:main; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              echo "push attempt $i failed, trying again in $((i * 10)) s"; sleep $((i * 10))
+            done
+            if [ $ok = 1 ]; then echo "$game: done"; else bad=1; fi
+          done
+          exit $bad

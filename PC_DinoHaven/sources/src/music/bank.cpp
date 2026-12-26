@@ -17,8 +17,9 @@ const Zone& Inst::pick(int take, float note) const {
 int Bank::find(const std::string& n) const { for (size_t i = 0; i < ins.size(); i++) if (ins[i].name == n) return (int)i; return -1; }
 
 std::shared_ptr<const Bank> Bank::join(const Bank& a, const Bank& b) {
-  auto r = std::make_shared<Bank>(a); const int shift = (int)a.pcm.size(), first = (int)a.ins.size();
-  r->pcm.insert(r->pcm.end(), b.pcm.begin(), b.pcm.end());
+  auto r = std::make_shared<Bank>(); const int shift = (int)a.pcm.size(), first = (int)a.ins.size();
+  r->ins = a.ins; r->pcm.reserve(a.pcm.size() + b.pcm.size());                   // (exactly: a growing vector would keep up to 20 MB unused)
+  r->pcm.insert(r->pcm.end(), a.pcm.begin(), a.pcm.end()); r->pcm.insert(r->pcm.end(), b.pcm.begin(), b.pcm.end());
   for (Inst i : b.ins) {                                                         // an instrument that a has too keeps its place, but only a's is found by its name
     if (i.loud >= 0) i.loud += first;
     if (i.right >= 0) i.right += first;
