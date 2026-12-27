@@ -84,6 +84,7 @@ struct Guest {
   double t = 0, stay = 0; std::string st = "walk", goal; std::string thought; double thT = 0;
   std::optional<Use> use; double z = 0; int dir = 2; double ap = 0; bool moving = false, hidden = false;
   BP queue; double qT = 0, wx = 0, wy = 0;
+  std::vector<int> route; int linger = 0; double pace = 1;  // tiles up to the next aim of the stroll, the next one last
   double& need(const std::string& n) { return n == "hunger" ? hunger : n == "thirst" ? thirst : bladder; }
   bool saw(const std::string& s) const { for (auto& k : seen) if (k == s) return true; return false; }
 };
@@ -120,6 +121,7 @@ struct Park {
   double money = 30000; int fee = 20; double stars = 0, starsRaw = 0, sat = 55, incidents = 0; int guestsTotal = 0; double dinoScore = 0;
   Fin fin; std::optional<Fin> lastFin; std::vector<News> news;
   std::map<std::string, std::vector<int16_t>> fields;
+  std::vector<int> walks; int extent = 0;  // path tiles that guests can reach, distance of the farthest one from the ferry
   bool dirty = true; std::string over; double value = 0, wantGuests = 0;
   std::vector<std::pair<std::string, double>> thoughts;
   int level = -1; bool campaign = false; int monthsLimit = 0; bool won = false, broke = false, stepsDone = false, demo = false;

@@ -10,7 +10,7 @@ DINO HAVEN is an isometric dinosaur park builder for Linux, Windows and macOS. L
   - a herd or a life alone.
   Dinosaurs get hungry, sick, angry or bored, test the fences and break out.
 - Research: fossil expeditions raise the DNA of a species. A species can be hatched from 50 % DNA.
-- Guests with hunger, thirst, the need for a restroom, joy and litter. They pay entry, eat and drink, climb viewing platforms, visit the hatchery and the museum, and leave a rating of up to five stars.
+- Guests with hunger, thirst, the need for a restroom, joy and litter. They stroll through the whole park and prefer places with few other guests and animals they have not seen yet. They pay entry, eat and drink, climb viewing platforms, visit the hatchery and the museum, and leave a rating of up to five stars.
 - Staff: rangers, cleaners, security and vets.
 - Weather and time:
   - a short evening and night every game day;
@@ -304,7 +304,7 @@ Fonts:
 | `src/main.cpp` | 552 | window, main loop with fixed steps, adaptive resolution, the background on the graphics card, scaling, fullscreen, the mouse pointer, the cheat, frame limiter, timers, test mode |
 | `src/canvas.h` `.cpp` | 742 | canvas-like 2D layer on Blend2D: paths, gradients, patterns, composite operations, images, filled and outlined text with fallback symbols |
 | `src/core.h` | 73 | helpers: random numbers, interpolation, hash, colour type |
-| `src/sim.h` `.cpp` | 1753 | the simulation: data of species, buildings, staff and islands, map, dinosaurs, guests, staff, research, events, money, rating, goals, saves |
+| `src/sim.h` `.cpp` | 1852 | the simulation: data of species, buildings, staff and islands, map, dinosaurs, guests, staff, research, events, money, rating, goals, saves |
 | `src/render.h` `.cpp` | 1095 | isometric drawing: ground cache with blurred masks and textures, live water and coast, objects and figures sorted by depth, weather, time of day, effects, picking, the textures of the graphics card |
 | `src/game.h` | 75 | the run, interfaces of the modules |
 | `src/game.cpp` | 1182 | interface and theme, toolbar, panels, building and tools, camera, saves, campaign, island over, sandbox, the title menu and the play state with the pause menu |

@@ -20,7 +20,7 @@ std::function<void(const std::string&, const std::string&)> onNews;
 std::function<void(const std::string&, const EventArg&)> onEvent;
 std::function<void(const Fin&)> onMonth;
 
-static double rnd() { return U::random(); }
+static double rnd() { double v = U::random(); return v < 1 ? v : 0; }  // some standard libraries can return 1 after rounding
 static double rand2(double a, double b) { return a + rnd() * (b - a); }
 static double clampd(double v, double a, double b) { return v < a ? a : v > b ? b : v; }
 static double lerpd(double a, double b, double t) { return a + (b - a) * t; }
@@ -185,6 +185,32 @@ static void beaches() {
 }
 static BP placeObj(const std::string& type, int i, int j, bool fixed, bool flip = false);
 
+// the gate stands at (ei, ej); from there a pier leads to the ferry
+static void setEntrance(int ei, int ej) {
+  S_.entrance = {ei, ej, ei - 1, ej, ei + 8, ej};
+  Boat& b = S_.boat;
+  b.st = "away"; b.t = 3; b.x = ei + 22; b.y = ej + 2.05; b.view = "b"; b.load = 0; b.spawnT = 0;
+}
+// Land that is not connected with tile (i0, j0) sinks into the sea: there is only the main island. A connection has to be two
+// tiles wide, a single tile would vanish in the rounded coastline. So the search moves a square of 2 x 2 tiles over the land.
+static void oneIsland(int i0, int j0) {
+  std::vector<uint8_t> seen(NN, 0), keep(NN, 0);
+  std::vector<int> q{idx(i0, j0)};
+  seen[q[0]] = 1;
+  for (size_t h = 0; h < q.size(); h++) {
+    const int k = q[h], i = k % N, j = k / N;
+    keep[k] = keep[k + 1] = keep[k + N] = keep[k + N + 1] = 1;
+    for (auto& d : NB) {
+      const int x = i + d[0], y = j + d[1];
+      if (x < 0 || y < 0 || x > N - 2 || y > N - 2) continue;
+      const int n = idx(x, y);
+      if (seen[n]) continue;
+      seen[n] = 1;
+      if (S_.terr[n] && S_.terr[n + 1] && S_.terr[n + N] && S_.terr[n + N + 1]) q.push_back(n);
+    }
+  }
+  for (int k = 0; k < NN; k++) if (!keep[k]) S_.terr[k] = 0;
+}
 Park* newPark(int seed, Opts opts) {
   initData();
   const Level* L = opts.level >= 0 ? &LEVELS[opts.level] : nullptr;
@@ -192,6 +218,7 @@ Park* newPark(int seed, Opts opts) {
   if (seed < 0) seed = (int)(rnd() * 1e9);
   N = opts.size ? opts.size : 48; NN = N * N;
   version++;
+  if (park) for (auto& b : park->buildings) b->taken.clear();  // guests and the buildings they use hold each other
   park = std::make_unique<Park>();
   Sp = park.get();
   Park& s = *Sp;
@@ -210,17 +237,22 @@ Park* newPark(int seed, Opts opts) {
   }
   VNoise nz{seed}, nz2{seed + 17}, nz3{seed + 41};
   double c = (N - 1) / 2.0;
-  // entrance near the bottom (south-east) corner of the island
-  int ei = N - 11, ej = N - 12;
-  s.entrance = {ei, ej, ei - 1, ej, ei + 8, ej};
+  auto dist = [&](int i, int j) { return std::hypot(i - c, j - c) / (N / 2.0) + (nz(i / 7.0, j / 7.0) - 0.5) * 0.35; };  // the island is where it is below 0.84
+  auto onIsland = [&](int i, int j) { return i >= 2 && j >= 2 && i <= N - 3 && j <= N - 3 && dist(i, j) < 0.84; };
+  // the entrance stands on the coast in the south-east: how far does the island reach in the rows around it?
+  const int ej = std::min(N - 12, (int)std::floor(c + N * 0.29 + 0.5));
+  std::vector<int> coast;
+  for (int j = ej - 3; j <= ej + 3; j++) { int i = (int)std::floor(c + 0.5); while (onIsland(i + 1, j)) i++; coast.push_back(i); }
+  std::sort(coast.begin(), coast.end());
+  const int ei = std::min(N - 11, coast[3] - 3);
+  setEntrance(ei, ej);
   for (int j = 0; j < N; j++) for (int i = 0; i < N; i++) {
-    double d = std::hypot(i - c, j - c) / (N / 2.0) + (nz(i / 7.0, j / 7.0) - 0.5) * 0.35;
-    double de = std::hypot(i - ei, j - ej);
-    bool land = d < 0.84 || de < 5;
+    double d = dist(i, j), de = std::hypot(i - ei, j - ej);
+    bool land = onIsland(i, j) || de < 5;
     if (i >= ei + 4 && std::fabs(j - ej - 0.5) < 4.5) land = false;  // the bay with the boat pier
-    if (i < 2 || j < 2 || i > N - 3 || j > N - 3) land = false;
     int t = land ? 1 : 0;
-    if (land && d < 0.6 && nz2(i / 5.0, j / 5.0) > 0.74 && de > 8) t = 0;  // inland lakes
+    const bool road = std::abs(j - ej) < 3 && i <= ei && i > ei - 13;                             // no lake across the first path
+    if (land && d < 0.6 && nz2(i / 5.0, j / 5.0) > 0.74 && de > 8 && !road) t = 0;  // inland lakes
     if (t && nz3(i / 6.0, j / 6.0) > 0.62) t = 3;                        // forest soil
     s.terr[idx(i, j)] = (uint8_t)t;
   }
@@ -234,6 +266,7 @@ Park* newPark(int seed, Opts opts) {
       else if (!t0[k] && land >= 3 && i > 2 && j > 2 && i < N - 3 && j < N - 3) s.terr[k] = 1;
     }
   }
+  oneIsland(ei - 1, ej - 1);
   beaches();
   // vegetation
   U::Rng r((uint32_t)(seed + 5));
@@ -253,7 +286,6 @@ Park* newPark(int seed, Opts opts) {
     int k = idx(i, ej); s.path[k] = 1; s.fixed[k] = 1; s.deco[k] = 0;
     if (i >= ei + 4) { s.terr[k] = 0; s.pier[k] = 1; } else if (i >= ei + 3) s.terr[k] = 2;
   }
-  s.boat.st = "away"; s.boat.t = 3; s.boat.x = ei + 22; s.boat.y = ej + 2.05; s.boat.view = "b"; s.boat.load = 0; s.boat.spawnT = 0;
   s.camI = ei - 8; s.camJ = ej - 4;
   recalc();
   return Sp;
@@ -472,6 +504,10 @@ static void fields() {
     }
     S_.fields[g] = std::move(f);
   }
+  // where guests can stroll: every path tile they can reach, and how far the farthest one is from the ferry
+  S_.walks.clear(); S_.extent = 0;
+  const auto& out = S_.fields["exit"];
+  for (int k = 0; k < NN; k++) if (S_.path[k] && !S_.fixed[k] && out[k] >= 0) { S_.walks.push_back(k); S_.extent = std::max(S_.extent, (int)out[k]); }
 }
 static const std::vector<int16_t>* field(const std::string& g) { auto it = S_.fields.find(g); return it == S_.fields.end() ? nullptr : &it->second; }
 
@@ -773,6 +809,9 @@ static void spawnGuest() {
   g->v = (int)(rnd() * 9); g->side = rand2(-0.24, 0.24); g->speed = rand2(0.9, 1.25);
   g->hunger = rand2(0, 40); g->thirst = rand2(0, 40); g->bladder = rand2(0, 30); g->joy = 60; g->money = rand2(60, 190);
   g->t = 0; g->stay = rand2(DAY * 6, DAY * 11); g->st = "walk"; g->dir = 2; g->ap = rnd() * 4;
+  // a big park takes longer to see; its guests get tired of it more slowly
+  const double more = std::max(0, S_.extent - 40) * 1.2;
+  g->pace = (1 + g->stay / (g->stay + more)) / 2; g->stay += more;
   S_.guests.push_back(g); S_.guestsTotal++;
   earn(S_.fee, "entry");
 }
@@ -785,6 +824,7 @@ static void scare(Guest& g, bool hit) {
   if (g.st == "flee" || g.st == "gone") return;
   if (g.use) endUse(g);
   if (g.st == "queue") g.queue.reset();
+  g.route.clear();
   g.st = "flee"; g.goal = "exit"; g.joy = std::max(0.0, g.joy - (hit ? 60 : 30)); think(g, hit ? "A dinosaur attacked me!" : "Run! A dinosaur is loose!");
   if (hit) {
     pay(800, "other"); S_.incidents += 0.5; news("A guest was injured – $800 compensation", g.x, g.y, "alarm");
@@ -943,6 +983,43 @@ static void useUpdate(const GP& gp, double dt) {
     goOut(g);
   }
 }
+// A guest picks the next part of the park to see. Of some random places on the paths it is the one with the fewest guests around
+// or on their way to it, so that they spread over the whole park. g.route holds the tiles up to there, the next one last.
+static void stroll(Guest& g, int from) {
+  const std::vector<int>& W = S_.walks;
+  g.route.clear();
+  if (W.size() < 8) return;
+  int aim = -1; double best = 1e9;
+  for (int n = 0; n < 12; n++) {
+    const int k = W[(size_t)(rnd() * W.size())], i = k % N, j = k / N;
+    double c = rnd() * 0.5 + (double)(std::abs(i - from % N) + std::abs(j - from / N)) / (S_.extent + 1);
+    for (auto& d : S_.dinos) if (!g.saw(d->sp) && d->state != "crate" && !d->dead && !d->escaped && dist2(d->x, d->y, i + 0.5, j + 0.5) < 20) { c -= 2; break; }  // animals they do not know yet
+    for (auto& o : S_.guests) {
+      if (o.get() == &g || o->st == "leave" || o->st == "wait" || o->st == "gone") continue;
+      const int a = o->route.empty() ? idx(o->ti, o->tj) : o->route.front();
+      if (std::abs(a % N - i) < 6 && std::abs(a / N - j) < 6) c++;
+    }
+    if (c < best) { best = c; aim = k; }
+  }
+  if (aim < 0 || aim == from) return;
+  // search from the aim back to the guest; the order of the directions varies, so that not everybody takes the same way
+  std::array<int, 4> dirs{0, 1, 2, 3};
+  for (int i = 3; i > 0; i--) std::swap(dirs[i], dirs[(int)(rnd() * (i + 1))]);
+  std::vector<int> prev(NN, -1), q{aim};
+  prev[aim] = aim;
+  for (size_t h = 0; h < q.size() && prev[from] < 0; h++) {
+    const int k = q[h], i = k % N, j = k / N;
+    for (int m : dirs) {
+      const int x = i + NB[m][0], y = j + NB[m][1];
+      if (!inMap(x, y)) continue;
+      const int n = idx(x, y);
+      if (S_.path[n] && prev[n] < 0) { prev[n] = k; q.push_back(n); }
+    }
+  }
+  if (prev[from] < 0) return;
+  for (int k = from; k != aim;) { k = prev[k]; g.route.push_back(k); }
+  std::reverse(g.route.begin(), g.route.end());
+}
 static void arrive(const GP& gp, int k) {
   Guest& g = *gp;
   int i = k % N, j = k / N;
@@ -952,7 +1029,10 @@ static void arrive(const GP& gp, int k) {
     else if (g.goal.empty()) {
       std::string worst = NEEDS[0];
       for (int n = 1; n < 3; n++) worst = g.need(worst) > g.need(NEEDS[n]) ? worst : NEEDS[n];
-      if (g.need(worst) > 65) {
+      const char* by = nullptr;  // on the way: saves walking back later
+      for (auto* n : NEEDS) if (!by) { const auto* f = field(n); if (g.need(n) > 50 && f && (*f)[k] >= 0 && (*f)[k] < 7) by = n; }
+      if (by) g.goal = by;
+      else if (g.need(worst) > 65) {
         const auto* f = field(worst);
         if (f && (*f)[k] >= 0) g.goal = worst;
         else if (g.thT <= 0) { think(g, worst == "hunger" ? "I'm hungry – no food here!" : worst == "thirst" ? "I'm so thirsty!" : "Where are the restrooms?"); g.joy -= 4; }
@@ -962,7 +1042,8 @@ static void arrive(const GP& gp, int k) {
         for (auto& a : shuffled(ATTRS)) {
           const auto* f = field(a);
           if (g.did.count(a) || !f || (*f)[k] < 0) continue;
-          if (rnd() < (kid && (a == "play" || a == "petting") ? 0.3 : 0.09)) { g.goal = a; break; }
+          const double near1 = (*f)[k] + 1.0, near2 = std::min(1.0, 64 / (near1 * near1));  // mostly what they come across on their way
+          if (rnd() < (kid && (a == "play" || a == "petting") ? 0.3 : 0.09) * near2) { g.goal = a; break; }
         }
       }
     }
@@ -991,6 +1072,16 @@ static void arrive(const GP& gp, int k) {
     for (auto& d : NB) { int x = i + d[0], y = j + d[1]; if (inMap(x, y) && (*f)[idx(x, y)] == (*f)[k] - 1) opts.push_back({x, y}); }
     if (!opts.empty()) { next = pickv(opts); has = true; }
   }
+  if (f) g.route.clear();
+  if (!has && g.st == "walk") {
+    if (f) g.goal.clear();
+    if (g.route.empty() && g.linger-- <= 0) { stroll(g, k); g.linger = 8 + (int)(rnd() * 12); }  // look around there before going on
+    if (!g.route.empty()) {
+      const int n = g.route.back(), x = n % N, y = n / N;
+      g.route.pop_back();
+      if (S_.path[n] && std::abs(x - i) + std::abs(y - j) == 1) { next = {x, y}; has = true; } else g.route.clear();
+    }
+  }
   if (!has) {
     if (f) g.goal.clear();
     std::vector<std::array<int, 2>> opts;
@@ -1017,7 +1108,11 @@ static void guestUpdate(const GP& gp, double dt) {
     BP b = g.queue;
     if (!alive(b)) { g.st = "walk"; g.queue.reset(); return; }
     if (freeSpot(*b, 0) >= 0) { g.st = "walk"; g.queue.reset(); startUse(gp, b); return; }
-    if ((g.qT -= dt) <= 0) { g.st = "walk"; g.queue.reset(); g.goal.clear(); think(g, "The queue is far too long!"); g.joy -= 3; g.p = 1; }
+    if ((g.qT -= dt) <= 0) {
+      const Item* it = itemOf(*b);
+      if (it && !it->attr.empty()) g.did.insert(it->attr);  // no second try, there is more to see
+      g.st = "walk"; g.queue.reset(); g.goal.clear(); think(g, "The queue is far too long!"); g.joy -= 3; g.p = 1;
+    }
     return;
   }
   if (g.st == "wait") {  // waiting at the pier for the ferry home
@@ -1026,7 +1121,7 @@ static void guestUpdate(const GP& gp, double dt) {
   }
   for (int n = 0; n < 3; n++) { double& v = g.need(NEEDS[n]); v = std::min(100.0, v + dt * (n == 1 ? 0.5 : n == 0 ? 0.38 : 0.32)); }
   // movement from tile (pi,pj) to (ti,tj)
-  double spd = g.speed * (g.st == "flee" ? 2.4 : 1);
+  double spd = g.speed * (g.st == "flee" ? 2.4 : !g.route.empty() || !g.goal.empty() ? 1.4 : 1);  // brisk with an aim, else a stroll
   g.p += dt * spd;
   if (g.p >= 1) {
     g.pi = g.ti; g.pj = g.tj; g.p = 0;
@@ -1066,7 +1161,7 @@ static void guestSenses(Guest& g) {
   if (dirt) { nice -= 0.04 * dirt; if (dirt > 2 && g.thT <= 0 && rnd() < 0.2) think(g, "This park is dirty!"); }
   if (S_.storm > 0) { nice -= 0.05; if (g.thT <= 0 && rnd() < 0.05) think(g, "Oh no, it's pouring!"); }
   double crowd = S_.guests.size() > 60 ? (S_.guests.size() - 60) * 0.0006 : 0;
-  g.joy = clampd(g.joy + fun + std::min(0.16, nice) - 0.12 - crowd - (g.hunger > 85 || g.thirst > 85 || g.bladder > 90 ? 0.4 : 0), 0, 100);
+  g.joy = clampd(g.joy + fun + std::min(0.16, nice) - (0.12 + crowd) * g.pace - (g.hunger > 85 || g.thirst > 85 || g.bladder > 90 ? 0.4 : 0), 0, 100);
   if (g.seen.empty() && g.t > DAY * 2 && g.thT <= 0) think(g, "I came to see dinosaurs!");
 }
 
@@ -1159,15 +1254,16 @@ static void ferry(double dt, double want) {
   Boat& b = S_.boat;
   const Entrance& e = S_.entrance;
   double dockX = e.pi - 0.9;
+  const double away = std::max(1.0, (N + 4 - dockX) / 18);  // it comes from beyond the map, faster if that is far away
   b.t -= dt; b.moving = 0;
   if (b.st == "away") {
     if (b.t <= 0) {
-      b.st = "arrive"; b.x = dockX + 18; b.view = "b";
+      b.st = "arrive"; b.x = dockX + 18 * away; b.view = "b";
       b.load = (int)clampd(std::round(want - S_.guests.size()), 0, 16);
       if (want > S_.guests.size() + 1) b.load = std::max(b.load, 3);
     }
   } else if (b.st == "arrive") {
-    double d = b.x - dockX, v = std::max(0.5, std::min(3.2, d * 0.6));
+    double d = b.x - dockX, v = std::max(0.5, std::min(3.2 * away, d * 0.6));
     b.x -= v * dt; b.moving = v;
     if (b.x <= dockX + 0.01) { b.x = dockX; b.st = "docked"; b.t = 3.5; b.spawnT = 0.6; if (onEvent) onEvent("horn", EventArg()); }
   } else if (b.st == "docked") {
@@ -1177,8 +1273,8 @@ static void ferry(double dt, double want) {
     b.x += 1.2 * dt; b.moving = 1.2;
     if (b.x > dockX + 3) { b.st = "leave"; b.view = "f"; }
   } else if (b.st == "leave") {
-    b.x += 3.4 * dt; b.moving = 3.4;
-    if (b.x > dockX + 22) { b.st = "away"; b.t = rand2(4, 7) / (1 + S_.stars * 0.25); }
+    b.x += 3.4 * away * dt; b.moving = 3.4 * away;
+    if (b.x > dockX + 22 * away) { b.st = "away"; b.t = rand2(4, 7) / (1 + S_.stars * 0.25); }
   }
 }
 
@@ -1540,6 +1636,7 @@ bool load(const std::string& text) {
     for (int y = b->j; y < b->j + b->n; y++) for (int x = b->i; x < b->i + b->n; x++) S_.occ[idx(x, y)] = b->id;
     S_.buildings.push_back(b);
   }
+  for (auto& b : S_.buildings) if (b->type == "entrance") setEntrance(b->i, b->j + 1);  // parks from older versions have it in the corner of the map
   S_.dinos.clear();
   for (auto& l : dinos) {
     std::istringstream s(l);
