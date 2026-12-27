@@ -19,7 +19,7 @@ struct Notebook : State {
   std::vector<Vocab::Card> own;
   static constexpr int PER = 16;
   void enter(const Arg& a) override {
-    back = a.back.empty() ? "vila" : a.back; from = a.level; tab = a.id == "rezept" ? 1 : 0; t = 0;
+    back = a.back.empty() ? "vila" : a.back; from = a.level; tab = a.id == "rezept" ? 1 : a.id == "verben" ? 2 : 0; t = 0;
     parts.clear();   // (the language may have changed)
     for (auto& q : Content::stations) {
       parts.emplace_back();
@@ -28,24 +28,27 @@ struct Notebook : State {
     }
     st = back == "title" ? (int)Store::getNum("station", 0) : from;
     ownOpen = a.id == "eigene"; ownPage = 0; rec = st;
-    own.clear(); for (auto& w : Vocab::ownWords()) own.push_back(Vocab::cardOf(w));
+    reload();
     while (rec > 0 && !has(rec)) rec--;
-    pick();
+    pick(); Verbs::tabEnter();
     A::hush(); A::music("cafe_colonial", 0.5f);
   }
+  void reload() { own.clear(); for (auto& w : Vocab::ownWords()) own.push_back(Vocab::cardOf(w)); ownPage = 0; }
   void pick() { page = 0; for (int i = 0; i < (int)parts[st].size(); i++) if (open(i)) page = i; }
   bool open(int p) const { auto& id = parts[st][p].id; return Content::scene(id) ? Progress::hearts(id) > 0 : Progress::starSum(id) > 0; }
   bool has(int r) const { return stationDone(r); }      // the last conversation of a station brings its recipe
   void input(double) override {
     int c = clicked();
     if (backPressed(c)) { A::hush(); A::sfx("back"); Main::setState(back, {"", "", from}); return; }
-    if (c == 1 || c == 2) { tab = c - 1; A::sfx("page"); }
-    if (c == 3) { A::sfx("ok"); Main::setState("ueben", {"", back, from}); return; }
+    if (c == 1 || c == 2 || c == 9) { tab = c == 9 ? 2 : c - 1; if (tab == 2) Verbs::tabEnter(); if (tab == 0) reload(); A::sfx("page"); return; }
+    if (c == 3) { A::sfx("ok"); Main::setState(tab == 2 ? "verben" : "ueben", {"", back, from}); return; }
+    if (tab == 2) { Verbs::tabInput(c, back, from); return; }
     if (tab == 1) { if (c == 4 || c == 5) { rec = (rec + (c == 4 ? 7 : 1)) % 8; A::sfx("page"); } if (c >= 30 && c < 38) { rec = c - 30; A::sfx("page"); } return; }
     if (c == 4 || c == 5) { st = (st + (c == 4 ? 7 : 1)) % 8; ownOpen = false; pick(); A::sfx("page"); }
     if (c == 6) { ownOpen = true; A::sfx("page"); }
     if (c == 7 || c == 8) { int n = std::max(1, ((int)own.size() + PER - 1) / PER); ownPage = (ownPage + (c == 7 ? n - 1 : 1)) % n; A::sfx("page"); }
     if (c >= 10 && c < 10 + (int)parts[st].size()) { page = c - 10; ownOpen = false; A::sfx("page"); }
+    if (c >= 7000) { Verbs::show(c - 7000); tab = 2; A::sfx("page"); return; }
     if (c >= 1000 && c < 1000 + (int)Content::words.size()) A::say("vok", Content::words[c - 1000].pt);
     if (c >= 3000 && c < 3000 + (int)own.size() && A::has("vok", own[c - 3000].audio)) A::say("vok", own[c - 3000].audio);
     if (c >= 5000 && c < 5000 + (int)own.size()) { Vocab::remove(own[c - 5000].pt); own.erase(own.begin() + (c - 5000)); A::sfx("back", 0.6f); if (ownPage * PER >= (int)own.size()) ownPage = std::max(0, ownPage - 1); }
@@ -55,13 +58,16 @@ struct Notebook : State {
     beginFrame();
     Gfx::scenery(ctx, "cozinha", 0.4f);
     paper(ctx, 40, 90, 1200, 610, nullptr, 9);
-    title(ctx, tr("Hildes Heft", "Hilde’s Notebook"), 100, 46, 38, OCHRE, Align::Left);
-    button(ctx, 1, 470, 18, 180, 56, tr("WÖRTER", "WORDS"), tab == 0 ? PRIMARY : QUIET, true, 20);
-    button(ctx, 2, 664, 18, 180, 56, tr("REZEPTE", "RECIPES"), tab == 1 ? PRIMARY : QUIET, true, 20);
+    title(ctx, tr("Hildes Heft", "Hilde’s Notebook"), 100, 46, en() ? 34 : 38, OCHRE, Align::Left);
+    button(ctx, 1, 474, 18, 130, 56, tr("WÖRTER", "WORDS"), tab == 0 ? PRIMARY : QUIET, true, 20);
+    button(ctx, 9, 612, 18, 130, 56, tr("VERBEN", "VERBS"), tab == 2 ? PRIMARY : QUIET, true, 20);
+    button(ctx, 2, 750, 18, 130, 56, tr("REZEPTE", "RECIPES"), tab == 1 ? PRIMARY : QUIET, true, 20);
+    if (tab == 2) button(ctx, 3, 900, 18, 340, 56, tr("VERBEN BILDEN", "BUILD VERBS"), NORMAL, true, 20); else {
     auto all = Vocab::cards();
     int ready = 0; for (auto& k : all) ready += Vocab::ready(k);
     button(ctx, 3, 900, 18, 340, 56, ready > 1 ? tr("ÜBEN: ", "PRACTICE: ") + std::to_string(ready) + tr(" Wörter warten", " words waiting") : tr("ÜBEN", "PRACTICE"), NORMAL, all.size() >= 4, 20);
-    if (tab == 0) words(ctx); else recipe(ctx);
+    }
+    if (tab == 0) words(ctx); else if (tab == 1) recipe(ctx); else Verbs::tabDraw(ctx);
     backButton(ctx);
     cursor(ctx);
   }
@@ -69,9 +75,11 @@ struct Notebook : State {
     const float h = 72; float x = 350 + (i / 8) * 442, y = 108 + (i % 8) * h;
     region(id, x, y, 432, h - 6, true);
     if (hovered() == id) shape(ctx, x, y, 432, h - 6, "rgba(226,160,52,0.35)", nullptr, 0);
+    std::string vw = w.pt.rfind("eu ", 0) == 0 ? w.pt.substr(3) : w.pt; int verb = vw.find(' ') == std::string::npos ? Verbs::of(vw) : -1;
     speakerIcon(ctx, x + 22, y + 30, 20, A::speaking() && hovered() == id ? RED : SOFT, false);
     plain(ctx, w.pt, x + 44, y + 20, 21, INK, Align::Left, 800, canRemove ? 250 : 300);
-    plain(ctx, w.de + (w.hint.empty() ? "" : "  (" + w.hint + ")"), x + 44, y + 46, 16.5f, SOFT, Align::Left, 700, canRemove ? 330 : 380);
+    plain(ctx, w.de + (w.hint.empty() ? "" : "  (" + w.hint + ")"), x + 44, y + 46, 16.5f, SOFT, Align::Left, 700, verb >= 0 ? (canRemove ? 250 : 296) : canRemove ? 330 : 380);
+    if (verb >= 0) button(ctx, 7000 + verb, x + (canRemove ? 306 : 350), y + 26, 76, 40, tr("FORMEN", "FORMS"), QUIET, true, 14);
     float bx = x + (canRemove ? 318 : 368);
     for (int b = 0; b < 5; b++) { ctx.beginPath(); ctx.arc(bx + b * 13, y + 19, 4.6f, 0, U::TAU); ctx.fillStyle(b < Vocab::box(w) ? LEAF : "rgba(107,85,64,0.25)"); ctx.fill(); }
     if (canRemove) button(ctx, removeId, x + 388, y + 6, 42, 42, "×", QUIET, true, 24);
@@ -196,7 +204,7 @@ struct Practice : State {
       if (kind == 0 || sol) plain(ctx, w.pt, W / 2, 208, 42, TEAL, Align::Center, 800, 820);
       else for (int i = 0; i < 9; i++) { float a = A::speaking() ? 0.35f + 0.65f * std::fabs(std::sin(Main::clock() * 7 + i * 1.7)) : 0.16f; shape(ctx, W / 2 - 124 + i * 28, 208 - 26 * a, 14, 52 * a, i % 3 == 1 ? OCHRE : i % 3 ? RED : TEAL, INK, 2, 0.8f); }
     }
-    if ((kind != 1 || sol) && rec()) { button(ctx, 10, 470, 250, 180, 50, tr("   Noch mal", "   Again"), QUIET, true, 18); speakerIcon(ctx, 498, 276, 22, INK, A::speaking()); button(ctx, 11, 664, 250, 146, 50, tr("Langsam", "Slowly"), QUIET, true, 18); }
+    if ((kind != 1 || sol) && rec()) { button(ctx, 10, 470, 250, 180, 50, tr("   Noch mal", "   Again"), QUIET, true, 18); speakerIcon(ctx, 498, 276, 22, INK, A::speaking()); button(ctx, 11, 664, 250, 146, 50, tr("Langsam", "Slowly"), QUIET, A::hasSlow("vok", list[at].audio), 18); }
     for (int i = 0; i < (int)choice.size(); i++) {
       const Vocab::Card& q = choice[i];
       float x = 220 + (i % 2) * 426, y = 326 + (i / 2) * 92;

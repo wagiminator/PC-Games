@@ -23,3 +23,5 @@ s fest --state fest $ALL --auto --seconds 12
 s heft --state heft $ALL --seconds 1
 s rezept --state heft --scene rezept $ALL --seconds 1
 for i in 1 2 3; do s ueben_$i --state ueben $ALL --auto --seconds 30 --seed $i; done
+s verbtafel --state heft --scene verben $ALL --seconds 1
+for i in 0 1 2 3; do for k in 1 2 3; do s verben_$i$k --state verben $ALL --set vq_src=$i --auto --seconds 30 --seed $k; done; done

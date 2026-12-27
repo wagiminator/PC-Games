@@ -230,7 +230,7 @@ comeu | hat gegessen | comer
 comi | ich habe gegessen | comer
 comida | Essen
 comigo | mit mir
-como | wie; ich esse
+como | wie; ich esse | comer
 compra | kauf; kauft | comprar
 comprar | kaufen
 comprida | lang (weiblich) | comprido
@@ -813,7 +813,7 @@ saiu | ging hinaus, fuhr los | sair
 sal | Salz
 salvador | Salvador (Stadt)
 salve | sei gegrüßt
-samba | Samba; tanz Samba
+samba | Samba; tanz Samba | sambar
 sambar | Samba tanzen
 santarém | Santarém (Stadt)
 sapato | Schuh
@@ -998,3 +998,13 @@ vontade | Wille, Lust (à vontade: nach Belieben)
 vou | ich gehe, ich werde | ir
 yumi | Yumi (Name)
 zero | null
+nós | wir
+maio | Mai
+cansados | müde (mehrere) | cansado
+livro | Buch
+meus | meine (mehrere) | meu
+avós | Großeltern | avô
+brasil | Brasilien
+recife | Recife, Stadt in Pernambuco
+floresta | Wald
+crianças | Kinder | criança

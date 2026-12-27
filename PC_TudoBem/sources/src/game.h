@@ -103,6 +103,14 @@ Card cardOf(const std::string& own);
 std::vector<Card> cards();               // everything that can be practised
 }
 
+/* ---------- verbs.cpp: the tables of the verbs and the exercise "verben" ---------- */
+namespace Verbs {
+int of(const std::string& word);          // the table for a word ("falei" -> falar), -1 if it is no verb
+void show(int table);                     // opens the page of the notebook at a verb
+void tabEnter();
+bool tabInput(int c, const std::string& back, int from);   // the third part of the notebook; true if it was for it
+void tabDraw(Canvas& ctx);
+}
 /* ---------- progress ---------- */
 namespace Progress {
 int hearts(const std::string& scene);          // 0 not done, 1..3
@@ -129,6 +137,7 @@ void initTalk();
 void initBakery();
 void initRadio();
 void initNotebook();
+void initVerbs();
 void initGames();
 void initFinale();
 void pauseGame();

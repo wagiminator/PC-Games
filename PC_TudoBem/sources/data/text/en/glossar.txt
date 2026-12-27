@@ -230,7 +230,7 @@ comeu | ate | comer
 comi | I ate | comer
 comida | food
 comigo | with me
-como | how; like; I eat
+como | how; like; I eat | comer
 compra | buy!; buys | comprar
 comprar | to buy
 comprida | long (fem.) | comprido
@@ -813,7 +813,7 @@ saiu | went out, set off | sair
 sal | salt
 salvador | Salvador (city)
 salve | welcome, hail
-samba | samba; dance samba!
+samba | samba; dance samba! | sambar
 sambar | to dance samba
 santarém | Santarém (city)
 sapato | shoe
@@ -998,3 +998,13 @@ vontade | will, desire (à vontade: at ease)
 vou | I go, I’m going to | ir
 yumi | Yumi (name)
 zero | zero
+nós | we
+maio | May
+cansados | tired (several) | cansado
+livro | book
+meus | my (several) | meu
+avós | grandparents | avô
+brasil | Brazil
+recife | Recife, a city in Pernambuco
+floresta | forest
+crianças | children | criança

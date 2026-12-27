@@ -1,0 +1,289 @@
+# the verb tables, written by tools/make_verbs.py. verb kind | infinitive | meaning | today | yesterday | in the old days (eu, você, nós, vocês) | gerund ; kind: 1 first page, 0 others, 2 only "it"
+# gap infinitive | tense 0..2 | person 0..3 | voice | sentence | meaning ; the form stands in [ ]
+verb 1 | ser | to be (lasting) | sou é somos são | fui foi fomos foram | era era éramos eram | sendo
+verb 1 | estar | to be (right now, somewhere) | estou está estamos estão | estive esteve estivemos estiveram | estava estava estávamos estavam | estando
+verb 1 | ter | to have | tenho tem temos têm | tive teve tivemos tiveram | tinha tinha tínhamos tinham | tendo
+verb 1 | ir | to go | vou vai vamos vão | fui foi fomos foram | ia ia íamos iam | indo
+verb 1 | fazer | to do, to make | faço faz fazemos fazem | fiz fez fizemos fizeram | fazia fazia fazíamos faziam | fazendo
+verb 1 | querer | to want | quero quer queremos querem | quis quis quisemos quiseram | queria queria queríamos queriam | querendo
+verb 1 | poder | can, may | posso pode podemos podem | pude pôde pudemos puderam | podia podia podíamos podiam | podendo
+verb 1 | vir | to come | venho vem vimos vêm | vim veio viemos vieram | vinha vinha vínhamos vinham | vindo
+verb 1 | ver | to see | vejo vê vemos veem | vi viu vimos viram | via via víamos viam | vendo
+verb 1 | dizer | to say | digo diz dizemos dizem | disse disse dissemos disseram | dizia dizia dizíamos diziam | dizendo
+verb 1 | saber | to know (facts), to know how | sei sabe sabemos sabem | soube soube soubemos souberam | sabia sabia sabíamos sabiam | sabendo
+verb 1 | dar | to give | dou dá damos dão | dei deu demos deram | dava dava dávamos davam | dando
+verb 1 | pôr | to put | ponho põe pomos põem | pus pôs pusemos puseram | punha punha púnhamos punham | pondo
+verb 1 | trazer | to bring | trago traz trazemos trazem | trouxe trouxe trouxemos trouxeram | trazia trazia trazíamos traziam | trazendo
+verb 1 | ler | to read | leio lê lemos leem | li leu lemos leram | lia lia líamos liam | lendo
+verb 1 | sair | to go out, to leave | saio sai saímos saem | saí saiu saímos saíram | saía saía saíamos saíam | saindo
+verb 1 | cair | to fall | caio cai caímos caem | caí caiu caímos caíram | caía caía caíamos caíam | caindo
+verb 1 | dormir | to sleep | durmo dorme dormimos dormem | dormi dormiu dormimos dormiram | dormia dormia dormíamos dormiam | dormindo
+verb 1 | pedir | to ask for, to order | peço pede pedimos pedem | pedi pediu pedimos pediram | pedia pedia pedíamos pediam | pedindo
+verb 1 | perder | to lose, to miss | perco perde perdemos perdem | perdi perdeu perdemos perderam | perdia perdia perdíamos perdiam | perdendo
+verb 1 | seguir | to follow, to go on | sigo segue seguimos seguem | segui seguiu seguimos seguiram | seguia seguia seguíamos seguiam | seguindo
+verb 1 | sentir | to feel | sinto sente sentimos sentem | senti sentiu sentimos sentiram | sentia sentia sentíamos sentiam | sentindo
+verb 1 | subir | to go up, to climb | subo sobe subimos sobem | subi subiu subimos subiram | subia subia subíamos subiam | subindo
+verb 2 | haver | there to be | hei há havemos hão | houve houve houvemos houveram | havia havia havíamos haviam | havendo
+verb 0 | abaixar | to duck, to lower | abaixo abaixa abaixamos abaixam | abaixei abaixou abaixamos abaixaram | abaixava abaixava abaixávamos abaixavam | abaixando
+verb 0 | abraçar | to hug | abraço abraça abraçamos abraçam | abracei abraçou abraçamos abraçaram | abraçava abraçava abraçávamos abraçavam | abraçando
+verb 0 | abrir | to open | abro abre abrimos abrem | abri abriu abrimos abriram | abria abria abríamos abriam | abrindo
+verb 0 | acabar | to end, to run out | acabo acaba acabamos acabam | acabei acabou acabamos acabaram | acabava acabava acabávamos acabavam | acabando
+verb 0 | achar | to find, to think | acho acha achamos acham | achei achou achamos acharam | achava achava achávamos achavam | achando
+verb 2 | acontecer | to happen | aconteço acontece acontecemos acontecem | aconteci aconteceu acontecemos aconteceram | acontecia acontecia acontecíamos aconteciam | acontecendo
+verb 0 | acordar | to wake up | acordo acorda acordamos acordam | acordei acordou acordamos acordaram | acordava acordava acordávamos acordavam | acordando
+verb 0 | acreditar | to believe | acredito acredita acreditamos acreditam | acreditei acreditou acreditamos acreditaram | acreditava acreditava acreditávamos acreditavam | acreditando
+verb 0 | adorar | to love, to like a lot | adoro adora adoramos adoram | adorei adorou adoramos adoraram | adorava adorava adorávamos adoravam | adorando
+verb 0 | ajudar | to help | ajudo ajuda ajudamos ajudam | ajudei ajudou ajudamos ajudaram | ajudava ajudava ajudávamos ajudavam | ajudando
+verb 0 | almoçar | to have lunch | almoço almoça almoçamos almoçam | almocei almoçou almoçamos almoçaram | almoçava almoçava almoçávamos almoçavam | almoçando
+verb 0 | andar | to walk | ando anda andamos andam | andei andou andamos andaram | andava andava andávamos andavam | andando
+verb 0 | anotar | to write down | anoto anota anotamos anotam | anotei anotou anotamos anotaram | anotava anotava anotávamos anotavam | anotando
+verb 0 | apagar | to put out, to switch off | apago apaga apagamos apagam | apaguei apagou apagamos apagaram | apagava apagava apagávamos apagavam | apagando
+verb 0 | aprender | to learn | aprendo aprende aprendemos aprendem | aprendi aprendeu aprendemos aprenderam | aprendia aprendia aprendíamos aprendiam | aprendendo
+verb 0 | beber | to drink | bebo bebe bebemos bebem | bebi bebeu bebemos beberam | bebia bebia bebíamos bebiam | bebendo
+verb 0 | brilhar | to shine | brilho brilha brilhamos brilham | brilhei brilhou brilhamos brilharam | brilhava brilhava brilhávamos brilhavam | brilhando
+verb 0 | buscar | to fetch, to look for | busco busca buscamos buscam | busquei buscou buscamos buscaram | buscava buscava buscávamos buscavam | buscando
+verb 0 | caber | to fit in | caibo cabe cabemos cabem | coube coube coubemos couberam | cabia cabia cabíamos cabiam | cabendo
+verb 0 | caçar | to hunt | caço caça caçamos caçam | cacei caçou caçamos caçaram | caçava caçava caçávamos caçavam | caçando
+verb 0 | cantar | to sing | canto canta cantamos cantam | cantei cantou cantamos cantaram | cantava cantava cantávamos cantavam | cantando
+verb 0 | chamar | to call | chamo chama chamamos chamam | chamei chamou chamamos chamaram | chamava chamava chamávamos chamavam | chamando
+verb 0 | chegar | to arrive | chego chega chegamos chegam | cheguei chegou chegamos chegaram | chegava chegava chegávamos chegavam | chegando
+verb 0 | chorar | to cry | choro chora choramos choram | chorei chorou choramos choraram | chorava chorava chorávamos choravam | chorando
+verb 2 | chover | to rain | chovo chove chovemos chovem | chovi choveu chovemos choveram | chovia chovia chovíamos choviam | chovendo
+verb 0 | colocar | to put, to add | coloco coloca colocamos colocam | coloquei colocou colocamos colocaram | colocava colocava colocávamos colocavam | colocando
+verb 0 | comer | to eat | como come comemos comem | comi comeu comemos comeram | comia comia comíamos comiam | comendo
+verb 0 | começar | to begin | começo começa começamos começam | comecei começou começamos começaram | começava começava começávamos começavam | começando
+verb 0 | comprar | to buy | compro compra compramos compram | comprei comprou compramos compraram | comprava comprava comprávamos compravam | comprando
+verb 0 | conhecer | to know, to meet | conheço conhece conhecemos conhecem | conheci conheceu conhecemos conheceram | conhecia conhecia conhecíamos conheciam | conhecendo
+verb 0 | consertar | to repair | conserto conserta consertamos consertam | consertei consertou consertamos consertaram | consertava consertava consertávamos consertavam | consertando
+verb 0 | continuar | to go on | continuo continua continuamos continuam | continuei continuou continuamos continuaram | continuava continuava continuávamos continuavam | continuando
+verb 0 | convidar | to invite | convido convida convidamos convidam | convidei convidou convidamos convidaram | convidava convidava convidávamos convidavam | convidando
+verb 0 | correr | to run | corro corre corremos correm | corri correu corremos correram | corria corria corríamos corriam | correndo
+verb 0 | cortar | to cut | corto corta cortamos cortam | cortei cortou cortamos cortaram | cortava cortava cortávamos cortavam | cortando
+verb 0 | costurar | to sew | costuro costura costuramos costuram | costurei costurou costuramos costuraram | costurava costurava costurávamos costuravam | costurando
+verb 0 | cozinhar | to cook | cozinho cozinha cozinhamos cozinham | cozinhei cozinhou cozinhamos cozinharam | cozinhava cozinhava cozinhávamos cozinhavam | cozinhando
+verb 0 | cuidar | to look after | cuido cuida cuidamos cuidam | cuidei cuidou cuidamos cuidaram | cuidava cuidava cuidávamos cuidavam | cuidando
+verb 0 | custar | to cost | custo custa custamos custam | custei custou custamos custaram | custava custava custávamos custavam | custando
+verb 0 | dançar | to dance | danço dança dançamos dançam | dancei dançou dançamos dançaram | dançava dançava dançávamos dançavam | dançando
+verb 0 | deixar | to let, to leave | deixo deixa deixamos deixam | deixei deixou deixamos deixaram | deixava deixava deixávamos deixavam | deixando
+verb 0 | depender | to depend | dependo depende dependemos dependem | dependi dependeu dependemos dependeram | dependia dependia dependíamos dependiam | dependendo
+verb 0 | derreter | to melt | derreto derrete derretemos derretem | derreti derreteu derretemos derreteram | derretia derretia derretíamos derretiam | derretendo
+verb 0 | descansar | to rest | descanso descansa descansamos descansam | descansei descansou descansamos descansaram | descansava descansava descansávamos descansavam | descansando
+verb 0 | encontrar | to meet, to find | encontro encontra encontramos encontram | encontrei encontrou encontramos encontraram | encontrava encontrava encontrávamos encontravam | encontrando
+verb 0 | ensinar | to teach | ensino ensina ensinamos ensinam | ensinei ensinou ensinamos ensinaram | ensinava ensinava ensinávamos ensinavam | ensinando
+verb 0 | entender | to understand | entendo entende entendemos entendem | entendi entendeu entendemos entenderam | entendia entendia entendíamos entendiam | entendendo
+verb 0 | entrar | to come in, to enter | entro entra entramos entram | entrei entrou entramos entraram | entrava entrava entrávamos entravam | entrando
+verb 0 | esconder | to hide | escondo esconde escondemos escondem | escondi escondeu escondemos esconderam | escondia escondia escondíamos escondiam | escondendo
+verb 0 | escrever | to write | escrevo escreve escrevemos escrevem | escrevi escreveu escrevemos escreveram | escrevia escrevia escrevíamos escreviam | escrevendo
+verb 2 | escurecer | to get dark | escureço escurece escurecemos escurecem | escureci escureceu escurecemos escureceram | escurecia escurecia escurecíamos escureciam | escurecendo
+verb 0 | escutar | to listen | escuto escuta escutamos escutam | escutei escutou escutamos escutaram | escutava escutava escutávamos escutavam | escutando
+verb 0 | espalhar | to spread | espalho espalha espalhamos espalham | espalhei espalhou espalhamos espalharam | espalhava espalhava espalhávamos espalhavam | espalhando
+verb 0 | esperar | to wait, to hope | espero espera esperamos esperam | esperei esperou esperamos esperaram | esperava esperava esperávamos esperavam | esperando
+verb 0 | esquecer | to forget | esqueço esquece esquecemos esquecem | esqueci esqueceu esquecemos esqueceram | esquecia esquecia esquecíamos esqueciam | esquecendo
+verb 0 | esquentar | to heat up | esquento esquenta esquentamos esquentam | esquentei esquentou esquentamos esquentaram | esquentava esquentava esquentávamos esquentavam | esquentando
+verb 0 | falar | to speak | falo fala falamos falam | falei falou falamos falaram | falava falava falávamos falavam | falando
+verb 0 | faltar | to be missing | falto falta faltamos faltam | faltei faltou faltamos faltaram | faltava faltava faltávamos faltavam | faltando
+verb 0 | ficar | to stay, to become | fico fica ficamos ficam | fiquei ficou ficamos ficaram | ficava ficava ficávamos ficavam | ficando
+verb 0 | fugir | to run away | fujo foge fugimos fogem | fugi fugiu fugimos fugiram | fugia fugia fugíamos fugiam | fugindo
+verb 0 | girar | to turn, to spin | giro gira giramos giram | girei girou giramos giraram | girava girava girávamos giravam | girando
+verb 0 | gostar | to like | gosto gosta gostamos gostam | gostei gostou gostamos gostaram | gostava gostava gostávamos gostavam | gostando
+verb 0 | guardar | to keep | guardo guarda guardamos guardam | guardei guardou guardamos guardaram | guardava guardava guardávamos guardavam | guardando
+verb 0 | jogar | to play (games) | jogo joga jogamos jogam | joguei jogou jogamos jogaram | jogava jogava jogávamos jogavam | jogando
+verb 0 | lavar | to wash | lavo lava lavamos lavam | lavei lavou lavamos lavaram | lavava lavava lavávamos lavavam | lavando
+verb 0 | lembrar | to remember | lembro lembra lembramos lembram | lembrei lembrou lembramos lembraram | lembrava lembrava lembrávamos lembravam | lembrando
+verb 0 | levantar | to get up, to lift | levanto levanta levantamos levantam | levantei levantou levantamos levantaram | levantava levantava levantávamos levantavam | levantando
+verb 0 | levar | to take along, to last | levo leva levamos levam | levei levou levamos levaram | levava levava levávamos levavam | levando
+verb 0 | mexer | to stir, to move | mexo mexe mexemos mexem | mexi mexeu mexemos mexeram | mexia mexia mexíamos mexiam | mexendo
+verb 0 | misturar | to mix | misturo mistura misturamos misturam | misturei misturou misturamos misturaram | misturava misturava misturávamos misturavam | misturando
+verb 0 | morar | to live (somewhere) | moro mora moramos moram | morei morou moramos moraram | morava morava morávamos moravam | morando
+verb 0 | morder | to bite | mordo morde mordemos mordem | mordi mordeu mordemos morderam | mordia mordia mordíamos mordiam | mordendo
+verb 0 | morrer | to die | morro morre morremos morrem | morri morreu morremos morreram | morria morria morríamos morriam | morrendo
+verb 0 | mostrar | to show | mostro mostra mostramos mostram | mostrei mostrou mostramos mostraram | mostrava mostrava mostrávamos mostravam | mostrando
+verb 0 | mudar | to change, to move | mudo muda mudamos mudam | mudei mudou mudamos mudaram | mudava mudava mudávamos mudavam | mudando
+verb 0 | nadar | to swim | nado nada nadamos nadam | nadei nadou nadamos nadaram | nadava nadava nadávamos nadavam | nadando
+verb 0 | namorar | to date | namoro namora namoramos namoram | namorei namorou namoramos namoraram | namorava namorava namorávamos namoravam | namorando
+verb 0 | olhar | to look | olho olha olhamos olham | olhei olhou olhamos olharam | olhava olhava olhávamos olhavam | olhando
+verb 0 | pagar | to pay | pago paga pagamos pagam | paguei pagou pagamos pagaram | pagava pagava pagávamos pagavam | pagando
+verb 0 | parar | to stop | paro para paramos param | parei parou paramos pararam | parava parava parávamos paravam | parando
+verb 0 | parecer | to seem, to look like | pareço parece parecemos parecem | pareci pareceu parecemos pareceram | parecia parecia parecíamos pareciam | parecendo
+verb 0 | partir | to leave, to depart | parto parte partimos partem | parti partiu partimos partiram | partia partia partíamos partiam | partindo
+verb 0 | passar | to pass, to spend (time) | passo passa passamos passam | passei passou passamos passaram | passava passava passávamos passavam | passando
+verb 0 | pegar | to take, to grab | pego pega pegamos pegam | peguei pegou pegamos pegaram | pegava pegava pegávamos pegavam | pegando
+verb 0 | pensar | to think | penso pensa pensamos pensam | pensei pensou pensamos pensaram | pensava pensava pensávamos pensavam | pensando
+verb 0 | perguntar | to ask | pergunto pergunta perguntamos perguntam | perguntei perguntou perguntamos perguntaram | perguntava perguntava perguntávamos perguntavam | perguntando
+verb 0 | pescar | to fish | pesco pesca pescamos pescam | pesquei pescou pescamos pescaram | pescava pescava pescávamos pescavam | pescando
+verb 0 | pisar | to step | piso pisa pisamos pisam | pisei pisou pisamos pisaram | pisava pisava pisávamos pisavam | pisando
+verb 0 | precisar | to need | preciso precisa precisamos precisam | precisei precisou precisamos precisaram | precisava precisava precisávamos precisavam | precisando
+verb 0 | prestar | to lend, to be of use (prestar atenção: to pay attention) | presto presta prestamos prestam | prestei prestou prestamos prestaram | prestava prestava prestávamos prestavam | prestando
+verb 0 | procurar | to look for | procuro procura procuramos procuram | procurei procurou procuramos procuraram | procurava procurava procurávamos procuravam | procurando
+verb 0 | provar | to try, to taste, to prove | provo prova provamos provam | provei provou provamos provaram | provava provava provávamos provavam | provando
+verb 0 | pular | to jump | pulo pula pulamos pulam | pulei pulou pulamos pularam | pulava pulava pulávamos pulavam | pulando
+verb 0 | quebrar | to break | quebro quebra quebramos quebram | quebrei quebrou quebramos quebraram | quebrava quebrava quebrávamos quebravam | quebrando
+verb 0 | rimar | to rhyme | rimo rima rimamos rimam | rimei rimou rimamos rimaram | rimava rimava rimávamos rimavam | rimando
+verb 0 | sambar | to dance samba | sambo samba sambamos sambam | sambei sambou sambamos sambaram | sambava sambava sambávamos sambavam | sambando
+verb 0 | segurar | to hold on to | seguro segura seguramos seguram | segurei segurou seguramos seguraram | segurava segurava segurávamos seguravam | segurando
+verb 0 | sentar | to sit down | sento senta sentamos sentam | sentei sentou sentamos sentaram | sentava sentava sentávamos sentavam | sentando
+verb 0 | significar | to mean | significo significa significamos significam | signifiquei significou significamos significaram | significava significava significávamos significavam | significando
+verb 0 | soprar | to blow | sopro sopra sopramos sopram | soprei soprou sopramos sopraram | soprava soprava soprávamos sopravam | soprando
+verb 0 | sumir | to disappear | sumo some sumimos somem | sumi sumiu sumimos sumiram | sumia sumia sumíamos sumiam | sumindo
+verb 0 | tentar | to try | tento tenta tentamos tentam | tentei tentou tentamos tentaram | tentava tentava tentávamos tentavam | tentando
+verb 0 | terminar | to finish | termino termina terminamos terminam | terminei terminou terminamos terminaram | terminava terminava terminávamos terminavam | terminando
+verb 0 | tirar | to take out, to take off | tiro tira tiramos tiram | tirei tirou tiramos tiraram | tirava tirava tirávamos tiravam | tirando
+verb 0 | tocar | to play (music), to touch | toco toca tocamos tocam | toquei tocou tocamos tocaram | tocava tocava tocávamos tocavam | tocando
+verb 0 | tomar | to take, to drink | tomo toma tomamos tomam | tomei tomou tomamos tomaram | tomava tomava tomávamos tomavam | tomando
+verb 0 | topar | to be up for it | topo topa topamos topam | topei topou topamos toparam | topava topava topávamos topavam | topando
+verb 0 | trabalhar | to work | trabalho trabalha trabalhamos trabalham | trabalhei trabalhou trabalhamos trabalharam | trabalhava trabalhava trabalhávamos trabalhavam | trabalhando
+verb 0 | trocar | to swap, to change | troco troca trocamos trocam | troquei trocou trocamos trocaram | trocava trocava trocávamos trocavam | trocando
+verb 0 | valer | to be worth, to count | valho vale valemos valem | vali valeu valemos valeram | valia valia valíamos valiam | valendo
+verb 0 | viajar | to travel | viajo viaja viajamos viajam | viajei viajou viajamos viajaram | viajava viajava viajávamos viajavam | viajando
+verb 0 | virar | to turn, to become | viro vira viramos viram | virei virou viramos viraram | virava virava virávamos viravam | virando
+verb 0 | visitar | to visit | visito visita visitamos visitam | visitei visitou visitamos visitaram | visitava visitava visitávamos visitavam | visitando
+verb 0 | viver | to live | vivo vive vivemos vivem | vivi viveu vivemos viveram | vivia vivia vivíamos viviam | vivendo
+verb 0 | voar | to fly | voo voa voamos voam | voei voou voamos voaram | voava voava voávamos voavam | voando
+verb 0 | voltar | to come back | volto volta voltamos voltam | voltei voltou voltamos voltaram | voltava voltava voltávamos voltavam | voltando
+gap ser | 0 | 0 | m | Eu [sou] o sobrinho-neto da Hilde. | I’m Hilde’s great-nephew.
+gap ser | 0 | 3 | yumi | [São] vinte e seis reais. Dinheiro ou pix? | That’s twenty-six reais. Cash or pix?
+gap ser | 2 | 1 | iara | Que linda! Essa [era] a Hilde! | How beautiful! That was Hilde!
+gap ser | 2 | 3 | m | Vocês [eram] namorados? | Were you a couple?
+gap ser | 1 | 1 | mutter | Desculpa, não [foi] isso que eu pedi. | Sorry, that’s not what I ordered.
+gap ser | 0 | 2 | vok | Nós [somos] da Alemanha. | We’re from Germany.
+gap ir | 0 | 1 | taina | Na sexta a gente [vai] comer peixe. | On Friday we’re going to eat fish.
+gap ir | 0 | 0 | taina | Na quarta à tarde eu [vou] dar aula. | On Wednesday afternoon I’m going to teach.
+gap ir | 0 | 2 | taina | Na terça à noite [vamos] cantar. | On Tuesday night we’re going to sing.
+gap ir | 1 | 2 | vok | Ontem nós [fomos] à praia. | Yesterday we went to the beach.
+gap ir | 1 | 3 | vok | Eles [foram] embora cedo. | They left early.
+gap ir | 2 | 1 | vok | Todo dia ela [ia] a pé. | Every day she used to go on foot.
+gap ir | 0 | 3 | vok | Eles [vão] de barco. | They’re going by boat.
+gap estar | 0 | 1 | cida | Onde [está] o polvilho? | Where’s the tapioca starch?
+gap estar | 0 | 3 | vok | Os ovos [estão] na tigela. | The eggs are in the bowl.
+gap estar | 1 | 2 | vok | Nós [estivemos] no Rio em maio. | We were in Rio in May.
+gap estar | 2 | 3 | vok | Eles [estavam] muito cansados. | They were very tired.
+gap ter | 0 | 0 | m | Eu [tenho] um irmão e duas irmãs. | I have one brother and two sisters.
+gap ter | 0 | 1 | marina | É muito comprida e não [tem] pernas. | It’s very long and has no legs.
+gap ter | 0 | 3 | vok | Eles [têm] três filhos. | They have three children.
+gap ter | 1 | 2 | vok | Nós [tivemos] muita sorte! | We were very lucky!
+gap ter | 2 | 1 | vok | A Hilde [tinha] um cachorro. | Hilde used to have a dog.
+gap fazer | 0 | 0 | tiao | Eu levanto às cinco, tiro o leite e depois [faço] o queijo. | I get up at five, milk the cows and then make the cheese.
+gap fazer | 0 | 1 | marina | Ele [faz] um ninho enorme lá no alto. | It builds a huge nest way up high.
+gap fazer | 0 | 2 | vok | Nós [fazemos] queijo em casa. | We make cheese at home.
+gap fazer | 1 | 0 | jacira | [Fiz] moqueca, com peixe, leite de coco e dendê! | I made moqueca, with fish, coconut milk and palm oil!
+gap fazer | 1 | 1 | m | O que a Hilde [fez] aqui? | What did Hilde do here?
+gap fazer | 1 | 3 | vok | Vocês [fizeram] o bolo? | Did you make the cake?
+gap fazer | 2 | 1 | f | O que a Hilde [fazia] aqui? | What did Hilde use to do here?
+gap querer | 0 | 1 | m | Você [quer] vir pra minha festa? | Do you want to come to my party?
+gap querer | 2 | 0 | f | Eu [queria] um cafezinho, por favor. | I’d like a coffee, please.
+gap querer | 0 | 3 | vok | Vocês [querem] café? | Do you want some coffee?
+gap querer | 1 | 1 | vok | Ele não [quis] comer. | He didn’t want to eat.
+gap poder | 0 | 1 | f | Desculpa, [pode] falar mais devagar? | Sorry, can you speak more slowly?
+gap poder | 0 | 0 | m | [Posso] levar alguma coisa? | Can I bring anything?
+gap poder | 0 | 2 | vok | Nós [podemos] ajudar! | We can help!
+gap poder | 1 | 0 | vok | Ontem eu não [pude] vir. | Yesterday I couldn’t come.
+gap vir | 1 | 1 | yumi | Minha avó [veio] do Japão. A receita é dela. | My grandma came from Japan. The recipe is hers.
+gap vir | 1 | 3 | vok | Eles [vieram] de ônibus. | They came by bus.
+gap vir | 0 | 3 | vok | Vocês [vêm] à festa? | Are you coming to the party?
+gap ver | 1 | 0 | m | Eu nunca [vi] nada assim! | I’ve never seen anything like it!
+gap ver | 1 | 1 | juca | Você [viu] o meu cavalo? Ele sumiu! | Have you seen my horse? It’s gone!
+gap ver | 1 | 2 | vok | Nós [vimos] uma onça! | We saw a jaguar!
+gap ver | 0 | 3 | vok | Vocês [veem] o tucano? | Can you see the toucan?
+gap dizer | 0 | 1 | m | Como se [diz] obrigado em nheengatu? | How do you say thank you in Nheengatu?
+gap dizer | 1 | 1 | vok | O que ela [disse]? | What did she say?
+gap dizer | 1 | 3 | vok | Eles [disseram] que sim. | They said yes.
+gap saber | 0 | 0 | jacira | Eu [sei]! O bairro inteiro viu! | I know! The whole neighborhood saw it!
+gap saber | 0 | 1 | neide | E você, [sabe] sambar? | And you, can you dance samba?
+gap saber | 0 | 3 | vok | Vocês [sabem] o caminho? | Do you know the way?
+gap saber | 2 | 0 | vok | Eu não [sabia]! | I didn’t know that!
+gap dar | 0 | 1 | cida | Não, a faca não! Me [dá] a colher e a tigela. | No, not the knife! Give me the spoon and the bowl.
+gap dar | 1 | 1 | vok | Ela me [deu] um livro. | She gave me a book.
+gap dar | 1 | 3 | vok | Eles me [deram] um chapéu. | They gave me a hat.
+gap pôr | 0 | 1 | cida | [Põe] o polvilho na tigela. | Put the tapioca starch in the bowl.
+gap pôr | 0 | 0 | vok | Eu [ponho] a mesa. | I set the table.
+gap pôr | 1 | 1 | vok | Quem [pôs] sal no café? | Who put salt in the coffee?
+gap trazer | 0 | 1 | ju | [Traz] gelo! Sempre falta gelo! | Bring ice! There’s never enough ice!
+gap trazer | 1 | 0 | vok | Eu [trouxe] pão de queijo! | I brought pão de queijo!
+gap trazer | 1 | 3 | vok | Vocês [trouxeram] gelo? | Did you bring ice?
+gap ler | 0 | 1 | f | [Lê] um pra mim, por favor? | Will you read one to me, please?
+gap ler | 0 | 0 | vok | Eu [leio] antes de dormir. | I read before I go to sleep.
+gap ler | 1 | 1 | vok | Ela já [leu] a carta. | She has already read the letter.
+gap sair | 0 | 1 | iara | O barco [sai] na quarta-feira, ao meio-dia. A viagem leva cinco dias. | The boat leaves on Wednesday at noon. The trip takes five days.
+gap sair | 0 | 0 | vok | Eu [saio] às seis. | I leave at six.
+gap sair | 1 | 3 | vok | Eles [saíram] cedo. | They left early.
+gap haver | 0 | 1 | severino | [Há] três dias eu não escrevo nenhum verso! | I haven’t written a single verse for three days!
+gap falar | 0 | 0 | m | Eu [falo] um pouquinho! | I speak a little!
+gap falar | 0 | 1 | lucia | Você [fala] português? | Do you speak Portuguese?
+gap falar | 1 | 2 | vok | Ontem nós [falamos] com a Cida. | Yesterday we talked to Cida.
+gap falar | 2 | 1 | vok | A Hilde [falava] com todo mundo. | Hilde used to talk to everybody.
+gap ficar | 0 | 0 | f | Um pouco, mas eu [fico]! | A little, but I’m staying!
+gap ficar | 1 | 1 | cida | A Hilde veio passar um fim de semana e [ficou] dois anos! | Hilde came for a weekend and stayed for two years!
+gap comer | 0 | 1 | marina | Ele [come] formigas e não tem dentes. | It eats ants and has no teeth.
+gap comer | 1 | 0 | m | Não, nunca [comi]. | No, I’ve never eaten it.
+gap comer | 1 | 1 | jacira | E já [comeu] acarajé? | And have you ever eaten acarajé?
+gap chegar | 1 | 0 | m | Eu [cheguei] ontem! | I arrived yesterday!
+gap chegar | 1 | 1 | bia | Caramba! E quando você [chegou]? | Wow! And when did you arrive?
+gap chegar | 0 | 1 | bia | Jabuti! Ele é devagar, mas sempre [chega]. | Jabuti! He’s slow, but he always gets there.
+gap entender | 1 | 0 | f | Não [entendi]. Pode falar mais devagar? | I didn’t understand. Can you speak more slowly?
+gap entender | 0 | 0 | m | Eu [entendo] a Hilde. | I understand Hilde.
+gap chamar | 0 | 1 | m | Obrigado! Como você se [chama]? | Thank you! What’s your name?
+gap custar | 0 | 1 | f | Quanto [custa] o caldo de cana? | How much is the sugarcane juice?
+gap morar | 0 | 3 | cida | E os seus pais, [moram] perto? | And your parents, do they live nearby?
+gap morar | 0 | 1 | taina | Preguiça [mora] na árvore! | Sloths live in trees!
+gap morar | 2 | 3 | vok | Meus avós [moravam] no Brasil. | My grandparents used to live in Brazil.
+gap gostar | 0 | 0 | m | Eu [gosto] muito de queijo! | I like cheese a lot!
+gap gostar | 0 | 1 | tiao | De qual você [gosta] mais? | Which one do you like best?
+gap gostar | 1 | 1 | severino | Ah, que bom que você [gostou]! | Ah, I’m glad you liked it!
+gap gostar | 2 | 1 | m | A Hilde [gostava] daqui? | Did Hilde like it here?
+gap trabalhar | 0 | 1 | m | O senhor [trabalha] no domingo também? | Do you work on Sundays too?
+gap trabalhar | 0 | 2 | vok | Nós [trabalhamos] na cozinha. | We work in the kitchen.
+gap adorar | 0 | 0 | f | Eu [adoro] queijo! | I love cheese!
+gap adorar | 0 | 1 | marina | Ela come capim e [adora] nadar com a família. | It eats grass and loves swimming with the family.
+gap começar | 1 | 1 | f | Quando a senhora [começou]? | When did you start?
+gap começar | 1 | 0 | jacira | [Comecei] com doze anos. Já faz quase cinquenta anos! | I started when I was twelve. That’s almost fifty years ago!
+gap começar | 0 | 1 | ju | A festa [começa] às oito, então todo mundo chega às nove! | The party starts at eight, so everybody arrives at nine!
+gap cair | 1 | 0 | tonho | Eu [caí] mil vezes. Todo mundo cai! | I fell a thousand times. Everybody falls!
+gap jogar | 1 | 0 | m | Hoje eu [joguei] capoeira! | Today I played capoeira!
+gap levar | 0 | 0 | iara | Uma festa? Eu [levo] o bolo! | A party? I’ll bring the cake!
+gap acontecer | 1 | 1 | m | O que [aconteceu]? | What happened?
+gap dormir | 0 | 0 | f | Onde eu [durmo]? | Where do I sleep?
+gap dormir | 2 | 2 | vok | Nós [dormíamos] na rede. | We used to sleep in the hammock.
+gap lembrar | 0 | 1 | f | Você ainda [lembra] de uma música? | Do you still remember a song?
+gap encontrar | 0 | 1 | m | O melhor da viagem é quem você [encontra]. | The best thing about a trip is who you meet.
+gap encontrar | 1 | 2 | vok | Nós [encontramos] a carta! | We found the letter!
+gap tomar | 2 | 1 | ivo | Bem docinho! A Hilde [tomava] sem. | Nice and sweet! Hilde used to drink it without.
+gap deixar | 1 | 1 | jacira | Ela [deixou] essa página e essa fitinha pra você. | She left this page and this ribbon for you.
+gap precisar | 0 | 0 | cida | Eu [preciso] da tigela. | I need the bowl.
+gap conhecer | 1 | 0 | chico | Eu [conheci] a Hilde em mil novecentos e setenta e cinco. | I met Hilde in nineteen seventy-five.
+gap conhecer | 0 | 0 | vok | Eu não [conheço] o Recife. | I don’t know Recife.
+gap passar | 2 | 1 | chico | Toda noite, às sete e meia, a Hilde [passava] aqui. | Every night at half past seven, Hilde would pass by here.
+gap colocar | 2 | 1 | yumi | A Hilde [colocava] meio vidro! | Hilde used to put in half a jar!
+gap cortar | 0 | 1 | cida | [Corta] o queijo com a faca. | Cut the cheese with the knife.
+gap levantar | 0 | 0 | tiao | Eu [levanto] às cinco, tiro o leite e depois faço o queijo. | I get up at five, milk the cows and then make the cheese.
+gap achar | 0 | 0 | postbote | [Acho] que tem um engano. | I think there’s a mistake.
+gap acabar | 1 | 1 | neide | Ai, a cola [acabou]! E eu não posso sair agora. | Oh no, we’re out of glue! And I can’t leave right now.
+gap costurar | 2 | 1 | neide | Ela [costurava] mal, mas dançava muito bem! | She was bad at sewing, but she danced very well!
+gap dançar | 2 | 1 | neide | Ela costurava mal, mas [dançava] muito bem! | She was bad at sewing, but she danced very well!
+gap dançar | 1 | 1 | severino | A Ju [dançou] tão bem que eu chorei! | Ju danced so well that I cried!
+gap chorar | 1 | 0 | severino | A Ju dançou tão bem que eu [chorei]! | Ju danced so well that I cried!
+gap sumir | 1 | 1 | severino | Ai, meu Deus! A rima [sumiu]! | Oh my God! The rhyme is gone!
+gap cantar | 0 | 3 | juca | Escuta os sapos! Quando eles [cantam] assim, vai chover. | Listen to the frogs! When they sing like that, it’s going to rain.
+gap consertar | 1 | 0 | juca | Eu [consertei] bem devagar! | I fixed it nice and slowly!
+gap voar | 0 | 1 | marina | Ela [voa] e mora num buraco na árvore. | It flies and lives in a hole in a tree.
+gap aprender | 1 | 0 | jacira | Eu [aprendi] com a minha mãe, e ela aprendeu com a minha avó. | I learned it from my mother, and she learned it from my grandmother.
+gap aprender | 1 | 1 | jacira | Eu aprendi com a minha mãe, e ela [aprendeu] com a minha avó. | I learned it from my mother, and she learned it from my grandmother.
+gap esquecer | 1 | 0 | jacira | Meu marido morreu, e ela ficou seis meses comigo. Eu nunca [esqueci]. | My husband died, and she stayed with me for six months. I never forgot it.
+gap escrever | 0 | 0 | severino | Há três dias eu não [escrevo] nenhum verso! | I haven’t written a single verse for three days!
+gap provar | 1 | 1 | iara | Já [provou] açaí? Aqui a gente come com peixe e farinha! | Have you tried açaí? Here we eat it with fish and manioc flour!
+gap ensinar | 1 | 1 | taina | Quando eu era pequena, uma alemã [ensinou] música na minha escola. A Hilde! | When I was little, a German woman taught music at my school. Hilde!
+gap mudar | 1 | 1 | taina | A festa era na sexta à noite, mas [mudou] pra sábado à noite. | The party was on Friday night, but it was moved to Saturday night.
+gap pedir | 1 | 0 | nachbarin | Ai, não foi isso que eu [pedi]! | Oh, that’s not what I ordered!
+gap pedir | 0 | 0 | vok | Eu [peço] um suco. | I’ll order a juice.
+gap beber | 1 | 3 | vok | Vocês [beberam] todo o café! | You drank all the coffee!
+gap viajar | 1 | 2 | vok | Nós [viajamos] de barco. | We traveled by boat.
+gap viver | 2 | 3 | vok | Eles [viviam] na floresta. | They used to live in the forest.
+gap comprar | 1 | 0 | vok | Eu [comprei] uma rede. | I bought a hammock.
+gap cozinhar | 2 | 1 | vok | Minha avó [cozinhava] muito bem. | My grandma used to cook very well.
+gap perder | 1 | 0 | vok | Eu [perdi] o ônibus! | I missed the bus!
+gap pagar | 1 | 0 | vok | Eu já [paguei] a conta. | I’ve already paid the bill.
+gap pensar | 0 | 0 | vok | Eu [penso] em você. | I think of you.
+gap sentir | 0 | 0 | vok | Eu [sinto] saudade. | I feel longing.
+gap chover | 1 | 1 | vok | Ontem [choveu] muito. | It rained a lot yesterday.
+gap ajudar | 1 | 1 | vok | O Rafa [ajudou] muito. | Rafa helped a lot.
+gap nadar | 2 | 3 | vok | As crianças [nadavam] no rio. | The children used to swim in the river.
+gap acordar | 1 | 0 | vok | Hoje eu [acordei] tarde. | I woke up late today.

@@ -42,6 +42,12 @@ struct Pair { int level = 1; std::string a, aDe, b, bDe, note; };
 struct Thing { std::string id, pt, de; };                                              // in the kitchen, and the animals
 struct Task { int level = 1; std::string pt, de; std::vector<int> want; };             // kitchen: things in order; safari: one animal
 struct Verb { int level = 1; std::string inf, de, form[4]; };                          // eu, você, nós, vocês
+struct Conj {                                                                          // the table of a verb
+  int kind = 0; std::string inf, de, form[3][4], ger;                                  // kind 1: first page, 2: only "it"; today, yesterday, in the old days
+  size_t stem(int t, int p) const;                                                     // so many bytes of the form are the stem
+  bool regular(int t, int p) const;
+};
+struct Gap { int verb = 0, tense = 0, person = 0; std::string who, before, form, after, de; std::string whole() const { return before + form + after; } };
 struct Verse { int level = 1; std::string lines[4], right, wrong[2], de; std::string spoken() const; };
 struct Plan { int level = 1; std::string pt, de, note; int day = 0, part = -1; };
 struct Sticker { std::string id, title, text; int station = 0; };
@@ -61,6 +67,8 @@ extern std::vector<Recipe> recipes;
 extern std::vector<Thing> things, animals;
 extern std::vector<Task> tasks, clues;
 extern std::vector<Verb> verbs;
+extern std::vector<Conj> tables;
+extern std::vector<Gap> gaps;
 extern std::vector<Verse> verses;
 extern std::vector<Plan> plans;
 extern std::vector<Sticker> stickers;

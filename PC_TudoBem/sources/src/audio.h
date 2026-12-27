@@ -18,6 +18,7 @@ void say(const std::string& who, const std::string& text, bool slow = false);   
 void sayNext(const std::string& who, const std::string& text, bool slow = false);  // after what is being said
 void hush();
 bool has(const std::string& who, const std::string& text);   // is there a recording?
+bool hasSlow(const std::string& who, const std::string& text);   // ... and a slow one?
 bool speaking();
 const std::string& speaker();   // who is speaking, "" if nobody
 

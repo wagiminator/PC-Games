@@ -16,6 +16,8 @@ The journey has eight stations: a village in Santa Catarina, São Paulo, Minas G
   - *The missing rhyme:* complete the verses of a *cordel* poet.
   - *The plan for the week:* put what Tainá says into the calendar.
 - **Hilde's notebook:** about 350 words, each to be heard, plus your own; practice with spaced repetition: safe words come back after days, shaky ones soon. And eight recipes that can really be cooked, from *pão de queijo* to *moqueca*.
+- **Verb tables:** 140 verbs with all persons for today (*falo*), yesterday (*falei*) and the old days (*falava*), each form to be heard, the changing part in colour. The important irregular ones come first, and every verb you put into your notebook has its table, too.
+- **Building verbs:** an exercise that asks for the forms in three ways: choose the right form, add the right ending, or fill the gap in a sentence from the conversations. You choose the verbs – your own, the irregular, the regular or all – and the times; what is shaky comes up more often.
 - **The sticker album:** 54 stickers with short true stories about the country and its people, from the half-timbered houses of Pomerode to the 295 languages of Brazil.
 - **Pictures** in the style of the woodcuts on Brazilian *cordel* booklets, **music** with guitar, cavaquinho, accordion, flute and percussion, played live by a small band inside the program.
 
@@ -43,13 +45,13 @@ Everything is done by tapping or clicking, so mouse, finger and gamepad work ali
 | Say the sentence | SAY IT | `Space` | |
 | Take the last word back | tap it | `Delete` | |
 | Look a word up, put it into the notebook | tap it in a sentence | | |
-| Telephone, drums | tap | `0`–`9`, `Backspace`; `1`–`4` | |
+| Telephone, drums, verbs | tap | `0`–`9`, `Backspace`; `1`–`4`; `1`–`6` | |
 | Full screen / window | in the options | `F` or `F11` | |
 | Sound off / on | | `M` | |
 
 The scenes open one after the other; a line at the bottom of every station says what comes next. The last conversation of a station brings one of the lost recipes and opens the next station on the map. Up to three hearts per conversation and three stars per level can be won, and everything can be repeated as often as you like. HINT puts the next word in place and costs a little of the hearts.
 
-The buttons DEUTSCH and ENGLISH in the main menu change the language at any time; hearts, stars, stickers and words stay as they are. At the first start the game follows the language of the system. The story is the same in both: you come from Germany, like Aunt Hilde.
+The buttons DEUTSCH and ENGLISH in the main menu change the language at any time; hearts, stars, stickers and words stay as they are. At the first start the game is in German. The story is the same in both: you come from Germany, like Aunt Hilde.
 
 Options: volume of voices, music and sounds, the form you use to say thank you (*obrigado* / *obrigada*, which also decides the voice of your answers), sharpness (automatic, 720p, 1440p) and full screen.
 
@@ -69,13 +71,15 @@ Progress and settings are kept in `settings.txt`:
 ![tudobem_drums.jpg](documentation/tudobem_drums.jpg)
 ![tudobem_rhyme.jpg](documentation/tudobem_rhyme.jpg)
 ![tudobem_notebook.jpg](documentation/tudobem_notebook.jpg)
+![tudobem_verbs.jpg](documentation/tudobem_verbs.jpg)
+![tudobem_building.jpg](documentation/tudobem_building.jpg)
 ![tudobem_recipe.jpg](documentation/tudobem_recipe.jpg)
 ![tudobem_album.jpg](documentation/tudobem_album.jpg)
 ![tudobem_map.jpg](documentation/tudobem_map.jpg)
 
 # How it Works
 ## Architecture
-SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D. The screens are states of a small state machine (`title`, `brief`, `karte`, `vila`, `ort`, `talk`, `heft`, `ueben`, `album`, `fest`, `optionen`, and one for every game). The game runs in fixed steps of 1/60 s at a logical size of 1280×720 and is drawn at the resolution of the screen, up to 2560×1440.
+SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D. The screens are states of a small state machine (`title`, `brief`, `karte`, `vila`, `ort`, `talk`, `heft`, `ueben`, `verben`, `album`, `fest`, `optionen`, and one for every game). The game runs in fixed steps of 1/60 s at a logical size of 1280×720 and is drawn at the resolution of the screen, up to 2560×1440.
 
 ## Texts
 The lessons are plain text files. `data/text` holds them with German explanations, `data/text/en` the same files with English ones. The Portuguese sentences are identical in both, as the recordings belong to them; the hints on pronunciation and grammar are written for the speakers of each language. The labels of the screens stand in the source in both languages: `tr("deutsch", "english")`.
@@ -88,19 +92,20 @@ The lessons are plain text files. `data/text` holds them with German explanation
 | `ohr.txt` | the word pairs of the radio with their hints |
 | `kueche.txt`, `safari.txt`, `trommeln.txt`, `cordel.txt`, `woche.txt` | the tasks of the other games (the numbers and the ways are made up by the program) |
 | `woerter.txt`, `glossar.txt` | the words of the notebook; the meaning and the basic form of every word that is spoken |
+| `verben.txt` | the verb tables and the sentences with a gap; written by `tools/make_verbs.py` from its list of verbs and `tools/verb_gaps.txt` |
 | `rezepte.txt` | the recipes |
 | `sticker.txt` | the stickers and their stories |
 
 `{obrigado|obrigada}` holds the masculine and the feminine form, `_` joins words that share one tile. The tiles of a task are made from all accepted answers plus a few wrong words; an answer that is not listed is compared with the closest one, and the game says where the two part. `tools/check_content.py` checks that every line has its recordings and every spoken word a meaning, and that the English files agree with the German ones in everything but the explanations.
 
 ## Voices
-`data/voice` has one file for every speaker. It holds each sentence and word twice, at normal speed and slowed down without changing the pitch; `index.txt` says where in the file. While somebody speaks, the music steps back. The numbers on the telephone and the directions are put together from recorded parts.
+`data/voice` has one file for every speaker. It holds each sentence and word twice, at normal speed and slowed down without changing the pitch; `index.txt` says where in the file. While somebody speaks, the music steps back. The numbers on the telephone and the directions are put together from recorded parts. `verb.ogg` holds the forms that only occur in the verb tables, at normal speed only.
 
 ## Music
 The three pieces in `data/music` are scores in plain text, played live from the samples in `data/banks` (nylon guitar, cavaquinho, accordion, flute, percussion).
 
 ## Practice
-Every word sits in one of six boxes. A right answer moves it one box up and it comes back after 10 minutes, 1, 3, 10 or 30 days; a wrong one sends it back to the first box. Words are asked in three ways: read, heard, or from your own language to Portuguese. Words that the player has added take part in the same way.
+Every word sits in one of six boxes. A right answer moves it one box up and it comes back after 10 minutes, 1, 3, 10 or 30 days; a wrong one sends it back to the first box. Words are asked in three ways: read, heard, or from your own language to Portuguese. Words that the player has added take part in the same way. The verb exercise keeps its own marks, 0 to 5 for every verb and time; the lowest come first.
 
 # Source Code
 | File | Content |
@@ -113,12 +118,13 @@ Every word sits in one of six boxes. A right answer moves it one box up and it c
 | `finale.cpp` | the feast at the end |
 | `vocab.cpp` | the words of the player, practice boxes, sentences with words that can be tapped |
 | `notebook.cpp` | words, practice, recipes |
+| `verbs.cpp` | the verb tables in the notebook and the exercise |
 | `content.cpp/.h` | reads the text files |
 | `ui.cpp`, `gfx.cpp` | paper, buttons, text boxes, focus; pictures |
 | `audio.cpp/.h`, `music/` | voices, effects; the band |
 | `canvas.*`, `input.*`, `store.*`, `core.h`, `prof.h` | the canvas layer, input, settings, helpers |
 
-Tools: `check_content.py` (recordings, meanings, English against German), `check_glyphs.py` (characters the fonts cannot draw), `make_sfx.py` (sound effects), `tour.sh` (a robot plays everything, every screen is photographed, shrunken texts are reported; `LNG=en` for English).
+Tools: `check_content.py` (recordings, meanings, English against German), `check_glyphs.py` (characters the fonts cannot draw), `make_verbs.py` (writes the verb tables), `make_sfx.py` (sound effects), `tour.sh` (a robot plays everything, every screen is photographed, shrunken texts are reported; `LNG=en` for English).
 
 # Building
 ## Program

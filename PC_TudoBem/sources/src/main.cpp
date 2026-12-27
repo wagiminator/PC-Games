@@ -242,7 +242,7 @@ static std::string prefDir() {
 }
 
 /* ---------- test mode: run without a window and save a picture ---------- */
-// --state S (title, brief, karte, vila, ort, talk, padaria, radio, zahlen, kueche, wege, safari, trommeln, cordel, woche, heft, ueben, album, fest, optionen), --scene ID and --at N (talk),
+// --state S (title, brief, karte, vila, ort, talk, padaria, radio, zahlen, kueche, wege, safari, trommeln, cordel, woche, heft, ueben, verben, album, fest, optionen), --scene ID and --at N (talk),
 // --set KEY=VALUE (a saved value), --fem, --lang de|en, --level N, --auto, --touch,
 // --press KEY@seconds, --hold-keys S, --click X,Y@seconds, --move X,Y@seconds, --seconds N, --every N,
 // --shot file.png, --scale K, --prof, --seed N, --series SECONDS PREFIX, --drag X0,Y0,X1,Y1@SECONDS,DURATION (mouse held)
@@ -362,6 +362,7 @@ int main(int argc, char** argv) {
   TB::initBakery();
   TB::initRadio();
   TB::initNotebook();
+  TB::initVerbs();
   TB::initGames();
   TB::initFinale();
   if (test) {

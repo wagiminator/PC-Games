@@ -1,0 +1,289 @@
+# the verb tables, written by tools/make_verbs.py. verb kind | infinitive | meaning | today | yesterday | in the old days (eu, você, nós, vocês) | gerund ; kind: 1 first page, 0 others, 2 only "it"
+# gap infinitive | tense 0..2 | person 0..3 | voice | sentence | meaning ; the form stands in [ ]
+verb 1 | ser | sein (dauerhaft) | sou é somos são | fui foi fomos foram | era era éramos eram | sendo
+verb 1 | estar | sein (gerade, irgendwo) | estou está estamos estão | estive esteve estivemos estiveram | estava estava estávamos estavam | estando
+verb 1 | ter | haben | tenho tem temos têm | tive teve tivemos tiveram | tinha tinha tínhamos tinham | tendo
+verb 1 | ir | gehen, fahren | vou vai vamos vão | fui foi fomos foram | ia ia íamos iam | indo
+verb 1 | fazer | machen, tun | faço faz fazemos fazem | fiz fez fizemos fizeram | fazia fazia fazíamos faziam | fazendo
+verb 1 | querer | wollen, mögen | quero quer queremos querem | quis quis quisemos quiseram | queria queria queríamos queriam | querendo
+verb 1 | poder | können, dürfen | posso pode podemos podem | pude pôde pudemos puderam | podia podia podíamos podiam | podendo
+verb 1 | vir | kommen | venho vem vimos vêm | vim veio viemos vieram | vinha vinha vínhamos vinham | vindo
+verb 1 | ver | sehen | vejo vê vemos veem | vi viu vimos viram | via via víamos viam | vendo
+verb 1 | dizer | sagen | digo diz dizemos dizem | disse disse dissemos disseram | dizia dizia dizíamos diziam | dizendo
+verb 1 | saber | wissen, können | sei sabe sabemos sabem | soube soube soubemos souberam | sabia sabia sabíamos sabiam | sabendo
+verb 1 | dar | geben | dou dá damos dão | dei deu demos deram | dava dava dávamos davam | dando
+verb 1 | pôr | setzen, stellen, legen | ponho põe pomos põem | pus pôs pusemos puseram | punha punha púnhamos punham | pondo
+verb 1 | trazer | bringen, mitbringen | trago traz trazemos trazem | trouxe trouxe trouxemos trouxeram | trazia trazia trazíamos traziam | trazendo
+verb 1 | ler | lesen | leio lê lemos leem | li leu lemos leram | lia lia líamos liam | lendo
+verb 1 | sair | hinausgehen, losfahren | saio sai saímos saem | saí saiu saímos saíram | saía saía saíamos saíam | saindo
+verb 1 | cair | fallen | caio cai caímos caem | caí caiu caímos caíram | caía caía caíamos caíam | caindo
+verb 1 | dormir | schlafen | durmo dorme dormimos dormem | dormi dormiu dormimos dormiram | dormia dormia dormíamos dormiam | dormindo
+verb 1 | pedir | bitten, bestellen | peço pede pedimos pedem | pedi pediu pedimos pediram | pedia pedia pedíamos pediam | pedindo
+verb 1 | perder | verlieren, verpassen | perco perde perdemos perdem | perdi perdeu perdemos perderam | perdia perdia perdíamos perdiam | perdendo
+verb 1 | seguir | folgen, weitergehen | sigo segue seguimos seguem | segui seguiu seguimos seguiram | seguia seguia seguíamos seguiam | seguindo
+verb 1 | sentir | fühlen | sinto sente sentimos sentem | senti sentiu sentimos sentiram | sentia sentia sentíamos sentiam | sentindo
+verb 1 | subir | hinaufsteigen, einsteigen | subo sobe subimos sobem | subi subiu subimos subiram | subia subia subíamos subiam | subindo
+verb 2 | haver | geben (es gibt) | hei há havemos hão | houve houve houvemos houveram | havia havia havíamos haviam | havendo
+verb 0 | abaixar | sich ducken, senken | abaixo abaixa abaixamos abaixam | abaixei abaixou abaixamos abaixaram | abaixava abaixava abaixávamos abaixavam | abaixando
+verb 0 | abraçar | umarmen | abraço abraça abraçamos abraçam | abracei abraçou abraçamos abraçaram | abraçava abraçava abraçávamos abraçavam | abraçando
+verb 0 | abrir | öffnen | abro abre abrimos abrem | abri abriu abrimos abriram | abria abria abríamos abriam | abrindo
+verb 0 | acabar | enden, alle sein | acabo acaba acabamos acabam | acabei acabou acabamos acabaram | acabava acabava acabávamos acabavam | acabando
+verb 0 | achar | finden, glauben | acho acha achamos acham | achei achou achamos acharam | achava achava achávamos achavam | achando
+verb 2 | acontecer | geschehen, passieren | aconteço acontece acontecemos acontecem | aconteci aconteceu acontecemos aconteceram | acontecia acontecia acontecíamos aconteciam | acontecendo
+verb 0 | acordar | aufwachen, wecken | acordo acorda acordamos acordam | acordei acordou acordamos acordaram | acordava acordava acordávamos acordavam | acordando
+verb 0 | acreditar | glauben | acredito acredita acreditamos acreditam | acreditei acreditou acreditamos acreditaram | acreditava acreditava acreditávamos acreditavam | acreditando
+verb 0 | adorar | lieben, sehr mögen | adoro adora adoramos adoram | adorei adorou adoramos adoraram | adorava adorava adorávamos adoravam | adorando
+verb 0 | ajudar | helfen | ajudo ajuda ajudamos ajudam | ajudei ajudou ajudamos ajudaram | ajudava ajudava ajudávamos ajudavam | ajudando
+verb 0 | almoçar | zu Mittag essen | almoço almoça almoçamos almoçam | almocei almoçou almoçamos almoçaram | almoçava almoçava almoçávamos almoçavam | almoçando
+verb 0 | andar | gehen, laufen | ando anda andamos andam | andei andou andamos andaram | andava andava andávamos andavam | andando
+verb 0 | anotar | aufschreiben | anoto anota anotamos anotam | anotei anotou anotamos anotaram | anotava anotava anotávamos anotavam | anotando
+verb 0 | apagar | löschen, ausmachen | apago apaga apagamos apagam | apaguei apagou apagamos apagaram | apagava apagava apagávamos apagavam | apagando
+verb 0 | aprender | lernen | aprendo aprende aprendemos aprendem | aprendi aprendeu aprendemos aprenderam | aprendia aprendia aprendíamos aprendiam | aprendendo
+verb 0 | beber | trinken | bebo bebe bebemos bebem | bebi bebeu bebemos beberam | bebia bebia bebíamos bebiam | bebendo
+verb 0 | brilhar | leuchten, glänzen | brilho brilha brilhamos brilham | brilhei brilhou brilhamos brilharam | brilhava brilhava brilhávamos brilhavam | brilhando
+verb 0 | buscar | holen, suchen | busco busca buscamos buscam | busquei buscou buscamos buscaram | buscava buscava buscávamos buscavam | buscando
+verb 0 | caber | hineinpassen | caibo cabe cabemos cabem | coube coube coubemos couberam | cabia cabia cabíamos cabiam | cabendo
+verb 0 | caçar | jagen | caço caça caçamos caçam | cacei caçou caçamos caçaram | caçava caçava caçávamos caçavam | caçando
+verb 0 | cantar | singen | canto canta cantamos cantam | cantei cantou cantamos cantaram | cantava cantava cantávamos cantavam | cantando
+verb 0 | chamar | rufen, nennen | chamo chama chamamos chamam | chamei chamou chamamos chamaram | chamava chamava chamávamos chamavam | chamando
+verb 0 | chegar | ankommen | chego chega chegamos chegam | cheguei chegou chegamos chegaram | chegava chegava chegávamos chegavam | chegando
+verb 0 | chorar | weinen | choro chora choramos choram | chorei chorou choramos choraram | chorava chorava chorávamos choravam | chorando
+verb 2 | chover | regnen | chovo chove chovemos chovem | chovi choveu chovemos choveram | chovia chovia chovíamos choviam | chovendo
+verb 0 | colocar | stellen, legen, hineingeben | coloco coloca colocamos colocam | coloquei colocou colocamos colocaram | colocava colocava colocávamos colocavam | colocando
+verb 0 | comer | essen | como come comemos comem | comi comeu comemos comeram | comia comia comíamos comiam | comendo
+verb 0 | começar | anfangen | começo começa começamos começam | comecei começou começamos começaram | começava começava começávamos começavam | começando
+verb 0 | comprar | kaufen | compro compra compramos compram | comprei comprou compramos compraram | comprava comprava comprávamos compravam | comprando
+verb 0 | conhecer | kennen, kennenlernen | conheço conhece conhecemos conhecem | conheci conheceu conhecemos conheceram | conhecia conhecia conhecíamos conheciam | conhecendo
+verb 0 | consertar | reparieren | conserto conserta consertamos consertam | consertei consertou consertamos consertaram | consertava consertava consertávamos consertavam | consertando
+verb 0 | continuar | weitermachen, weitergehen | continuo continua continuamos continuam | continuei continuou continuamos continuaram | continuava continuava continuávamos continuavam | continuando
+verb 0 | convidar | einladen | convido convida convidamos convidam | convidei convidou convidamos convidaram | convidava convidava convidávamos convidavam | convidando
+verb 0 | correr | rennen | corro corre corremos correm | corri correu corremos correram | corria corria corríamos corriam | correndo
+verb 0 | cortar | schneiden | corto corta cortamos cortam | cortei cortou cortamos cortaram | cortava cortava cortávamos cortavam | cortando
+verb 0 | costurar | nähen | costuro costura costuramos costuram | costurei costurou costuramos costuraram | costurava costurava costurávamos costuravam | costurando
+verb 0 | cozinhar | kochen | cozinho cozinha cozinhamos cozinham | cozinhei cozinhou cozinhamos cozinharam | cozinhava cozinhava cozinhávamos cozinhavam | cozinhando
+verb 0 | cuidar | aufpassen, sich kümmern | cuido cuida cuidamos cuidam | cuidei cuidou cuidamos cuidaram | cuidava cuidava cuidávamos cuidavam | cuidando
+verb 0 | custar | kosten | custo custa custamos custam | custei custou custamos custaram | custava custava custávamos custavam | custando
+verb 0 | dançar | tanzen | danço dança dançamos dançam | dancei dançou dançamos dançaram | dançava dançava dançávamos dançavam | dançando
+verb 0 | deixar | lassen, zurücklassen | deixo deixa deixamos deixam | deixei deixou deixamos deixaram | deixava deixava deixávamos deixavam | deixando
+verb 0 | depender | abhängen, darauf ankommen | dependo depende dependemos dependem | dependi dependeu dependemos dependeram | dependia dependia dependíamos dependiam | dependendo
+verb 0 | derreter | schmelzen | derreto derrete derretemos derretem | derreti derreteu derretemos derreteram | derretia derretia derretíamos derretiam | derretendo
+verb 0 | descansar | sich ausruhen | descanso descansa descansamos descansam | descansei descansou descansamos descansaram | descansava descansava descansávamos descansavam | descansando
+verb 0 | encontrar | treffen, finden | encontro encontra encontramos encontram | encontrei encontrou encontramos encontraram | encontrava encontrava encontrávamos encontravam | encontrando
+verb 0 | ensinar | lehren, beibringen | ensino ensina ensinamos ensinam | ensinei ensinou ensinamos ensinaram | ensinava ensinava ensinávamos ensinavam | ensinando
+verb 0 | entender | verstehen | entendo entende entendemos entendem | entendi entendeu entendemos entenderam | entendia entendia entendíamos entendiam | entendendo
+verb 0 | entrar | hereinkommen, eintreten | entro entra entramos entram | entrei entrou entramos entraram | entrava entrava entrávamos entravam | entrando
+verb 0 | esconder | verstecken | escondo esconde escondemos escondem | escondi escondeu escondemos esconderam | escondia escondia escondíamos escondiam | escondendo
+verb 0 | escrever | schreiben | escrevo escreve escrevemos escrevem | escrevi escreveu escrevemos escreveram | escrevia escrevia escrevíamos escreviam | escrevendo
+verb 2 | escurecer | dunkel werden | escureço escurece escurecemos escurecem | escureci escureceu escurecemos escureceram | escurecia escurecia escurecíamos escureciam | escurecendo
+verb 0 | escutar | zuhören | escuto escuta escutamos escutam | escutei escutou escutamos escutaram | escutava escutava escutávamos escutavam | escutando
+verb 0 | espalhar | verbreiten, verteilen | espalho espalha espalhamos espalham | espalhei espalhou espalhamos espalharam | espalhava espalhava espalhávamos espalhavam | espalhando
+verb 0 | esperar | warten, hoffen | espero espera esperamos esperam | esperei esperou esperamos esperaram | esperava esperava esperávamos esperavam | esperando
+verb 0 | esquecer | vergessen | esqueço esquece esquecemos esquecem | esqueci esqueceu esquecemos esqueceram | esquecia esquecia esquecíamos esqueciam | esquecendo
+verb 0 | esquentar | erhitzen, aufwärmen | esquento esquenta esquentamos esquentam | esquentei esquentou esquentamos esquentaram | esquentava esquentava esquentávamos esquentavam | esquentando
+verb 0 | falar | sprechen | falo fala falamos falam | falei falou falamos falaram | falava falava falávamos falavam | falando
+verb 0 | faltar | fehlen | falto falta faltamos faltam | faltei faltou faltamos faltaram | faltava faltava faltávamos faltavam | faltando
+verb 0 | ficar | bleiben, werden | fico fica ficamos ficam | fiquei ficou ficamos ficaram | ficava ficava ficávamos ficavam | ficando
+verb 0 | fugir | weglaufen, fliehen | fujo foge fugimos fogem | fugi fugiu fugimos fugiram | fugia fugia fugíamos fugiam | fugindo
+verb 0 | girar | drehen | giro gira giramos giram | girei girou giramos giraram | girava girava girávamos giravam | girando
+verb 0 | gostar | mögen | gosto gosta gostamos gostam | gostei gostou gostamos gostaram | gostava gostava gostávamos gostavam | gostando
+verb 0 | guardar | aufbewahren, behalten | guardo guarda guardamos guardam | guardei guardou guardamos guardaram | guardava guardava guardávamos guardavam | guardando
+verb 0 | jogar | spielen (Spiele) | jogo joga jogamos jogam | joguei jogou jogamos jogaram | jogava jogava jogávamos jogavam | jogando
+verb 0 | lavar | waschen, spülen | lavo lava lavamos lavam | lavei lavou lavamos lavaram | lavava lavava lavávamos lavavam | lavando
+verb 0 | lembrar | sich erinnern | lembro lembra lembramos lembram | lembrei lembrou lembramos lembraram | lembrava lembrava lembrávamos lembravam | lembrando
+verb 0 | levantar | aufstehen, heben | levanto levanta levantamos levantam | levantei levantou levantamos levantaram | levantava levantava levantávamos levantavam | levantando
+verb 0 | levar | mitnehmen, dauern | levo leva levamos levam | levei levou levamos levaram | levava levava levávamos levavam | levando
+verb 0 | mexer | rühren, bewegen | mexo mexe mexemos mexem | mexi mexeu mexemos mexeram | mexia mexia mexíamos mexiam | mexendo
+verb 0 | misturar | mischen | misturo mistura misturamos misturam | misturei misturou misturamos misturaram | misturava misturava misturávamos misturavam | misturando
+verb 0 | morar | wohnen | moro mora moramos moram | morei morou moramos moraram | morava morava morávamos moravam | morando
+verb 0 | morder | beißen | mordo morde mordemos mordem | mordi mordeu mordemos morderam | mordia mordia mordíamos mordiam | mordendo
+verb 0 | morrer | sterben | morro morre morremos morrem | morri morreu morremos morreram | morria morria morríamos morriam | morrendo
+verb 0 | mostrar | zeigen | mostro mostra mostramos mostram | mostrei mostrou mostramos mostraram | mostrava mostrava mostrávamos mostravam | mostrando
+verb 0 | mudar | ändern, umziehen | mudo muda mudamos mudam | mudei mudou mudamos mudaram | mudava mudava mudávamos mudavam | mudando
+verb 0 | nadar | schwimmen | nado nada nadamos nadam | nadei nadou nadamos nadaram | nadava nadava nadávamos nadavam | nadando
+verb 0 | namorar | zusammen sein (als Paar) | namoro namora namoramos namoram | namorei namorou namoramos namoraram | namorava namorava namorávamos namoravam | namorando
+verb 0 | olhar | schauen, ansehen | olho olha olhamos olham | olhei olhou olhamos olharam | olhava olhava olhávamos olhavam | olhando
+verb 0 | pagar | bezahlen | pago paga pagamos pagam | paguei pagou pagamos pagaram | pagava pagava pagávamos pagavam | pagando
+verb 0 | parar | anhalten, aufhören | paro para paramos param | parei parou paramos pararam | parava parava parávamos paravam | parando
+verb 0 | parecer | scheinen, aussehen wie | pareço parece parecemos parecem | pareci pareceu parecemos pareceram | parecia parecia parecíamos pareciam | parecendo
+verb 0 | partir | fortgehen, abreisen | parto parte partimos partem | parti partiu partimos partiram | partia partia partíamos partiam | partindo
+verb 0 | passar | vorbeigehen, verbringen | passo passa passamos passam | passei passou passamos passaram | passava passava passávamos passavam | passando
+verb 0 | pegar | nehmen, greifen | pego pega pegamos pegam | peguei pegou pegamos pegaram | pegava pegava pegávamos pegavam | pegando
+verb 0 | pensar | denken | penso pensa pensamos pensam | pensei pensou pensamos pensaram | pensava pensava pensávamos pensavam | pensando
+verb 0 | perguntar | fragen | pergunto pergunta perguntamos perguntam | perguntei perguntou perguntamos perguntaram | perguntava perguntava perguntávamos perguntavam | perguntando
+verb 0 | pescar | fischen, angeln | pesco pesca pescamos pescam | pesquei pescou pescamos pescaram | pescava pescava pescávamos pescavam | pescando
+verb 0 | pisar | treten | piso pisa pisamos pisam | pisei pisou pisamos pisaram | pisava pisava pisávamos pisavam | pisando
+verb 0 | precisar | brauchen | preciso precisa precisamos precisam | precisei precisou precisamos precisaram | precisava precisava precisávamos precisavam | precisando
+verb 0 | prestar | leihen, taugen (prestar atenção: aufpassen) | presto presta prestamos prestam | prestei prestou prestamos prestaram | prestava prestava prestávamos prestavam | prestando
+verb 0 | procurar | suchen | procuro procura procuramos procuram | procurei procurou procuramos procuraram | procurava procurava procurávamos procuravam | procurando
+verb 0 | provar | probieren, beweisen | provo prova provamos provam | provei provou provamos provaram | provava provava provávamos provavam | provando
+verb 0 | pular | springen | pulo pula pulamos pulam | pulei pulou pulamos pularam | pulava pulava pulávamos pulavam | pulando
+verb 0 | quebrar | zerbrechen, kaputtgehen | quebro quebra quebramos quebram | quebrei quebrou quebramos quebraram | quebrava quebrava quebrávamos quebravam | quebrando
+verb 0 | rimar | sich reimen | rimo rima rimamos rimam | rimei rimou rimamos rimaram | rimava rimava rimávamos rimavam | rimando
+verb 0 | sambar | Samba tanzen | sambo samba sambamos sambam | sambei sambou sambamos sambaram | sambava sambava sambávamos sambavam | sambando
+verb 0 | segurar | festhalten | seguro segura seguramos seguram | segurei segurou seguramos seguraram | segurava segurava segurávamos seguravam | segurando
+verb 0 | sentar | sich setzen | sento senta sentamos sentam | sentei sentou sentamos sentaram | sentava sentava sentávamos sentavam | sentando
+verb 0 | significar | bedeuten | significo significa significamos significam | signifiquei significou significamos significaram | significava significava significávamos significavam | significando
+verb 0 | soprar | wehen, pusten | sopro sopra sopramos sopram | soprei soprou sopramos sopraram | soprava soprava soprávamos sopravam | soprando
+verb 0 | sumir | verschwinden | sumo some sumimos somem | sumi sumiu sumimos sumiram | sumia sumia sumíamos sumiam | sumindo
+verb 0 | tentar | versuchen | tento tenta tentamos tentam | tentei tentou tentamos tentaram | tentava tentava tentávamos tentavam | tentando
+verb 0 | terminar | beenden, enden | termino termina terminamos terminam | terminei terminou terminamos terminaram | terminava terminava terminávamos terminavam | terminando
+verb 0 | tirar | herausziehen, wegnehmen | tiro tira tiramos tiram | tirei tirou tiramos tiraram | tirava tirava tirávamos tiravam | tirando
+verb 0 | tocar | spielen (Musik), berühren | toco toca tocamos tocam | toquei tocou tocamos tocaram | tocava tocava tocávamos tocavam | tocando
+verb 0 | tomar | nehmen, trinken | tomo toma tomamos tomam | tomei tomou tomamos tomaram | tomava tomava tomávamos tomavam | tomando
+verb 0 | topar | mitmachen, einverstanden sein | topo topa topamos topam | topei topou topamos toparam | topava topava topávamos topavam | topando
+verb 0 | trabalhar | arbeiten | trabalho trabalha trabalhamos trabalham | trabalhei trabalhou trabalhamos trabalharam | trabalhava trabalhava trabalhávamos trabalhavam | trabalhando
+verb 0 | trocar | tauschen, wechseln | troco troca trocamos trocam | troquei trocou trocamos trocaram | trocava trocava trocávamos trocavam | trocando
+verb 0 | valer | wert sein, gelten | valho vale valemos valem | vali valeu valemos valeram | valia valia valíamos valiam | valendo
+verb 0 | viajar | reisen | viajo viaja viajamos viajam | viajei viajou viajamos viajaram | viajava viajava viajávamos viajavam | viajando
+verb 0 | virar | abbiegen, umdrehen, werden | viro vira viramos viram | virei virou viramos viraram | virava virava virávamos viravam | virando
+verb 0 | visitar | besuchen | visito visita visitamos visitam | visitei visitou visitamos visitaram | visitava visitava visitávamos visitavam | visitando
+verb 0 | viver | leben | vivo vive vivemos vivem | vivi viveu vivemos viveram | vivia vivia vivíamos viviam | vivendo
+verb 0 | voar | fliegen | voo voa voamos voam | voei voou voamos voaram | voava voava voávamos voavam | voando
+verb 0 | voltar | zurückkehren | volto volta voltamos voltam | voltei voltou voltamos voltaram | voltava voltava voltávamos voltavam | voltando
+gap ser | 0 | 0 | m | Eu [sou] o sobrinho-neto da Hilde. | Ich bin Hildes Großneffe.
+gap ser | 0 | 3 | yumi | [São] vinte e seis reais. Dinheiro ou pix? | Das sind sechsundzwanzig Reais. Bar oder Pix?
+gap ser | 2 | 1 | iara | Que linda! Essa [era] a Hilde! | Wie schön! Das war Hilde!
+gap ser | 2 | 3 | m | Vocês [eram] namorados? | Wart ihr ein Paar?
+gap ser | 1 | 1 | mutter | Desculpa, não [foi] isso que eu pedi. | Entschuldigung, das habe ich nicht bestellt.
+gap ser | 0 | 2 | vok | Nós [somos] da Alemanha. | Wir sind aus Deutschland.
+gap ir | 0 | 1 | taina | Na sexta a gente [vai] comer peixe. | Am Freitag essen wir Fisch.
+gap ir | 0 | 0 | taina | Na quarta à tarde eu [vou] dar aula. | Am Mittwochnachmittag gebe ich Unterricht.
+gap ir | 0 | 2 | taina | Na terça à noite [vamos] cantar. | Am Dienstagabend singen wir.
+gap ir | 1 | 2 | vok | Ontem nós [fomos] à praia. | Gestern sind wir an den Strand gegangen.
+gap ir | 1 | 3 | vok | Eles [foram] embora cedo. | Sie sind früh gegangen.
+gap ir | 2 | 1 | vok | Todo dia ela [ia] a pé. | Jeden Tag ging sie zu Fuß.
+gap ir | 0 | 3 | vok | Eles [vão] de barco. | Sie fahren mit dem Boot.
+gap estar | 0 | 1 | cida | Onde [está] o polvilho? | Wo ist die Maniokstärke?
+gap estar | 0 | 3 | vok | Os ovos [estão] na tigela. | Die Eier sind in der Schüssel.
+gap estar | 1 | 2 | vok | Nós [estivemos] no Rio em maio. | Wir waren im Mai in Rio.
+gap estar | 2 | 3 | vok | Eles [estavam] muito cansados. | Sie waren sehr müde.
+gap ter | 0 | 0 | m | Eu [tenho] um irmão e duas irmãs. | Ich habe einen Bruder und zwei Schwestern.
+gap ter | 0 | 1 | marina | É muito comprida e não [tem] pernas. | Sie ist sehr lang und hat keine Beine.
+gap ter | 0 | 3 | vok | Eles [têm] três filhos. | Sie haben drei Kinder.
+gap ter | 1 | 2 | vok | Nós [tivemos] muita sorte! | Wir hatten großes Glück!
+gap ter | 2 | 1 | vok | A Hilde [tinha] um cachorro. | Hilde hatte einen Hund.
+gap fazer | 0 | 0 | tiao | Eu levanto às cinco, tiro o leite e depois [faço] o queijo. | Ich stehe um fünf auf, melke und mache dann den Käse.
+gap fazer | 0 | 1 | marina | Ele [faz] um ninho enorme lá no alto. | Er baut ein riesiges Nest ganz oben.
+gap fazer | 0 | 2 | vok | Nós [fazemos] queijo em casa. | Wir machen zu Hause Käse.
+gap fazer | 1 | 0 | jacira | [Fiz] moqueca, com peixe, leite de coco e dendê! | Ich habe Moqueca gemacht, mit Fisch, Kokosmilch und Palmöl!
+gap fazer | 1 | 1 | m | O que a Hilde [fez] aqui? | Was hat Hilde hier gemacht?
+gap fazer | 1 | 3 | vok | Vocês [fizeram] o bolo? | Habt ihr den Kuchen gemacht?
+gap fazer | 2 | 1 | f | O que a Hilde [fazia] aqui? | Was machte Hilde hier immer?
+gap querer | 0 | 1 | m | Você [quer] vir pra minha festa? | Willst du zu meinem Fest kommen?
+gap querer | 2 | 0 | f | Eu [queria] um cafezinho, por favor. | Ich hätte gern einen Kaffee, bitte.
+gap querer | 0 | 3 | vok | Vocês [querem] café? | Wollt ihr Kaffee?
+gap querer | 1 | 1 | vok | Ele não [quis] comer. | Er wollte nicht essen.
+gap poder | 0 | 1 | f | Desculpa, [pode] falar mais devagar? | Entschuldigung, kannst du langsamer sprechen?
+gap poder | 0 | 0 | m | [Posso] levar alguma coisa? | Kann ich etwas mitbringen?
+gap poder | 0 | 2 | vok | Nós [podemos] ajudar! | Wir können helfen!
+gap poder | 1 | 0 | vok | Ontem eu não [pude] vir. | Gestern konnte ich nicht kommen.
+gap vir | 1 | 1 | yumi | Minha avó [veio] do Japão. A receita é dela. | Meine Oma kam aus Japan. Das Rezept ist von ihr.
+gap vir | 1 | 3 | vok | Eles [vieram] de ônibus. | Sie sind mit dem Bus gekommen.
+gap vir | 0 | 3 | vok | Vocês [vêm] à festa? | Kommt ihr zum Fest?
+gap ver | 1 | 0 | m | Eu nunca [vi] nada assim! | So etwas habe ich noch nie gesehen!
+gap ver | 1 | 1 | juca | Você [viu] o meu cavalo? Ele sumiu! | Hast du mein Pferd gesehen? Es ist weg!
+gap ver | 1 | 2 | vok | Nós [vimos] uma onça! | Wir haben einen Jaguar gesehen!
+gap ver | 0 | 3 | vok | Vocês [veem] o tucano? | Seht ihr den Tukan?
+gap dizer | 0 | 1 | m | Como se [diz] obrigado em nheengatu? | Wie sagt man danke auf Nheengatu?
+gap dizer | 1 | 1 | vok | O que ela [disse]? | Was hat sie gesagt?
+gap dizer | 1 | 3 | vok | Eles [disseram] que sim. | Sie haben ja gesagt.
+gap saber | 0 | 0 | jacira | Eu [sei]! O bairro inteiro viu! | Ich weiß! Das ganze Viertel hat es gesehen!
+gap saber | 0 | 1 | neide | E você, [sabe] sambar? | Und du, kannst du Samba tanzen?
+gap saber | 0 | 3 | vok | Vocês [sabem] o caminho? | Kennt ihr den Weg?
+gap saber | 2 | 0 | vok | Eu não [sabia]! | Das wusste ich nicht!
+gap dar | 0 | 1 | cida | Não, a faca não! Me [dá] a colher e a tigela. | Nein, nicht das Messer! Gib mir den Löffel und die Schüssel.
+gap dar | 1 | 1 | vok | Ela me [deu] um livro. | Sie hat mir ein Buch gegeben.
+gap dar | 1 | 3 | vok | Eles me [deram] um chapéu. | Sie haben mir einen Hut gegeben.
+gap pôr | 0 | 1 | cida | [Põe] o polvilho na tigela. | Gib die Maniokstärke in die Schüssel.
+gap pôr | 0 | 0 | vok | Eu [ponho] a mesa. | Ich decke den Tisch.
+gap pôr | 1 | 1 | vok | Quem [pôs] sal no café? | Wer hat Salz in den Kaffee getan?
+gap trazer | 0 | 1 | ju | [Traz] gelo! Sempre falta gelo! | Bring Eis mit! Es fehlt immer Eis!
+gap trazer | 1 | 0 | vok | Eu [trouxe] pão de queijo! | Ich habe Pão de Queijo mitgebracht!
+gap trazer | 1 | 3 | vok | Vocês [trouxeram] gelo? | Habt ihr Eis mitgebracht?
+gap ler | 0 | 1 | f | [Lê] um pra mim, por favor? | Liest du mir bitte einen vor?
+gap ler | 0 | 0 | vok | Eu [leio] antes de dormir. | Ich lese vor dem Schlafen.
+gap ler | 1 | 1 | vok | Ela já [leu] a carta. | Sie hat den Brief schon gelesen.
+gap sair | 0 | 1 | iara | O barco [sai] na quarta-feira, ao meio-dia. A viagem leva cinco dias. | Das Schiff fährt am Mittwoch um zwölf. Die Reise dauert fünf Tage.
+gap sair | 0 | 0 | vok | Eu [saio] às seis. | Ich gehe um sechs los.
+gap sair | 1 | 3 | vok | Eles [saíram] cedo. | Sie sind früh losgegangen.
+gap haver | 0 | 1 | severino | [Há] três dias eu não escrevo nenhum verso! | Seit drei Tagen schreibe ich keinen einzigen Vers!
+gap falar | 0 | 0 | m | Eu [falo] um pouquinho! | Ich spreche ein bisschen!
+gap falar | 0 | 1 | lucia | Você [fala] português? | Sprichst du Portugiesisch?
+gap falar | 1 | 2 | vok | Ontem nós [falamos] com a Cida. | Gestern haben wir mit Cida gesprochen.
+gap falar | 2 | 1 | vok | A Hilde [falava] com todo mundo. | Hilde redete mit allen.
+gap ficar | 0 | 0 | f | Um pouco, mas eu [fico]! | Ein bisschen, aber ich bleibe!
+gap ficar | 1 | 1 | cida | A Hilde veio passar um fim de semana e [ficou] dois anos! | Hilde kam für ein Wochenende und blieb zwei Jahre!
+gap comer | 0 | 1 | marina | Ele [come] formigas e não tem dentes. | Er frisst Ameisen und hat keine Zähne.
+gap comer | 1 | 0 | m | Não, nunca [comi]. | Nein, das habe ich noch nie gegessen.
+gap comer | 1 | 1 | jacira | E já [comeu] acarajé? | Und hast du schon Acarajé gegessen?
+gap chegar | 1 | 0 | m | Eu [cheguei] ontem! | Ich bin gestern angekommen!
+gap chegar | 1 | 1 | bia | Caramba! E quando você [chegou]? | Wahnsinn! Und wann bist du angekommen?
+gap chegar | 0 | 1 | bia | Jabuti! Ele é devagar, mas sempre [chega]. | Jabuti! Er ist langsam, aber er kommt immer an.
+gap entender | 1 | 0 | f | Não [entendi]. Pode falar mais devagar? | Das habe ich nicht verstanden. Kannst du langsamer sprechen?
+gap entender | 0 | 0 | m | Eu [entendo] a Hilde. | Ich verstehe Hilde.
+gap chamar | 0 | 1 | m | Obrigado! Como você se [chama]? | Danke! Wie heißt du?
+gap custar | 0 | 1 | f | Quanto [custa] o caldo de cana? | Was kostet der Zuckerrohrsaft?
+gap morar | 0 | 3 | cida | E os seus pais, [moram] perto? | Und deine Eltern, wohnen die in der Nähe?
+gap morar | 0 | 1 | taina | Preguiça [mora] na árvore! | Das Faultier wohnt im Baum!
+gap morar | 2 | 3 | vok | Meus avós [moravam] no Brasil. | Meine Großeltern wohnten in Brasilien.
+gap gostar | 0 | 0 | m | Eu [gosto] muito de queijo! | Ich mag Käse sehr!
+gap gostar | 0 | 1 | tiao | De qual você [gosta] mais? | Welchen magst du am liebsten?
+gap gostar | 1 | 1 | severino | Ah, que bom que você [gostou]! | Ah, schön, dass es dir gefallen hat!
+gap gostar | 2 | 1 | m | A Hilde [gostava] daqui? | Hat es Hilde hier gefallen?
+gap trabalhar | 0 | 1 | m | O senhor [trabalha] no domingo também? | Arbeiten Sie auch am Sonntag?
+gap trabalhar | 0 | 2 | vok | Nós [trabalhamos] na cozinha. | Wir arbeiten in der Küche.
+gap adorar | 0 | 0 | f | Eu [adoro] queijo! | Ich liebe Käse!
+gap adorar | 0 | 1 | marina | Ela come capim e [adora] nadar com a família. | Es frisst Gras und schwimmt sehr gern mit der Familie.
+gap começar | 1 | 1 | f | Quando a senhora [começou]? | Wann haben Sie angefangen?
+gap começar | 1 | 0 | jacira | [Comecei] com doze anos. Já faz quase cinquenta anos! | Ich habe mit zwölf angefangen. Das ist fast fünfzig Jahre her!
+gap começar | 0 | 1 | ju | A festa [começa] às oito, então todo mundo chega às nove! | Das Fest fängt um acht an, also kommen alle um neun!
+gap cair | 1 | 0 | tonho | Eu [caí] mil vezes. Todo mundo cai! | Ich bin tausendmal hingefallen. Jeder fällt hin!
+gap jogar | 1 | 0 | m | Hoje eu [joguei] capoeira! | Heute habe ich Capoeira gespielt!
+gap levar | 0 | 0 | iara | Uma festa? Eu [levo] o bolo! | Ein Fest? Ich bringe den Kuchen mit!
+gap acontecer | 1 | 1 | m | O que [aconteceu]? | Was ist passiert?
+gap dormir | 0 | 0 | f | Onde eu [durmo]? | Wo schlafe ich?
+gap dormir | 2 | 2 | vok | Nós [dormíamos] na rede. | Wir schliefen in der Hängematte.
+gap lembrar | 0 | 1 | f | Você ainda [lembra] de uma música? | Erinnerst du dich noch an ein Lied?
+gap encontrar | 0 | 1 | m | O melhor da viagem é quem você [encontra]. | Das Beste an der Reise ist, wen du triffst.
+gap encontrar | 1 | 2 | vok | Nós [encontramos] a carta! | Wir haben den Brief gefunden!
+gap tomar | 2 | 1 | ivo | Bem docinho! A Hilde [tomava] sem. | Schön süß! Hilde trank ihn ohne.
+gap deixar | 1 | 1 | jacira | Ela [deixou] essa página e essa fitinha pra você. | Sie hat diese Seite und dieses Bändchen für dich dagelassen.
+gap precisar | 0 | 0 | cida | Eu [preciso] da tigela. | Ich brauche die Schüssel.
+gap conhecer | 1 | 0 | chico | Eu [conheci] a Hilde em mil novecentos e setenta e cinco. | Ich habe Hilde neunzehnhundertfünfundsiebzig kennengelernt.
+gap conhecer | 0 | 0 | vok | Eu não [conheço] o Recife. | Ich kenne Recife nicht.
+gap passar | 2 | 1 | chico | Toda noite, às sete e meia, a Hilde [passava] aqui. | Jeden Abend um halb acht kam Hilde hier vorbei.
+gap colocar | 2 | 1 | yumi | A Hilde [colocava] meio vidro! | Hilde tat immer ein halbes Glas hinein!
+gap cortar | 0 | 1 | cida | [Corta] o queijo com a faca. | Schneide den Käse mit dem Messer.
+gap levantar | 0 | 0 | tiao | Eu [levanto] às cinco, tiro o leite e depois faço o queijo. | Ich stehe um fünf auf, melke und mache dann den Käse.
+gap achar | 0 | 0 | postbote | [Acho] que tem um engano. | Ich glaube, da liegt ein Irrtum vor.
+gap acabar | 1 | 1 | neide | Ai, a cola [acabou]! E eu não posso sair agora. | Oje, der Kleber ist alle! Und ich kann jetzt nicht weg.
+gap costurar | 2 | 1 | neide | Ela [costurava] mal, mas dançava muito bem! | Sie nähte schlecht, aber sie tanzte sehr gut!
+gap dançar | 2 | 1 | neide | Ela costurava mal, mas [dançava] muito bem! | Sie nähte schlecht, aber sie tanzte sehr gut!
+gap dançar | 1 | 1 | severino | A Ju [dançou] tão bem que eu chorei! | Ju hat so gut getanzt, dass ich geweint habe!
+gap chorar | 1 | 0 | severino | A Ju dançou tão bem que eu [chorei]! | Ju hat so gut getanzt, dass ich geweint habe!
+gap sumir | 1 | 1 | severino | Ai, meu Deus! A rima [sumiu]! | Oh mein Gott! Der Reim ist weg!
+gap cantar | 0 | 3 | juca | Escuta os sapos! Quando eles [cantam] assim, vai chover. | Hör dir die Frösche an! Wenn sie so singen, regnet es bald.
+gap consertar | 1 | 0 | juca | Eu [consertei] bem devagar! | Ich habe es ganz langsam repariert!
+gap voar | 0 | 1 | marina | Ela [voa] e mora num buraco na árvore. | Er fliegt und wohnt in einer Baumhöhle.
+gap aprender | 1 | 0 | jacira | Eu [aprendi] com a minha mãe, e ela aprendeu com a minha avó. | Ich habe es von meiner Mutter gelernt, und sie hat es von meiner Großmutter gelernt.
+gap aprender | 1 | 1 | jacira | Eu aprendi com a minha mãe, e ela [aprendeu] com a minha avó. | Ich habe es von meiner Mutter gelernt, und sie hat es von meiner Großmutter gelernt.
+gap esquecer | 1 | 0 | jacira | Meu marido morreu, e ela ficou seis meses comigo. Eu nunca [esqueci]. | Mein Mann starb, und sie blieb sechs Monate bei mir. Das habe ich nie vergessen.
+gap escrever | 0 | 0 | severino | Há três dias eu não [escrevo] nenhum verso! | Seit drei Tagen schreibe ich keinen einzigen Vers!
+gap provar | 1 | 1 | iara | Já [provou] açaí? Aqui a gente come com peixe e farinha! | Hast du schon Açaí probiert? Hier essen wir es mit Fisch und Maniokmehl!
+gap ensinar | 1 | 1 | taina | Quando eu era pequena, uma alemã [ensinou] música na minha escola. A Hilde! | Als ich klein war, hat eine Deutsche an meiner Schule Musik unterrichtet. Hilde!
+gap mudar | 1 | 1 | taina | A festa era na sexta à noite, mas [mudou] pra sábado à noite. | Das Fest war am Freitagabend, wurde aber auf Samstagabend verlegt.
+gap pedir | 1 | 0 | nachbarin | Ai, não foi isso que eu [pedi]! | Oh, das habe ich nicht bestellt!
+gap pedir | 0 | 0 | vok | Eu [peço] um suco. | Ich bestelle einen Saft.
+gap beber | 1 | 3 | vok | Vocês [beberam] todo o café! | Ihr habt den ganzen Kaffee getrunken!
+gap viajar | 1 | 2 | vok | Nós [viajamos] de barco. | Wir sind mit dem Schiff gereist.
+gap viver | 2 | 3 | vok | Eles [viviam] na floresta. | Sie lebten im Wald.
+gap comprar | 1 | 0 | vok | Eu [comprei] uma rede. | Ich habe eine Hängematte gekauft.
+gap cozinhar | 2 | 1 | vok | Minha avó [cozinhava] muito bem. | Meine Oma kochte sehr gut.
+gap perder | 1 | 0 | vok | Eu [perdi] o ônibus! | Ich habe den Bus verpasst!
+gap pagar | 1 | 0 | vok | Eu já [paguei] a conta. | Ich habe die Rechnung schon bezahlt.
+gap pensar | 0 | 0 | vok | Eu [penso] em você. | Ich denke an dich.
+gap sentir | 0 | 0 | vok | Eu [sinto] saudade. | Ich habe Sehnsucht.
+gap chover | 1 | 1 | vok | Ontem [choveu] muito. | Gestern hat es viel geregnet.
+gap ajudar | 1 | 1 | vok | O Rafa [ajudou] muito. | Rafa hat viel geholfen.
+gap nadar | 2 | 3 | vok | As crianças [nadavam] no rio. | Die Kinder schwammen im Fluss.
+gap acordar | 1 | 0 | vok | Hoje eu [acordei] tarde. | Heute bin ich spät aufgewacht.

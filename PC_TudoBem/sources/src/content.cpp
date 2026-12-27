@@ -1,6 +1,7 @@
 // TUDO BEM?: reads the text files (tools/content.py follows the same rules for the checks and the recordings)
 #include "content.h"
 #include <SDL3/SDL.h>
+#include <cstdlib>
 #include <algorithm>
 #include <cstdio>
 #include <map>
@@ -10,19 +11,11 @@
 #include "store.h"
 
 namespace TB {
-// chosen in the main menu; until then the language of the system, and German for saved games from before there was a choice
+// chosen in the main menu; until then German
 static int enState = -1;
 static std::string textDir;
 bool en() {
-  if (enState < 0) {
-    if (Store::has("lang")) enState = Store::getStr("lang", "de") == "en";
-    else if (Store::has("fem")) enState = 0;
-    else {
-      int n = 0; SDL_Locale** l = SDL_GetPreferredLocales(&n);
-      enState = l && n > 0 && l[0]->language && std::string(l[0]->language) != "de";
-      SDL_free(l);
-    }
-  }
+  if (enState < 0) enState = Store::getStr("lang", "de") == "en";
   return enState == 1;
 }
 void setEnglish(bool on) { enState = on; Store::set("lang", std::string(on ? "en" : "de")); if (!textDir.empty()) Content::load(textDir); }
@@ -81,6 +74,8 @@ std::vector<Recipe> recipes;
 std::vector<Thing> things, animals;
 std::vector<Task> tasks, clues;
 std::vector<Verb> verbs;
+std::vector<Conj> tables;
+std::vector<Gap> gaps;
 std::vector<Verse> verses;
 std::vector<Plan> plans;
 std::vector<Sticker> stickers;
@@ -171,7 +166,7 @@ bool load(const std::string& base) {
   textDir = base;
   const std::string dir = en() ? base + "/en" : base;
   scenes.clear(); wares.clear(); orders.clear(); thanks.clear(); pairs.clear(); earLevels.clear(); drumLevels.clear(); verseLevels.clear(); weekLevels.clear(); stations.clear(); recipes.clear();
-  things.clear(); animals.clear(); tasks.clear(); clues.clear(); verbs.clear(); verses.clear(); plans.clear(); stickers.clear(); words.clear(); glosses.clear(); entries.clear(); names.clear(); proper.clear();
+  things.clear(); animals.clear(); tasks.clear(); clues.clear(); verbs.clear(); tables.clear(); gaps.clear(); verses.clear(); plans.clear(); stickers.clear(); words.clear(); glosses.clear(); entries.clear(); names.clear(); proper.clear();
   for (int i = 1; i <= 8; i++) loadStation(dir + "/station" + std::to_string(i) + ".txt");
   for (auto& l : linesOf(dir + "/padaria.txt")) {
     size_t sp = l.find(' ');
@@ -196,6 +191,37 @@ bool load(const std::string& base) {
   for (auto& l : linesOf(dir + "/sticker.txt")) { auto c = cells(l.substr(l.find(' ') + 1)); stickers.push_back({at(c, 0), at(c, 1), at(c, 2), stickers.size() < 12 ? 0 : (int)(stickers.size() - 6) / 6}); }   // twelve of the first station, then six each
   for (auto& l : linesOf(dir + "/woerter.txt")) { auto c = cells(l); words.push_back({at(c, 0), at(c, 1), at(c, 2), at(c, 3), (int)words.size()}); }
   for (auto& l : linesOf(dir + "/glossar.txt")) { auto c = cells(l); glosses[lower(at(c, 0))] = {at(c, 1), at(c, 2)}; }
+  for (auto& l : linesOf(dir + "/verben.txt")) {
+    auto [k, r] = keyed(l);
+    auto c = cells(r);
+    if (k == "verb") {
+      Conj v; v.kind = std::atoi(at(c, 0).c_str()); v.inf = at(c, 1); v.de = at(c, 2); v.ger = at(c, 6);
+      for (int t = 0; t < 3; t++) { auto f = wordsOf(at(c, 3 + t)); for (size_t p = 0; p < 4 && p < f.size(); p++) v.form[t][p] = f[p]; }
+      tables.push_back(v);
+    }
+    if (k == "gap") {
+      Gap q; q.verb = -1; for (size_t i = 0; i < tables.size(); i++) if (tables[i].inf == at(c, 0)) q.verb = (int)i;
+      q.tense = std::atoi(at(c, 1).c_str()); q.person = std::atoi(at(c, 2).c_str()); q.who = at(c, 3); q.de = at(c, 5);
+      std::string s = at(c, 4); size_t a = s.find('['), b = s.find(']');
+      if (q.verb < 0 || a == std::string::npos || b == std::string::npos) continue;
+      q.before = s.substr(0, a); q.form = s.substr(a + 1, b - a - 1); q.after = s.substr(b + 1); gaps.push_back(q);
+    }
+  }
+  // forms of the tables that never occur in a conversation get a meaning, too
+  static const char* WHO[4] = {"eu", "você", "nós", "vocês"};
+  for (auto& v : tables) {
+    std::map<std::string, std::string> say;
+    const char* when[3] = {tr("heute", "today"), tr("gestern", "yesterday"), tr("früher immer", "in the old days")};
+    for (int t = 0; t < 3; t++) for (int p = 0; p < 4; p++) {
+      if (v.kind == 2 && p != 1) continue;
+      std::string& q = say[v.form[t][p]];
+      if (q.empty()) q = std::string(v.kind == 2 ? "" : WHO[p]) + (v.kind == 2 ? "" : ", ") + when[t];
+      else if (q.find(when[t]) == std::string::npos) q += std::string(tr(" oder ", " or ")) + when[t];
+      else if (v.kind != 2 && t == 2) q = std::string("eu, você, ") + when[t];
+    }
+    say[v.ger] = tr("gerade dabei", "right now"); say[v.inf] = "";
+    for (auto& [f, q] : say) if (!glosses.count(f)) glosses[f] = {v.de + (q.empty() ? "" : " (" + q + ")"), f == v.inf ? "" : v.inf};
+  }
   // which entry of the notebook stands for which word
   for (auto& w : words) {
     std::string s = w.pt + " /";
@@ -268,6 +294,21 @@ const Gloss* gloss(const std::string& w) { auto it = glosses.find(lower(bare(w))
 const Word* entryFor(const std::string& w) { auto it = entries.find(lower(bare(w))); return it == entries.end() ? nullptr : &words[it->second]; }
 std::string recordingOf(const std::string& w) { const Word* e = entryFor(w); return e ? e->pt : lower(bare(w)); }
 }  // namespace Content
+size_t Conj::stem(int t, int p) const {
+  static const std::string OE = "\u00f4r";
+  std::string s = inf.substr(0, inf.size() - (inf.size() > 3 && inf.compare(inf.size() - 3, 3, OE) == 0 ? 3 : 2));
+  const std::string& f = form[t][p];
+  size_t n = 0; while (n < s.size() && n < f.size() && s[n] == f[n]) n++;
+  while (n > 0 && n < f.size() && ((unsigned char)f[n] & 0xC0) == 0x80) n--;            // not in the middle of a letter
+  return n;
+}
+bool Conj::regular(int t, int p) const {
+  static const char* E[3][3][4] = {{{"o", "a", "amos", "am"}, {"ei", "ou", "amos", "aram"}, {"ava", "ava", "\u00e1vamos", "avam"}},
+                                   {{"o", "e", "emos", "em"}, {"i", "eu", "emos", "eram"}, {"ia", "ia", "\u00edamos", "iam"}},
+                                   {{"o", "e", "imos", "em"}, {"i", "iu", "imos", "iram"}, {"ia", "ia", "\u00edamos", "iam"}}};
+  size_t i = std::string("aei").find(inf[inf.size() - 2]);
+  return i != std::string::npos && form[t][p] == inf.substr(0, inf.size() - 2) + E[i][t][p];
+}
 // the verse as it was recorded: the same rules as verse() in tools/content.py
 std::string Verse::spoken() const {
   std::string s;

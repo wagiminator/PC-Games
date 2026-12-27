@@ -121,18 +121,25 @@ static void next() {
   ma_sound_set_stop_time_in_pcm_frames(&voice->snd, ma_engine_get_time_in_pcm_frames(&engine) + (ma_uint64)((l.len + 0.05) * RATE));
   ma_sound_start(&voice->snd);
 }
-void sayNext(const std::string& who, const std::string& text, bool slow) {
+// single words: speaker "vok"; the forms of the verb tables that are only needed there: speaker "verb", without the slow version
+static std::map<std::string, Rec>::iterator find(const std::string& who, const std::string& text) {
   auto it = recs.find(who + "|" + text);
+  return it == recs.end() && who == "vok" ? recs.find("verb|" + text) : it;
+}
+void sayNext(const std::string& who, const std::string& text, bool slow) {
+  auto it = find(who, text);
   if (it == recs.end()) { std::fprintf(stderr, "no recording: %s|%s\n", who.c_str(), text.c_str()); return; }
   const Rec& r = it->second;
-  queue.push_back({who, slow ? r.slowAt : r.at, slow ? r.slowLen : r.len});
+  slow &= r.slowLen > 0;
+  queue.push_back({it->first.substr(0, it->first.find('|')), slow ? r.slowAt : r.at, slow ? r.slowLen : r.len});
   if (who_.empty()) next();
 }
-bool has(const std::string& who, const std::string& text) { return recs.count(who + "|" + text) > 0; }
+bool has(const std::string& who, const std::string& text) { return find(who, text) != recs.end(); }
+bool hasSlow(const std::string& who, const std::string& text) { auto it = find(who, text); return it != recs.end() && it->second.slowLen > 0; }
 void hush() { queue.clear(); voice.reset(); who_.clear(); }
 void say(const std::string& who, const std::string& text, bool slow) { hush(); sayNext(who, text, slow); }
 bool speaking() { return !who_.empty(); }
-const std::string& speaker() { return who_.empty() ? nobody : who_; }
+const std::string& speaker() { static const std::string word = "vok"; return who_.empty() ? nobody : who_ == "verb" ? word : who_; }
 
 /* ---------- effects ---------- */
 struct Pool { std::vector<std::unique_ptr<Clip>> v; size_t next = 0; bool bad = false; };

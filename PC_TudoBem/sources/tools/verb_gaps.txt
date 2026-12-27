@@ -1,0 +1,148 @@
+# sentences with a gap: infinitive | tense 0 today, 1 yesterday, 2 in the old days | person 0 eu, 1 você, 2 nós, 3 vocês | voice | sentence | German | English
+ser | 0 | 0 | m | Eu [sou] o sobrinho-neto da Hilde. | Ich bin Hildes Großneffe. | I’m Hilde’s great-nephew.
+ser | 0 | 3 | yumi | [São] vinte e seis reais. Dinheiro ou pix? | Das sind sechsundzwanzig Reais. Bar oder Pix? | That’s twenty-six reais. Cash or pix?
+ser | 2 | 1 | iara | Que linda! Essa [era] a Hilde! | Wie schön! Das war Hilde! | How beautiful! That was Hilde!
+ser | 2 | 3 | m | Vocês [eram] namorados? | Wart ihr ein Paar? | Were you a couple?
+ser | 1 | 1 | mutter | Desculpa, não [foi] isso que eu pedi. | Entschuldigung, das habe ich nicht bestellt. | Sorry, that’s not what I ordered.
+ser | 0 | 2 | vok | Nós [somos] da Alemanha. | Wir sind aus Deutschland. | We’re from Germany.
+ir | 0 | 1 | taina | Na sexta a gente [vai] comer peixe. | Am Freitag essen wir Fisch. | On Friday we’re going to eat fish.
+ir | 0 | 0 | taina | Na quarta à tarde eu [vou] dar aula. | Am Mittwochnachmittag gebe ich Unterricht. | On Wednesday afternoon I’m going to teach.
+ir | 0 | 2 | taina | Na terça à noite [vamos] cantar. | Am Dienstagabend singen wir. | On Tuesday night we’re going to sing.
+ir | 1 | 2 | vok | Ontem nós [fomos] à praia. | Gestern sind wir an den Strand gegangen. | Yesterday we went to the beach.
+ir | 1 | 3 | vok | Eles [foram] embora cedo. | Sie sind früh gegangen. | They left early.
+ir | 2 | 1 | vok | Todo dia ela [ia] a pé. | Jeden Tag ging sie zu Fuß. | Every day she used to go on foot.
+ir | 0 | 3 | vok | Eles [vão] de barco. | Sie fahren mit dem Boot. | They’re going by boat.
+estar | 0 | 1 | cida | Onde [está] o polvilho? | Wo ist die Maniokstärke? | Where’s the tapioca starch?
+estar | 0 | 3 | vok | Os ovos [estão] na tigela. | Die Eier sind in der Schüssel. | The eggs are in the bowl.
+estar | 1 | 2 | vok | Nós [estivemos] no Rio em maio. | Wir waren im Mai in Rio. | We were in Rio in May.
+estar | 2 | 3 | vok | Eles [estavam] muito cansados. | Sie waren sehr müde. | They were very tired.
+ter | 0 | 0 | m | Eu [tenho] um irmão e duas irmãs. | Ich habe einen Bruder und zwei Schwestern. | I have one brother and two sisters.
+ter | 0 | 1 | marina | É muito comprida e não [tem] pernas. | Sie ist sehr lang und hat keine Beine. | It’s very long and has no legs.
+ter | 0 | 3 | vok | Eles [têm] três filhos. | Sie haben drei Kinder. | They have three children.
+ter | 1 | 2 | vok | Nós [tivemos] muita sorte! | Wir hatten großes Glück! | We were very lucky!
+ter | 2 | 1 | vok | A Hilde [tinha] um cachorro. | Hilde hatte einen Hund. | Hilde used to have a dog.
+fazer | 0 | 0 | tiao | Eu levanto às cinco, tiro o leite e depois [faço] o queijo. | Ich stehe um fünf auf, melke und mache dann den Käse. | I get up at five, milk the cows and then make the cheese.
+fazer | 0 | 1 | marina | Ele [faz] um ninho enorme lá no alto. | Er baut ein riesiges Nest ganz oben. | It builds a huge nest way up high.
+fazer | 0 | 2 | vok | Nós [fazemos] queijo em casa. | Wir machen zu Hause Käse. | We make cheese at home.
+fazer | 1 | 0 | jacira | [Fiz] moqueca, com peixe, leite de coco e dendê! | Ich habe Moqueca gemacht, mit Fisch, Kokosmilch und Palmöl! | I made moqueca, with fish, coconut milk and palm oil!
+fazer | 1 | 1 | m | O que a Hilde [fez] aqui? | Was hat Hilde hier gemacht? | What did Hilde do here?
+fazer | 1 | 3 | vok | Vocês [fizeram] o bolo? | Habt ihr den Kuchen gemacht? | Did you make the cake?
+fazer | 2 | 1 | f | O que a Hilde [fazia] aqui? | Was machte Hilde hier immer? | What did Hilde use to do here?
+querer | 0 | 1 | m | Você [quer] vir pra minha festa? | Willst du zu meinem Fest kommen? | Do you want to come to my party?
+querer | 2 | 0 | f | Eu [queria] um cafezinho, por favor. | Ich hätte gern einen Kaffee, bitte. | I’d like a coffee, please.
+querer | 0 | 3 | vok | Vocês [querem] café? | Wollt ihr Kaffee? | Do you want some coffee?
+querer | 1 | 1 | vok | Ele não [quis] comer. | Er wollte nicht essen. | He didn’t want to eat.
+poder | 0 | 1 | f | Desculpa, [pode] falar mais devagar? | Entschuldigung, kannst du langsamer sprechen? | Sorry, can you speak more slowly?
+poder | 0 | 0 | m | [Posso] levar alguma coisa? | Kann ich etwas mitbringen? | Can I bring anything?
+poder | 0 | 2 | vok | Nós [podemos] ajudar! | Wir können helfen! | We can help!
+poder | 1 | 0 | vok | Ontem eu não [pude] vir. | Gestern konnte ich nicht kommen. | Yesterday I couldn’t come.
+vir | 1 | 1 | yumi | Minha avó [veio] do Japão. A receita é dela. | Meine Oma kam aus Japan. Das Rezept ist von ihr. | My grandma came from Japan. The recipe is hers.
+vir | 1 | 3 | vok | Eles [vieram] de ônibus. | Sie sind mit dem Bus gekommen. | They came by bus.
+vir | 0 | 3 | vok | Vocês [vêm] à festa? | Kommt ihr zum Fest? | Are you coming to the party?
+ver | 1 | 0 | m | Eu nunca [vi] nada assim! | So etwas habe ich noch nie gesehen! | I’ve never seen anything like it!
+ver | 1 | 1 | juca | Você [viu] o meu cavalo? Ele sumiu! | Hast du mein Pferd gesehen? Es ist weg! | Have you seen my horse? It’s gone!
+ver | 1 | 2 | vok | Nós [vimos] uma onça! | Wir haben einen Jaguar gesehen! | We saw a jaguar!
+ver | 0 | 3 | vok | Vocês [veem] o tucano? | Seht ihr den Tukan? | Can you see the toucan?
+dizer | 0 | 1 | m | Como se [diz] obrigado em nheengatu? | Wie sagt man danke auf Nheengatu? | How do you say thank you in Nheengatu?
+dizer | 1 | 1 | vok | O que ela [disse]? | Was hat sie gesagt? | What did she say?
+dizer | 1 | 3 | vok | Eles [disseram] que sim. | Sie haben ja gesagt. | They said yes.
+saber | 0 | 0 | jacira | Eu [sei]! O bairro inteiro viu! | Ich weiß! Das ganze Viertel hat es gesehen! | I know! The whole neighborhood saw it!
+saber | 0 | 1 | neide | E você, [sabe] sambar? | Und du, kannst du Samba tanzen? | And you, can you dance samba?
+saber | 0 | 3 | vok | Vocês [sabem] o caminho? | Kennt ihr den Weg? | Do you know the way?
+saber | 2 | 0 | vok | Eu não [sabia]! | Das wusste ich nicht! | I didn’t know that!
+dar | 0 | 1 | cida | Não, a faca não! Me [dá] a colher e a tigela. | Nein, nicht das Messer! Gib mir den Löffel und die Schüssel. | No, not the knife! Give me the spoon and the bowl.
+dar | 1 | 1 | vok | Ela me [deu] um livro. | Sie hat mir ein Buch gegeben. | She gave me a book.
+dar | 1 | 3 | vok | Eles me [deram] um chapéu. | Sie haben mir einen Hut gegeben. | They gave me a hat.
+pôr | 0 | 1 | cida | [Põe] o polvilho na tigela. | Gib die Maniokstärke in die Schüssel. | Put the tapioca starch in the bowl.
+pôr | 0 | 0 | vok | Eu [ponho] a mesa. | Ich decke den Tisch. | I set the table.
+pôr | 1 | 1 | vok | Quem [pôs] sal no café? | Wer hat Salz in den Kaffee getan? | Who put salt in the coffee?
+trazer | 0 | 1 | ju | [Traz] gelo! Sempre falta gelo! | Bring Eis mit! Es fehlt immer Eis! | Bring ice! There’s never enough ice!
+trazer | 1 | 0 | vok | Eu [trouxe] pão de queijo! | Ich habe Pão de Queijo mitgebracht! | I brought pão de queijo!
+trazer | 1 | 3 | vok | Vocês [trouxeram] gelo? | Habt ihr Eis mitgebracht? | Did you bring ice?
+ler | 0 | 1 | f | [Lê] um pra mim, por favor? | Liest du mir bitte einen vor? | Will you read one to me, please?
+ler | 0 | 0 | vok | Eu [leio] antes de dormir. | Ich lese vor dem Schlafen. | I read before I go to sleep.
+ler | 1 | 1 | vok | Ela já [leu] a carta. | Sie hat den Brief schon gelesen. | She has already read the letter.
+sair | 0 | 1 | iara | O barco [sai] na quarta-feira, ao meio-dia. A viagem leva cinco dias. | Das Schiff fährt am Mittwoch um zwölf. Die Reise dauert fünf Tage. | The boat leaves on Wednesday at noon. The trip takes five days.
+sair | 0 | 0 | vok | Eu [saio] às seis. | Ich gehe um sechs los. | I leave at six.
+sair | 1 | 3 | vok | Eles [saíram] cedo. | Sie sind früh losgegangen. | They left early.
+haver | 0 | 1 | severino | [Há] três dias eu não escrevo nenhum verso! | Seit drei Tagen schreibe ich keinen einzigen Vers! | I haven’t written a single verse for three days!
+falar | 0 | 0 | m | Eu [falo] um pouquinho! | Ich spreche ein bisschen! | I speak a little!
+falar | 0 | 1 | lucia | Você [fala] português? | Sprichst du Portugiesisch? | Do you speak Portuguese?
+falar | 1 | 2 | vok | Ontem nós [falamos] com a Cida. | Gestern haben wir mit Cida gesprochen. | Yesterday we talked to Cida.
+falar | 2 | 1 | vok | A Hilde [falava] com todo mundo. | Hilde redete mit allen. | Hilde used to talk to everybody.
+ficar | 0 | 0 | f | Um pouco, mas eu [fico]! | Ein bisschen, aber ich bleibe! | A little, but I’m staying!
+ficar | 1 | 1 | cida | A Hilde veio passar um fim de semana e [ficou] dois anos! | Hilde kam für ein Wochenende und blieb zwei Jahre! | Hilde came for a weekend and stayed for two years!
+comer | 0 | 1 | marina | Ele [come] formigas e não tem dentes. | Er frisst Ameisen und hat keine Zähne. | It eats ants and has no teeth.
+comer | 1 | 0 | m | Não, nunca [comi]. | Nein, das habe ich noch nie gegessen. | No, I’ve never eaten it.
+comer | 1 | 1 | jacira | E já [comeu] acarajé? | Und hast du schon Acarajé gegessen? | And have you ever eaten acarajé?
+chegar | 1 | 0 | m | Eu [cheguei] ontem! | Ich bin gestern angekommen! | I arrived yesterday!
+chegar | 1 | 1 | bia | Caramba! E quando você [chegou]? | Wahnsinn! Und wann bist du angekommen? | Wow! And when did you arrive?
+chegar | 0 | 1 | bia | Jabuti! Ele é devagar, mas sempre [chega]. | Jabuti! Er ist langsam, aber er kommt immer an. | Jabuti! He’s slow, but he always gets there.
+entender | 1 | 0 | f | Não [entendi]. Pode falar mais devagar? | Das habe ich nicht verstanden. Kannst du langsamer sprechen? | I didn’t understand. Can you speak more slowly?
+entender | 0 | 0 | m | Eu [entendo] a Hilde. | Ich verstehe Hilde. | I understand Hilde.
+chamar | 0 | 1 | m | Obrigado! Como você se [chama]? | Danke! Wie heißt du? | Thank you! What’s your name?
+custar | 0 | 1 | f | Quanto [custa] o caldo de cana? | Was kostet der Zuckerrohrsaft? | How much is the sugarcane juice?
+morar | 0 | 3 | cida | E os seus pais, [moram] perto? | Und deine Eltern, wohnen die in der Nähe? | And your parents, do they live nearby?
+morar | 0 | 1 | taina | Preguiça [mora] na árvore! | Das Faultier wohnt im Baum! | Sloths live in trees!
+morar | 2 | 3 | vok | Meus avós [moravam] no Brasil. | Meine Großeltern wohnten in Brasilien. | My grandparents used to live in Brazil.
+gostar | 0 | 0 | m | Eu [gosto] muito de queijo! | Ich mag Käse sehr! | I like cheese a lot!
+gostar | 0 | 1 | tiao | De qual você [gosta] mais? | Welchen magst du am liebsten? | Which one do you like best?
+gostar | 1 | 1 | severino | Ah, que bom que você [gostou]! | Ah, schön, dass es dir gefallen hat! | Ah, I’m glad you liked it!
+gostar | 2 | 1 | m | A Hilde [gostava] daqui? | Hat es Hilde hier gefallen? | Did Hilde like it here?
+trabalhar | 0 | 1 | m | O senhor [trabalha] no domingo também? | Arbeiten Sie auch am Sonntag? | Do you work on Sundays too?
+trabalhar | 0 | 2 | vok | Nós [trabalhamos] na cozinha. | Wir arbeiten in der Küche. | We work in the kitchen.
+adorar | 0 | 0 | f | Eu [adoro] queijo! | Ich liebe Käse! | I love cheese!
+adorar | 0 | 1 | marina | Ela come capim e [adora] nadar com a família. | Es frisst Gras und schwimmt sehr gern mit der Familie. | It eats grass and loves swimming with the family.
+começar | 1 | 1 | f | Quando a senhora [começou]? | Wann haben Sie angefangen? | When did you start?
+começar | 1 | 0 | jacira | [Comecei] com doze anos. Já faz quase cinquenta anos! | Ich habe mit zwölf angefangen. Das ist fast fünfzig Jahre her! | I started when I was twelve. That’s almost fifty years ago!
+começar | 0 | 1 | ju | A festa [começa] às oito, então todo mundo chega às nove! | Das Fest fängt um acht an, also kommen alle um neun! | The party starts at eight, so everybody arrives at nine!
+cair | 1 | 0 | tonho | Eu [caí] mil vezes. Todo mundo cai! | Ich bin tausendmal hingefallen. Jeder fällt hin! | I fell a thousand times. Everybody falls!
+jogar | 1 | 0 | m | Hoje eu [joguei] capoeira! | Heute habe ich Capoeira gespielt! | Today I played capoeira!
+levar | 0 | 0 | iara | Uma festa? Eu [levo] o bolo! | Ein Fest? Ich bringe den Kuchen mit! | A party? I’ll bring the cake!
+acontecer | 1 | 1 | m | O que [aconteceu]? | Was ist passiert? | What happened?
+dormir | 0 | 0 | f | Onde eu [durmo]? | Wo schlafe ich? | Where do I sleep?
+dormir | 2 | 2 | vok | Nós [dormíamos] na rede. | Wir schliefen in der Hängematte. | We used to sleep in the hammock.
+lembrar | 0 | 1 | f | Você ainda [lembra] de uma música? | Erinnerst du dich noch an ein Lied? | Do you still remember a song?
+encontrar | 0 | 1 | m | O melhor da viagem é quem você [encontra]. | Das Beste an der Reise ist, wen du triffst. | The best thing about a trip is who you meet.
+encontrar | 1 | 2 | vok | Nós [encontramos] a carta! | Wir haben den Brief gefunden! | We found the letter!
+tomar | 2 | 1 | ivo | Bem docinho! A Hilde [tomava] sem. | Schön süß! Hilde trank ihn ohne. | Nice and sweet! Hilde used to drink it without.
+deixar | 1 | 1 | jacira | Ela [deixou] essa página e essa fitinha pra você. | Sie hat diese Seite und dieses Bändchen für dich dagelassen. | She left this page and this ribbon for you.
+precisar | 0 | 0 | cida | Eu [preciso] da tigela. | Ich brauche die Schüssel. | I need the bowl.
+conhecer | 1 | 0 | chico | Eu [conheci] a Hilde em mil novecentos e setenta e cinco. | Ich habe Hilde neunzehnhundertfünfundsiebzig kennengelernt. | I met Hilde in nineteen seventy-five.
+conhecer | 0 | 0 | vok | Eu não [conheço] o Recife. | Ich kenne Recife nicht. | I don’t know Recife.
+passar | 2 | 1 | chico | Toda noite, às sete e meia, a Hilde [passava] aqui. | Jeden Abend um halb acht kam Hilde hier vorbei. | Every night at half past seven, Hilde would pass by here.
+colocar | 2 | 1 | yumi | A Hilde [colocava] meio vidro! | Hilde tat immer ein halbes Glas hinein! | Hilde used to put in half a jar!
+cortar | 0 | 1 | cida | [Corta] o queijo com a faca. | Schneide den Käse mit dem Messer. | Cut the cheese with the knife.
+levantar | 0 | 0 | tiao | Eu [levanto] às cinco, tiro o leite e depois faço o queijo. | Ich stehe um fünf auf, melke und mache dann den Käse. | I get up at five, milk the cows and then make the cheese.
+achar | 0 | 0 | postbote | [Acho] que tem um engano. | Ich glaube, da liegt ein Irrtum vor. | I think there’s a mistake.
+acabar | 1 | 1 | neide | Ai, a cola [acabou]! E eu não posso sair agora. | Oje, der Kleber ist alle! Und ich kann jetzt nicht weg. | Oh no, we’re out of glue! And I can’t leave right now.
+costurar | 2 | 1 | neide | Ela [costurava] mal, mas dançava muito bem! | Sie nähte schlecht, aber sie tanzte sehr gut! | She was bad at sewing, but she danced very well!
+dançar | 2 | 1 | neide | Ela costurava mal, mas [dançava] muito bem! | Sie nähte schlecht, aber sie tanzte sehr gut! | She was bad at sewing, but she danced very well!
+dançar | 1 | 1 | severino | A Ju [dançou] tão bem que eu chorei! | Ju hat so gut getanzt, dass ich geweint habe! | Ju danced so well that I cried!
+chorar | 1 | 0 | severino | A Ju dançou tão bem que eu [chorei]! | Ju hat so gut getanzt, dass ich geweint habe! | Ju danced so well that I cried!
+sumir | 1 | 1 | severino | Ai, meu Deus! A rima [sumiu]! | Oh mein Gott! Der Reim ist weg! | Oh my God! The rhyme is gone!
+cantar | 0 | 3 | juca | Escuta os sapos! Quando eles [cantam] assim, vai chover. | Hör dir die Frösche an! Wenn sie so singen, regnet es bald. | Listen to the frogs! When they sing like that, it’s going to rain.
+consertar | 1 | 0 | juca | Eu [consertei] bem devagar! | Ich habe es ganz langsam repariert! | I fixed it nice and slowly!
+voar | 0 | 1 | marina | Ela [voa] e mora num buraco na árvore. | Er fliegt und wohnt in einer Baumhöhle. | It flies and lives in a hole in a tree.
+aprender | 1 | 0 | jacira | Eu [aprendi] com a minha mãe, e ela aprendeu com a minha avó. | Ich habe es von meiner Mutter gelernt, und sie hat es von meiner Großmutter gelernt. | I learned it from my mother, and she learned it from my grandmother.
+aprender | 1 | 1 | jacira | Eu aprendi com a minha mãe, e ela [aprendeu] com a minha avó. | Ich habe es von meiner Mutter gelernt, und sie hat es von meiner Großmutter gelernt. | I learned it from my mother, and she learned it from my grandmother.
+esquecer | 1 | 0 | jacira | Meu marido morreu, e ela ficou seis meses comigo. Eu nunca [esqueci]. | Mein Mann starb, und sie blieb sechs Monate bei mir. Das habe ich nie vergessen. | My husband died, and she stayed with me for six months. I never forgot it.
+escrever | 0 | 0 | severino | Há três dias eu não [escrevo] nenhum verso! | Seit drei Tagen schreibe ich keinen einzigen Vers! | I haven’t written a single verse for three days!
+provar | 1 | 1 | iara | Já [provou] açaí? Aqui a gente come com peixe e farinha! | Hast du schon Açaí probiert? Hier essen wir es mit Fisch und Maniokmehl! | Have you tried açaí? Here we eat it with fish and manioc flour!
+ensinar | 1 | 1 | taina | Quando eu era pequena, uma alemã [ensinou] música na minha escola. A Hilde! | Als ich klein war, hat eine Deutsche an meiner Schule Musik unterrichtet. Hilde! | When I was little, a German woman taught music at my school. Hilde!
+mudar | 1 | 1 | taina | A festa era na sexta à noite, mas [mudou] pra sábado à noite. | Das Fest war am Freitagabend, wurde aber auf Samstagabend verlegt. | The party was on Friday night, but it was moved to Saturday night.
+pedir | 1 | 0 | nachbarin | Ai, não foi isso que eu [pedi]! | Oh, das habe ich nicht bestellt! | Oh, that’s not what I ordered!
+pedir | 0 | 0 | vok | Eu [peço] um suco. | Ich bestelle einen Saft. | I’ll order a juice.
+beber | 1 | 3 | vok | Vocês [beberam] todo o café! | Ihr habt den ganzen Kaffee getrunken! | You drank all the coffee!
+viajar | 1 | 2 | vok | Nós [viajamos] de barco. | Wir sind mit dem Schiff gereist. | We traveled by boat.
+viver | 2 | 3 | vok | Eles [viviam] na floresta. | Sie lebten im Wald. | They used to live in the forest.
+comprar | 1 | 0 | vok | Eu [comprei] uma rede. | Ich habe eine Hängematte gekauft. | I bought a hammock.
+cozinhar | 2 | 1 | vok | Minha avó [cozinhava] muito bem. | Meine Oma kochte sehr gut. | My grandma used to cook very well.
+perder | 1 | 0 | vok | Eu [perdi] o ônibus! | Ich habe den Bus verpasst! | I missed the bus!
+pagar | 1 | 0 | vok | Eu já [paguei] a conta. | Ich habe die Rechnung schon bezahlt. | I’ve already paid the bill.
+pensar | 0 | 0 | vok | Eu [penso] em você. | Ich denke an dich. | I think of you.
+sentir | 0 | 0 | vok | Eu [sinto] saudade. | Ich habe Sehnsucht. | I feel longing.
+chover | 1 | 1 | vok | Ontem [choveu] muito. | Gestern hat es viel geregnet. | It rained a lot yesterday.
+ajudar | 1 | 1 | vok | O Rafa [ajudou] muito. | Rafa hat viel geholfen. | Rafa helped a lot.
+nadar | 2 | 3 | vok | As crianças [nadavam] no rio. | Die Kinder schwammen im Fluss. | The children used to swim in the river.
+acordar | 1 | 0 | vok | Hoje eu [acordei] tarde. | Heute bin ich spät aufgewacht. | I woke up late today.
