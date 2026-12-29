@@ -52,7 +52,7 @@ struct Ent : Body {
   int id = 0;
   double t = 0, x0 = 0, y0 = 0;
   double A = NaN, per = 0, ph = 0, R = 0, w0 = 0, v = 0, L = 0, x1 = 0, y1 = NaN, y2 = NaN;
-  double a = NaN, a0 = 0, da = 0, ang = 0, cx = 0, cy = 0, px = NaN, py = NaN, pw = 0, pdx = 0, pdy = 0;
+  double a = NaN, a0 = 0, da = 0, dx = 0, dy = 0, ang = 0, cx = 0, cy = 0, px = NaN, py = NaN, pw = 0, pdx = 0, pdy = 0;
   double st = 0, tt = 0, wt = 0, fy = 0, ft = 0, sq = 0, up = 0, dt = 0, H = 0, wk = 0, trig = 0, ly = 0, rum = 0, step = 0, kk = 0, life = 0;
   double cool = NaN, jt = NaN, go = 0, kt = 0, d = 0, face = 0, hang = 0, bty = 0, sh = NaN, pu = 0, hp = 0, flash = 0, span = 0, dur = 0, sc = 1, lean = 0;
   double x0a = 0, x1a = 0, fx = NaN, fyIn = NaN, rl = NaN, rr = NaN;
@@ -66,6 +66,7 @@ struct Player : Body {
   double face = 1, coy = 0, buf = 0, inv = 1.2, dead = 0, pound = 0, cd = 0, shoot = 0, idle = 0, la = 0, lv = 0, mt = 0, run = 0, skid = 0, dropT = 0, tx = 0, ty = 0;
   int chain = 0, ref = -1;
   Mode mode = Mode::None;
+  double ax = 0, ay = 0, avx = 0, avy = 0, aT = 0;  // the way from a cannon to its aim, aT = seconds, 0 = free flight
   bool held = false, glide = false, swim = false, slide = false, up = false, jumped = false, warped = false, up2 = false;
 };
 

@@ -321,10 +321,21 @@ static void control(const Inp& in, double dt) {
     Ent& e = *byId(p.ref);
     p.x = e.x; p.y = e.y; p.vx = p.vy = 0;
     if ((p.buf > 0 && p.mt > 0.15) || p.mt > 3) {
-      p.buf = 0; p.mode = Mode::Shot; p.mt = 0; p.vx = std::cos(e.a) * e.v; p.vy = -std::sin(e.a) * e.v; p.face = p.vx < 0 ? -1 : 1; e.ft = 0.4; p.ref = e.id; s->shake = 0.25; snd("cannon");
+      p.buf = 0; p.mode = Mode::Shot; p.mt = 0; p.vx = std::cos(e.a) * e.v; p.vy = -std::sin(e.a) * e.v; p.aT = 0;
+      if (e.dx) {  // a cannon with an aim (dx, dy pixels away) hits it from every angle: the angle only decides how high the way is
+        const double c = std::cos(e.a), v = std::sqrt(1500 * e.dx * e.dx / (2 * c * c * (e.dx * std::tan(e.a) + e.dy)));
+        p.ax = e.x; p.ay = e.y; p.vx = p.avx = v * c; p.vy = p.avy = -v * std::sin(e.a); p.aT = e.dx / (v * c);
+      }
+      p.face = p.vx < 0 ? -1 : 1; e.ft = 0.4; p.ref = e.id; s->shake = 0.25; snd("cannon");
       fx("boom", e.x + std::cos(e.a) * 60, e.y - 40 - std::sin(e.a) * 60);
     }
     return;
+  }
+  if (p.mode == Mode::Shot && p.aT > 0) {  // on the way to the next cannon or landing place: nothing can go wrong
+    const double t = std::min(p.mt, p.aT);
+    p.x = p.ax + p.avx * t; p.y = p.ay + p.avy * t + 750 * t * t; p.vy = p.avy + 1500 * t;
+    if (p.mt >= p.aT) { p.aT = 0; p.mode = Mode::None; p.vx = 300; p.vy = 0; }
+    ends(); return;
   }
   if (p.mode == Mode::Shot) {
     p.vy += 1500 * dt; p.vx += mx * 500 * dt;

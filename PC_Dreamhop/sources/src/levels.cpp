@@ -23,7 +23,7 @@ struct O {
 #define NUM(n) O& n(double v) { e.n = v; return *this; }
 #define INT(n) O& n(double v) { e.n = (int)v; return *this; }
 #define STR(n) O& n(const std::string& v) { e.n = v; return *this; }
-  NUM(A) NUM(per) NUM(ph) NUM(R) NUM(w0) NUM(v) NUM(L) NUM(x1) NUM(y1) NUM(a) NUM(da) NUM(trig) NUM(ly) NUM(span) NUM(dur) NUM(sc) NUM(g)
+  NUM(A) NUM(per) NUM(ph) NUM(R) NUM(w0) NUM(v) NUM(L) NUM(x1) NUM(y1) NUM(a) NUM(da) NUM(dx) NUM(dy) NUM(trig) NUM(ly) NUM(span) NUM(dur) NUM(sc) NUM(g)
   INT(n) INT(i) INT(dir) STR(sk) STR(ty) STR(to) STR(txt) STR(mode) STR(fn)
 #undef NUM
 #undef INT
@@ -93,7 +93,7 @@ struct Builder {
   }
   Builder& E(const char* k, std::initializer_list<double> dx, double up, const O& opt = O()) { for (double d : dx) E(k, d, up, opt); return *this; }
   // gems on an arc or in a line
-  Builder& arc(int dx, int up, int n, double hi) {
+  Builder& arc(int dx, double up, int n, double hi) {
     for (int i = 0; i < n; i++) { double f = n > 1 ? i / (double)(n - 1) : 0.5; Ent e; e.k = K_gem; e.x = (sec_ + dx + i) * TS + 32; e.y = (gr - up + 1) * TS - std::sin(f * U::PI) * hi * TS; ents.push_back(std::move(e)); }
     return *this;
   }
@@ -275,7 +275,7 @@ static void L7(LevelDef& def, Level& lv) {
 
 // 3-3
 static void L8(LevelDef& def, Level& lv) {
-  const int H = 92; Builder o(H, H - 5); def.rise.y = (H + 4) * TS; def.rise.start = (H - 16) * TS; def.rise.end = 15 * TS;
+  const int H = 92; Builder o(H, H - 5); def.rise.y = (H + 4) * TS; def.rise.start = (H - 14) * TS; def.rise.end = 15 * TS;
   // walls left and right, everything in between is climbing: rows are counted from the bottom
   o.g(2).cut(0, 2, 0, H - 1, T::ROCK).g(20).tip(4, "Up, up, up - and do not look down.").T(12, 1, "gg"); const int X = o.x() - 20; o.sec();
   auto P = [&](int c, int up, const char* s) { o.T(c, up, s, H - 5, X); };
@@ -303,7 +303,7 @@ static void L9(LevelDef& def, Level& lv) {
   o.arc(6, 4, 6, 1).T(12, 5, "SS").T(12, 6, "SS").T(19, 3, "S").E("plane", {16, 24}, 6).arc(18, 6, 4, 1).T(25, 5, "SS").T(25, 9, "*").T(24, 7, "====");
   o.by(1).g(8).T(2, 1, "o").E("ball", 6, 1).gap(3).T(0, 0, "RRR").T(0, 1, "...").g(3).R(1, 1, 1, 3, "Q").T(2, 1, "").g(5).E("mouse", 3, 1).R(4, 1, 1, 3, "R").g(5);
   // cannons
-  o.tip(2, "Climb into the cannon - and JUMP when it points where you want.").E("cannon", 4, 1, O().a(0.95).v(1500)).gap(34).E("cannon", 12, 3, O().a(1.0).v(1500).da(0.35)).E("cannon", 24, 5, O().a(0.85).v(1450)).arc(3, 7, 7, 2).arc(15, 9, 7, 2).T(18, 14, "*").by(2).g(10).T(3, 1, "o").E("soldier", 8, 1).T(4, 4, "B??B");
+  o.tip(2, "Climb into the cannon - and JUMP when it points where you want.").E("cannon", 4, 1, O().a(0.95).dx(13 * TS).dy(-2 * TS)).gap(34).E("cannon", 12, 3, O().a(0.97).da(0.32).dx(12 * TS).dy(-2 * TS)).E("cannon", 24, 5, O().a(0.85).dx(12 * TS).dy(2 * TS)).arc(3, 5.4, 7, 0.9).arc(15, 7.6, 7, 1.2).T(18, 13, "*").by(2).g(10).T(3, 1, "o").E("soldier", 8, 1).T(4, 4, "B??B");
   // a ladder of blocks
   o.gap(5).T(1, 1, "RR").T(3, 3, "QQ").by(5).g(5).E("ball", 3, 1).to(17).gap(10).T(0, 3, "QQ").T(3, 2, "RR").T(6, 1, "QQ").T(8, 0, "RR").arc(1, 5, 8, -1).g(8).E("mouse", {4, 6}, 1).gap(8).T(0, 0, "QQ").T(3, 0, "RR").T(6, 0, "QQ").T(3, 4, "QQ").T(3, 6, "*").g(16).E("soldier", 5, 1).E("bed", 11, 1);
   o.done(lv);
@@ -420,7 +420,7 @@ std::vector<LevelDef>& Levels::defs() {
   add("The Whale's Bedroom", "Take a deep breath.", 1, "deep", 6, 360, L5).sea = true;
   add("Sugar Rush", "No brakes. No regrets.", 2, "sugar", 7, 280, L6).slip = true;
   add("The Big Gobstopper", "Do not look back. RUN!", 2, "chase", 8, 260, L7);
-  { LevelDef& d = add("The Leaning Cake of Pisa", "The strawberry milk is rising!", 2, "cake", 9, 340, L8); d.tower = true; d.hasRise = true; d.rise.v = 44; d.rise.gap = 900; d.rise.pull = 1; }
+  { LevelDef& d = add("The Leaning Cake of Pisa", "The strawberry milk is rising!", 2, "cake", 9, 340, L8); d.tower = true; d.hasRise = true; d.rise.v = 50; d.rise.gap = 850; d.rise.pull = 1; }
   add("Hop, Click, Hop", "Every jump changes the world.", 3, "toy", 10, 320, L9).flipJump = true;
   add("Topsy-Turvy", "The ceiling is the new floor.", 3, "topsy", 11, 340, L10);
   add("Clockwork", "Tick. Tock. Hop.", 3, "clock", 12, 340, L11).beat = true;
