@@ -714,19 +714,19 @@ static void seaLight(Canvas& g, double cx) {
   for (int i = 0; i < 7; i++) { const double x = std::fmod(std::fmod(i * 260 - cx * 0.3, 1820) + 1820, 1820) - 260 + std::sin(t * 0.4 + i) * 40, w = 60 + 30 * std::sin(t * 0.7 + i * 2); g.beginPath(); g.moveTo(x, -10); g.lineTo(x + w, -10); g.lineTo(x + w - 190, H); g.lineTo(x - 260, H); g.fill(); }
   g.restore();
 }
-static void rails(Canvas& g, double cx) {
+// rails lie on everything that carries the cart: the ground, the slopes, the blocks and the planks
+static void rails(Canvas& g, double cx, bool planks = false) {
   for (int c = fl(cx / TS) - 1; c <= fl((cx + W) / TS) + 1; c++) {
     if (c < 19) continue;
     for (int r = 5; r < lv->h; r++) {
       const int id = C::tile(c, r), up = C::tile(c, r - 1);
       const Slope* q = slopeOf(id);
-      if (!(q || (id == T::ROCK && !isHard(up) && !slopeOf(up)))) continue;
+      if (planks ? id != T::ONE : !(q || ((id == T::ROCK || id == T::STONE) && !isHard(up) && !slopeOf(up)))) continue;
       const double x = c * TS, y0 = q ? (r + 1) * TS - q->a * TS : r * TS, y1 = q ? (r + 1) * TS - q->b * TS : r * TS;
       g.lineCap(BL_STROKE_CAP_ROUND);
       for (int k = 0; k < 2; k++) { const double f = 0.25 + k * 0.5, X = x + TS * f, Y = y0 + (y1 - y0) * f; g.beginPath(); g.moveTo(X, Y - 2); g.lineTo(X, Y + 10); g.strokeStyle("#3a2018"); g.lineWidth(13); g.stroke(); g.strokeStyle("#a8703c"); g.lineWidth(8); g.stroke(); }
       struct L { double w; const char* c; double d; };
       for (L l : {L{9, "#241c3a", -4}, L{5, "#b8c4e8", -5}}) { g.strokeStyle(l.c); g.lineWidth(l.w); g.beginPath(); g.moveTo(x - 1, y0 + l.d); g.lineTo(x + TS + 1, y1 + l.d); g.stroke(); }
-      break;
     }
   }
 }
@@ -841,6 +841,7 @@ static void picture(Canvas& g) {
   { PROF("ground"); ground->draw(g, cx, cy); }
   if (def.rails) rails(g, cx);
   { PROF("tiles"); tiles(g, s, cx, cy); }
+  if (def.rails) rails(g, cx, true);
   {
     PROF("things");
     for (auto& e : s.ents) if (e->k == K_plat && vis(*e, 420)) plat(g, *e, s);
