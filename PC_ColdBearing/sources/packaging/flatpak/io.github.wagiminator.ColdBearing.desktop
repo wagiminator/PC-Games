@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Cold Bearing
+GenericName=Submarine duel
+GenericName[de]=U-Boot-Duell
+Comment=Find a submarine that you can only hear
+Comment[de]=Finde ein U-Boot, das du nur hören kannst
+Exec=coldbearing
+Icon=io.github.wagiminator.ColdBearing
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=submarine;sonar;ping;battleship;torpedo;U-Boot;Sonar;Schiffe versenken;
+StartupWMClass=coldbearing

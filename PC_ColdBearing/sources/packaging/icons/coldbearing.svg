@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="90" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#06242c"/><stop offset="1" stop-color="#1f6f7c"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="95" x2="0" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="0.59"/>
+    </linearGradient>
+    <linearGradient id="rimTop" x1="0" y1="6" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rimBot" cx="48" cy="90" r="48" gradientTransform="matrix(1.157 0 0 0.996 -7.55 0.2)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect x="6" y="6" width="84" height="84" rx="6"/></clipPath>
+    <filter id="motifShadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g fill="url(#sh)">
+    <rect x="1.97" y="3.97" width="92.06" height="91.06" rx="10.03" opacity="0.08"/>
+    <rect x="2.97" y="4.97" width="90.06" height="89.06" rx="9.03" opacity="0.10"/>
+    <rect x="4" y="6" width="88" height="87" rx="8" opacity="0.20"/>
+    <rect x="5" y="7" width="86" height="85" rx="7" opacity="0.30"/>
+    <rect x="6" y="7" width="84" height="84" rx="6" opacity="0.45"/>
+  </g>
+  <rect x="6" y="6" width="84" height="84" rx="6" fill="url(#bg)"/>
+  <g clip-path="url(#tile)"><g filter="url(#motifShadow)">
+  <g fill="none" stroke-linecap="round">
+    <path d="M58 22 A28 28 0 0 1 82 46" stroke="#2a1504" stroke-width="7"/><path d="M58 33 A17 17 0 0 1 71 46" stroke="#2a1504" stroke-width="7"/>
+    <path d="M58 22 A28 28 0 0 1 82 46" stroke="#ffb443" stroke-width="4.4"/><path d="M58 33 A17 17 0 0 1 71 46" stroke="#ffd58a" stroke-width="4.4"/>
+  </g>
+  <circle cx="56" cy="48" r="4.6" fill="#fff2cf" stroke="#2a1504" stroke-width="1.6"/>
+  <g transform="translate(44 66)" stroke="#07161b" stroke-width="2" stroke-linejoin="round">
+    <path d="M-28 2 L-35 -7 L-29 -7 L-22 -2 Z M-28 3 L-34 11 L-28 11 L-21 6 Z" fill="#8f9ea2"/>
+    <path d="M-30 2 C-24 -6 -14 -8 -6 -8 L-4 -8 L-2 -18 L9 -18 L11 -8 L22 -8 C31 -8 36 -4 36 2 C36 8 30 11 22 11 L-8 11 C-18 11 -26 7 -30 2 Z" fill="#dfe6e2"/>
+    <path d="M-27 3.5 C-20 8 -13 9.6 -6 9.8 L22 9.8 C29 9.8 34 7 34.6 3.5 Z" fill="#b23a24" stroke="none"/>
+    <path d="M2 -18 V-25 M6 -18 V-22" fill="none" stroke-width="2.6"/>
+  </g>
+</g></g>
+  <path fill="url(#rimTop)" opacity="0.4" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 8a5 5 0 0 0-5 5v72a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V13a5 5 0 0 0-5-5z"/>
+  <path fill="url(#rimBot)" opacity="0.2" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 7a5 5 0 0 0-5 5v71a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V12a5 5 0 0 0-5-5z"/>
+</svg>

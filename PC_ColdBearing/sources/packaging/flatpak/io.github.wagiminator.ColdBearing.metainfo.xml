@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.ColdBearing</id>
+  <name>Cold Bearing</name>
+  <summary>Find a submarine that you can only hear</summary>
+  <summary xml:lang="de">Finde ein U-Boot, das du nur hören kannst</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Battleships, but both ships move and nobody says "miss". You sit at a sea chart, listen for the screws of the other submarine and draw
+      your guesses with a pencil. In English and German.</p>
+    <p xml:lang="de">Schiffe versenken, nur fahren beide Schiffe und keiner sagt „daneben“. Du sitzt an der Seekarte, horchst auf die Schrauben des
+      anderen U-Boots und zeichnest deine Vermutungen ein. Auf Deutsch und Englisch.</p>
+    <ul>
+      <li>The hydrophone points where the mouse points: take bearings by ear and cross them on the chart.</li>
+      <li xml:lang="de">Das Horchgerät folgt der Maus: nach Gehör peilen und die Linien auf der Karte kreuzen.</li>
+      <li>A ping shows where he is, and tells him where you are.</li>
+      <li xml:lang="de">Ein Ping zeigt, wo er ist, und verrät ihm, wo du bist.</li>
+      <li>Hide below the cold layer, behind islands or in the noise of a freighter.</li>
+      <li xml:lang="de">Verstecken unter der kalten Schicht, hinter Inseln oder im Lärm eines Frachters.</li>
+      <li>Three captains, a training of five minutes, and a replay that shows both courses after the battle.</li>
+      <li xml:lang="de">Drei Kapitäne, eine Ausbildung von fünf Minuten und nach dem Gefecht eine Auswertung mit beiden Kursen.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.ColdBearing.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-29"/></releases>
+</component>
