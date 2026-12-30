@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.LatePorter</id>
+  <name>The Late Porter</name>
+  <summary>Roll through the night as a ghost and find your murderer</summary>
+  <summary xml:lang="de">Rolle als Geist durch die Nacht und finde deinen Mörder</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A pinball mystery in one night: you are the ghost of a porter, and somebody is to blame for that. Roll through the lanes, look for
+      traces, knock at doors and name the culprit before the clock strikes six. In English and German, with voices.</p>
+    <p xml:lang="de">Ein Flipperkrimi in einer Nacht: Du bist der Geist eines Portiers, und daran ist jemand schuld. Rolle durch die Bahnen,
+      such Spuren, klopfe an Türen und nenne den Täter, bevor es sechs schlägt. Auf Deutsch und Englisch, mit Stimmen.</p>
+    <ul>
+      <li>Three tables with rules of their own: a grand hotel, a night train and a theatre with a revolving stage.</li>
+      <li xml:lang="de">Drei Tische mit eigenen Regeln: ein Grandhotel, ein Nachtzug und ein Theater mit Drehbühne.</li>
+      <li>Eighteen suspects, a new culprit every night, and eighteen confessions to collect.</li>
+      <li xml:lang="de">Achtzehn Verdächtige, jede Nacht ein neuer Täter und achtzehn Geständnisse zum Sammeln.</li>
+      <li>Three levels of difficulty; on the hardest one of the traces is planted.</li>
+      <li xml:lang="de">Drei Schwierigkeitsgrade; auf dem schwersten ist eine der Spuren gefälscht.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.LatePorter.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-30"/></releases>
+</component>

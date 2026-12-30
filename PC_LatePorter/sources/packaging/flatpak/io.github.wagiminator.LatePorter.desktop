@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=The Late Porter
+GenericName=Pinball mystery
+GenericName[de]=Flipperkrimi
+Comment=Roll through the night as a ghost and find your murderer
+Comment[de]=Rolle als Geist durch die Nacht und finde deinen Mörder
+Exec=lateporter
+Icon=io.github.wagiminator.LatePorter
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=pinball;mystery;detective;ghost;hotel;train;theatre;Flipper;Krimi;Geist;Zug;Theater;
+StartupWMClass=lateporter
