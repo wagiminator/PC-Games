@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="smk" x1="0" y1="50" x2="0" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f3faff"/><stop offset="1" stop-color="#a9d4ee"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="50" x2="0" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4a5056"/><stop offset="1" stop-color="#23272b"/></linearGradient>
+  </defs>
+  <g stroke="#d9b45a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 60H12M22 71H16l-4 5M74 60h10M74 71h6l4 5M36 82v8M48 82v8M60 82v8"/>
+  </g>
+  <g fill="#e8ecee" stroke="#1a1d20" stroke-width="1">
+    <rect x="19" y="57" width="8" height="5"/><rect x="19" y="68" width="8" height="5"/><rect x="69" y="57" width="8" height="5"/><rect x="69" y="68" width="8" height="5"/>
+    <rect x="33.500" y="78" width="5" height="7"/><rect x="45.500" y="78" width="5" height="7"/><rect x="57.500" y="78" width="5" height="7"/>
+  </g>
+  <rect x="25" y="51" width="46" height="29" rx="3" fill="url(#chip)" stroke="#121416" stroke-width="2"/>
+  <circle cx="32" cy="73" r="2.200" fill="#121416"/>
+  <path d="M43 80l3-8-4-6 5-7" fill="none" stroke="#ff8a2c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M48 60C35 53 36 45 44 40C52 35 52 31 46 28C36 24 37 13 49 11C59 9 67 16 63 23C61 27 55 26 55 22C55 19 52 18 50 20C48 23 52 25 57 28C66 34 63 43 55 47C49 50 50 55 48 60Z" fill="url(#smk)" stroke="#16323f" stroke-width="2" stroke-linejoin="round"/>
+</svg>

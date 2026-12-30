@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.MagicSmoke</id>
+  <name>Magic Smoke</name>
+  <summary>Repair circuit boards without letting the magic smoke out</summary>
+  <summary xml:lang="de">Repariere Platinen, ohne den magischen Rauch herauszulassen</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Minesweeper on a circuit board: find the faulty parts by measuring the good ones. Neighbours are the parts at the other ends of the
+      traces. Measure a faulty one, and its magic smoke escapes. In English and German.</p>
+    <p xml:lang="de">Minesweeper auf einer Platine: Finde die defekten Teile, indem du die heilen misst. Nachbarn sind die Teile am anderen Ende
+      der Leitungen. Misst du ein defektes, entweicht der magische Rauch. Auf Deutsch und Englisch.</p>
+    <ul>
+      <li>Every board can be solved without guessing, and the hints explain how.</li>
+      <li xml:lang="de">Jede Platine ist ohne Raten lösbar, und die Tipps erklären, wie.</li>
+      <li>Five orders, from the doorbell to the synthesizer, with light-emitting diodes and diodes that have their own rules.</li>
+      <li xml:lang="de">Fünf Aufträge von der Türklingel bis zum Synthesizer, mit Leuchtdioden und Dioden, die eigene Regeln haben.</li>
+      <li>A board of the day that is the same for everybody, and new boards in three sizes with best times.</li>
+      <li xml:lang="de">Eine Platine des Tages, die für alle gleich ist, und immer neue Platinen in drei Größen mit Bestzeiten.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.MagicSmoke.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-29"/></releases>
+</component>

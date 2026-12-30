@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Magic Smoke
+GenericName=Logic puzzle
+GenericName[de]=Knobelspiel
+Comment=Repair circuit boards without letting the magic smoke out
+Comment[de]=Repariere Platinen, ohne den magischen Rauch herauszulassen
+Exec=magicsmoke
+Icon=io.github.wagiminator.MagicSmoke
+Terminal=false
+Categories=Game;LogicGame;
+Keywords=puzzle;logic;minesweeper;electronics;circuit;Rätsel;Minesweeper;Elektronik;Platine;
+StartupWMClass=magicsmoke
