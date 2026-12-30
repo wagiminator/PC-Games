@@ -1,5 +1,5 @@
 // MAGIC SMOKE: window, main loop, scaling, full screen and the state machine.
-// The game is drawn on the CPU with Blend2D at the resolution of the screen (up to 2560x1440); the graphics card only scales it.
+// The game is drawn on the CPU with Blend2D at the resolution of the screen (up to 3840x2160); the graphics card only scales it.
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <chrono>
@@ -93,11 +93,11 @@ static void toLogical(float x, float y, float& lx, float& ly) {
 
 /* ---------- drawing a frame ----------
    The game is drawn in logical pixels (1280x720, as in the browser) into a picture at the resolution of the screen or
-   window, at most 2560x1440 (the browser version's limit). If frames take too long, the resolution goes down in steps.
-   settings.txt: renderScale=0 (automatic) or a fixed 1 to 2. */
+   window, at most 3840x2160, so that the texts stay sharp. If frames take too long, the resolution goes down in steps.
+   settings.txt: renderScale=0 (automatic) or a fixed 1 to 3. */
 static BLImage frame;
 static Canvas canvas;
-static double renderScale = 1, autoCap = 2;
+static double renderScale = 1, autoCap = 3;
 static int frameW = 0, frameH = 0;
 static void setRenderScale(double k) {
   int pw = (int)std::lround(W * k), ph = (int)std::lround(H * k);
@@ -115,13 +115,13 @@ static void setRenderScale(double k) {
 // the resolution for an output of ow x oh pixels
 static double wantedScale(int ow, int oh) {
   double fixed = Store::getNum("renderScale", 0);
-  if (fixed >= 1) return std::min(2.0, fixed);
+  if (fixed >= 1) return std::min(3.0, fixed);
   double fit = std::min(ow / (double)W, oh / (double)H);
   return std::max(1.0, std::min(autoCap, fit));
 }
 static void renderFrame() {
-  // tablets have many slow cores: draw with up to four of them
-  static const int threads = MS::touchUI ? std::max(2, std::min(4, SDL_GetNumLogicalCPUCores() / 2)) : 2;
+  // with many cores: draw with up to four of them
+  static const int threads = std::max(2, std::min(4, SDL_GetNumLogicalCPUCores() / 2));
   canvas.begin(frame, renderScale, threads);
   canvas.smoothing(true);
   canvas.c.fill_all(BLRgba32(0xFF000000));
@@ -425,7 +425,8 @@ int main(int argc, char** argv) {
   SDL_EnableScreenSaver();
   double framePeriod = period(), loopAcc = 0, renderAcc = 0;
   int renderN = 0;
-  int loopN = 0;
+  int loopN = 0, slow = 0;
+  bool calm = false, odd = false;
   Uint64 frameStart = SDL_GetPerformanceCounter();
   while (running) {
     SDL_Event e;
@@ -449,6 +450,7 @@ int main(int argc, char** argv) {
     if (awake != screenAwake) { screenAwake = awake; if (awake) SDL_DisableScreenSaver(); else SDL_EnableScreenSaver(); }
     bool minimized = SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED;
     bool draw = !minimized && fresh;
+    if (draw && calm && (odd = !odd)) draw = false;
     if (draw) {
       Uint64 r0 = SDL_GetPerformanceCounter();
       renderFrame();
@@ -463,11 +465,15 @@ int main(int argc, char** argv) {
     if (loopN == 120) {
       framePeriod = period();
       if (loopAcc / loopN < framePeriod * 0.85) limiter = true;
-      // automatic resolution: when drawing takes most of the frame, go down a quarter step (not below 1280x720)
+      // when drawing takes most of the frame twice in a row (loading a picture does not count):
+      // first only every second picture is drawn, which leaves
+      // the texts sharp, and only then the resolution goes down a quarter step (not below 1280x720)
       double avgRender = renderN ? renderAcc / renderN : 0;
-      if (Store::getNum("renderScale", 0) < 1 && avgRender > std::max(framePeriod, STEP) * 0.7 && renderScale > 1.01) {
-        autoCap = std::max(1.0, std::ceil(renderScale * 4 - 1.01) / 4);
-        if (SDL_getenv("MS_FPS")) SDL_Log("drawing takes %.1f ms: resolution down to %.2f", avgRender * 1000, autoCap);
+      slow = avgRender > std::max(framePeriod, STEP) * (calm ? 1.4 : 0.7) ? slow + 1 : 0;
+      if (Store::getNum("renderScale", 0) < 1 && slow >= 2) {
+        slow = 0;
+        if (!calm) calm = true; else if (renderScale > 1.01) autoCap = std::max(1.0, std::ceil(renderScale * 4 - 1.01) / 4);
+        if (SDL_getenv("MS_FPS")) SDL_Log("drawing takes %.1f ms: calm %d, resolution %.2f", avgRender * 1000, (int)calm, std::min(autoCap, renderScale));
       }
       if (SDL_getenv("MS_FPS")) SDL_Log("render %.2f ms at %dx%d", avgRender * 1000, frameW, frameH);
       renderAcc = 0; renderN = 0;

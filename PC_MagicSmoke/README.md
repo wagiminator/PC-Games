@@ -84,7 +84,7 @@ Results and settings are kept in `settings.txt`:
 
 # How it Works
 ## Architecture
-SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D. The screens are states of a small state machine (`title`, `options`, `job`). The game runs in fixed steps of 1/60 s at a logical size of 1280×720 and is drawn at the resolution of the screen, up to 2560×1440. A frame takes about 1 ms of processor time at 1280×720. The board is painted once and then only copied.
+SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D. The screens are states of a small state machine (`title`, `options`, `job`). The game runs in fixed steps of 1/60 s at a logical size of 1280×720 and is drawn at the resolution of the screen, up to 3840×2160. A frame takes about 1 ms of processor time at 1280×720. The board is painted once and then only copied.
 
 ## The Boards
 `board.cpp` knows nothing about pictures. It puts parts on a grid, leaves a few holes, connects everything with a random tree and adds further traces; at most one diagonal per square, so no trace crosses another. What a part is follows from its legs: one leg is a test point, two in line a resistor or a diode, two around a corner a capacitor or an LED, three a transistor, more a chip.

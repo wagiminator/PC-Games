@@ -61,7 +61,7 @@ Results and settings are kept in `settings.txt`:
 
 # How it Works
 ## Architecture
-SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D. The screens are states of a small state machine (`title`, `help`, `options`, `room`, `debrief`). The game runs in fixed steps of 1/60 s at a logical size of 1280×720 and is drawn at the resolution of the screen, up to 2560×1440. A frame takes about 1 ms of processor time at 1280×720. The chart is painted once per battle and then only copied.
+SDL3 for the window, the input and the gamepads, Blend2D for drawing, miniaudio for the sound. `canvas.cpp` is a small layer with the semantics of the HTML canvas on top of Blend2D. The screens are states of a small state machine (`title`, `help`, `options`, `room`, `debrief`). The game runs in fixed steps of 1/60 s at a logical size of 1280×720 and is drawn at the resolution of the screen, up to 3840×2160. A frame takes about 1 ms of processor time at 1280×720. The chart is painted once per battle and then only copied.
 
 ## The Sea
 `sim.cpp` knows nothing about pictures or loudspeakers. Every source has a noise level that depends on its speed; it falls with the square of the distance, to 15 % through the layer and to 3 % behind land. What a boat hears is this level divided by its own noise floor, which grows with its own speed. Weak signals give inaccurate bearings, and a loud neighbour drowns a quiet one. Sound travels at 1.5 km/s as in the real sea, so an echo takes its time.
