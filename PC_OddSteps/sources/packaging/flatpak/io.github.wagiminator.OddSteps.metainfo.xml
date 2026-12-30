@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.OddSteps</id>
+  <name>Odd Steps</name>
+  <summary>Cross the desert without ever being predictable</summary>
+  <summary xml:lang="de">Durchquere die Wüste, ohne je berechenbar zu sein</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A rhythm game turned upside down: something enormous listens below the desert, and it learns how you walk. Never let it guess
+      your next step. In English and German.</p>
+    <p xml:lang="de">Ein Rhythmusspiel, auf den Kopf gestellt: Unter der Wüste lauscht etwas Riesiges und lernt, wie du gehst. Lass es
+      nie deinen nächsten Schritt erraten. Auf Deutsch und Englisch.</p>
+    <ul>
+      <li>Eight crossings with rules of their own: booming sand, a feast, a sandstorm, an echo canyon and a goat.</li>
+      <li xml:lang="de">Acht Querungen mit eigenen Regeln: dröhnender Sand, ein Fest, ein Sandsturm, eine Echoschlucht und eine Ziege.</li>
+      <li>An endless desert and a new desert every day.</li>
+      <li xml:lang="de">Eine endlose Wüste und jeden Tag eine neue.</li>
+      <li>Three levels of difficulty, and it can be played by ear.</li>
+      <li xml:lang="de">Drei Schwierigkeitsgrade, und spielbar auch nur nach Gehör.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.OddSteps.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-fantasy">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-30"/></releases>
+</component>

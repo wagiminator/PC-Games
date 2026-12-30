@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Odd Steps
+GenericName=Rhythm game in reverse
+GenericName[de]=Umgedrehtes Rhythmusspiel
+Comment=Cross the desert without ever being predictable
+Comment[de]=Durchquere die Wüste, ohne je berechenbar zu sein
+Exec=oddsteps
+Icon=io.github.wagiminator.OddSteps
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=rhythm;desert;walking;steps;worm;goat;Rhythmus;Wüste;Schritte;Ziege;
+StartupWMClass=oddsteps
