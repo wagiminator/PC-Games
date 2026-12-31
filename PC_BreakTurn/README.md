@@ -10,6 +10,8 @@ BREAK TURN is an arcade dogfight game with aircraft of the Second World War for 
 - **Radio calls** in the language of each nation, with English subtitles.
 - Mouse and keyboard, or gamepad.
 
+[▶ Play BREAK TURN in the browser](https://wagiminator.github.io/games/break-turn/) (nothing to install)
+
 ![breakturn_title.jpg](documentation/breakturn_title.jpg)
 
 # Installation

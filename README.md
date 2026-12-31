@@ -58,7 +58,9 @@ Downloads: [Windows installer](PC_Ironfall/binaries/Ironfall-1.0.0-x64-setup.exe
 # [DREAMHOP](PC_Dreamhop/)
 A cute and cheeky jump'n'run, a homage to The Great Giana Sisters and the great platformers of the 8- and 16-bit years. A grumpy Nightmare has stolen the morning clock, so the night never ends, and Lulu hops through her own dreams to get it back. Fifteen levels in five worlds on a patchwork map, each with an idea of its own: a stampede of sheep, a cave without light, a ride in a mine cart, a dive into the whale's bedroom, loops of candy, a giant gobstopper on your heels, a house where gravity turns over, a flight on a pillow. Glide with the blanket cape, shoot bouncing stars, drop pillow bombs, find 45 sleeping stars and four secret rooms, and face five bosses up to the Nightmare itself. Painted parallax landscapes, animations and voices made with Higgsfield, music for every world generated with ElevenLabs Music.
 
-[![dreamhop_preview.jpg](PC_Dreamhop/documentation/dreamhop_preview.jpg)](PC_Dreamhop/)
+[![dreamhop_preview.jpg](PC_Dreamhop/documentation/dreamhop_preview.jpg)](https://wagiminator.github.io/games/dreamhop/)
+
+[▶ Play DREAMHOP in the browser](https://wagiminator.github.io/games/dreamhop/)
 
 Downloads: [Windows installer](PC_Dreamhop/binaries/Dreamhop-1.0.0-x64-setup.exe) · [Windows portable](PC_Dreamhop/binaries/Dreamhop-1.0.0-x64-portable.zip) · [Linux](PC_Dreamhop/binaries/Dreamhop-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Dreamhop/binaries/)
 
@@ -92,21 +94,27 @@ Downloads: [Windows installer](PC_AviationGeneral/binaries/AviationGeneral-1.0.0
 # [STARHAUL](PC_Starhaul/)
 A 3D space trading and combat game in the spirit of the 8-bit classic Elite. You start with a used ship, a pulse laser and 100 credits, and eight galaxies with 256 star systems each lie ahead: every one with its own planet, economy, government and market. Trade 17 commodities, buy one of seven ships and equip it with better lasers, missiles, fuel scoops or a docking computer, hunt pirates for their bounty, mine asteroids, skim fuel from the stars – and stay on good terms with the police. Dock by hand into the spinning station or let the computer do it to a waltz. A renderer of its own on OpenGL shows ringed planets, city lights, nebulae and big explosions; 18 minutes of orchestral music follow the flight.
 
-[![starhaul_preview.jpg](PC_Starhaul/documentation/starhaul_preview.jpg)](PC_Starhaul/)
+[![starhaul_preview.jpg](PC_Starhaul/documentation/starhaul_preview.jpg)](https://wagiminator.github.io/games/starhaul/)
+
+[▶ Play STARHAUL in the browser](https://wagiminator.github.io/games/starhaul/)
 
 Downloads: [Windows installer](PC_Starhaul/binaries/Starhaul-1.0.0-x64-setup.exe) · [Windows portable](PC_Starhaul/binaries/Starhaul-1.0.0-x64-portable.zip) · [Linux](PC_Starhaul/binaries/Starhaul-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Starhaul/binaries/)
 
 # [BREAK TURN](PC_BreakTurn/)
 Arcade dogfights with aircraft of the Second World War. No story, no missions, no take-off: choose nation, aircraft, enemies, wingmen, landscape and time of day, and the fight begins. 25 aircraft from Germany, the United Kingdom, the USA, Japan and the Soviet Union, from the stubby I-16 to the Me 262 jet, differ in speed, turning, roll, firepower and toughness. Fly from a cockpit with working instruments or in the chase view, with mouse or gamepad, against one to twelve enemies and with up to eleven wingmen who take orders and talk over the radio in their own language. Whoever is shot down carries on in the aircraft of the nearest wingman. Three landscapes at four times of day.
 
-[![breakturn_preview.jpg](PC_BreakTurn/documentation/breakturn_preview.jpg)](PC_BreakTurn/)
+[![breakturn_preview.jpg](PC_BreakTurn/documentation/breakturn_preview.jpg)](https://wagiminator.github.io/games/break-turn/)
+
+[▶ Play BREAK TURN in the browser](https://wagiminator.github.io/games/break-turn/)
 
 Downloads: [Windows installer](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-setup.exe) · [Windows portable](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-portable.zip) · [Linux](PC_BreakTurn/binaries/BreakTurn-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BreakTurn/binaries/)
 
 # [TRAPS & MANNERS](PC_TrapsAndManners/)
 A 3D comedy of thieves and traps for one or two players, in English and German. Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same elegant party: search the furniture, hide the loot in the laundry hampers and leave surprises for your rival, from the boxing glove in the drawer to the pudding above the door. One trap throws its victim into the next, and long chains pay best. But mind your manners, because the guests are watching and too much suspicion brings the butler. Four places from a manor with a secret passage to a rolling ocean liner, eleven traps, five events from the power cut to the Charleston, a season of four evenings, split screen for two, and a morning paper that prints the photos of the night.
 
-[![trapsandmanners_preview.jpg](PC_TrapsAndManners/documentation/trapsandmanners_preview.jpg)](PC_TrapsAndManners/)
+[![trapsandmanners_preview.jpg](PC_TrapsAndManners/documentation/trapsandmanners_preview.jpg)](https://wagiminator.github.io/games/traps-and-manners/)
+
+[▶ Play TRAPS & MANNERS in the browser](https://wagiminator.github.io/games/traps-and-manners/)
 
 Downloads: [Windows installer](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-setup.exe) · [Windows portable](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-portable.zip) · [Linux](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_TrapsAndManners/binaries/)
 
@@ -120,7 +128,9 @@ Downloads: [Windows installer](PC_ColdBearing/binaries/ColdBearing-1.0.0-x64-set
 # [MAGIC SMOKE](PC_MagicSmoke/)
 A logic puzzle, in English and German: Minesweeper on a circuit board. The neighbours are not the parts nearby but those at the other ends of the traces. Measure the good parts, put red tape on the faulty ones, and do not let the magic smoke out, because without it nothing works, as everybody knows who has ever held a soldering iron. Every board can be solved without guessing, and the hints explain how. Five orders from a doorbell to a synthesizer, a board of the day that is the same for everybody, and new boards without end in three sizes.
 
-[![magicsmoke_preview.jpg](PC_MagicSmoke/documentation/magicsmoke_preview.jpg)](PC_MagicSmoke/)
+[![magicsmoke_preview.jpg](PC_MagicSmoke/documentation/magicsmoke_preview.jpg)](https://wagiminator.github.io/games/magic-smoke/)
+
+[▶ Play MAGIC SMOKE in the browser](https://wagiminator.github.io/games/magic-smoke/)
 
 Downloads: [Windows installer](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-x64-setup.exe) · [Windows portable](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-x64-portable.zip) · [Linux](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MagicSmoke/binaries/)
 
@@ -134,14 +144,18 @@ Downloads: [Windows installer](PC_LatePorter/binaries/LatePorter-1.0.0-x64-setup
 # [ODD STEPS](PC_OddSteps/)
 A rhythm game turned upside down, in English and German. Something enormous listens below the desert, and it learns how you walk: whoever keeps time gets eaten. One button is one step, and only the pause between two steps counts. Eight crossings with rules of their own, among them a feast with treacherously good music, a sandstorm, a canyon that answers and a goat that has decided to come along, an open desert without end and a new desert every day. With rings in the sand that show what the listener expects, or by ear alone.
 
-[![oddsteps_preview.jpg](PC_OddSteps/documentation/oddsteps_preview.jpg)](PC_OddSteps/)
+[![oddsteps_preview.jpg](PC_OddSteps/documentation/oddsteps_preview.jpg)](https://wagiminator.github.io/games/odd-steps/)
+
+[▶ Play ODD STEPS in the browser](https://wagiminator.github.io/games/odd-steps/)
 
 Downloads: [Windows installer](PC_OddSteps/binaries/OddSteps-1.0.0-x64-setup.exe) · [Windows portable](PC_OddSteps/binaries/OddSteps-1.0.0-x64-portable.zip) · [Linux](PC_OddSteps/binaries/OddSteps-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_OddSteps/binaries/)
 
 # [ALL AS USUAL](PC_AllAsUsual/)
 A spot-the-difference game played from the other side, in English and German with voices. Hang upside down from the window frame, reach in with one endlessly long arm and swap the golden egg for a potato and the general for a walrus. The people who live there only remember what they saw last, and everybody sees badly in a way of their own: a short-sighted widow, a captain with a parrot, a night watchman in the dark and a painter without her glasses. 32 treasures, 64 ridiculous stand-ins, music that the burglar has to make himself once he has stolen the gramophone, an order of the day and an ending that you will not see coming.
 
-[![allasusual_preview.jpg](PC_AllAsUsual/documentation/allasusual_preview.jpg)](PC_AllAsUsual/)
+[![allasusual_preview.jpg](PC_AllAsUsual/documentation/allasusual_preview.jpg)](https://wagiminator.github.io/games/all-as-usual/)
+
+[▶ Play ALL AS USUAL in the browser](https://wagiminator.github.io/games/all-as-usual/)
 
 Downloads: [Windows installer](PC_AllAsUsual/binaries/AllAsUsual-1.0.0-x64-setup.exe) · [Windows portable](PC_AllAsUsual/binaries/AllAsUsual-1.0.0-x64-portable.zip) · [Linux](PC_AllAsUsual/binaries/AllAsUsual-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AllAsUsual/binaries/)
 

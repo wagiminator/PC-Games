@@ -9,6 +9,8 @@ ALL AS USUAL is a spot-the-difference game played from the other side, for Linux
 
 A visit takes four minutes at most.
 
+[▶ Play ALL AS USUAL in the browser](https://wagiminator.github.io/games/all-as-usual/) (in English, nothing to install)
+
 ![allasusual_title.jpg](documentation/allasusual_title.jpg)
 
 # Installation

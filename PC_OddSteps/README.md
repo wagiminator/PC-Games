@@ -9,6 +9,8 @@ ODD STEPS is a rhythm game turned upside down, for Linux, Windows and macOS, in 
 
 A crossing takes less than a minute.
 
+[▶ Play ODD STEPS in the browser](https://wagiminator.github.io/games/odd-steps/) (in English, nothing to install)
+
 ![oddsteps_title.jpg](documentation/oddsteps_title.jpg)
 
 # Installation

@@ -13,6 +13,8 @@ TRAPS & MANNERS is a 3D comedy of thieves and traps for one or two players on Li
 - **English and German**, texts and voices. The game starts in English; change it in the settings.
 - Keyboard, mouse or gamepads.
 
+[▶ Play TRAPS & MANNERS in the browser](https://wagiminator.github.io/games/traps-and-manners/) (in English, nothing to install)
+
 ![trapsandmanners_title.jpg](documentation/trapsandmanners_title.jpg)
 
 # Installation
