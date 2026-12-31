@@ -43,37 +43,6 @@ After every step a bright wave runs over the sand. Every pause that you have use
 
 Every crossing has three petals to earn: for getting across, for being expected by 20 percent at most, and for a quarter of the water left. Results are kept for every level of difficulty and every way to play.
 
-Results and settings are kept in `OddSteps-Data` next to it as long as `portable.txt` is there. |
-| Linux | [OddSteps-1.0.0-linux-x86_64.tar.gz](binaries/OddSteps-1.0.0-linux-x86_64.tar.gz) | Run `tar xzf OddSteps-1.0.0-linux-x86_64.tar.gz` and start `OddSteps-1.0.0-linux-x86_64/oddsteps`. Needs glibc 2.38 or newer. |
-| Linux | `OddSteps-1.0.0-x86_64.flatpak` | Run `flatpak install --user OddSteps-1.0.0-x86_64.flatpak`, then start it from the menu (Games) or with `flatpak run io.github.wagiminator.OddSteps`. Built by the GitHub Actions workflow, or locally with `sources/packaging/flatpak/build-flatpak.sh`. |
-| macOS 11+ | `OddSteps-1.0.0-macos-arm64.zip` | Unpack and move the app into Applications. The app is not notarized, so open it the first time with right click → Open. Built by the GitHub Actions workflow. |
-
-Windows SmartScreen warns about the unsigned installer ("More info" → "Run anyway").
-
-# How to Play
-| Action | Mouse / keyboard | Gamepad |
-|:-|:-|:-|
-| Point the hydrophone | move the mouse over the chart or the waterfall screen | left stick |
-| Sail there | left click on the chart | A |
-| Draw a bearing to the noise next to the pointer | right click | B |
-| Draw a guess with course and speed (the arrow is the way of one minute) | drag with the right button | hold B and move |
-| Engine faster / slower | `W` `S`, up / down, mouse wheel, the telegraph | D-pad up / down |
-| Rudder | `A` `D`, left / right | D-pad left / right |
-| Below or above the layer | `E` | LB |
-| Ping | `Space` | Y |
-| Aim a torpedo, then click; `E` or the wheel chooses its side of the layer | `T` | X, then A |
-| Decoy | `C` | RB |
-| Time ×4 (stops by itself when something happens) | `Tab` | RT |
-| Erase the drawings | `X` | Select |
-| Pause | `Esc` | Start |
-| Full screen / sound off | `F` or `F11` / `M` | |
-
-- **Bearings:** one line tells the direction, not the distance. Sail across it and take a second one: he is where they cross. With an old line think of how far he has gone since then.
-- **Torpedoes:** eight, in two tubes that take 18 seconds to load. A torpedo runs straight to the place you clicked and then looks for the loudest thing nearby on its side of the layer. While you aim, a small blue ring shows where your guess will be when it arrives.
-- **When one comes for you:** change depth, drop a decoy, get out of its way.
-- **Where to hide:** behind islands, below the layer, in the noise of a freighter – or standing still, which is quiet, but still standing.
-- When both boats have fired all their torpedoes, the battle ends; the less damaged boat wins.
-
 Results and settings are kept in `settings.txt`:
 - Windows: `%APPDATA%\wagiminator\oddsteps\` (portable version: `OddSteps-Data` next to the program),
 - Linux: `~/.local/share/wagiminator/oddsteps/` (Flatpak: `~/.var/app/io.github.wagiminator.OddSteps/data/wagiminator/oddsteps/`),
