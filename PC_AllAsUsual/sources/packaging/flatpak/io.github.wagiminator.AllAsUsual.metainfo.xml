@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.AllAsUsual</id>
+  <name>All as Usual</name>
+  <summary>Steal everything without anybody noticing the difference</summary>
+  <summary xml:lang="de">Klau alles, ohne dass jemand den Unterschied merkt</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Spot the difference, the other way round: hang upside down from the window, reach in with your endless arm and swap the
+      treasures for rubbish. The people who live there only remember what they saw last. In English and German, with voices.</p>
+    <p xml:lang="de">Fehlersuchbild, nur andersherum: Häng dich kopfüber ins Fenster, greif mit deinem endlosen Arm hinein und tausch die
+      Schätze gegen Gerümpel. Wer dort wohnt, erinnert sich nur an das, was er zuletzt gesehen hat. Auf Deutsch und Englisch, mit Stimmen.</p>
+    <ul>
+      <li>Four homes, and everybody sees badly in a way of their own: a short-sighted widow, a captain with a parrot, a night watchman in the dark and a painter without her glasses.</li>
+      <li xml:lang="de">Vier Adressen, und jeder sieht auf seine eigene Art schlecht: eine kurzsichtige Witwe, ein Kapitän mit Papagei, ein Nachtwächter im Dunkeln und eine Malerin ohne Brille.</li>
+      <li>32 treasures, 64 ridiculous stand-ins, a catalogue, an order of the day and an ending that you will not see coming.</li>
+      <li xml:lang="de">32 Schätze, 64 unverschämte Ersatzstücke, ein Katalog, ein Auftrag des Tages und ein Ende, mit dem niemand rechnet.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.AllAsUsual.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">none</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2026-12-31"/></releases>
+</component>

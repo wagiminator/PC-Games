@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=All as Usual
+Name[de]=Alles wie immer
+GenericName=Comic burglary game
+GenericName[de]=Komisches Einbrecherspiel
+Comment=Steal everything without anybody noticing the difference
+Comment[de]=Klau alles, ohne dass jemand den Unterschied merkt
+Exec=allasusual
+Icon=io.github.wagiminator.AllAsUsual
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=burglar;stealth;swap;comedy;thief;Dieb;Einbrecher;tauschen;komisch;
+StartupWMClass=allasusual
