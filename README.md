@@ -89,6 +89,55 @@ A turn-based hex strategy game in the spirit of Panzer General, set in 2031: com
 
 Downloads: [Windows installer](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-setup.exe) · [Windows portable](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-x64-portable.zip) · [Linux](PC_AviationGeneral/binaries/AviationGeneral-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_AviationGeneral/binaries/)
 
+# [STARHAUL](PC_Starhaul/)
+A 3D space trading and combat game in the spirit of the 8-bit classic Elite. You start with a used ship, a pulse laser and 100 credits, and eight galaxies with 256 star systems each lie ahead: every one with its own planet, economy, government and market. Trade 17 commodities, buy one of seven ships and equip it with better lasers, missiles, fuel scoops or a docking computer, hunt pirates for their bounty, mine asteroids, skim fuel from the stars – and stay on good terms with the police. Dock by hand into the spinning station or let the computer do it to a waltz. A renderer of its own on OpenGL shows ringed planets, city lights, nebulae and big explosions; 18 minutes of orchestral music follow the flight.
+
+[![starhaul_preview.jpg](PC_Starhaul/documentation/starhaul_preview.jpg)](PC_Starhaul/)
+
+Downloads: [Windows installer](PC_Starhaul/binaries/Starhaul-1.0.0-x64-setup.exe) · [Windows portable](PC_Starhaul/binaries/Starhaul-1.0.0-x64-portable.zip) · [Linux](PC_Starhaul/binaries/Starhaul-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Starhaul/binaries/)
+
+# [BREAK TURN](PC_BreakTurn/)
+Arcade dogfights with aircraft of the Second World War. No story, no missions, no take-off: choose nation, aircraft, enemies, wingmen, landscape and time of day, and the fight begins. 25 aircraft from Germany, the United Kingdom, the USA, Japan and the Soviet Union, from the stubby I-16 to the Me 262 jet, differ in speed, turning, roll, firepower and toughness. Fly from a cockpit with working instruments or in the chase view, with mouse or gamepad, against one to twelve enemies and with up to eleven wingmen who take orders and talk over the radio in their own language. Whoever is shot down carries on in the aircraft of the nearest wingman. Three landscapes at four times of day.
+
+[![breakturn_preview.jpg](PC_BreakTurn/documentation/breakturn_preview.jpg)](PC_BreakTurn/)
+
+Downloads: [Windows installer](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-setup.exe) · [Windows portable](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-portable.zip) · [Linux](PC_BreakTurn/binaries/BreakTurn-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BreakTurn/binaries/)
+
+# [TRAPS & MANNERS](PC_TrapsAndManners/)
+A 3D comedy of thieves and traps for one or two players, in English and German. Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same elegant party: search the furniture, hide the loot in the laundry hampers and leave surprises for your rival, from the boxing glove in the drawer to the pudding above the door. One trap throws its victim into the next, and long chains pay best. But mind your manners, because the guests are watching and too much suspicion brings the butler. Four places from a manor with a secret passage to a rolling ocean liner, eleven traps, five events from the power cut to the Charleston, a season of four evenings, split screen for two, and a morning paper that prints the photos of the night.
+
+[![trapsandmanners_preview.jpg](PC_TrapsAndManners/documentation/trapsandmanners_preview.jpg)](PC_TrapsAndManners/)
+
+Downloads: [Windows installer](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-setup.exe) · [Windows portable](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-portable.zip) · [Linux](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_TrapsAndManners/binaries/)
+
+# [COLD BEARING](PC_ColdBearing/)
+A submarine duel, in English and German: Battleships, but both ships move and nobody says "miss". You sit at a sea chart in the control room and never see the enemy, you only hear him. Turn the hydrophone, listen for his screw, draw bearings with a pencil and cross them. A ping shows where he is and tells him where you are. Creep, hide below the cold layer, behind islands or in the noise of a freighter, fire where he will be, and throw a decoy when his torpedo comes. Three captains who hear no more than you do, a training of five minutes, and a replay that shows afterwards how close you really were. Best with headphones.
+
+[![coldbearing_preview.jpg](PC_ColdBearing/documentation/coldbearing_preview.jpg)](PC_ColdBearing/)
+
+Downloads: [Windows installer](PC_ColdBearing/binaries/ColdBearing-1.0.0-x64-setup.exe) · [Windows portable](PC_ColdBearing/binaries/ColdBearing-1.0.0-x64-portable.zip) · [Linux](PC_ColdBearing/binaries/ColdBearing-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_ColdBearing/binaries/)
+
+# [MAGIC SMOKE](PC_MagicSmoke/)
+A logic puzzle, in English and German: Minesweeper on a circuit board. The neighbours are not the parts nearby but those at the other ends of the traces. Measure the good parts, put red tape on the faulty ones, and do not let the magic smoke out, because without it nothing works, as everybody knows who has ever held a soldering iron. Every board can be solved without guessing, and the hints explain how. Five orders from a doorbell to a synthesizer, a board of the day that is the same for everybody, and new boards without end in three sizes.
+
+[![magicsmoke_preview.jpg](PC_MagicSmoke/documentation/magicsmoke_preview.jpg)](PC_MagicSmoke/)
+
+Downloads: [Windows installer](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-x64-setup.exe) · [Windows portable](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-x64-portable.zip) · [Linux](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MagicSmoke/binaries/)
+
+# [THE LATE PORTER](PC_LatePorter/)
+A pinball mystery, in English and German, with voices. The ball is the ghost of a porter, and somebody is to blame for that: roll through the lanes, look for traces, knock at doors and name the culprit before the clock strikes six. Then haunt the culprit's door until there is a confession. Three tables with rules of their own (a grand hotel, a night train with four stops, an opera house with a revolving stage), a new case every night, three levels of difficulty and eighteen petty confessions to collect.
+
+[![lateporter_preview.jpg](PC_LatePorter/documentation/lateporter_preview.jpg)](PC_LatePorter/)
+
+Downloads: [Windows installer](PC_LatePorter/binaries/LatePorter-1.0.0-x64-setup.exe) · [Windows portable](PC_LatePorter/binaries/LatePorter-1.0.0-x64-portable.zip) · [Linux](PC_LatePorter/binaries/LatePorter-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_LatePorter/binaries/)
+
+# [ODD STEPS](PC_OddSteps/)
+A rhythm game turned upside down, in English and German. Something enormous listens below the desert, and it learns how you walk: whoever keeps time gets eaten. One button is one step, and only the pause between two steps counts. Eight crossings with rules of their own, among them a feast with treacherously good music, a sandstorm, a canyon that answers and a goat that has decided to come along, an open desert without end and a new desert every day. With rings in the sand that show what the listener expects, or by ear alone.
+
+[![oddsteps_preview.jpg](PC_OddSteps/documentation/oddsteps_preview.jpg)](PC_OddSteps/)
+
+Downloads: [Windows installer](PC_OddSteps/binaries/OddSteps-1.0.0-x64-setup.exe) · [Windows portable](PC_OddSteps/binaries/OddSteps-1.0.0-x64-portable.zip) · [Linux](PC_OddSteps/binaries/OddSteps-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_OddSteps/binaries/)
+
 # [GARDEN SIEGE](PC_GardenSiege/)
 A comic tower defense game: plants against the undead. Zombies walk in from the street, and your plants are all that stands between them and your house. An adventure of 50 levels through the front yard, the night yard, the backyard pool, the foggy pool and the rooftop, up to the battle against Dr. Zed and his giant robot. 48 plants, 28 kinds of zombies, 18 mini-games, Vasebreaker and I, Zombie puzzles, survival with an endless mode, an almanac and Gus's garden shop. Painted comic sprites with zombies moved by inverse kinematics, a synthesized soundtrack, and a spoken announcer. Inspired by Plants vs. Zombies.
 
@@ -179,27 +228,6 @@ A real-time fleet command game in the spirit of SPACECOM: star systems joined by
 
 Downloads: [Windows installer](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-x64-setup.exe) · [Windows portable](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-x64-portable.zip) · [Linux](PC_StarlaneCommand/binaries/StarlaneCommand-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_StarlaneCommand/binaries/)
 
-# [STARHAUL](PC_Starhaul/)
-A 3D space trading and combat game in the spirit of the 8-bit classic Elite. You start with a used ship, a pulse laser and 100 credits, and eight galaxies with 256 star systems each lie ahead: every one with its own planet, economy, government and market. Trade 17 commodities, buy one of seven ships and equip it with better lasers, missiles, fuel scoops or a docking computer, hunt pirates for their bounty, mine asteroids, skim fuel from the stars – and stay on good terms with the police. Dock by hand into the spinning station or let the computer do it to a waltz. A renderer of its own on OpenGL shows ringed planets, city lights, nebulae and big explosions; 18 minutes of orchestral music follow the flight.
-
-[![starhaul_preview.jpg](PC_Starhaul/documentation/starhaul_preview.jpg)](PC_Starhaul/)
-
-Downloads: [Windows installer](PC_Starhaul/binaries/Starhaul-1.0.0-x64-setup.exe) · [Windows portable](PC_Starhaul/binaries/Starhaul-1.0.0-x64-portable.zip) · [Linux](PC_Starhaul/binaries/Starhaul-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_Starhaul/binaries/)
-
-# [BREAK TURN](PC_BreakTurn/)
-Arcade dogfights with aircraft of the Second World War. No story, no missions, no take-off: choose nation, aircraft, enemies, wingmen, landscape and time of day, and the fight begins. 25 aircraft from Germany, the United Kingdom, the USA, Japan and the Soviet Union, from the stubby I-16 to the Me 262 jet, differ in speed, turning, roll, firepower and toughness. Fly from a cockpit with working instruments or in the chase view, with mouse or gamepad, against one to twelve enemies and with up to eleven wingmen who take orders and talk over the radio in their own language. Whoever is shot down carries on in the aircraft of the nearest wingman. Three landscapes at four times of day.
-
-[![breakturn_preview.jpg](PC_BreakTurn/documentation/breakturn_preview.jpg)](PC_BreakTurn/)
-
-Downloads: [Windows installer](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-setup.exe) · [Windows portable](PC_BreakTurn/binaries/BreakTurn-1.0.0-x64-portable.zip) · [Linux](PC_BreakTurn/binaries/BreakTurn-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_BreakTurn/binaries/)
-
-# [TRAPS & MANNERS](PC_TrapsAndManners/)
-A 3D comedy of thieves and traps for one or two players, in English and German. Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same elegant party: search the furniture, hide the loot in the laundry hampers and leave surprises for your rival, from the boxing glove in the drawer to the pudding above the door. One trap throws its victim into the next, and long chains pay best. But mind your manners, because the guests are watching and too much suspicion brings the butler. Four places from a manor with a secret passage to a rolling ocean liner, eleven traps, five events from the power cut to the Charleston, a season of four evenings, split screen for two, and a morning paper that prints the photos of the night.
-
-[![trapsandmanners_preview.jpg](PC_TrapsAndManners/documentation/trapsandmanners_preview.jpg)](PC_TrapsAndManners/)
-
-Downloads: [Windows installer](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-setup.exe) · [Windows portable](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-x64-portable.zip) · [Linux](PC_TrapsAndManners/binaries/TrapsAndManners-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_TrapsAndManners/binaries/)
-
 # [CRANE DANCE](PC_CraneDance/)
 A calm rhythm game for two. Two painted cranes dance their courtship dance on a misty moor: leap, bow, spread the wings and call, in time with quiet, atmospheric music. Dance together and fill the harmony until the cranes call in unison, meet in a dance-off of two bars each, or play Echo, the memory duel, where every turn adds one more step to the chain. Five stages from a moor at dawn to a frosty marsh in moonlight, three levels from gentle to lively, one or two players on one keyboard or with two gamepads. Painted cranes and landscapes made with Higgsfield, generated music and crane calls.
 
@@ -255,34 +283,6 @@ A learning game for Brazilian Portuguese, in English and German, for people who 
 [![tudobem_preview.jpg](PC_TudoBem/documentation/tudobem_preview.jpg)](PC_TudoBem/)
 
 Downloads: [Windows installer](PC_TudoBem/binaries/TudoBem-1.0.0-x64-setup.exe) · [Windows portable](PC_TudoBem/binaries/TudoBem-1.0.0-x64-portable.zip) · [Linux](PC_TudoBem/binaries/TudoBem-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_TudoBem/binaries/)
-
-# [COLD BEARING](PC_ColdBearing/)
-A submarine duel, in English and German: Battleships, but both ships move and nobody says "miss". You sit at a sea chart in the control room and never see the enemy, you only hear him. Turn the hydrophone, listen for his screw, draw bearings with a pencil and cross them. A ping shows where he is and tells him where you are. Creep, hide below the cold layer, behind islands or in the noise of a freighter, fire where he will be, and throw a decoy when his torpedo comes. Three captains who hear no more than you do, a training of five minutes, and a replay that shows afterwards how close you really were. Best with headphones.
-
-[![coldbearing_preview.jpg](PC_ColdBearing/documentation/coldbearing_preview.jpg)](PC_ColdBearing/)
-
-Downloads: [Windows installer](PC_ColdBearing/binaries/ColdBearing-1.0.0-x64-setup.exe) · [Windows portable](PC_ColdBearing/binaries/ColdBearing-1.0.0-x64-portable.zip) · [Linux](PC_ColdBearing/binaries/ColdBearing-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_ColdBearing/binaries/)
-
-# [MAGIC SMOKE](PC_MagicSmoke/)
-A logic puzzle, in English and German: Minesweeper on a circuit board. The neighbours are not the parts nearby but those at the other ends of the traces. Measure the good parts, put red tape on the faulty ones, and do not let the magic smoke out, because without it nothing works, as everybody knows who has ever held a soldering iron. Every board can be solved without guessing, and the hints explain how. Five orders from a doorbell to a synthesizer, a board of the day that is the same for everybody, and new boards without end in three sizes.
-
-[![magicsmoke_preview.jpg](PC_MagicSmoke/documentation/magicsmoke_preview.jpg)](PC_MagicSmoke/)
-
-Downloads: [Windows installer](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-x64-setup.exe) · [Windows portable](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-x64-portable.zip) · [Linux](PC_MagicSmoke/binaries/MagicSmoke-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_MagicSmoke/binaries/)
-
-# [THE LATE PORTER](PC_LatePorter/)
-A pinball mystery, in English and German, with voices. The ball is the ghost of a porter, and somebody is to blame for that: roll through the lanes, look for traces, knock at doors and name the culprit before the clock strikes six. Then haunt the culprit's door until there is a confession. Three tables with rules of their own (a grand hotel, a night train with four stops, an opera house with a revolving stage), a new case every night, three levels of difficulty and eighteen petty confessions to collect.
-
-[![lateporter_preview.jpg](PC_LatePorter/documentation/lateporter_preview.jpg)](PC_LatePorter/)
-
-Downloads: [Windows installer](PC_LatePorter/binaries/LatePorter-1.0.0-x64-setup.exe) · [Windows portable](PC_LatePorter/binaries/LatePorter-1.0.0-x64-portable.zip) · [Linux](PC_LatePorter/binaries/LatePorter-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_LatePorter/binaries/)
-
-# [ODD STEPS](PC_OddSteps/)
-A rhythm game turned upside down, in English and German. Something enormous listens below the desert, and it learns how you walk: whoever keeps time gets eaten. One button is one step, and only the pause between two steps counts. Eight crossings with rules of their own, among them a feast with treacherously good music, a sandstorm, a canyon that answers and a goat that has decided to come along, an open desert without end and a new desert every day. With rings in the sand that show what the listener expects, or by ear alone.
-
-[![oddsteps_preview.jpg](PC_OddSteps/documentation/oddsteps_preview.jpg)](PC_OddSteps/)
-
-Downloads: [Windows installer](PC_OddSteps/binaries/OddSteps-1.0.0-x64-setup.exe) · [Windows portable](PC_OddSteps/binaries/OddSteps-1.0.0-x64-portable.zip) · [Linux](PC_OddSteps/binaries/OddSteps-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_OddSteps/binaries/)
 
 # Packages
 Each game folder holds its packages in `binaries`:
