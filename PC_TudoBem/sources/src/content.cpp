@@ -11,11 +11,25 @@
 #include "store.h"
 
 namespace TB {
-// chosen in the main menu; until then German
+// chosen in the main menu; at the very first start the language of the system. Progress from before there was a choice
+// was made in German and stays so
+static bool firstEnglish() {
+  std::string l = Store::getStr("lang", "");
+  if (l.empty()) {
+    bool played = false;
+    for (const char* k : {"b_", "vb_", "t_", "m_", "hearts_", "st"}) played = played || !Store::keys(k).empty();
+    int n = 0;
+    SDL_Locale** v = played ? nullptr : SDL_GetPreferredLocales(&n);
+    l = played || (v && n > 0 && v[0]->language && std::string(v[0]->language) == "de") ? "de" : "en";
+    SDL_free(v);
+    Store::set("lang", l);
+  }
+  return l == "en";
+}
 static int enState = -1;
 static std::string textDir;
 bool en() {
-  if (enState < 0) enState = Store::getStr("lang", "de") == "en";
+  if (enState < 0) enState = firstEnglish();
   return enState == 1;
 }
 void setEnglish(bool on) { enState = on; Store::set("lang", std::string(on ? "en" : "de")); if (!textDir.empty()) Content::load(textDir); }

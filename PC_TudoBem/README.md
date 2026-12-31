@@ -51,7 +51,7 @@ Everything is done by tapping or clicking, so mouse, finger and gamepad work ali
 
 The scenes open one after the other; a line at the bottom of every station says what comes next. The last conversation of a station brings one of the lost recipes and opens the next station on the map. Up to three hearts per conversation and three stars per level can be won, and everything can be repeated as often as you like. HINT puts the next word in place and costs a little of the hearts.
 
-The buttons DEUTSCH and ENGLISH in the main menu change the language at any time; hearts, stars, stickers and words stay as they are. At the first start the game is in German. The story is the same in both: you come from Germany, like Aunt Hilde.
+The buttons DEUTSCH and ENGLISH in the main menu change the language at any time; hearts, stars, stickers and words stay as they are. At the first start the game takes the language of the system: German where that is German, otherwise English. The story is the same in both: you come from Germany, like Aunt Hilde.
 
 Options: volume of voices, music and sounds, the form you use to say thank you (*obrigado* / *obrigada*, which also decides the voice of your answers), sharpness (automatic, 720p, 1440p) and full screen.
 
