@@ -16,21 +16,21 @@ namespace {
 constexpr float HX = 640, HY = 262, DAY = 150, PANEL = 634, SIGHT = 150;
 enum { B_RESUME = 2, B_QUIT };
 struct Puff { float x, y, t; std::string s; const char* col; float size; };
-struct Place { int is, real; bool mirrored, gone; float since; };       // what stands there; the genuine piece; a forgery is the same piece the wrong way round
+struct Place { int is, real; bool gone; float since; };                 // what stands there; the genuine piece
 enum Mood { WAIT, OUT, SWAP, HOME_ };
 struct Den : State {
-  Place p[SLOTS]; float t = 0, clock = 0, hx = HX, hy = HY, wait = 5, busy = 0, frozen = 0, startled = 0, dazed = 0, smirk = 0, tipT = 0, woe = 0; int target = -1, carry = NONE; bool carryMirrored = false, paused = false, over = false; Mood mood = WAIT; Arm limb; std::vector<Puff> puffs; Img shade; uint32_t rnd = 1; int side = -1, back = 0, wrong = 0;
+  Place p[SLOTS]; float t = 0, clock = 0, hx = HX, hy = HY, wait = 5, busy = 0, frozen = 0, startled = 0, dazed = 0, smirk = 0, tipT = 0, woe = 0; int target = -1, carry = NONE; bool paused = false, over = false; Mood mood = WAIT; Arm limb; std::vector<Puff> puffs; Img shade; uint32_t rnd = 1; int side = -1, back = 0, wrong = 0;
   float R() { rnd = rnd * 1664525u + 1013904223u; return (rnd >> 8) / 16777216.f; }
   const Slot& slot(int s) const { return HOME[HOMES].slot[s]; }
   void grip(int s, float& x, float& y) const { x = slot(s).x; float h = THING[p[s].is].h; y = slot(s).kind == WALL ? slot(s).y + 60 : slot(s).y - h * (slot(s).kind == TALL ? 0.55f : 0.72f); }
-  bool genuine(int s) const { return p[s].is == p[s].real && !p[s].mirrored; }
+  bool genuine(int s) const { return p[s].is == p[s].real; }
   int kept() const { int n = 0; for (int s = 0; s < SLOTS; s++) n += !p[s].gone; return n; }
   void puff(float x, float y, const std::string& s, const char* col, float size) { puffs.push_back({x, y, 0, s, col, size}); }
 
   void enter(const Arg&) override {
-    tidy(); home = HOMES; static const int loot[SLOTS] = {gem(1, 7), gem(2, 1), gem(0, 2), gem(3, 3), gem(1, 6), gem(2, 5), gem(0, 6), gem(3, 7)}; for (int s = 0; s < SLOTS; s++) p[s] = {loot[s], loot[s], false, false, 0};
-    t = clock = busy = frozen = startled = dazed = smirk = tipT = woe = 0; wait = 5; hx = HX; hy = HY; target = -1; carry = NONE; carryMirrored = paused = over = false; mood = WAIT; limb = Arm(); puffs.clear(); back = wrong = 0; rnd = Test::seed ? Test::seed * 7919u + 1 : (uint32_t)(SDL_GetTicksNS() >> 10) | 1; result = Loot(); A::music("", 0); A::band(HOME[HOMES].tune); focus(-1);
-    if (Test::level == 1) for (int s = 0; s < SLOTS; s++) p[s].is = fake(p[s].real / THINGS, slotOf(p[s].real), 1); if (Test::level == 2) finish(); if (Test::level == 3) for (int s = 0; s < SLOTS; s += 2) p[s].mirrored = true;
+    tidy(); home = HOMES; static const int loot[SLOTS] = {gem(1, 7), gem(2, 1), gem(0, 2), gem(3, 3), gem(1, 6), gem(2, 5), gem(0, 6), gem(3, 7)}; for (int s = 0; s < SLOTS; s++) p[s] = {loot[s], loot[s], false, 0};
+    t = clock = busy = frozen = startled = dazed = smirk = tipT = woe = 0; wait = 5; hx = HX; hy = HY; target = -1; carry = NONE; paused = over = false; mood = WAIT; limb = Arm(); puffs.clear(); back = wrong = 0; rnd = Test::seed ? Test::seed * 7919u + 1 : (uint32_t)(SDL_GetTicksNS() >> 10) | 1; result = Loot(); A::music("", 0); A::band(HOME[HOMES].tune); focus(-1);
+    if (Test::level == 1) for (int s = 0; s < SLOTS; s++) p[s].is = fake(p[s].real / THINGS, slotOf(p[s].real), 1); if (Test::level == 2) finish();
   }
   float hard() const { return U::clamp(clock / DAY, 0, 1); }
   bool seen(float x, float y, float r = SIGHT) const { return dazed <= 0 && I::mouse.y < PANEL && std::hypot(I::mouse.x - x, I::mouse.y - y) < r; }
@@ -38,19 +38,19 @@ struct Den : State {
     startled -= dt; smirk -= dt; float speed = (330 + 70 * ease + 210 * hard());
     if (mood == WAIT) {
       if ((wait -= dt) > 0 || clock > DAY - 5) return; std::vector<int> v; for (int s = 0; s < SLOTS; s++) { float x, y; grip(s, x, y); if (genuine(s) && !p[s].gone && !seen(x, y, 240)) v.push_back(s); } if (v.empty()) { wait = 0.5f; return; }
-      target = v[(int)(R() * v.size()) % v.size()]; int r = p[target].real; carryMirrored = false; float forge = clock < 40 ? 0 : clock < 90 ? 0.25f : 0.6f; if (R() < forge) carry = r, carryMirrored = true; else carry = fake(r / THINGS, slotOf(r), R() < (clock < 45 ? 0.8f : 0.3f)); mood = OUT; A::sfx("swish1", 0.55f, slot(target).x < HX ? -0.8f : 0.8f); return;
+      target = v[(int)(R() * v.size()) % v.size()]; int r = p[target].real; carry = fake(r / THINGS, slotOf(r), R() < (clock < 45 ? 0.8f : 0.3f)); mood = OUT; A::sfx("swish1", 0.55f, slot(target).x < HX ? -0.8f : 0.8f); return;
     }
     // caught in the act she holds still and hopes to pass for a coat hook
     if (std::hypot(hx - HX, hy - HY) > 90 && seen(hx, hy, SIGHT * 0.8f)) { if (frozen <= 0) A::voice("lady/hm"); frozen = 0.5f; }
     if ((frozen -= dt) > 0) return; if (busy > 0) { busy -= dt; return; } float tx = HX, ty = HY; if (mood == OUT) grip(target, tx, ty); float d = std::hypot(tx - hx, ty - hy), k = std::min(d, speed * dt); if (d > 0.1f) hx += (tx - hx) / d * k, hy += (ty - hy) / d * k; if (d > 6) return;
-    if (mood == OUT) { std::swap(p[target].is, carry); std::swap(p[target].mirrored, carryMirrored); p[target].since = 0; busy = 0.25f; mood = HOME_; A::sfx("put", 0.35f, slot(target).x < HX ? -0.8f : 0.8f); }
-    else { mood = WAIT; if (target >= 0 && !genuine(target)) smirk = 2; carry = NONE; carryMirrored = false; wait = (3.6f - 0.7f * ease) * (1 - 0.55f * hard()) * (0.7f + 0.6f * R()); target = -1; }
+    if (mood == OUT) { std::swap(p[target].is, carry); p[target].since = 0; busy = 0.25f; mood = HOME_; A::sfx("put", 0.35f, slot(target).x < HX ? -0.8f : 0.8f); }
+    else { mood = WAIT; if (target >= 0 && !genuine(target)) smirk = 2; carry = NONE; wait = (3.6f - 0.7f * ease) * (1 - 0.55f * hard()) * (0.7f + 0.6f * R()); target = -1; }
   }
   void click() {
     float mx = I::mouse.x, my = I::mouse.y; if (std::hypot(mx - hx, my - hy) < 62 && std::hypot(hx - HX, hy - HY) > 60) {   // got her by the sleeve
-      A::sfx("boing", 0.9f); A::voice("lady/ooh"); startled = 1.6f; frozen = 0; puff(hx, hy - 50, T("Gotcha!", "Hab dich!"), RED, 32); if (mood == HOME_ && target >= 0) { std::swap(p[target].is, carry); std::swap(p[target].mirrored, carryMirrored); back++; } mood = WAIT; carry = NONE; carryMirrored = false; target = -1; hx = HX; hy = HY; wait = 3.5f; return; }
+      A::sfx("boing", 0.9f); A::voice("lady/ooh"); startled = 1.6f; frozen = 0; puff(hx, hy - 50, T("Gotcha!", "Hab dich!"), RED, 32); if (mood == HOME_ && target >= 0) { std::swap(p[target].is, carry); back++; } mood = WAIT; carry = NONE; target = -1; hx = HX; hy = HY; wait = 3.5f; return; }
     for (int s = 0; s < SLOTS; s++) { const Slot& q = slot(s); float h = THING[p[s].is].h, w = q.kind == TALL ? 60 : 56, y0 = q.kind == WALL ? q.y - 10 : q.y - h - 8, y1 = q.kind == WALL ? q.y + 165 : q.y + 12; if (std::fabs(mx - q.x) > w || my < y0 || my > y1 || p[s].gone) continue; float x, y; grip(s, x, y); y = std::max(100.f, y - h * 0.4f);
-      if (!genuine(s)) { p[s].is = p[s].real; p[s].mirrored = false; back++; if (mood == HOME_ && target == s) carry = NONE, carryMirrored = false, target = -1; A::sfx("j_swipe", 0.8f); puff(x, y, T("Give that back!", "Her damit!"), "#2f7f7c", 28); smirk = 0; startled = 0.9f; }
+      if (!genuine(s)) { p[s].is = p[s].real; back++; if (mood == HOME_ && target == s) carry = NONE, target = -1; A::sfx("j_swipe", 0.8f); puff(x, y, T("Give that back!", "Her damit!"), "#2f7f7c", 28); smirk = 0; startled = 0.9f; }
       else { wrong++; dazed = 2.2f; A::sfx("j_hmm", 0.8f); puff(x, y, T("No, that one is real.", "Nein, das ist echt."), PLUM, 25); } return; }
   }
   void finish() { over = true; int n = kept(); result = Loot(); result.count = n; for (int s = 0; s < SLOTS; s++) if (!p[s].gone) result.money += THING[p[s].real].price; Store::set("best4", std::max(Store::getNum("best4", 0), (double)n)); A::band(""); Main::setState("finale"); }
@@ -66,13 +66,13 @@ struct Den : State {
     for (auto& q : puffs) q.t += dt; puffs.erase(std::remove_if(puffs.begin(), puffs.end(), [](const Puff& q) { return q.t > 1.6f; }), puffs.end()); A::mix(p[3].gone ? 0 : 0.85f, p[3].gone ? 0.9f : 0, 0); if (clock >= DAY || kept() == 0) finish();
   }
 
-  void thing(Canvas& c, int s) { const Slot& q = slot(s); if (!p[s].mirrored) { drawThing(c, p[s].is, q.x, q.y); return; } c.save(); c.translate(q.x, 0); c.scale(-1, 1); drawThing(c, p[s].is, 0, q.y, 1, 0.0021f); c.restore(); }
+  void thing(Canvas& c, int s) { const Slot& q = slot(s); drawThing(c, p[s].is, q.x, q.y); }
   void darkness(Canvas& c) {
     const float mx = I::mouse.x, my = I::mouse.y, rub = U::clamp(dazed * 2, 0, 1); auto lit = [](float x, float y, float cx, float cy, float in, float out) { float dx = x - cx, dy = y - cy, q = dx * dx + dy * dy; if (q >= out * out) return 0.f; q = std::sqrt(q); return q < in ? 1 : 1 - (q - in) / (out - in); };
     darken(c, shade, 0.86f, BLRgba32(30, 24, 44), [&](float X, float Y) { return std::max((1 - rub) * lit(X, Y, mx, my, SIGHT * 0.72f, SIGHT * 1.1f), 0.55f * lit(X, Y, HX, 480, 60, 190)); });
   }
   void draw(Canvas& c) override {
-    int none[SLOTS]; std::fill(none, none + SLOTS, NONE); drawRoom(c, HOMES, none); for (int s = 0; s < SLOTS; s++) thing(c, s); float d = std::hypot(hx - HX, hy - HY); if (mood != WAIT || d > 5) { if (carry != NONE) { const Thing& h = THING[carry]; float k = 0.5f + 0.5f * U::clamp(d / 170, 0, 1); c.save(); c.translate(hx, 0); if (carryMirrored) c.scale(-1, 1); drawThing(c, carry, 0, h.kind == WALL ? hy - 40 * k : hy + h.h * k * (h.kind == TALL ? 0.55f : 0.72f), k, 0.0021f, "hand"); c.restore(); } limb.draw(c, HX, hx, hy, carry != NONE || busy > 0, t, Sleeve::WOOL); }
+    int none[SLOTS]; std::fill(none, none + SLOTS, NONE); drawRoom(c, HOMES, none); for (int s = 0; s < SLOTS; s++) thing(c, s); float d = std::hypot(hx - HX, hy - HY); if (mood != WAIT || d > 5) { if (carry != NONE) { const Thing& h = THING[carry]; float k = 0.5f + 0.5f * U::clamp(d / 170, 0, 1); c.save(); c.translate(hx, 0); drawThing(c, carry, 0, h.kind == WALL ? hy - 40 * k : hy + h.h * k * (h.kind == TALL ? 0.55f : 0.72f), k, 0.0021f, "hand"); c.restore(); } limb.draw(c, HX, hx, hy, carry != NONE || busy > 0, t, Sleeve::WOOL); }
     hangingLady(c, startled > 0 || frozen > 0 ? "w_shock" : smirk > 0 ? "w_laugh" : "w_sly", HX, 0);
     const float K = 300 / 696.f; Img& im = pic(woe > 0 || dazed > 0 ? "d_woe" : std::fabs(I::mouse.x - HX) < 90 ? "d_read" : "d_left"); float w = im.w * K, h = im.h * K; bool turn = side > 0 && im.w != pic("d_read").w; c.drawImage(im, turn ? HX + w / 2 : HX - w / 2, 646 - h, turn ? -w : w, h);
     darkness(c); for (auto& q : puffs) { float k = q.t < 0.14f ? q.t / 0.14f : 1, x = U::clamp(q.x, 130, W - 130); c.globalAlpha(U::clamp((1.6f - q.t) * 2.5f, 0, 1)); for (int i = 0; i < 8; i++) label(c, q.s, x + 2.4f * std::cos(i * U::PI / 4), q.y - 30 * q.t + 2.4f * std::sin(i * U::PI / 4), q.size * (0.4f + 0.6f * k), "#fffaf0", Align::Center); label(c, q.s, x, q.y - 30 * q.t, q.size * (0.4f + 0.6f * k), q.col, Align::Center); c.globalAlpha(1); }

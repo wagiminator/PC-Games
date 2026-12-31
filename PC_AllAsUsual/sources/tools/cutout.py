@@ -30,6 +30,6 @@ for sheet,n,h,names in (('lady',1,1100,'lady_read lady_left - lady_nap'),('lady2
     im=key(cv2.imread(R+f'/img/{sheet}.png')); r,L=pieces(im); r=rows(r,n); names=names.split(); print(sheet,len(r),'pieces'); assert len(r)==len(names),[q[:4] for q in r]
     for q,m in zip(r,names):
         if m!='-': info[m]=save(m,im,L,q,h)
-for p in ('room','title','caught','away'):
+for p in ('room','title','caught','away','away_cap','away_mus','away_art'):
     if os.path.exists(R+f'/img/{p}.png'): im=cv2.imread(R+f'/img/{p}.png'); cv2.imwrite(O+p+'.jpg',cv2.resize(im,(2560,1440),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_JPEG_QUALITY,90])
 print(info)
