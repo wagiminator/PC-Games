@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.NotTired</id>
+  <name>Not Tired!</name>
+  <name xml:lang="de">Gar nicht müde!</name>
+  <summary>Yawn a house full of monster children to sleep, alone or in pairs</summary>
+  <summary xml:lang="de">Gähnt ein Haus voller Monsterkinder in den Schlaf, allein oder zu zweit</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>Two dormice cannot stop yawning, and yawning is catching. That comes in handy in a house with a hundred rooms where nobody wants to go to bed.
+      An homage to Bubble Bobble (1986), in English and German, with voices.</p>
+    <p xml:lang="de">Zwei Bilche kommen aus dem Gähnen nicht heraus, und Gähnen steckt an. Das trifft sich gut in einem Haus mit hundert Zimmern, in dem niemand ins Bett will.
+      Eine Hommage an Bubble Bobble (1986), auf Deutsch und Englisch, mit Stimmen.</p>
+    <ul>
+      <li>A hundred rooms on eight floors, for one or two players on one computer.</li>
+      <li xml:lang="de">Hundert Zimmer auf acht Etagen, für ein oder zwei Spieler an einem Rechner.</li>
+      <li>Ten kinds of monster children, each with an excuse of its own, and eight big ones.</li>
+      <li xml:lang="de">Zehn Sorten Monsterkinder, jede mit ihrer eigenen Ausrede, und acht große Brocken.</li>
+      <li>Trampolines, a toy train, boards that keep time with the music, a dark attic, and sixty dreams to collect.</li>
+      <li xml:lang="de">Trampoline, eine Spielzeugbahn, Bretter im Takt der Musik, ein dunkler Dachboden und sechzig Träume zum Sammeln.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.NotTired.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"/>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2027-01-01"/></releases>
+</component>

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Not Tired!
+Name[de]=Gar nicht müde!
+GenericName=Bedtime arcade game
+GenericName[de]=Arcade-Spiel zur Schlafenszeit
+Comment=Yawn a house full of monster children to sleep
+Comment[de]=Gähnt ein Haus voller Monsterkinder in den Schlaf
+Exec=nottired
+Icon=io.github.wagiminator.NotTired
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=arcade;platform;two players;co-op;yawn;sleep;monster;gähnen;schlafen;Monster;zu zweit;
+StartupWMClass=nottired

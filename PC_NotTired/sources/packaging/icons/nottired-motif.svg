@@ -1,0 +1,11 @@
+<svg>
+<defs><radialGradient id="b" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#bff6ff"/><stop offset="0.8" stop-color="#62cdf0"/><stop offset="1" stop-color="#3a8fd6"/></radialGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f7b02e"/></linearGradient></defs>
+<circle cx="44" cy="55" r="27" fill="url(#b)" stroke="#1c1040" stroke-width="2.6"/>
+<path d="M24 47 C22 25 48 14 74 30 C66 30 60 33 58 42 C48 35 34 37 24 47 Z" fill="url(#c)" stroke="#1c1040" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M21 49 C30 36 50 33 63 43 C65 46 62 49 59 48 C48 40 34 42 25 52 C22 54 19 52 21 49 Z" fill="#ffffff" stroke="#1c1040" stroke-width="2.2"/>
+<circle cx="76" cy="32" r="5" fill="#ffffff" stroke="#1c1040" stroke-width="2.2"/>
+<path d="M28 58 q5 5 10 0 M50 58 q5 5 10 0" fill="none" stroke="#1c1040" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="44" cy="70" rx="5" ry="6" fill="#c33c5c" stroke="#1c1040" stroke-width="2.4"/>
+<circle cx="28" cy="67" r="4" fill="#ff9ac0" opacity="0.85"/><circle cx="60" cy="67" r="4" fill="#ff9ac0" opacity="0.85"/>
+<path d="M72 46 h11 l-11 12 h11" fill="none" stroke="#1c1040" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 46 h11 l-11 12 h11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
