@@ -37,6 +37,7 @@ func title_page() -> void:
 	_new("title", 0.0); shade(0.0, 0.66, 0.96); put(label("Traps", 92, Hud.GOLD, Hud.F0), 56, 18); put(label("& Manners", 74, Hud.CREAM, Hud.F0), 58, 112); rule(60, 206, 400); put(label("Two master thieves. One elegant party.", 22, Hud.CREAM), 60, 220)
 	var v := column(44, 268, 400, 2); var f := button("A single evening", func() -> void: _row = 0; setup()); v.add_child(f); v.add_child(button("The season", func() -> void: season_page())); v.add_child(button("Rehearsal", func() -> void: G.players = 1; G.main.begin(true))); v.add_child(button("House rules", func() -> void: rules(0))); v.add_child(button("Settings", func() -> void: _row = 0; settings(title_page))); v.add_child(button("Controls", func() -> void: controls(title_page))); v.add_child(button("Quit", func() -> void: get_tree().quit()))
 	(v.get_child(2) if not G.taught else f).grab_focus()
+	put(label("An homage to the 8-bit classic Spy vs. Spy (1984)", 17, Color(Hud.CREAM, 0.9)), 62, 658)
 	put(label("v" + ProjectSettings.get_setting("application/config/version") + "   ·   CC-BY-SA 3.0  wagiminator.github.io", 16, Color(Hud.CREAM, 0.8)), 62, 684)
 
 # rows with a value: [name, value, change, slider?]

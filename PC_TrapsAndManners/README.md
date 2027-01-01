@@ -1,5 +1,5 @@
 # TRAPS & MANNERS
-TRAPS & MANNERS is a 3D comedy of thieves and traps for one or two players on Linux, Windows and macOS, in English and German. Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same party on the same evening. Search the furniture, hide the loot in the laundry hampers and leave surprises for your rival: boxing gloves in drawers, pudding above doors, marbles on the parquet. But mind your manners, the guests are watching.
+TRAPS & MANNERS is a 3D comedy of thieves and traps for one or two players on Linux, Windows and macOS, in English and German. Lord Barnaby Sett, a badger, and Madame Odette Vair, a stoat, plunder the same party on the same evening. Search the furniture, hide the loot in the laundry hampers and leave surprises for your rival: boxing gloves in drawers, pudding above doors, marbles on the parquet. But mind your manners, the guests are watching. The game is an homage to the 8-bit classic *Spy vs. Spy* (1984).
 
 - **One trap leads to the next:** a boxing glove throws the victim onto the marbles, the marbles send him to the flypaper. Long chains pay best.
 - **Eleven traps** for furniture, doors and floors. Four kinds go into your bag of tricks and refill after a while.

@@ -74,7 +74,8 @@ struct Title : State {
     text(ctx, T("Odds and ends", "Bastelkiste"), 58, 594, 18, "#cfdedd", Align::Left, 600, 104);
     for (int i = 0; i < 3; i++) { double b = Store::getNum("best" + std::to_string(i), 0); button(ctx, 6 + i, 168 + i * 107, 575, 104, 38, std::string(SZ[english][i]) + (b > 0 ? " " + clockText((float)b) : ""), QUIET, true, b >= 600 ? 14 : b > 0 ? 15 : 16); }
     button(ctx, 9, 56, 626, 210, 44, T("OPTIONS", "OPTIONEN"), NORMAL, true, 19); button(ctx, 10, 276, 626, 210, 44, T("QUIT", "BEENDEN"), NORMAL, true, 19);
-    text(ctx, "CC-BY-SA 3.0   wagiminator.github.io   Version " MS_VERSION, 56, 696, 14, "#a4b9b9", Align::Left, 500);
+    text(ctx, T("An homage to the classic Minesweeper (1990)", "Eine Hommage an den Klassiker Minesweeper (1990)"), 56, 685, 15, "#cfdedd", Align::Left, 600, 430);
+    text(ctx, "CC-BY-SA 3.0   wagiminator.github.io   Version " MS_VERSION, 56, 704, 14, "#a4b9b9", Align::Left, 500);
   }
 };
 struct Options : State {

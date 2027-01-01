@@ -145,6 +145,7 @@ struct Title : State {
     menuDraw(g, menu, W, t);
     text(g, "Arrows / W S + Enter · mouse · gamepad", 24, H - 24, 15, "rgba(190,230,255,0.7)");
     text(g, "CC-BY-SA 3.0 wagiminator.github.io", W / 2, H - 24, 13, "rgba(190,230,255,0.55)", AC);
+    text(g, "An homage to the 8-bit classic Elite (1984)", W - 24, H - 24, 15, "rgba(190,230,255,0.7)", AR);
     if (G::cheat) { g.fillStyle("#ffd040"); g.beginPath(); g.arc(W - 12, 12, 4, 0, U::TAU); g.fill(); }
   }
 };

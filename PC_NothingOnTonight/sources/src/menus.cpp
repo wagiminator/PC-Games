@@ -43,6 +43,7 @@ struct Title : State {
     const int on = onTonight(); float b = 408; button(c, GO, 50, b, 330, 66, on ? T("KEEP WATCHING", "WEITERSEHEN") : T("SWITCH ON", "EINSCHALTEN"), PRIMARY, true, 30); b += 80;
     if (on) { button(c, FRESH, 50, b, 330, 46, T("Start the night again", "Die Nacht von vorn"), NORMAL, true, 21); b += 58; }
     button(c, BOOK, 50, b, 330, on ? 46 : 50, T("Programme guide", "Programmheft"), NORMAL, true, on ? 21 : 23); b += on ? 58 : 64; button(c, OPT, 50, b, 159, 46, T("Options", "Optionen"), QUIET, true, 20); button(c, QUIT, 221, b, 159, 46, T("Quit", "Beenden"), QUIET, true, 20);
+    text(c, T("An homage to the PC classic Moorhuhn (1999)", "Eine Hommage an den PC-Klassiker Moorhuhn (1999)"), 50, 676, 16, "#d8cfba", Align::Left, 600, 400);
     text(c, "CC-BY-SA 3.0   wagiminator.github.io   Version " NT_VERSION, 50, 698, 14, "#b9b2a4", Align::Left, 600);
   }
 };

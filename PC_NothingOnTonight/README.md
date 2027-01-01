@@ -1,5 +1,5 @@
 # NOTHING ON TONIGHT
-NOTHING ON TONIGHT is a shooting gallery for people who cannot sleep, for Linux, Windows and macOS, in English and German with voices. It is seven minutes past three in the morning, there is nothing on, and the only weapon in the house is the remote control. Eight programmes are waiting to be shot to pieces, **and none of them is like the others.**
+NOTHING ON TONIGHT is a shooting gallery for people who cannot sleep, for Linux, Windows and macOS, in English and German with voices. It is seven minutes past three in the morning, there is nothing on, and the only weapon in the house is the remote control. Eight programmes are waiting to be shot to pieces, **and none of them is like the others.** The game is an homage to the PC classic *Moorhuhn* (1999).
 
 - **Channel 4, wildlife film:** the shy giants of the steppe are concert grands. They graze, they drink, they stampede, and removal men hunt them in pairs.
 - **Channel 7, the weather:** mostly grannies, scattered umbrellas. Shoot the symbols off the map, and that is the weather you get.
