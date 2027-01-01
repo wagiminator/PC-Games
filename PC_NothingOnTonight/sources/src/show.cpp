@@ -303,14 +303,18 @@ void Show::scene(Canvas& c) {
   if (power == FORWARD) { c.fillStyle(rgba(255, 255, 255, 0.5f)); for (int i = 0; i < 3; i++) { float y = std::fmod(now * 900 + i * 260, 760.f); for (int k = 0; k < 9; k++) c.fillRect(k * 150 + 60 * (float)U::hash(k, (int)(now * 20) + i), y + 5 * (float)U::hash(k, i), 90 * (float)U::hash(k, (int)(now * 30)), 3); } }
   if (opening > 0) noise(c, opening > 0.5f ? 1 : opening * 2); if (over > 4.5f && ch != FINALE) noise(c, (over - 4.5f) / 0.5f);
 }
+/* how the hand holds the remote control; the beam leaves it at the front edge, above the red light */
+struct Grip { float x, y, w, h, r; }; static const float LED = -0.25f;
+static float lift = 0;
+static Grip grip() { const float mx = I::mouse.x, my = I::mouse.y, low = U::clamp((my - 400) / 220, 0, 1); Img& im = pic("hold"); Grip g; g.h = 330; g.w = g.h * im.w / im.h; g.x = mx * 0.86f + 130; g.y = H - 148 + low * 96 + std::max(0.f, my - 600) * 0.9f + lift * 16; g.r = U::clamp((mx - g.x) * 0.0016f, -0.5f, 0.3f) - lift * 0.05f; return g; }
 void Show::hands(Canvas& c) {
   float mx = I::mouse.x, my = I::mouse.y, low = U::clamp((my - 400) / 220, 0, 1); if (slap > 0) { float k = std::sin(slap / 0.52f * U::PI), hit = slap > 0.24f && slap < 0.36f ? 9 : 0; fit(c, "slap", mx * 0.8f + 128, H + 100 - 90 * k + hit, 420, 330, "slap"); if (slap < 0.3f) fit(c, "cells", mx * 0.8f + 250, H - 90 - 260 * std::sin((0.3f - slap) * 5), 60, 60, "cells", slap * 14); return; }
-  Img& im = pic("hold"); float h = 330, w = h * im.w / im.h, x = mx * 0.86f + 130, y = H - 148 + low * 96 + kick * 16, r = U::clamp((mx - x) * 0.0016f, -0.5f, 0.3f); c.save(); c.translate(x, y + h); c.rotate(r - kick * 0.05f); c.drawImage(im, -w / 2, -h, w, h); if (beamT > 0) { c.fillStyle(rgba(255, 60, 40, 0.9f)); c.beginPath(); c.arc(-w * 0.33f, -h + 6, 6, 0, U::TAU); c.fill(); } c.restore();
+  const Grip g = grip(); Img& im = pic("hold"); c.save(); c.translate(g.x, g.y + g.h); c.rotate(g.r); c.drawImage(im, -g.w / 2, -g.h, g.w, g.h); if (beamT > 0) { c.comp(Comp::Lighter); c.fillStyle(radial(LED * g.w, -g.h + 14, 1, LED * g.w, -g.h + 14, 20).stop(0, rgba(255, 120, 90, 1)).stop(1, rgba(255, 50, 30, 0))); c.fillRect(LED * g.w - 20, -g.h - 6, 40, 40); c.comp(Comp::SourceOver); } c.restore();
 }
 void Show::draw(Canvas& c) {
-  if (beamT > 0) { float k = beamT / 0.12f; c.strokeStyle(rgba(255, 70, 50, 0.55f * k)); c.lineWidth(3); c.beginPath(); c.moveTo(beamX * 0.86f + 90, H - 130); c.lineTo(beamX, beamY); c.stroke(); c.strokeStyle(rgba(255, 240, 220, 0.9f * k)); c.lineWidth(2); c.beginPath(); c.arc(beamX, beamY, 8 + 26 * (1 - k), 0, U::TAU); c.stroke(); }
+  if (beamT > 0) { float k = beamT / 0.12f; c.strokeStyle(rgba(255, 70, 50, 0.55f * k)); c.lineWidth(3); c.beginPath(); lift = kick; const Grip g = grip(); const float ax = LED * g.w, ay = -g.h + 5, tx = g.x + ax * std::cos(g.r) - ay * std::sin(g.r), ty = g.y + g.h + ax * std::sin(g.r) + ay * std::cos(g.r); c.moveTo(tx, ty); c.lineTo(beamX, beamY); c.stroke(); c.strokeStyle(rgba(255, 240, 220, 0.9f * k)); c.lineWidth(2); c.beginPath(); c.arc(beamX, beamY, 8 + 26 * (1 - k), 0, U::TAU); c.stroke(); }
   for (auto& p : pops) { float pt = std::max(0.f, p.t), u = pt / 1.3f; c.font(700, p.size, Family::Sans); float half = std::min(600.f, (float)c.measureText(p.s) / 2); c.globalAlpha(U::clamp((1 - u) * 2.4f, 0, 1)); outlined(c, p.s, U::clamp(p.x - cam, 30 + half, W - 30 - half), std::max(70.f, p.y - 60 * std::sqrt(u)), p.size * (p.t >= 0 && p.t < 0.12f ? 0.6f + p.t / 0.3f : 1), p.col, Align::Center, 0, Family::Sans); } c.globalAlpha(1);
-  if (over <= 0 && card <= 0 && !paused) hands(c);
+  lift = kick; if (over <= 0 && card <= 0 && !paused) hands(c);
   /* the corners of the tube */
   static BLPath corner; if (corner.is_empty()) { for (int i = 0; i < 4; i++) { double x = i & 1 ? W : 0, y = i & 2 ? H : 0, dx = i & 1 ? -1 : 1, dy = i & 2 ? -1 : 1; corner.move_to(x, y); corner.line_to(x + dx * 46, y); corner.quad_to(x + dx * 4, y + dy * 4, x, y + dy * 46); corner.close(); } } c.fillStyle("#000"); c.c.fill_path(corner);
   /* what the set writes on the screen */
