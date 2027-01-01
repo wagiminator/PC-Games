@@ -123,7 +123,7 @@ struct Weather : Show {
       case BEETLE: points(a.x, y - 30, 15, "#fff0a0"); a.dead = true; put(); burst(x, y, 16, 0, rgba(255, 214, 90, 1), 320); start(a.type); return;
       case BAG: points(a.x, y - 30, 30); fx("thud", 0.9f, a.x); a.dead = true; put(); { Act& t = add(TEETH, a.x, a.y, 0.12f); t.vy = -380; t.vx = U::rand(-120, 120); t.spin = 7; t.depth = 800; } burst(x, y, 10, 3, rgba(30, 30, 34, 1), 280); return;
       case CREW: points(a.x, y - 30, -5); fx("yelp", 0.7f, a.x, 1.3f); a.wait = 1; put(); return;
-      case UROMA: a.hp--; a.wait = 0.4f; points(a.x + U::rand(-60, 60), y - 30, 30, "#ffd0ff"); fx("flap", 1, a.x, 0.7f); static const int C[4][3] = {{214, 90, 60}, {70, 120, 190}, {230, 180, 70}, {90, 160, 120}}; for (int i = 0; i < 4; i++) burst(a.x + U::rand(-120, 120), a.y - 170, 4, 3, rgba(C[i][0], C[i][1], C[i][2], 1), 300); if (a.hp <= 0) { a.st = 1; a.t = 0; a.vy = -240; a.spin = 1.3f; points(a.x, a.y - 200, 200, "#ffd0ff"); say("gra_never", 5); uromaDone = true; } put(); return;
+      case UROMA: { a.hp--; a.wait = 0.4f; points(a.x + U::rand(-60, 60), y - 30, 30, "#ffd0ff"); fx("flap", 1, a.x, 0.7f); static const int C[4][3] = {{214, 90, 60}, {70, 120, 190}, {230, 180, 70}, {90, 160, 120}}; for (int i = 0; i < 4; i++) burst(a.x + U::rand(-120, 120), a.y - 170, 4, 3, rgba(C[i][0], C[i][1], C[i][2], 1), 300); if (a.hp <= 0) { a.st = 1; a.t = 0; a.vy = -240; a.spin = 1.3f; points(a.x, a.y - 200, 200, "#ffd0ff"); say("gra_never", 5); uromaDone = true; } put(); return; }
       default: return;
     }
   }
