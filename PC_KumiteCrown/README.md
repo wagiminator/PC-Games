@@ -218,7 +218,7 @@ Font: Press Start 2P, as in the browser version.
 | `src/fighter.cpp` | 550 | fighter: states, moves, special moves, throws, blocking, dizzy, hit flash, voices |
 | `src/fight.cpp` | 522 | fight: rounds, timer, hits, projectiles, effects, camera, screen shake, health bars, banners, bonus |
 | `src/cpu.cpp` | 140 | computer opponent with three difficulty levels |
-| `src/ui.cpp` | 631 | title, character select, ladder, VS screen, fight with pause menu and move list, continue, ending, options, help |
+| `src/ui.cpp` | 632 | title, character select, ladder, VS screen, fight with pause menu and move list, continue, ending, options, help |
 | `src/audio.h` `.cpp` | 212 | music, effect pools, voices and announcer |
 | `src/input.h` `.cpp` | 235 | two players on keyboard and gamepads, mouse, menu repeat |
 | `src/store.h` `.cpp` | 72 | settings and highscore |

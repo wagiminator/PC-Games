@@ -344,7 +344,7 @@ struct FightState : State {
       A::voice(r.winner == 0 ? "ann_youwin" : "ann_youlose");
     }
   }
-  void pause(bool on) { menuOn = on; fight->paused = on; if (on) msel = 0; }
+  void pause(bool on) { menuOn = on; fight->paused = on; if (on) { msel = 0; showMoves = false; } }
   void update(float dt) override {
     Fight& F = *fight;
     if (endT) {
@@ -359,8 +359,9 @@ struct FightState : State {
       }
       return;
     }
-    bool startPressed = F.phase == "fight" && ((I::players[0].pressed & I::START) || (I::players[1].pressed & I::START));
-    if (I::key("Escape") || I::key("KeyP") || startPressed) { pause(!menuOn); A::sfx("cursor"); }
+    // START (Enter, too) opens the menu; in the menu it confirms like the other buttons, on RESUME it closes it again
+    bool startPressed = !menuOn && ((I::players[0].pressed | I::players[1].pressed) & I::START);
+    if (I::key("Escape") || I::key("KeyP") || startPressed) { pause(!menuOn); A::sfx("cursor"); return; }
     if (menuOn) {
       static const std::vector<std::string> items = {"RESUME", "MOVE LIST", "QUIT"};
       msel = menuNav(dt, 3, msel);
