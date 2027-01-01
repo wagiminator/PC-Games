@@ -19,7 +19,7 @@ static BLImage read(const std::string& name) {
 }
 BLImage sprite(const std::string& name, int mood, int w, float shade, float tint) {   // scaled and coloured once, w: its width in pixels of the screen
   static std::map<std::string, BLImage> all; char k[64]; std::snprintf(k, sizeof k, "@%d@%d@%d@%d", mood, w, (int)(shade * 100), (int)(tint * 100)); std::string key = name + k; auto it = all.find(key); if (it != all.end()) return it->second;
-  if (all.size() > 26) all.clear();
+  if (all.size() > 30) all.clear();
   BLImage src = read(name); BLImage& out = all[key]; if (src.is_empty()) { std::fprintf(stderr, "missing picture %s\n", name.c_str()); return BLImage(); }
   while (src.width() > w * 2) { BLImage n; n.create(src.width() / 2, src.height() / 2, BL_FORMAT_PRGB32); BLContext g(n); g.set_comp_op(BL_COMP_OP_SRC_COPY); g.set_pattern_quality(BL_PATTERN_QUALITY_BILINEAR); g.blit_image(BLRect(0, 0, n.width(), n.height()), src); g.end(); src = n; }
   int h = std::max(1, (int)std::lround(src.height() * (double)w / src.width())); out.create(w, h, BL_FORMAT_PRGB32); { BLContext g(out); g.clear_all(); g.set_pattern_quality(BL_PATTERN_QUALITY_BILINEAR); g.blit_image(BLRect(0, 0, w, h), src); g.end(); }
@@ -46,6 +46,17 @@ template <class F> static BLImage bend(const BLImage& src, int m, F off) {
 // draws a picture whose pixels are pixels of the screen at a place in the game, under the current transformation
 static void put(Canvas& c, const BLImage& im, float x, float y) { double k = 1 / c.scale(); c.c.save(); c.c.translate(x, y); c.c.scale(k, k); c.c.blit_image(BLPoint(0, 0), im); c.c.restore(); }
 static void putPart(Canvas& c, const BLImage& im, float x, float y, int top, int h) { double k = 1 / c.scale(); h = std::min(h, im.height() - top); if (h <= 0) return; c.c.save(); c.c.translate(x, y); c.c.scale(k, k); c.c.blit_image(BLPoint(0, top), im, BLRectI(0, top, im.width(), h)); c.c.restore(); }
+
+/* ---------- the thumper: 96 high; the hammer is drawn up slowly between the poles and drops. beat: 1 when it has just hit the sand, 0 before the next blow ---------- */
+void drawThumper(Canvas& c, int mood, float x, float y, float z, float beat, float t) {
+  const Mood& m = MOODS[mood]; const float K = 96 * z / 580; const double S = c.scale(); auto px = [&](float w) { return std::max(8, (int)std::lround(w * K * S)); }; const BLImage back = sprite("th_back", mood, px(330), 0.86f), front = sprite("th_front", mood, px(330)), ham = sprite("th_hammer", mood, px(118)); if (back.is_empty() || front.is_empty() || ham.is_empty()) return;
+  const float u = 1 - U::clamp(beat, 0, 1), up = u < 0.8f ? u / 0.8f * (2 - u / 0.8f) : 1 - (u - 0.8f) * (u - 0.8f) * 25, jolt = u < 0.16f ? (1 - u / 0.16f) * std::sin(u * 90) : 0; c.save(); c.translate(x, y);
+  c.fillStyle(fade(m.shade, 0.42f)); c.beginPath(); c.ellipse((m.sunX > x ? -7 : 7) * z, 0, 34 * z, 6.5f * z, 0, 0, U::TAU); c.fill(); if (u < 0.55f) { const float q = u / 0.55f; c.strokeStyle(fade(m.light, 0.55f * (1 - q))); c.lineWidth(2.2f * z); c.beginPath(); c.ellipse(0, -2 * z, (12 + 34 * q) * z, (3 + 7.5f * q) * z, 0, 0, U::TAU); c.stroke(); }
+  c.rotate(jolt * 0.012f); const float L = -165 * K, T = -580 * K, hx = -63 * K, hy = -12 * K - 346 * K - up * 150 * K + jolt * 1.2f * z; put(c, back, L, T);
+  c.strokeStyle(m.dark); c.lineWidth(1.6f * z); c.beginPath(); c.moveTo(-3 * K, -400 * K); c.lineTo(-4 * K, hy + 14 * K); if (hy > -400 * K) c.stroke(); put(c, ham, hx, hy);
+  const float w = (float)front.width(); const int e = (int)(w * 0.06f) + 2; put(c, bend(front, e, [&](float a, float b, float& dx, float& dy) { if (b > 0.42f || a < 0.60f) return; const float q = (a - 0.60f) / 0.25f, k = b < 0.315f ? 1.f : 0.25f; dy = k * q * w * 0.030f * std::sin(t * 4.2f - a * 11) + jolt * k * w * 0.02f; dx = k * q * w * 0.012f * std::sin(t * 2.9f - a * 7); }), L - (float)(e / S), T - (float)(e / S));   // the cloth flutters, the bell swings
+  c.restore();
+}
 
 /* ---------- the walker: 156 high, he stands on 0, 0 ---------- */
 void drawWalker(Canvas& c, int mood, float x, float y, float z, const Pose& o, float t) {

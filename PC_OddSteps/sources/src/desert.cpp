@@ -92,11 +92,6 @@ void drawSink(Canvas& c, int mood, float x, float y, float z, float t) {        
   c.save(); c.translate(x, y); c.scale(z, z * 0.34f); (void)mood; c.fillStyle(radial(0, 0, 6, 0, 0, 96).stop(0, rgba(38, 16, 58, 0.85f)).stop(0.7, rgba(70, 34, 96, 0.5f)).stop(1, rgba(70, 34, 96, 0))); c.beginPath(); c.arc(0, 0, 96, 0, U::TAU); c.fill();
   c.strokeStyle(rgba(225, 190, 255, 0.42f)); c.lineWidth(4); for (int k = 0; k < 3; k++) { c.beginPath(); for (int i = 0; i <= 26; i++) { float q = i / 26.f, a = k * U::TAU / 3 + q * 4.2f - t * 0.9f, r = 82 * (1 - q) + 5; if (i) c.lineTo(std::cos(a) * r, std::sin(a) * r); else c.moveTo(std::cos(a) * r, std::sin(a) * r); } c.stroke(); } c.restore();
 }
-void drawThumper(Canvas& c, int mood, float x, float y, float z, float beat) {
-  const Mood& m = MOODS[mood]; c.save(); c.translate(x, y); c.scale(z, z); c.fillStyle(fade(m.shade, 0.5f)); c.beginPath(); c.ellipse(0, 2, 26, 7, 0, 0, U::TAU); c.fill();
-  c.strokeStyle(m.dark); c.lineWidth(5); c.lineCap(BL_STROKE_CAP_ROUND); c.beginPath(); c.moveTo(-15, 2); c.lineTo(0, -66); c.lineTo(15, 2); c.stroke(); float h = -58 + 40 * beat; c.fillStyle("#d98a3c"); c.beginPath(); c.roundRect(-9, h, 18, 22, 4); c.fill(); c.strokeStyle("#5a2a18"); c.lineWidth(2); c.stroke(); c.fillStyle(ORANGE); c.beginPath(); c.arc(0, -68, 4, 0, U::TAU); c.fill(); c.restore();
-}
-
 // a gust of the sandstorm: the air itself turns to sand and hides what lies on the ground
 void drawGust(Canvas& c, int mood, float g, float t) {
   if (g < 0.01f) return; const Mood& m = MOODS[mood]; BLRgba32 q = css(m.sand0); auto col = [&](float a) { return BLRgba32(q.r(), q.g(), q.b(), (uint32_t)(255 * U::clamp(a * g, 0, 1))); };

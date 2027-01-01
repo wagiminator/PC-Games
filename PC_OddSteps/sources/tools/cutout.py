@@ -27,6 +27,12 @@ c,a=key(load('walker'),'m'); L,n=nd.label(a>.3); S=nd.find_objects(L); big=sorte
 K=.30                                                              # pixels of the game picture per pixel of the painting
 for (x,i),name in zip(big,('w_body','w_leg','w_scarf','w_back')):
     m=nd.binary_dilation(L==i,iterations=5); q=a*m; cc,aa,o=crop(c,q); print(name,'at',o,cc.shape[1],cc.shape[0]); save(name,cc,aa,round(cc.shape[1]*K))
+# the thumper: the hind pole, the hammer and the two poles in front; the hammer runs between them (coordinates of the painting at 900 wide)
+c,a=key(load('thumper'),'m'); Q=c.shape[1]/900; poly=lambda P: cv2.fillPoly(np.zeros(a.shape,np.float32),[(np.array(P)*Q).astype(np.int32)],1)
+left=a.copy(); left[:,int(530*Q):]=0; hind=poly([(287,346),(314,346),(330,420),(346,500),(354,620),(368,745),(310,745),(296,500),(284,380)]); ys,xs=np.nonzero(left>.05); box=(xs.min()-4,ys.min()-4,xs.max()+5,ys.max()+5); print('thumper box',[round(v/Q) for v in box])
+hi=(np.clip(left*hind*1.9-.45,0,1)); lum=cv2.GaussianBlur((load('thumper')*[.3,.59,.11]).sum(-1).astype(np.float32),(0,0),1); bone=np.clip((np.arange(len(a))/Q-672)/14,0,1)[:,None,None]; tone=lum[...,None]*(np.array([1.02,.74,.56])*(1-bone)+np.array([1.30,1.12,.92])*bone); c=np.where((hind>0)[...,None],np.clip(tone,0,1),c).astype(np.float32)   # the hind pole was painted pale, as if far away
+for n,q in (('th_back',hi),('th_front',left*(1-hind))): cc,aa,_=crop(c,q,box); save(n,cc,aa,330)
+ham=a.copy(); ham[:,:int(530*Q)]=0; ham*=1-poly([(691,270),(800,270),(800,470),(700,470),(688,330)]); cc,aa,o=crop(c,ham); print('hammer',[round(v/Q) for v in (*o,cc.shape[1],cc.shape[0])]); save('th_hammer',cc,aa,round(330*cc.shape[1]/(box[2]-box[0])*.8))
 # the listener from the front: open, half closed, closed; all three lie exactly on each other
 P=[key(load(n),'g') for n in ('worm','wormh','wormc')]; un=np.max([p[1] for p in P],0); ys,xs=np.nonzero(un>.05); box=(xs.min()-4,ys.min()-4,xs.max()+5,un.shape[0]); print('worm box',box)
 for (c,a),n in zip(P,('l_open','l_half','l_shut')): cc,aa,_=crop(c,a,box); save2(n,cc,aa,1000)

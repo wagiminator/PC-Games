@@ -58,7 +58,7 @@ void picture(Canvas& ctx, const char* name);                 // data/img, the wh
 void thumb(Canvas& ctx, int mood, float x, float y, float w, float h);   // a small view of a desert
 void drawDrum(Canvas& ctx, int mood, float x, float y, float size, float t, float hit);
 void drawSink(Canvas& ctx, int mood, float x, float y, float size, float t);
-void drawThumper(Canvas& ctx, int mood, float x, float y, float size, float beat);
+void drawThumper(Canvas& ctx, int mood, float x, float y, float size, float beat, float t);
 
 /* ---------- figures.cpp: the painted figures ---------- */
 constexpr float FOOT = 31;                                    // a foot stands half a pace in front of him or behind him

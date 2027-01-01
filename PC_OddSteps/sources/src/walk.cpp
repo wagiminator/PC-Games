@@ -174,7 +174,7 @@ struct Walk : State {
     c.fillStyle("#fff8e8"); c.beginPath(); c.arc(px, y, 8, 0, U::TAU); c.fill(); text(c, endless() ? U::fmt(k) : std::to_string(S->call ? NOTES - all : to - k), 984, y + 1, 26, "#fff3dc", Align::Left, 700);
     // water
     c.fillStyle(rgba(18, 10, 24, 0.55f)); c.beginPath(); c.roundRect(22, 14, 236, 50, 25); c.fill(); float w = U::clamp(water / full, 0, 1); bool low = w < 0.22f; c.fillStyle(low && std::fmod(t, 0.7f) < 0.35f ? "#ff7a58" : "#8fd6e0"); c.beginPath(); c.moveTo(50, 22); c.bezierCurveTo(58, 34, 63, 39, 63, 45); c.arc(50, 45, 13, 0, U::PI); c.bezierCurveTo(37, 39, 42, 34, 50, 22); c.closePath(); c.fill(); c.fillStyle(rgba(255, 255, 255, 0.18f)); c.beginPath(); c.roundRect(78, 32, 160, 13, 6); c.fill(); if (w > 0.02f) { c.fillStyle(low ? "#ff7a58" : "#8fd6e0"); c.beginPath(); c.roundRect(78, 32, 160 * w, 13, std::min(6.f, 80 * w)); c.fill(); }
-    if (S->thumpers || thumpers) { c.fillStyle(rgba(18, 10, 24, 0.55f)); c.beginPath(); c.roundRect(1106, 14, 152, 50, 25); c.fill(); c.globalAlpha(thumpers ? 1 : 0.35f); drawThumper(c, 3, 1140, 58, 0.54f, 0.3f); c.globalAlpha(1); text(c, "×" + std::to_string(thumpers), 1162, 40, 22, "#fff3dc", Align::Left, 700); text(c, T("Down", "Runter"), 1194, 40, 15, "#cdb7a8", Align::Left, 600, 56); }
+    if (S->thumpers || thumpers) { c.fillStyle(rgba(18, 10, 24, 0.55f)); c.beginPath(); c.roundRect(1106, 14, 152, 50, 25); c.fill(); c.globalAlpha(thumpers ? 1 : 0.35f); drawThumper(c, 3, 1138, 59, 0.43f, 0.25f, 0); c.globalAlpha(1); text(c, "×" + std::to_string(thumpers), 1162, 40, 22, "#fff3dc", Align::Left, 700); text(c, T("Down", "Runter"), 1194, 40, 15, "#cdb7a8", Align::Left, 600, 56); }
     // the verse as dots: their distance is the pause
     if (S->call && verse < 4) {
       const Verse& v = VERSES[verse]; float sum = 0; for (float p : v.p) sum += p; const float P = 118; float wd = sum * P, x = W / 2 - wd / 2; c.fillStyle(rgba(18, 10, 24, 0.55f)); c.beginPath(); c.roundRect(W / 2 - 230, 76, 460, 68, 22); c.fill(); text(c, v.name[!english], W / 2, 95, 19, "#ffe0b8", Align::Center, 600, 420);
@@ -216,7 +216,7 @@ struct Walk : State {
     for (int d : sinks) if (std::fabs(d - cam) < 16) drawSink(c, m, X(d), FEET + 4, 0.66f, t);
     if (!far) mound();
     rings(c);
-    if (thumpT >= 0) drawThumper(c, m, X(thumpAt), FEET - 4, 0.9f, std::max(0.f, thumpBeat * 2));
+    if (thumpT >= 0) drawThumper(c, m, X(thumpAt), FEET - 4, 0.94f, U::clamp(thumpBeat * 2, 0, 1), t);
     for (int i = std::max(1, k - 9); i <= k && ph != RIDE; i++) { if (rockAt(i)) continue; c.fillStyle(rgba(40, 14, 24, 0.20f)); c.beginPath(); c.ellipse(X(i - 0.5f) + 4, FEET + (i % 2 ? 4 : -1), 9, 2.8f, 0, 0, U::TAU); c.fill(); }   // footprints
     if (ph == RIDE) rider(c, m); else {
       if (S->goat) drawGoat(c, m, X(goatPace, FEET - 14), FEET - 14, 0.92f, goatHop, goatDone || ph != GO ? 0 : U::clamp((since - goatAt + 0.22f) / 0.16f, 0, 1), t);
