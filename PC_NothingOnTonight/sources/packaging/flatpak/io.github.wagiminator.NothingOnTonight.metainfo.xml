@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wagiminator.NothingOnTonight</id>
+  <name>Nothing On Tonight</name>
+  <summary>Shoot everything that gets out of your television set at night</summary>
+  <summary xml:lang="de">Schieß auf alles, was nachts aus dem Fernseher kommt</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>CC-BY-SA-3.0</project_license>
+  <developer id="io.github.wagiminator"><name>wagiminator</name></developer>
+  <description>
+    <p>A shooting gallery for people who cannot sleep. It is seven minutes past three, and the only weapon is the remote control: zap
+      wild pianos, falling grannies and a tenor who will not stop dying. In English and German, with voices.</p>
+    <p xml:lang="de">Eine Schießbude für alle, die nicht schlafen können. Es ist sieben Minuten nach drei, und die einzige Waffe ist die
+      Fernbedienung: Zapp wilde Klaviere, fallende Omas und einen Tenor, der mit dem Sterben nicht fertig wird. Auf Deutsch und Englisch, mit Stimmen.</p>
+    <ul>
+      <li>Eight programmes, and none of them is like the others: a wildlife film, the weather, an opera, teleshopping, modern art, live from the moon, a murder in the dining car, and the close of transmission.</li>
+      <li xml:lang="de">Acht Sendungen, und keine ist wie die andere: Tierfilm, Wetter, Oper, Teleshopping, moderne Kunst, live vom Mond, ein Mord im Speisewagen und der Sendeschluss.</li>
+      <li>What you shoot out of one programme turns up in the next. Five forbidden buttons, more than a hundred surprises, and a hen that has no business here.</li>
+      <li xml:lang="de">Was aus der einen Sendung geschossen wird, taucht in der nächsten wieder auf. Fünf verbotene Tasten, mehr als hundert Überraschungen und ein Huhn, das hier nichts zu suchen hat.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.wagiminator.NothingOnTonight.desktop</launchable>
+  <url type="homepage">https://wagiminator.github.io/</url>
+  <content_rating type="oars-1.1"><content_attribute id="violence-cartoon">mild</content_attribute></content_rating>
+  <supports><control>keyboard</control><control>pointing</control><control>gamepad</control></supports>
+  <releases><release version="1.0.0" date="2027-01-01"/></releases>
+</component>

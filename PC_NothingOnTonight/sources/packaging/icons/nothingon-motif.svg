@@ -1,0 +1,19 @@
+<svg>
+<g stroke="#1a1420" stroke-linejoin="round" stroke-linecap="round">
+<path d="M47 24 L33 11 M49 24 L65 10" stroke-width="5"/><path d="M47 24 L33 11 M49 24 L65 10" stroke="#d9dde4" stroke-width="2"/><circle cx="33" cy="11" r="2.600" fill="#e8483a" stroke-width="1.600"/><circle cx="65" cy="10" r="2.600" fill="#e8483a" stroke-width="1.600"/>
+<path d="M27 77 L23 85 M69 77 L73 85" stroke-width="6.500"/><path d="M27 77 L23.300 84.500 M69 77 L72.700 84.500" stroke="#7a4a2a" stroke-width="3"/>
+<rect x="14" y="23" width="68" height="55" rx="7" fill="#c9793a" stroke-width="2.600"/>
+<path d="M17 30 Q17 26 21 26 H75 Q79 26 79 30" fill="none" stroke="#f0b070" stroke-width="1.600"/>
+<path d="M20 35 Q20 30 25 30 Q43 28 61 30 Q66 30 66 35 Q67.500 50 66 66 Q66 71 61 71 Q43 73 25 71 Q20 71 20 66 Q18.500 50 20 35Z" fill="#ffd978" stroke-width="2.600"/>
+</g>
+<path d="M21.500 58 Q43 55 64.700 58 V66 Q64.600 69.600 61 69.700 Q43 71.600 25 69.700 Q21.400 69.600 21.300 66Z" fill="#e0913f"/>
+<circle cx="55" cy="42" r="6" fill="#fff6cf"/>
+<g fill="#1d1826" stroke="#1d1826" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.200">
+<path d="M24 50 H62 V56 Q61 58 58 58 H24Z"/><path d="M33 49.500 L38 36 Q50 31 62 36 L61 49.500Z"/><path d="M36.500 48 L40.500 38.500 Q50 34.800 59 38.300 L58.500 48Z" fill="#a8672c" stroke="none"/><path d="M45 48 L54 38" fill="none" stroke-width="2"/>
+<path d="M28.500 58 L26 62.500 L29 67.500 M57 58 L60 62.500 L57 67.500 M42 58 L44 62.500 L41.500 67" fill="none" stroke-width="3.200"/>
+</g>
+<path d="M25 51.200 H35 V54 H25Z" fill="#fff8e6"/>
+<g fill="none" stroke-linecap="round" transform="translate(49 46)"><g stroke="#1a1420" stroke-width="4.600"><circle r="11"/><path d="M0 -15 V-8 M0 8 V15 M-15 0 H-8 M8 0 H15"/></g><g stroke="#ff3b2b" stroke-width="2.400"><circle r="11"/><path d="M0 -15 V-8 M0 8 V15 M-15 0 H-8 M8 0 H15"/></g></g>
+<g stroke="#1a1420" stroke-width="1.800"><circle cx="74" cy="38" r="3.800" fill="#f4e6c8"/><circle cx="74" cy="49" r="3.800" fill="#f4e6c8"/></g><path d="M74 38 L75.800 35.600 M74 49 L72 47.200" stroke="#1a1420" stroke-width="1.600" stroke-linecap="round"/>
+<path d="M71 58 H77 M71 62 H77 M71 66 H77 M71 70 H77" stroke="#5a3118" stroke-width="1.900" stroke-linecap="round"/>
+</svg>

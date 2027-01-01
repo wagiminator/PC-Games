@@ -1,0 +1,35 @@
+# Scherz bank: kazoo, humming, mouth bass, tongue clicks, whistling, jew's harp, slide whistle. Computed for this library
+# inst name settings / zone take pitch start length loop-from loop-to (samples at 44.1 kHz)
+inst kzo vol=0.42 pan=0 send=0.18 att=0.02 rel=0.07 bright=12000
+zone 0 50.000 0 88208 0 88200
+zone 0 56.000 89708 88208 0 88200
+zone 0 62.000 179416 88208 0 88200
+zone 0 68.000 269124 88208 0 88200
+zone 0 74.000 358832 88208 0 88200
+zone 0 80.000 448540 88208 0 88200
+inst hum vol=0.5 pan=0 send=0.2 att=0.05 rel=0.12 bright=6000
+zone 0 40.000 538248 88208 0 88200
+zone 0 46.000 627956 88208 0 88200
+zone 0 52.000 717664 88208 0 88200
+zone 0 58.000 807372 88208 0 88200
+zone 0 64.000 897080 88208 0 88200
+inst bom vol=0.8 pan=0 send=0.12 att=0.001 rel=0.08 bright=9000
+zone 0 31.000 986788 22050 0 0
+zone 0 37.000 1010338 22050 0 0
+zone 0 43.000 1033888 22050 0 0
+zone 0 49.000 1057438 22050 0 0
+inst whi vol=0.3 pan=0 send=0.3 att=0.05 rel=0.09 bright=14000
+zone 0 72.000 1080988 88208 0 88200
+zone 0 80.000 1170696 88208 0 88200
+zone 0 88.000 1260404 88208 0 88200
+inst tsk vol=0.75 pan=0 send=0.2 att=0.0005 rel=0.05 bright=16000
+zone 0 60.000 1350112 7056 0 0
+zone 0 62.000 1358668 7056 0 0
+zone 0 64.000 1367224 5733 0 0
+zone 0 65.000 1374457 5292 0 0
+inst boing vol=0.6 pan=0 send=0.2 att=0.001 rel=0.2 bright=12000
+zone 0 43.000 1381249 48510 0 0
+zone 0 50.000 1431259 48510 0 0
+inst swan vol=0.5 pan=0 send=0.25 att=0.005 rel=0.05 bright=14000
+zone 0 60.000 1481269 27342 0 0
+zone 0 62.000 1510111 27342 0 0

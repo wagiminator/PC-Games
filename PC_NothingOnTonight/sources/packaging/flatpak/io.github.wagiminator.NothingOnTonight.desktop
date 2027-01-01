@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Nothing On Tonight
+Name[de]=Heute läuft nichts
+GenericName=Comic shooting gallery
+GenericName[de]=Komische Schießbude
+Comment=Shoot everything that gets out of your television set at night
+Comment[de]=Schieß auf alles, was nachts aus dem Fernseher kommt
+Exec=nothingon
+Icon=io.github.wagiminator.NothingOnTonight
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=shooting;gallery;television;comedy;zap;Fernseher;Schießbude;zappen;komisch;
+StartupWMClass=nothingon

@@ -1,0 +1,77 @@
+"""The sounds: taken from the collection of effects where there are good ones, played by the orchestra library, or computed here. make_sfx.py COLLECTION SOUNDGENERATORS"""
+import os,subprocess,sys,numpy as np
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); O=R+'/data/sfx/'; os.makedirs(O,exist_ok=True); DB,SG=sys.argv[1:3]; SR=44100; rng=np.random.default_rng(7)
+TAKE=dict(zap='Waffen/helix-diver_zap',empty='Waffen/feather-frenzy_empty',boing='Komisches/sunset-highway_boing',thunder='Natur_Wetter/dreamhop_thunder',applause='Menschen/the-late-porter_applause',whoosh='Bewegung_Schritte/feather-frenzy_whoosh',plop='Komisches/pearl-panic_pop',meow='Tiere_Monster/feather-frenzy_meow',chime='Alarm_Signale/bedside-manor_chime',bell='Gegenstaende/the-late-porter_bell0',
+  moo='Tiere_Monster/sunset-highway_moo',cash='Sammeln_Belohnung/bedside-manor_cash',snore='Komisches/au_snore',brake='Technik_Motoren/the-late-porter_brake',squawk='Tiere_Monster/au_squawk',camera='Gegenstaende/deep-time-hunter_shutter',arrow='Waffen/drowned-sun_shot')
+def ogg(name,x,peak=.8):
+    x=np.asarray(x,np.float64); x=x/max(1e-9,np.abs(x).max())*peak; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1' if x.ndim==1 else '2','-i','-','-c:a','libvorbis','-q:a','4',O+name+'.ogg'],stdin=subprocess.PIPE); p.communicate(x.astype(np.float32).tobytes()); print(f'{name} {len(x)/SR:.2f}',end='  ')
+def load(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32)
+for n,i in TAKE.items():
+    f=next(f'{DB}/{i}.{e}' for e in ('ogg','wav','mp3') if os.path.exists(f'{DB}/{i}.{e}')); x=load(f); k=np.nonzero(np.abs(x)>.01*np.abs(x).max())[0][0]; ogg(n,x[k:])
+def t(s): return np.arange(int(s*SR))/SR
+def env(s,a=.003,d=5): q=t(s); return np.minimum(q/a,1)*np.exp(-d*q)
+def nz(s): return rng.standard_normal(int(s*SR))
+def band(x,lo,hi): X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); X*=1/(1+(lo/np.maximum(f,1))**4)*1/(1+(f/hi)**4); return np.fft.irfft(X,len(x))
+def sweep(f): return np.sin(2*np.pi*np.cumsum(f)/SR)
+def put(L,parts): x=np.zeros(int(L*SR)); [x.__setitem__(slice(int(a*SR),int(a*SR)+len(p)),x[int(a*SR):int(a*SR)+len(p)]+p[:len(x)-int(a*SR)]) for a,p in parts]; return x
+q=t(.5); ogg('switch',put(.55,[(0,band(nz(.02),800,6000)*env(.02,.001,200)*3),(.03,band(nz(.5),300,9000)*np.exp(-7*q)*.5+.5*sweep(90+60*np.exp(-20*q))*np.exp(-9*q))]))
+ogg('button',put(.12,[(0,band(nz(.02),900,5000)*env(.02,.001,160)),(.05,band(nz(.03),500,3000)*env(.03,.001,120)*.7)]),.5)
+ogg('slap',put(.4,[(.15,band(nz(.05),700,7000)*env(.05,.0005,90)+.5*band(nz(.05),120,500)*env(.05,.001,60)),(.26,(band(nz(.07),700,7000)*env(.07,.0005,70)+.6*band(nz(.07),120,500)*env(.07,.001,50))*1.3),(.30,sum(np.sin(2*np.pi*f*t(.1)) for f in (2900,4130,5210))*env(.1,.001,45)*.12)]),.9)
+ogg('fall',sweep(1500*np.exp(-1.35*t(1.1)))*np.minimum(1,t(1.1)/.04)*(1-t(1.1)/1.1)**.5*(1+.25*np.sin(2*np.pi*9*t(1.1))),.5)
+def clop(f,s=.09): return (np.sin(2*np.pi*f*t(s))+.6*np.sin(2*np.pi*f*1.52*t(s))+.3*band(nz(s),400,3000))*env(s,.001,55)
+ogg('gallop',put(.62,[(a,clop(f)*g) for a,f,g in ((0,520,.8),(.1,610,.7),(.2,430,1),(.36,540,.6),(.45,600,.5),(.53,440,.7))]),.6)
+ogg('thud',put(.35,[(0,sweep(70+90*np.exp(-30*t(.35)))*env(.35,.002,13)),(0,band(nz(.1),100,900)*env(.1,.001,40)*.5)]),.8)
+ogg('stomp',put(.9,[(0,sweep(38+50*np.exp(-16*t(.9)))*env(.9,.004,5)),(0,band(nz(.4),60,500)*env(.4,.002,12)*.6),(.06,band(nz(.5),900,3500)*env(.5,.05,9)*.12)]),.9)
+ogg('glass',put(1.1,[(0,band(nz(.06),1500,12000)*env(.06,.0005,60)*1.5)]+[(rng.uniform(0,.4)**1.3,np.sin(2*np.pi*rng.uniform(2200,7800)*t(.35))*env(.35,.001,rng.uniform(10,26))*rng.uniform(.1,.35)) for _ in range(34)]),.85)
+ogg('paper',put(.45,[(a,band(nz(.06),1800,9000)*env(.06,.004,50)*rng.uniform(.3,1)) for a in np.sort(rng.uniform(0,.35,13))]),.55)
+ogg('leaves',put(.7,[(a,band(nz(.05),2500,11000)*env(.05,.006,45)*rng.uniform(.2,1)) for a in np.sort(rng.uniform(0,.6,36))]),.5)
+ogg('flap',put(.4,[(0,band(nz(.12),200,1800)*env(.12,.003,30)*1.5),(.1,band(nz(.08),300,2400)*env(.08,.003,40)),(.19,band(nz(.07),300,2400)*env(.07,.003,45)*.6)]),.7)
+ogg('splash',put(.9,[(0,band(nz(.9),500,7000)*env(.9,.02,5))]+[(rng.uniform(.1,.7),np.sin(2*np.pi*np.cumsum(rng.uniform(500,1400)*(1+t(.06)*9))/SR)*env(.06,.004,50)*.35) for _ in range(20)]),.7)
+ogg('gust',band(nz(2.2),150,1500)*np.sin(np.pi*t(2.2)/2.2)**1.5*(1+.5*np.sin(2*np.pi*2.3*t(2.2))),.7)
+ogg('tick',np.sin(2*np.pi*1000*t(.09))*env(.09,.001,30)+.4*np.sin(2*np.pi*2000*t(.09))*env(.09,.001,50),.5)
+ogg('knit',put(.3,[(a,sum(np.sin(2*np.pi*f*t(.04)) for f in (2300,3700))*env(.04,.0005,130)) for a in (0,.13,.2)]),.4)
+ogg('clack',put(.25,[(a,(np.sin(2*np.pi*1900*t(.04))+.7*np.sin(2*np.pi*2750*t(.04)))*env(.04,.0005,110)) for a in (0,.07,.14)]),.6)
+s=t(1.5); w=sweep(400+500*(.5+.5*np.sin(2*np.pi*3.1*s-1.5))); ogg('siren',np.tanh(2*w)*np.minimum(1,s/.05)*np.minimum(1,(1.5-s)/.2),.55)
+s=t(1.3); ogg('rewind',(.5*np.sign(sweep(900+2600*(s/1.3)+500*np.sin(2*np.pi*17*s)))*(rng.random(len(s)//400+1).repeat(400)[:len(s)]>.25)+.35*band(nz(1.3),2000,9000))*np.minimum(1,s/.03)*np.minimum(1,(1.3-s)/.1),.45)
+s=t(2.4); ogg('winch',sum(.5*band(nz(.05),900,4000)[:0].sum()+0*s for _ in (0,))+put(2.4,[(a,sweep(np.linspace(700,980,int(.17*SR))+60*np.sin(2*np.pi*31*t(.17))[:int(.17*SR)])*env(.17,.03,7)) for a in np.arange(0,2.2,.27)]),.45)
+# calls: a bass bull, frightened men, a hen: a buzz sent through two throats
+def voice(f0,form,s,a=.02):
+    ph=np.cumsum(f0)/SR; src=2*(ph%1)-1+.15*nz(s)[:len(ph)]; X=np.fft.rfft(src); f=np.fft.rfftfreq(len(src),1/SR); G=sum(g/(1+((f-c)/b)**2) for c,b,g in form); q=t(s)[:len(ph)]; return np.fft.irfft(X*G,len(src))*np.minimum(1,q/a)*np.minimum(1,(s-q)/.08)
+s=t(.9); ogg('snort',put(1.3,[(0,band(nz(.25),200,2200)*env(.25,.02,12)*.9),(.3,voice(78+30*np.sin(np.pi*s/.9),((350,90,1),(900,160,.5),(2300,400,.15)),.9))]),.85)
+s=t(.7); ogg('yelp',put(.95,[(0,voice(300+340*np.sin(np.pi*np.minimum(1,s/.45)),((800,110,1),(1250,140,.8),(2700,300,.3)),.7)),(.09,.8*voice(210+260*np.sin(np.pi*np.minimum(1,s/.5)),((700,110,1),(1100,140,.8),(2500,300,.3)),.7))]),.7)
+def clk(f,l): s=t(l); return voice(f*(1+.25*np.sin(np.pi*s/l)),((950,160,1),(1900,260,.8),(3300,400,.5)),l,.008)
+ogg('cluck',put(1.7,[(0,clk(330,.12)),(.24,clk(340,.12)),(.5,clk(330,.11)),(.8,1.3*clk(470,.5))]),.8)
+s=t(.35); ogg('heave',voice(115-25*s/.35,((420,90,1),(800,120,.7),(2400,300,.2)),.35,.06),.7)
+# ---- the other six programmes
+def sung(f,s,form,a=.05,vib=5.6,deep=.022,noise=.04):                    # one singer: a pulse with vibrato, sent through a throat and a small hall
+    q=t(s); d=deep*np.minimum(1,q/.35); w=f*(1+d*np.sin(2*np.pi*vib*q)+.004*np.sin(2*np.pi*13.7*q)); ph=np.cumsum(w)/SR; src=sum(np.sin(2*np.pi*k*ph)/k**1.25 for k in range(1,int(9000/np.max(w)))) +noise*nz(s); X=np.fft.rfft(src); g=np.fft.rfftfreq(len(src),1/SR); G=sum(v/(1+((g-c)/b)**2) for c,b,v in form)+.03
+    x=np.fft.irfft(X*G,len(src))*np.minimum(1,q/a)*np.minimum(1,(s-q)/.14); h=band(rng.standard_normal(int(.9*SR))*np.exp(-5.5*t(.9)),250,5200); n=len(x)+len(h); wet=np.fft.irfft(np.fft.rfft(x,n)*np.fft.rfft(h,n),n); dry=np.concatenate([x,np.zeros(len(h))]); return dry/np.abs(dry).max()+.34*wet/np.abs(wet).max()
+TEN=((640,90,1),(1080,120,.75),(2600,170,.5),(2950,200,.45),(3500,300,.2)); q=t(1.25); ogg('aah',sung(220*2**(np.minimum(0,-2+q*14)/12),1.25,TEN),.8)
+SOP=((1046,160,1.1),(1900,400,.35),(3100,350,.4),(4200,500,.2)); q=t(1.9); w=sung(1046.5*2**(np.minimum(0,-5+q*16)/12),1.9,SOP,.08,6.1,.028,.03); ogg('highc',w*np.concatenate([np.linspace(.5,1,int(1.5*SR)),np.ones(len(w)-int(1.5*SR))]),.85)
+ogg('splat',put(.55,[(0,band(nz(.3),180,2600)*env(.3,.002,17)*1.3),(.015,sweep(260*np.exp(-9*t(.2)))*env(.2,.002,16)*.9)]+[(rng.uniform(.03,.34),sweep(rng.uniform(300,700)*(1+t(.05)*16))*env(.05,.004,60)*rng.uniform(.15,.5)) for _ in range(13)]),.85)
+s=t(.75); w=np.sin(2*np.pi*np.cumsum(2350+170*np.sign(np.sin(2*np.pi*37*s)))/SR); ogg('whistle',(w*(.75+.25*np.sin(2*np.pi*37*s))+.25*band(nz(.75),1800,6000))*np.minimum(1,s/.02)*np.minimum(1,(.75-s)/.05),.5)
+s=t(.42); ogg('wipe',put(.5,[(0,band(nz(.42),900,5200)*np.sin(np.pi*s/.42)**.7*.5),(.04,sweep(780+520*np.sin(np.pi*t(.3)/.3))*np.sin(np.pi*t(.3)/.3)*(.5+.5*np.sign(np.sin(2*np.pi*70*t(.3))))*.35)]),.5)
+def quack(f,l): s=t(l); return voice(f*(1+.12*np.sin(np.pi*s/l)),((1150,150,1),(2350,260,.8),(3400,350,.4)),l,.008)
+ogg('quack',put(.5,[(0,quack(235,.17)),(.21,.9*quack(220,.2))]),.8)
+s=t(1.2); g=(np.sin(2*np.pi*21*s)>-.2)*1.; x=sum(v*np.sin(2*np.pi*f*s) for f,v in ((1180,1),(1510,.9),(2960,.45),(3720,.35),(5300,.2))); k=int(.006*SR); ogg('ring',np.convolve(g,np.ones(k)/k,'same')*x*np.minimum(1,s/.01)*np.minimum(1,(1.2-s)/.16),.6)
+s=t(1.0); f0=120+150*np.minimum(1,s/.4); saw=sum(np.sin(2*np.pi*k*np.cumsum(f0)/SR)/k for k in range(1,14)); ogg('vacuum',(.5*saw+1.1*band(nz(1.0),300,5000)*np.minimum(1,s/.35))*np.minimum(1,s/.08)*np.minimum(1,(1-s)/.12),.6)
+ogg('pop',put(.3,[(0,band(nz(.05),300,11000)*env(.05,.0003,90)*1.6),(0,sweep(420*np.exp(-24*t(.16))+60)*env(.16,.001,26)*.9),(.03,band(nz(.25),700,5000)*env(.25,.004,24)*.3)]),.9)
+ogg('golf',put(.5,[(0,(np.sin(2*np.pi*1650*t(.05))+.6*np.sin(2*np.pi*2480*t(.05)))*env(.05,.0004,95)),(.01,band(nz(.45),900,6000)*np.exp(-6*t(.45))*.16)]),.75)
+ogg('engine',put(.95,[(a+.012*rng.random(),sweep(95*np.exp(-9*t(.11))+40)*env(.11,.002,24)+.5*band(nz(.11),200,1800)*env(.11,.002,32)) for a in np.arange(0,.86,.085)]),.65)
+def chp(f): s=t(.085); return sweep(f*(1+.35*np.sin(np.pi*s/.085)))*np.sin(np.pi*s/.085)
+ogg('chirp',put(.42,[(0,chp(3100)),(.12,chp(3400)),(.27,1.1*chp(3000))]),.5)
+def wf(f,l): s=t(l); return voice(f*(1.15-.35*s/l),((560,120,1),(1150,200,.8),(2400,400,.35)),l,.006)+.25*band(nz(l),300,3000)[:int(l*SR)]*env(l,.005,18)
+ogg('bark',put(.62,[(0,wf(215,.17)),(.27,1.1*wf(225,.2))]),.85)
+w=load(f'{DB}/Alarm_Signale/the-late-porter_whistle.ogg')[:int(1.6*SR)].astype(float); w=w/np.abs(w).max()*np.minimum(1,(1.6-t(1.6)[:len(w)])/.5); ogg('traindark',put(2.2,[(0,.55*w),(0,sweep(60*np.exp(-3*t(.5)))*env(.5,.003,8)*1.1),(.1,band(nz(2.0),50,520)*np.sin(np.pi*t(2.0)/2.0)**.6*1.2)]),.85)
+# played by the instruments
+def orc(name,bank,body,secs,head='hall 1.2 0.16 1.0 0.9',peak=.85,bpm=120):
+    f='/tmp/x.orc'; g=f'{SG}/build/gen'; p=SG+'/songs/_x.orc'; open(p,'w').write(f'title x\nbank {bank}\ntempo @0 {bpm}\n{head}\ngain 1.3\nonce\n{body}\n'); subprocess.run([g,p,'/tmp/x.wav',str(secs)],check=True,capture_output=True); os.remove(p); x=load('/tmp/x.wav'); k=np.nonzero(np.abs(x)>.004*np.abs(x).max())[0]; x=x[k[0]:k[-1]].copy(); n=min(len(x)//4,int(.25*SR)); x[-n:]*=np.linspace(1,0,n); ogg(name,x,peak)
+orc('note_hi','chamber','pno: @0 f c5:1.2',2.2); orc('note_lo','chamber','pno: @0 f e4:1.2',2.2)
+orc('plonk','chamber','pno: @0 f c2+c#2+f#2+g2:.4\npno/b: @0.02 mf d5+eb5+a5:.2',1.2)
+orc('crash','chamber film','pno: @0 ff c2+c#2+f#2+g2+b2:2.5\npno/b: @0.03 ff d4+eb4+g#4+a4+c5:2\npno/c: @0.18 mf f5+f#5+b5:1\npno/d: @0.5 mp c#6+d6:1',2.8)
+orc('sour','chamber','pno: @0 f c4+c#4+f#4:1.1\npno/b: @0.5 mf b3+c4+f4:1.5',1.9)
+orc('tuba','orchestra','tuba: @0 f bb1:.6 f2:.3 bb1:1',1.6); orc('organ','film orchestra','org: @0 ff a2+e3+a3+c4+e4+a4:1.9\ntimp: @0 f a2:1',2.3,'hall 2.6 0.34 1.0 0.7')
+orc('trombone','orchestra','tbn: @0 f bb2:.35 a2:.35 ab2:1.3\ntbn/b: @0 mf d3:.35 c#3:.35 c3:1.3',1.7); orc('drum','orchestra film','timp: @0 f f2:.12 f2:.12 f2:.12 f2:.12 c2:1.2',1.6)
+orc('harp','orchestra','harp: @0 f '+' '.join(n+':.07' for n in 'a3 b3 c4 d4 e4 f4 g4 a4 b4 c5 d5 e5 f5 g5 a5'.split())+' c6:1',2.0)
+orc('gong','orchestra film','gong: @0 ff c3:4\ntam: @0 f c3:4',3.6); orc('wheeze','brasil','acc: @0 mf c4+e4+g4:.5 b3+eb4+f#4:.35 a#3+d4+f4:.9',1.6); orc('accordion','brasil','acc: @0 f g5+b5:.1 f5+a5:.1 e5+g5:.1 d5+f5:.1 c5+e5:.1 b4+d5:.1 a4+c5:.1 g4+b4:.1 f4+a4:.1 c3+f#3+b3:.8',1.4)
+print()
