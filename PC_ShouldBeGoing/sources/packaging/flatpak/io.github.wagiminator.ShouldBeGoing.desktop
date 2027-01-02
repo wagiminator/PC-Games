@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Well, We Should Be Going
+Name[de]=So, wir müssen dann mal
+GenericName=Party defence game
+GenericName[de]=Strategiespiel auf einer Party
+Comment=Get guests who will not leave to go home
+Comment[de]=Gäste, die nicht gehen, nach Hause bringen
+Exec=shouldbegoing
+Icon=io.github.wagiminator.ShouldBeGoing
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=strategy;lanes;defence;party;guests;Strategie;Party;Gäste;
+StartupWMClass=shouldbegoing

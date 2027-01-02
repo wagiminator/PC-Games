@@ -173,6 +173,15 @@ An homage to Bubble Bobble (1986) for one or two players, in English and German 
 
 Downloads: [Windows installer](PC_NotTired/binaries/NotTired-1.0.0-x64-setup.exe) · [Windows portable](PC_NotTired/binaries/NotTired-1.0.0-x64-portable.zip) · [Linux](PC_NotTired/binaries/NotTired-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_NotTired/binaries/)
 
+# [WELL, WE SHOULD BE GOING](PC_ShouldBeGoing/)
+An homage to Plants vs. Zombies (2009), in English and German with voices. It is late, and nobody is leaving: guests stroll towards the best seats, and once three of them are sitting, the party goes on until breakfast. Put household remedies in their way until they go home by themselves: holiday slides, a niece with a recorder, a grandpa whose yawning is catching, a vacuum cleaner, a cuckoo clock. Six parties with 31 evenings, from the garden to a coffee parlour between here and the hereafter where Death stays for cake, each with a rule of its own and a last guest who does not find the door. Twenty-two guests, thirteen remedies, an open end for every party, and music that says goodbye every eight bars and never manages to leave.
+
+[![shouldbegoing_preview.jpg](PC_ShouldBeGoing/documentation/shouldbegoing_preview.jpg)](https://wagiminator.github.io/games/should-be-going/)
+
+[▶ Play WELL, WE SHOULD BE GOING in the browser](https://wagiminator.github.io/games/should-be-going/)
+
+Downloads: [Windows installer](PC_ShouldBeGoing/binaries/ShouldBeGoing-1.0.0-x64-setup.exe) · [Windows portable](PC_ShouldBeGoing/binaries/ShouldBeGoing-1.0.0-x64-portable.zip) · [Linux](PC_ShouldBeGoing/binaries/ShouldBeGoing-1.0.0-linux-x86_64.tar.gz) · Flatpak and macOS: see [binaries](PC_ShouldBeGoing/binaries/)
+
 # [GARDEN SIEGE](PC_GardenSiege/)
 A comic tower defense game: plants against the undead. Zombies walk in from the street, and your plants are all that stands between them and your house. An adventure of 50 levels through the front yard, the night yard, the backyard pool, the foggy pool and the rooftop, up to the battle against Dr. Zed and his giant robot. 48 plants, 28 kinds of zombies, 18 mini-games, Vasebreaker and I, Zombie puzzles, survival with an endless mode, an almanac and Gus's garden shop. Painted comic sprites with zombies moved by inverse kinematics, a synthesized soundtrack, and a spoken announcer. Inspired by Plants vs. Zombies.
 

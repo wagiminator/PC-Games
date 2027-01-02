@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="90" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c2347"/><stop offset="1" stop-color="#4a5fa6"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="95" x2="0" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity="0.59"/>
+    </linearGradient>
+    <linearGradient id="rimTop" x1="0" y1="6" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="rimBot" cx="48" cy="90" r="48" gradientTransform="matrix(1.157 0 0 0.996 -7.55 0.2)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect x="6" y="6" width="84" height="84" rx="6"/></clipPath>
+    <filter id="motifShadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+      <feDropShadow dx="0.3" dy="0.3" stdDeviation="0.5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <g fill="url(#sh)">
+    <rect x="1.97" y="3.97" width="92.06" height="91.06" rx="10.03" opacity="0.08"/>
+    <rect x="2.97" y="4.97" width="90.06" height="89.06" rx="9.03" opacity="0.10"/>
+    <rect x="4" y="6" width="88" height="87" rx="8" opacity="0.20"/>
+    <rect x="5" y="7" width="86" height="85" rx="7" opacity="0.30"/>
+    <rect x="6" y="7" width="84" height="84" rx="6" opacity="0.45"/>
+  </g>
+  <rect x="6" y="6" width="84" height="84" rx="6" fill="url(#bg)"/>
+  <g clip-path="url(#tile)"><g filter="url(#motifShadow)">
+<defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8743a"/><stop offset="1" stop-color="#8f4a22"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffbe55"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e6f2"/></linearGradient></defs>
+<path d="M52 16 h27 v62 h-27 z" fill="url(#l)" stroke="#23141f" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M52 78 L30 88 h44 l5 -10 z" fill="#ffd877" opacity="0.55"/>
+<path d="M79 16 l9 -4 v72 l-9 -6 z" fill="url(#d)" stroke="#23141f" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="82.5" cy="48" r="1.9" fill="#ffe27a" stroke="#23141f" stroke-width="1"/>
+<path d="M24 84 C22 70 24 64 29 60 L44 62 C48 68 48 76 46 84 Z" fill="#a8683c" stroke="#23141f" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M25 66 L47 69" stroke="#ffcf6b" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M28 62 C22 56 18 48 16 41 C15 37 20 35 22 38 L27 46 L24 27 C23 22 29 21 30 25 L34 42 L35 22 C35 17 41 17 41 22 L42 42 L47 26 C48 21 54 23 53 27 L50 45 L55 39 C58 36 62 39 60 43 C56 52 50 60 45 64 Z" fill="url(#g)" stroke="#23141f" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M12 30 C10 25 11 20 14 16 M18 27 C17 23 18 20 20 17" fill="none" stroke="#ffe27a" stroke-width="3" stroke-linecap="round"/>
+</g></g>
+  <path fill="url(#rimTop)" opacity="0.4" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 8a5 5 0 0 0-5 5v72a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V13a5 5 0 0 0-5-5z"/>
+  <path fill="url(#rimBot)" opacity="0.2" fill-rule="evenodd" d="M12 6h72a6 6 0 0 1 6 6v72a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM12 7a5 5 0 0 0-5 5v71a5 5 0 0 0 5 5h72a5 5 0 0 0 5-5V12a5 5 0 0 0-5-5z"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg>
+<defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8743a"/><stop offset="1" stop-color="#8f4a22"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffbe55"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e6f2"/></linearGradient></defs>
+<path d="M52 16 h27 v62 h-27 z" fill="url(#l)" stroke="#23141f" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M52 78 L30 88 h44 l5 -10 z" fill="#ffd877" opacity="0.55"/>
+<path d="M79 16 l9 -4 v72 l-9 -6 z" fill="url(#d)" stroke="#23141f" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="82.5" cy="48" r="1.9" fill="#ffe27a" stroke="#23141f" stroke-width="1"/>
+<path d="M24 84 C22 70 24 64 29 60 L44 62 C48 68 48 76 46 84 Z" fill="#a8683c" stroke="#23141f" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M25 66 L47 69" stroke="#ffcf6b" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M28 62 C22 56 18 48 16 41 C15 37 20 35 22 38 L27 46 L24 27 C23 22 29 21 30 25 L34 42 L35 22 C35 17 41 17 41 22 L42 42 L47 26 C48 21 54 23 53 27 L50 45 L55 39 C58 36 62 39 60 43 C56 52 50 60 45 64 Z" fill="url(#g)" stroke="#23141f" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M12 30 C10 25 11 20 14 16 M18 27 C17 23 18 20 20 17" fill="none" stroke="#ffe27a" stroke-width="3" stroke-linecap="round"/>
+</svg>
