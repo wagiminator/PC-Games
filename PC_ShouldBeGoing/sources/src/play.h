@@ -11,7 +11,7 @@ constexpr float X0 = 262, Y0 = 178, CW = 96, CH = 106, GATE = 1206;
 inline float cellX(int c) { return X0 + (c + 0.5f) * CW; }
 inline float rowY(float r) { return Y0 + (r + 1) * CH - 13; }       // where the feet are
 struct Pot { int what = -1; float hp = 0, full = 1, t = 0, cd = 0, act = 9, dazed = 0, shake = 0; int id = 0; };   // act: seconds since it last did something
-enum GS { WALK = 0, TALK, CHAT, SHOW, SING, JUMP, TRICK, FLY, FETCH, GO, THINK, TOSEAT, SEATED, GONE };
+enum GS { WALK = 0, TALK, CHAT, SHOW, SINGS, JUMP, TRICK, FLY, FETCH, GO, THINK, TOSEAT, SEATED, GONE };
 enum Harm { SIGHT = 0, YAWN, NOISE, WET, WIND, ANY };                // what gets at a guest: some feel only a part of it
 struct Guest {
   int kind = 0, id = 0; GS st = WALK; int row = 0; float y = 0, x = GATE + 20, hp = 1, full = 1, t = 0, dist = 0;
